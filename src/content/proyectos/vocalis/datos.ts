@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 6,
   ambiente: 'noche',
   plataforma: 'web',
+  tecnologias: [],
   situacion: null,
   datosFicticios: false,
   enlaces: [],

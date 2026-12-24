@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 2,
   ambiente: 'hielo',
   plataforma: 'web',
+  tecnologias: ['TypeScript', 'GitHub Actions', 'Cursor'],
   situacion: 'produccion',
   datosFicticios: true,
   enlaces: [],

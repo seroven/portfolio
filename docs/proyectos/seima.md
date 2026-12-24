@@ -15,6 +15,7 @@
 - **rol**
   - es (Por afinar): De punta a punta
   - en (Falta):
+- **tecnologias** (Por afinar; de 1 a 4, separadas por comas): Astro, React, Express, PostgreSQL
 
 ### Enlaces (de 0 a 3)
 
@@ -250,7 +251,7 @@
 - **Falta, Permisos y límites:** `no-debe-aparecer`
 - **Falta, Mapa del sistema:** `isla-1-tecnologia`
 - **Falta, Medios:** `video-1-pantalla`, `video-1-accion`, `video-1-archivo`, `video-1-alternativo`, `video-2-pantalla`, `video-2-accion`, `video-2-archivo`, `video-2-alternativo`, `captura-1-accion`, `captura-1-archivo`, `captura-1-alternativo`, `captura-2-accion`, `captura-2-archivo`, `captura-2-alternativo`, `captura-3-accion`, `captura-3-archivo`, `captura-3-alternativo`
-- **Por afinar, Resumen:** `situacion`, `procedencia`, `rol`
+- **Por afinar, Resumen:** `situacion`, `procedencia`, `rol`, `tecnologias`
 - **Por afinar, Permisos y límites:** `permiso`
 - **Por afinar, Textos de la ficha:** `frase`, `problema`, `resultado`, `decision-1-titulo`, `decision-1-texto`, `decision-2-titulo`, `decision-2-texto`, `decision-3-titulo`, `decision-3-texto`, `funcion-1-titulo`, `funcion-1-texto`, `funcion-2-titulo`, `funcion-2-texto`, `funcion-3-titulo`, `funcion-3-texto`
 - **Por afinar, Mapa del sistema:** `isla-1-id`, `isla-1-tipo`, `isla-1-nombre`, `isla-1-funcion`, `isla-2-id`, `isla-2-tipo`, `isla-2-nombre`, `isla-2-tecnologia`, `isla-2-funcion`, `isla-3-id`, `isla-3-tipo`, `isla-3-nombre`, `isla-3-tecnologia`, `isla-3-funcion`, `isla-4-id`, `isla-4-tipo`, `isla-4-nombre`, `isla-4-tecnologia`, `isla-4-funcion`, `isla-5-id`, `isla-5-tipo`, `isla-5-nombre`, `isla-5-tecnologia`, `isla-5-funcion`, `isla-6-id`, `isla-6-tipo`, `isla-6-nombre`, `isla-6-tecnologia`, `isla-6-funcion`, `paso-1-texto`, `paso-1-ruta`, `paso-2-texto`, `paso-2-ruta`, `paso-3-texto`, `paso-3-ruta`, `paso-4-texto`, `paso-4-ruta`

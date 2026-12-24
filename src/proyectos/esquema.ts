@@ -95,6 +95,8 @@ export const esquemaDatos = z.strictObject({
   orden: z.int().positive(),
   ambiente: z.custom<NombreAmbiente>((v) => typeof v === 'string'),
   plataforma: z.enum(['web', 'movil', 'ambas']),
+  /** Las principales. Son nombres propios: no se traducen. */
+  tecnologias: z.array(z.string().min(1)).max(4, 'son 4 como máximo'),
   situacion: z
     .enum(['produccion', 'beta', 'desarrollo', 'retirado'])
     .nullable(),

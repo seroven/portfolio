@@ -15,6 +15,7 @@
 - **rol**
   - es (Por afinar): Idea, diseño y desarrollo
   - en (Falta):
+- **tecnologias** (Falta; de 1 a 4, separadas por comas):
 
 ### Enlaces (de 0 a 3)
 
@@ -201,7 +202,7 @@
 
 ## 8. Pendientes
 
-- **Falta, Resumen:** `situacion`, `enlace-1-tipo`, `enlace-1-url`
+- **Falta, Resumen:** `situacion`, `tecnologias`, `enlace-1-tipo`, `enlace-1-url`
 - **Falta, Textos de la ficha:** `problema`, `resultado`, `funcion-3-texto`
 - **Falta, Mapa del sistema:** `isla-3-tecnologia`, `isla-4-tecnologia`
 - **Falta, Medios:** `video-1-pantalla`, `video-1-accion`, `video-1-archivo`, `video-1-alternativo`, `captura-1-accion`, `captura-1-archivo`, `captura-1-alternativo`, `captura-2-accion`, `captura-2-archivo`, `captura-2-alternativo`, `captura-3-accion`, `captura-3-archivo`, `captura-3-alternativo`

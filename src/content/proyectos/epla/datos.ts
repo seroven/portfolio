@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 1,
   ambiente: 'dia',
   plataforma: 'ambas',
+  tecnologias: ['Flutter', 'WhatsApp'],
   situacion: 'produccion',
   datosFicticios: true,
   enlaces: [],

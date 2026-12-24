@@ -43,7 +43,11 @@ Reglas
 - **rol**
   - es (Falta):
   - en (Falta):
+
   <!-- Qué hizo Sebastián, sin exagerar. Ejemplo: Diseño y desarrollo / Design and development -->
+
+- **tecnologias** (Falta; de 1 a 4, separadas por comas):
+  <!-- Las principales, para la lámina de la landing. Solo nombres propios, que no se traducen. Ejemplo: Flutter, PostgreSQL -->
 
 ### Enlaces (de 0 a 3)
 

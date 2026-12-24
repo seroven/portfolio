@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 5,
   ambiente: 'noche',
   plataforma: 'web',
+  tecnologias: ['React', 'Express', 'Gemini', 'Supabase'],
   situacion: 'beta',
   datosFicticios: false,
   enlaces: [],

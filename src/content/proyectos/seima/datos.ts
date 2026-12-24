@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 4,
   ambiente: 'atardecer',
   plataforma: 'ambas',
+  tecnologias: ['Astro', 'React', 'Express', 'PostgreSQL'],
   situacion: 'produccion',
   datosFicticios: false,
   enlaces: [{ tipo: 'web', url: 'https://seima.com.pe' }],

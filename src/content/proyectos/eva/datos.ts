@@ -6,6 +6,7 @@ export const datos: Datos = {
   orden: 3,
   ambiente: 'ventisca',
   plataforma: 'web',
+  tecnologias: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
   situacion: null,
   datosFicticios: true,
   enlaces: [],

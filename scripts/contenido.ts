@@ -118,6 +118,10 @@ export function compararDatos(texto: string, datos: Datos): string[] {
     orden: Number(valor('orden')),
     ambiente: opcion('ambiente'),
     plataforma: opcion('plataforma'),
+    tecnologias: valor('tecnologias')
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean),
     situacion: opcion('situacion') || null,
     datosFicticios: valor('datos-ficticios') === 'sí',
     // Un enlace sin dirección todavía no se puede publicar.
