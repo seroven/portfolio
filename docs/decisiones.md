@@ -4,6 +4,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **Al terminar cada navegación, la dirección se ajusta a la página que se ve.** Si se vuelve atrás justo mientras entra otra, el router de Astro puede dejar la dirección de una con el contenido de la otra. Lo corrige `src/transiciones/direccion.ts`.
 - **El motor se comprobó contra el prototipo píxel por píxel.** Se compararon 74 vistas, en computadora y celular, con la misma semilla y el mismo instante: todas salieron idénticas. Esa comparación no queda en las pruebas, porque el prototipo solo existe en local.
 - **Las nubes de la portada usan una imagen, `nubes.webp`.** Guarda la silueta y la luz de cada nube, y los colores los pone el sombreador. Viene del prototipo y es la única excepción al arte dibujado por código; no es de terceros.
 - **Un ambiente nunca sabe qué proyecto lleva encima**, ni al revés. Así cualquier escena funciona sobre cualquier ambiente.
