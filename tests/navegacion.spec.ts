@@ -25,7 +25,7 @@ for (const origen of ['/', '/projects', '/projects/epla']) {
     for (const { nombre, url, id } of DESTINOS) {
       await page.goto(origen);
       if (enCelular(page)) await abrir(page).click();
-      const lugar = enCelular(page) ? menu(page) : page.locator('nav');
+      const lugar = enCelular(page) ? menu(page) : barra(page).locator('nav');
       await lugar.getByRole('link', { name: nombre }).click();
       await expect(page).toHaveURL(url);
       await expect(page.locator('[data-menu]')).toHaveAttribute(

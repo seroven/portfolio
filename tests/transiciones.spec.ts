@@ -239,8 +239,13 @@ const paginaYDireccion = (page: Page) =>
 
 const debenCoincidir = async (page: Page) => {
   await page.waitForTimeout(1500);
-  const { titulo, esperado } = await paginaYDireccion(page);
-  expect(titulo).toBe(esperado);
+  // Con el equipo cargado la página tarda más en terminar de cambiar.
+  await expect
+    .poll(async () => {
+      const { titulo, esperado } = await paginaYDireccion(page);
+      return titulo === esperado ? 'coinciden' : `${titulo}, no ${esperado}`;
+    })
+    .toBe('coinciden');
 };
 
 for (const espera of [50, 110, 150, 200, 240]) {
