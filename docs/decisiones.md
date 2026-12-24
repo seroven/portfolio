@@ -4,6 +4,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **Al cambiar de idioma, lo que se está leyendo se queda en su sitio.** Los textos no miden lo mismo y la página saltaría. Al final de una página que se acorta puede moverse igual: no queda más que bajar.
+- **Los atributos y el título de la pestaña se cambian con JavaScript.** No pueden llevar los dos idiomas a la vez, como el resto del texto. Sin JavaScript quedan en español, igual que la página.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
 - **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
 - **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy EPLA y ERP se pasan.

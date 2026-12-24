@@ -35,4 +35,14 @@ El nombre de la carpeta es el id y va en la dirección.
 - **`npm run check` falla** si `src/content` no coincide con el documento.
 - **El total de 250 palabras** se revisa en el documento: avisa mientras los textos estén por afinar y falla cuando estén definidos.
 
+## Idiomas
+
+- **Textos de la interfaz:** en `src/i18n/es.ts` y `en.ts`, y se ponen con `<Texto clave="…" />`. Si falta una traducción, `npm run check` falla.
+- **Textos de un proyecto:** con `<Contenido />`. La compilación avisa cuántos faltan traducir en cada proyecto.
+- **Atributos** (`alt`, `aria-label`, `title`): con `{...atributo('alt', { es, en })}`. Uno por elemento.
+- **Título de la pestaña:** `<Pagina titulo={{ es, en }}>`, o un solo texto si es un nombre propio.
+- **Nombres propios** fuera de esos componentes: con `translate="no"`. Una prueba recorre en inglés las páginas del sitio y falla si encuentra cualquier otro texto suelto. Las que tienen parámetros, como la ficha, hay que sumarlas cuando existan.
+
+El cambio se prueba en `/lab/languages`.
+
 En el código, las páginas usan `obtenerProyectos()` y el navegador, `DATOS`. `/lab/content` arma un listado y las fichas solo con esto.

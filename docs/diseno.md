@@ -60,6 +60,8 @@ Están en `src/components/base`. Toman los colores del ambiente en que se ponen:
 | `Etiqueta`, `Etiquetas` | Tecnologías: `placa` en listas compactas, `bloque` de hielo que flota        |
 | `Dato`                  | Una cifra con su explicación                                                 |
 | `Ventana`, `Celular`    | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
+| `BotonIdioma`           | La bandera de la barra, con su globo                                         |
+| `Texto`, `Contenido`    | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
 | `Icono`                 | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
 
 Lo que aparece al bajar solo necesita `data-aparece`. Las esquinas en escalones, la clase `recorte`.
