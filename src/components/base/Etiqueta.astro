@@ -32,6 +32,11 @@ const { forma = 'placa', orden = 0 } = Astro.props;
     white-space: nowrap;
   }
 
+  .etiqueta :global(svg) {
+    width: auto;
+    height: 16px;
+  }
+
   .placa {
     min-height: 32px;
     padding: 4px 12px 7px;

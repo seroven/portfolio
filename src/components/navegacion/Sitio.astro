@@ -22,6 +22,8 @@ interface Props {
 </Pagina>
 
 <script>
+  import { recordarElegido } from '../../cine/lista';
+  import { iniciarViaje } from '../../transiciones/viaje';
   import { iniciarNavegacion } from '../../navegacion/navegacion';
   import { iniciarPaseo } from '../../navegacion/paseo';
 
@@ -34,4 +36,6 @@ interface Props {
   }
   iniciarNavegacion();
   iniciarPaseo();
+  recordarElegido();
+  iniciarViaje();
 </script>

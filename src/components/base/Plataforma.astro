@@ -1,0 +1,19 @@
+---
+import type { Datos } from '../../proyectos/esquema';
+import Etiqueta from './Etiqueta.astro';
+import Icono from './Icono.astro';
+import Texto from './Texto.astro';
+
+/** Dónde funciona un proyecto: web, móvil o ambas. */
+interface Props {
+  tipo: Datos['plataforma'];
+}
+
+const { tipo } = Astro.props;
+---
+
+<Etiqueta>
+  {tipo !== 'movil' && <Icono nombre="web" />}
+  {tipo !== 'web' && <Icono nombre="celular" />}
+  <Texto clave={`plataforma.${tipo}`} />
+</Etiqueta>

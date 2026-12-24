@@ -18,14 +18,16 @@ const laminas = () =>
   capas.filter(({ seccion }) => 'lamina' in seccion.dataset);
 
 /** Si la lámina es lo que se está viendo, y no asoma ni está ya tapada. */
-function enPantalla({ seccion }: Capa) {
+function enPantalla(seccion: HTMLElement) {
   const { top, height } = seccion.getBoundingClientRect();
   return top < innerHeight * 0.55 && top + height > innerHeight * 1.45;
 }
 
 /** La lámina de un proyecto, solo si es la que se está viendo. */
-export const laminaVisible = (id: string) =>
-  laminas().find((c) => c.seccion.id === id && enPantalla(c))?.seccion;
+export function laminaVisible(id: string) {
+  const seccion = document.querySelector<HTMLElement>(`[data-lamina="${id}"]`);
+  return seccion && enPantalla(seccion) ? seccion : null;
+}
 
 /**
  * Borde de hielo en escalones. Se empareja (`fuerza` llega a 0) a medida que
@@ -87,7 +89,7 @@ function seguirScroll() {
     const { top } = seccion.getBoundingClientRect();
     seccion.toggleAttribute('data-aqui', top < alto * 0.55);
     seccion.toggleAttribute('data-segundo', top < -alto * 0.5);
-    const seVe = enPantalla(capa) && !document.hidden && !quieto;
+    const seVe = enPantalla(seccion) && !document.hidden && !quieto;
     for (const video of seccion.querySelectorAll('video')) {
       if (!seVe) video.pause();
       else if (video.paused) video.play().catch(() => {});
@@ -167,7 +169,7 @@ function conectar() {
 function mostrarEnfocada({ target }: FocusEvent) {
   if (!(target instanceof Element) || !target.matches(':focus-visible')) return;
   const capa = laminas().find(({ seccion }) => seccion.contains(target));
-  if (capa && !enPantalla(capa)) {
+  if (capa && !enPantalla(capa.seccion)) {
     capa.seccion.scrollIntoView({ behavior: 'instant' });
   }
 }

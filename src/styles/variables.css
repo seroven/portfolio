@@ -51,6 +51,10 @@
   --bandera-azul: #23487a;
   --bandera-blanco: #f4f1e4;
 
+  /* Nombres sin elegir en el cine */
+  --cine-apagado: #7fb0c4;
+  --cine-proyector: #fff0c8;
+
   /* Lo que todavía no está escrito */
   --pendiente: #ffe9d2;
   --pendiente-texto: #8f2a12;
@@ -68,6 +72,7 @@
   --cifra: clamp(50px, 5.8vw, 92px);
   --cifra-chica: 42px;
 
+  --titulo-cine: clamp(44px, min(5.4vw, 8.2svh), 88px);
   --titulo-nivel: clamp(58px, 6.2vw, 104px);
   --letra-nivel: clamp(19px, 1.65vw, 25px);
   --letra-portada: clamp(17px, 1.4vw, 20px);
@@ -130,6 +135,7 @@
     --titulo-portada: clamp(48px, 15.4vw, 76px);
     --titulo-ficha: clamp(54px, 17vw, 124px);
     --cifra-chica: 32px;
+    --titulo-cine: min(10vw, 40px);
     --titulo-nivel: clamp(46px, 14.6vw, 72px);
     --letra-nivel: 18px;
     --letra-portada: 16.5px;

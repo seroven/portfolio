@@ -16,6 +16,13 @@ export const es = {
   'portada.frase':
     'Convierto procesos lentos en sistemas que la gente usa todos los días.',
   'portada.proyectos': 'Ver proyectos',
+  'cine.anteriores': 'Proyectos anteriores',
+  'cine.de': 'de',
+  'cine.mas': 'Más proyectos',
+  'cine.paginas': 'Páginas de proyectos',
+  'plataforma.ambas': 'Web y móvil',
+  'plataforma.movil': 'Móvil',
+  'plataforma.web': 'Web',
   'lamina.rol': 'Mi rol',
   'lamina.todos': 'Ver todos',
   'lamina.ver': 'Ver proyecto',

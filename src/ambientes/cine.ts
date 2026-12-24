@@ -27,6 +27,29 @@ const SEN = Math.sin(INCLINACION_ISLA);
 /** La pantalla: 16:10 vista desde la cámara. */
 const PANTALLA = { ancho: 14, alto: 14 / 1.6 / COS, y: 2.2, z: -4.6 };
 
+/** Alturas ya proyectadas, en unidades del mundo. */
+const ALTURAS = {
+  arriba: (PANTALLA.y + PANTALLA.alto + 1.1) * COS - PANTALLA.z * SEN,
+  techo: (PANTALLA.y + PANTALLA.alto) * COS - PANTALLA.z * SEN,
+  abajo: -6.2 * SEN,
+};
+
+/**
+ * Las mismas cuentas de `encuadrar`, en CSS: la pantalla está en su sitio
+ * antes de que exista la escena, o para siempre si no hay WebGL.
+ */
+export const pantallaEnCss = () => {
+  const { arriba, techo, abajo } = ALTURAS;
+  const n = (x: number) => Number(x.toFixed(3));
+  return {
+    unidad: `min(100vw / 25.5, (100svh - 150px) / ${n(arriba - abajo)})`,
+    arriba: `calc(50svh + 28px - ${n(techo - (arriba + abajo) / 2)} * var(--u))`,
+    arribaCelular: `calc(92px + ${n(arriba - techo)} * var(--u))`,
+    ancho: PANTALLA.ancho,
+    alto: n(PANTALLA.alto * COS),
+  };
+};
+
 export interface Rectangulo {
   x: number;
   y: number;
@@ -234,10 +257,8 @@ export class Cine implements Actor {
   }
 
   private encuadrar({ ancho, alto, pixel, celular, anchoPagina }: Vista) {
-    const { ancho: w, alto: h, y, z } = PANTALLA;
-    // Alturas ya proyectadas sobre el lienzo, en unidades del mundo.
-    const arriba = (y + h + 1.1) * COS - z * SEN;
-    const abajo = -6.2 * SEN;
+    const { ancho: w, alto: h } = PANTALLA;
+    const { arriba, techo, abajo } = ALTURAS;
     const escala = celular
       ? ancho / 15.8
       : Math.min(ancho / 25.5, (alto - 150 / pixel) / (arriba - abajo));
@@ -247,7 +268,6 @@ export class Cine implements Actor {
     const x = celular ? 0 : (-0.185 * ancho) / escala;
 
     const unidad = escala * pixel;
-    const techo = (y + h) * COS - z * SEN;
     this.pantalla = {
       x: anchoPagina / 2 + (-w / 2 - x) * unidad,
       y: (alto * pixel) / 2 - (techo - centro) * unidad,
