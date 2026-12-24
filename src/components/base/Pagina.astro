@@ -10,7 +10,7 @@ const { titulo } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-ruta={Astro.url.pathname}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,3 +44,9 @@ const { titulo } = Astro.props;
     <slot />
   </body>
 </html>
+
+<script>
+  import { cuidarDireccion } from '../../transiciones/direccion';
+
+  cuidarDireccion();
+</script>

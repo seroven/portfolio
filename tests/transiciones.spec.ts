@@ -41,12 +41,15 @@ test.afterEach(() => expect(errores).toEqual([]));
 /** Espera a que la escena esté dibujada en la página actual. */
 const escenaLista = (page: Page) =>
   expect
-    .poll(() =>
-      page.evaluate(() => {
-        const lienzo =
-          document.querySelector<HTMLCanvasElement>('[data-escena]');
-        return lienzo?.getContext('2d')?.getImageData(2, 2, 1, 1).data[3];
-      }),
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const lienzo =
+            document.querySelector<HTMLCanvasElement>('[data-escena]');
+          return lienzo?.getContext('2d')?.getImageData(2, 2, 1, 1).data[3];
+        }),
+      // Con la caché vacía, Firefox tarda unos 4 s en compilar los sombreadores.
+      { timeout: 15_000 },
     )
     .toBe(255);
 
@@ -174,6 +177,41 @@ test('restaura la posición al volver', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(250);
 });
 
+/** El título de la página que corresponde a la dirección actual. */
+const paginaYDireccion = (page: Page) =>
+  page.evaluate(() => {
+    const id = location.pathname.match(/\/lab\/projects\/(\w+)/)?.[1];
+    return {
+      titulo: document.querySelector('h1')?.textContent?.trim(),
+      esperado: id?.toUpperCase() ?? 'Cine',
+    };
+  });
+
+const debenCoincidir = async (page: Page) => {
+  await page.waitForTimeout(1500);
+  const { titulo, esperado } = await paginaYDireccion(page);
+  expect(titulo).toBe(esperado);
+};
+
+for (const espera of [50, 110, 150, 200, 240]) {
+  test(`volver a los ${espera} ms de un clic no desincroniza la dirección`, async ({
+    page,
+  }) => {
+    await page.goto('/lab/projects');
+    await page.getByRole('link', { name: 'Ver EPLA' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('EPLA');
+    await page.waitForTimeout(900);
+    await page.evaluate(async (ms) => {
+      document
+        .querySelector<HTMLElement>('main a[href="/lab/projects/erp"]')!
+        .click();
+      await new Promise((listo) => setTimeout(listo, ms));
+      history.back();
+    }, espera);
+    await debenCoincidir(page);
+  });
+}
+
 test('clics seguidos y cambios de idea no rompen la navegación', async ({
   page,
 }) => {
@@ -188,8 +226,9 @@ test('clics seguidos y cambios de idea no rompen la navegación', async ({
   await page.waitForTimeout(120);
   await page.evaluate(() => history.forward());
 
-  await expect(page).toHaveURL('/lab/projects/erp');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ERP');
+  // Según cuánto tarde cada paso termina en una u otra página. Lo que importa
+  // es que la dirección sea la de la página que se ve.
+  await debenCoincidir(page);
   await expect(page.locator('[data-escena]')).toHaveCount(1);
   await escenaLista(page);
   await enMarcha(page);
@@ -283,6 +322,7 @@ test.describe('solo Chromium', () => {
     isMobile,
   }) => {
     test.skip(isMobile, 'Basta con medirla una vez.');
+    test.slow(); // Son 40 páginas con escenas reales.
     const cdp = await context.newCDPSession(page);
     await cdp.send('Performance.enable');
     const vuelta = async (veces: number) => {
