@@ -4,6 +4,10 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **Las secciones de la landing son `#skills`, `#projects`, `#experience` y `#contact`.** "Proyectos", en la barra, lleva al cine (`/projects`), como en el prototipo.
+- **La barra se conserva al navegar** en vez de crearse en cada página, para que el pingüino no vuelva a empezar.
+- **"Volver arriba" se esconde si taparía algo, salvo al subir.** En celular los textos van de lado a lado y, si nunca pudiera taparlos, casi no aparecería. Quien sube lo está buscando.
+- **Sin archivo no hay botón de CV.** Es preferible a un enlace roto o a ofrecer el español a quien lee en inglés.
 - **Al cambiar de idioma, lo que se está leyendo se queda en su sitio.** Los textos no miden lo mismo y la página saltaría. Al final de una página que se acorta puede moverse igual: no queda más que bajar.
 - **Los atributos y el título de la pestaña se cambian con JavaScript.** No pueden llevar los dos idiomas a la vez, como el resto del texto. Sin JavaScript quedan en español, igual que la página.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.

@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Barra y navegación.** Están la barra con la bandera, el menú de celular, "Volver arriba" y el botón del CV, para llegar a todo desde cualquier página. El cine, las fichas y las secciones existen con contenido provisional. Toca `src/navegacion`, `src/components/navegacion` y `src/pages`.
 - **Cambio de idioma.** Está la bandera en pixel art y cambia textos, atributos y título sin recargar ni mover la página, para que quien llegue del extranjero pueda elegir. Toca `src/i18n`, `src/components/base`, `Pagina.astro` y `/lab/languages`.
 - **Modelo de contenido.** Los 7 proyectos pasaron de sus documentos a carpetas que el sitio valida, para agregar o corregir uno sin tocar páginas. Toca `src/content`, `src/proyectos`, `src/ambientes`, `scripts` y `/lab/content`.
 - **Sistema visual.** Se pasaron colores, letras y piezas del prototipo a variables y componentes, para armar las páginas sin valores a mano. Toca `src/styles`, `src/components/base`, `src/fuentes`, `src/animaciones` y `/lab/components`.

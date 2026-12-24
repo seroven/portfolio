@@ -50,7 +50,7 @@ Los tamaños son fluidos. Por ejemplo, el nombre en la portada va de 54 a 128 px
 
 ## Componentes
 
-Están en `src/components/base`. Toman los colores del ambiente en que se ponen: basta con `data-ambiente` en la sección.
+Están en `src/components/base`. Las páginas del sitio usan `Sitio`, en `src/components/navegacion`, que trae la barra, el menú y "Volver arriba". Toman los colores del ambiente en que se ponen: basta con `data-ambiente` en la sección.
 
 | Componente              | Para qué                                                                     |
 | ----------------------- | ---------------------------------------------------------------------------- |
@@ -62,6 +62,8 @@ Están en `src/components/base`. Toman los colores del ambiente en que se ponen:
 | `Ventana`, `Celular`    | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
 | `BotonIdioma`           | La bandera de la barra, con su globo                                         |
 | `Texto`, `Contenido`    | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
+| `Pixeles`               | Un dibujo escrito por filas, donde cada letra es un píxel                    |
+| `BotonCv`               | Descarga el CV del idioma que se ve                                          |
 | `Icono`                 | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
 
 Lo que aparece al bajar solo necesita `data-aparece`. Las esquinas en escalones, la clase `recorte`.
@@ -90,6 +92,11 @@ Sobre hielo blanco, el secundario pasa a `#c4dee2` con bisel `#5f93ad`, para no 
 - Es una placa de hielo flotante de hasta 940 px: clara en la portada y oscura en el resto. Se esconde al bajar y vuelve al subir.
 - La bandera del idioma va al final, a la derecha de Contacto. En celular va junto a "Menú".
 - El tooltip de la bandera usa el mismo estilo de la barra.
+- Marca la sección actual. En el cine y las fichas, "Proyectos".
+- En la portada del celular no lleva placa ni nombre, porque el nombre ya se ve en grande.
+- El pingüino pasea solo en computadora, y se queda quieto con menos movimiento.
+- El menú de celular se cierra con Escape, al elegir o al tocar el fondo.
+- "Volver arriba" aparece al empezar a bajar, salvo que tape un texto, un control o una captura. Al subir aparece siempre.
 
 ## Espacios
 
