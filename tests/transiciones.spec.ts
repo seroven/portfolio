@@ -87,6 +87,19 @@ test('la escena sigue viva y no se crea otro contexto WebGL', async ({
   expect(await page.evaluate(() => window.contextos)).toBe(1);
 });
 
+test('nada tapa el paisaje', async ({ page }) => {
+  await page.goto('/lab');
+  await escenaLista(page);
+  // Una esquina sin texto: si no cambia al quitar la escena, algo la cubre.
+  const { height } = page.viewportSize()!;
+  const clip = { x: 0, y: height - 60, width: 120, height: 60 };
+  const con = await page.screenshot({ clip });
+  await page
+    .locator('.fondo')
+    .evaluate((e: HTMLElement) => (e.style.visibility = 'hidden'));
+  expect(con.equals(await page.screenshot({ clip }))).toBe(false);
+});
+
 test('la página se puede usar mientras se prepara la escena', async ({
   page,
 }) => {

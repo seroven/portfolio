@@ -1,0 +1,131 @@
+---
+import { AMBIENTES } from '../../ambientes/base';
+import Boton from '../../components/base/Boton.astro';
+import Celular from '../../components/base/Celular.astro';
+import Dato from '../../components/base/Dato.astro';
+import Enlace from '../../components/base/Enlace.astro';
+import Etiquetas from '../../components/base/Etiquetas.astro';
+import Pagina from '../../components/base/Pagina.astro';
+import Titulo from '../../components/base/Titulo.astro';
+import Ventana from '../../components/base/Ventana.astro';
+
+const tipos = ['principal', 'secundario', 'oscuro'] as const;
+const tamanos = ['normal', 'mediano', 'chico'] as const;
+const titulos = ['portada', 'ficha', 'seccion', 'parte', 'menor'] as const;
+const nombres = ['Astro', 'TypeScript', 'Three.js', 'Flutter'];
+---
+
+<Pagina titulo="Laboratorio de componentes">
+  <main>
+    {Object.keys(AMBIENTES).map((ambiente, i) => (
+      <section data-ambiente={ambiente}>
+        <Titulo nivel={i ? 2 : 1} tamano="gigante">
+          {ambiente}
+        </Titulo>
+        <p>
+          Texto de corrido con <Enlace href="#">un enlace</Enlace> dentro. ¿Se
+          leen bien la ñ, la ü y los números como 1&nbsp;234?
+        </p>
+        <p class="suave">Texto suave, para lo que acompaña.</p>
+        <Enlace href="#" suelto>
+          Enlace suelto
+        </Enlace>
+
+        {tipos.map((tipo) => (
+          <div class="fila">
+            {tamanos.map((tamano) => (
+              <Boton {tipo} {tamano}>
+                Ver {tamano}
+              </Boton>
+            ))}
+            <Boton {tipo} icono="descargar">
+              Con ícono
+            </Boton>
+            <Boton {tipo} icono="siguiente" soloIcono aria-label="Siguiente" />
+            <Boton {tipo} deshabilitado>
+              Deshabilitado
+            </Boton>
+          </div>
+        ))}
+        <div class="fila">
+          <Boton tipo="oscuro" tamano="mediano" aria-pressed="true">
+            Elegido
+          </Boton>
+          <Boton tipo="oscuro" tamano="mediano" aria-pressed="false">
+            Sin elegir
+          </Boton>
+        </div>
+
+        <div class="columnas" data-aparece>
+          <div>
+            {titulos.map((tamano) => (
+              <Titulo nivel={3} {tamano}>
+                Título {tamano}
+              </Titulo>
+            ))}
+          </div>
+          <div>
+            <Dato valor="+40 %">de algo que se midió de verdad</Dato>
+            <Dato valor="12 h" tamano="chico">
+              a la semana
+            </Dato>
+          </div>
+        </div>
+
+        <div class="columnas" data-aparece="lado">
+          <Etiquetas {nombres} />
+          <Etiquetas {nombres} forma="bloque" />
+          <Etiquetas nombres={[...nombres, 'Node', 'SQL']} forma="bloque" />
+        </div>
+
+        <div class="marcos" data-aparece>
+          <Ventana>
+            <video src="/lab/epla.webm" muted preload="auto" />
+          </Ventana>
+          <Celular />
+        </div>
+      </section>
+    ))}
+  </main>
+</Pagina>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--espacio-4);
+    justify-items: start;
+    padding: var(--espacio-seccion) var(--margen);
+    background: var(--fondo);
+  }
+
+  .suave {
+    color: var(--texto-suave);
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+  }
+
+  .columnas,
+  .marcos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: var(--espacio-5);
+    width: 100%;
+  }
+
+  .columnas > div {
+    display: grid;
+    align-content: start;
+    gap: var(--espacio-4);
+  }
+
+  .marcos {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    align-items: end;
+    max-width: 900px;
+  }
+</style>
