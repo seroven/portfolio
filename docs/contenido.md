@@ -22,6 +22,10 @@ Del documento de cada proyecto salen la lámina de la landing, el cine y la fich
 
 Sale sola para los proyectos de tipo principal, en su `orden`. Usa la frase, el rol, las tecnologías, la primera decisión, las primeras cifras y los videos.
 
+## El cine
+
+Muestra todos los proyectos, 5 por página: primero los principales y después los secundarios, cada grupo en su `orden`. Con 5 o menos no hay botones de página.
+
 ## Cambiar las habilidades
 
 Están en `src/content/habilidades.ts`, un nivel del iceberg por área. Son las del CV, salvo Go. Los niveles son 5 porque el iceberg tiene 5 salas.

@@ -4,6 +4,10 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **En el cine, con el mouse se elige al pasar y se entra con un clic.** Con el dedo, el primer toque elige y el segundo entra. Con el teclado se elige al enfocar y se entra con Enter.
+- **La lista del cine son enlaces, y los de otras páginas también se alcanzan con Tab.** Al enfocarlos, la lista pasa a su página. Así quien usa lector de pantalla los tiene todos.
+- **La pantalla del cine muestra el primer video de cada proyecto.** Es una sola pantalla de 16:10; el celular se ve en la ficha.
+- **Los datos de los proyectos son de relleno hasta la fase de contenido.** Sebastián dará el detalle proyecto por proyecto: mientras tanto no hace falta preguntarle por lo que falte.
 - **Go no se suma a las habilidades**, aunque esté en el CV.
 - **El teléfono va solo en el CV**, no en la página.
 - **Cada lámina tiene dos textos.** Al llegar, la frase, el rol y las tecnologías; a mitad de camino, la primera decisión y hasta dos cifras. El prototipo no mostraba el rol ni las tecnologías.
