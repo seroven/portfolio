@@ -6,10 +6,14 @@ const normalizar = (ruta: string) => ruta.replace(/\/+$/, '') || '/';
  * ve: es lo último que pidió el visitante.
  */
 export function cuidarDireccion() {
-  document.addEventListener('astro:page-load', () => {
+  const corregir = () => {
     const { ruta } = document.documentElement.dataset;
     if (ruta && normalizar(ruta) !== normalizar(location.pathname)) {
       history.replaceState(history.state, '', normalizar(ruta));
     }
-  });
+  };
+  // Al poner la página, para que nada lea la dirección equivocada, y otra vez
+  // al terminar: volver atrás en ese rato la puede cambiar de nuevo.
+  document.addEventListener('astro:after-swap', corregir);
+  document.addEventListener('astro:page-load', corregir);
 }
