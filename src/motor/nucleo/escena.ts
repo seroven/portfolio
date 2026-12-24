@@ -8,6 +8,8 @@ export interface OpcionesEscena {
   lienzo: HTMLCanvasElement;
   /** Define el mundo. Se llama de nuevo si la vista pasa a celular. */
   definir(vista: Vista): DefinicionMundo;
+  /** Después de cada cuadro, para lo que acompaña a la cámara en la página. */
+  alDibujar?(): void;
 }
 
 /** Un mundo dibujado en una sección de la página. */
@@ -16,6 +18,7 @@ export class Escena {
   readonly vista: Vista;
   pausada = false;
   private readonly definir: OpcionesEscena['definir'];
+  private readonly alDibujar: OpcionesEscena['alDibujar'];
   private mundo: Mundo | null = null;
   private mirada: Mirada | null = null;
   /** Con qué medidas se creó el mundo. */
@@ -25,11 +28,12 @@ export class Escena {
 
   constructor(
     private readonly renderizador: Renderizador,
-    { seccion, lienzo, definir }: OpcionesEscena,
+    { seccion, lienzo, definir, alDibujar }: OpcionesEscena,
   ) {
     this.seccion = seccion;
     this.vista = new Vista(lienzo);
     this.definir = definir;
+    this.alDibujar = alDibujar;
     this.medir();
   }
 
@@ -76,6 +80,7 @@ export class Escena {
       return;
     }
     this.mirada = this.renderizador.dibujar(this.vista, mundo);
+    this.alDibujar?.();
     if (this.tarde) this.aparecer();
   }
 

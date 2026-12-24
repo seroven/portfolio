@@ -64,12 +64,20 @@ export class Portada extends Recorrido implements Actor {
   private readonly talleres: Taller[] = [];
   private mundo: Mundo | null = null;
   private entrando = false;
+  private apurada = false;
+  /** Parada por la que va la cámara, ya con sus pausas. Mueve los textos. */
+  avance = 0;
 
   /** Empieza entre las nubes y baja hasta el iceberg. */
   entrar() {
     if (!this.mundo) return;
     this.mundo.entrada = 0;
     this.entrando = true;
+  }
+
+  /** El visitante no quiere esperar: las nubes se abren enseguida. */
+  saltarEntrada() {
+    this.apurada = true;
   }
 
   definir(): DefinicionMundo {
@@ -140,7 +148,7 @@ export class Portada extends Recorrido implements Actor {
     this.avanzar(dt);
     if (this.entrando) {
       // Si ya bajaron con el scroll, la entrada se apura.
-      const duracion = this.meta > 0.03 ? 0.9 : 2.5;
+      const duracion = this.apurada ? 0.4 : this.meta > 0.03 ? 0.9 : 2.5;
       mundo.entrada = dt ? Math.min(1, mundo.entrada + dt / duracion) : 1;
       this.entrando = mundo.entrada < 1;
     }
@@ -160,6 +168,7 @@ export class Portada extends Recorrido implements Actor {
     const paso = limitar(this.paso, 0, FONDO);
     const i = Math.min(FONDO - 1, Math.floor(paso));
     const q = suavizar(0.12, 0.88, paso - i);
+    this.avance = i + q;
     const a = elegirToma(i, celular, proporcion);
     const b = elegirToma(i + 1, celular, proporcion);
 
