@@ -1,0 +1,69 @@
+---
+import Lab from '../../../lab/Lab.astro';
+import { proyectos } from '../../../lab/proyectos';
+---
+
+<Lab titulo="Prueba: cine" ambiente="noche">
+  <h1>Cine</h1>
+  <a href="/lab">Inicio</a>
+  <div class="cine">
+    <div>
+      {proyectos.map(({ id, nombre }, i) => (
+        <button
+          type="button"
+          data-elige={id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          style={`--viaja: nombre-${id}`}
+        >
+          <span class="nombre">{nombre}</span>
+        </button>
+      ))}
+    </div>
+    {proyectos.map(({ id, nombre }, i) => (
+      <a
+        class="ventana"
+        href={`/lab/projects/${id}`}
+        data-ventana={id}
+        aria-label={`Ver ${nombre}`}
+        hidden={i !== 0}
+        style={`view-transition-name: ventana-${id}`}
+      >
+        <video
+          transition:persist={`video-${id}`}
+          src={`/lab/${id}.webm`}
+          muted
+          loop
+          playsinline
+          preload="none"
+        />
+      </a>
+    ))}
+  </div>
+</Lab>
+
+<style>
+  .cine {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  button {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .nombre {
+    display: block;
+  }
+
+  [aria-pressed='true'] .nombre {
+    color: #cf4315;
+    view-transition-name: var(--viaja);
+  }
+
+  .ventana {
+    padding: 0;
+  }
+</style>

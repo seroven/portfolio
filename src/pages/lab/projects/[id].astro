@@ -1,0 +1,44 @@
+---
+import Lab from '../../../lab/Lab.astro';
+import { proyectos } from '../../../lab/proyectos';
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto, i) => ({
+    params: { id: proyecto.id },
+    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length]! },
+  }));
+}
+
+const { proyecto, siguiente } = Astro.props;
+const { id, nombre, ambiente } = proyecto;
+---
+
+<Lab titulo={`Prueba: ${nombre}`} ambiente={ambiente}>
+  <a href="/lab/projects">Todos los proyectos</a>
+  <a href={`/lab/projects/${siguiente.id}`}>Siguiente proyecto</a>
+  <h1 class="nombre" style={`view-transition-name: nombre-${id}`}>
+    {nombre}
+  </h1>
+  <div class="ventana" style={`view-transition-name: ventana-${id}`}>
+    <video
+      transition:persist={`video-${id}`}
+      src={`/lab/${id}.webm`}
+      muted
+      loop
+      playsinline
+      preload="none"
+    ></video>
+  </div>
+</Lab>
+
+<style>
+  h1.nombre {
+    margin: 32px 0;
+    font-size: 110px;
+  }
+
+  .ventana {
+    width: min(820px, 90vw);
+    margin-inline: auto 0;
+  }
+</style>
