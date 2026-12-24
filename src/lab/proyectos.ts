@@ -1,7 +1,5 @@
-import type { IdProyecto } from '../ambientes/proyectos';
-
 export interface ProyectoLab {
-  id: IdProyecto;
+  id: string;
   nombre: string;
 }
 

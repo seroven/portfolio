@@ -4,7 +4,8 @@ import { Mapa, trazarMapa } from '../ambientes/mapa/mapa';
 import { crearOrilla } from '../ambientes/orilla';
 import { Perforacion } from '../ambientes/perforacion/perforacion';
 import { Portada } from '../ambientes/portada/portada';
-import { PROYECTOS, type IdProyecto } from '../ambientes/proyectos';
+import { ESCENAS, escenaDe } from '../ambientes/escenas';
+import { DATOS } from '../proyectos/datos';
 import type { Recorrido } from '../ambientes/recorrido';
 import type { Escena } from '../motor/nucleo/escena';
 import type { NombrePaleta } from '../motor/nucleo/paletas';
@@ -14,10 +15,6 @@ import { definirElemento, ELEMENTOS } from './elementos';
 
 const buscar = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
-
-const ESCENAS_CINE = Object.fromEntries(
-  Object.entries(PROYECTOS).map(([id, { escena }]) => [id, escena]),
-);
 
 /** Cada ambiente con la paleta que le toca a un elemento suelto. */
 const paletaDe = (ambiente: NombreAmbiente): NombrePaleta =>
@@ -45,7 +42,7 @@ export function iniciarLaboratorio() {
   ) as Record<Campo, HTMLSelectElement>;
 
   const opcion = (texto: string) => new Option(texto, texto);
-  elegir.project.append(...Object.keys(PROYECTOS).map(opcion));
+  elegir.project.append(...Object.keys(DATOS).map(opcion));
   elegir.ambient.append(...Object.keys(AMBIENTES).map(opcion));
   elegir.element.append(...Object.keys(ELEMENTOS).map(opcion));
 
@@ -55,7 +52,7 @@ export function iniciarLaboratorio() {
   let cine: Cine | null = null;
 
   const definir = (vista: Vista) => {
-    const proyecto = elegir.project.value as IdProyecto;
+    const proyecto = elegir.project.value;
     const ambiente = elegir.ambient.value as NombreAmbiente;
     recorrido = mapa = cine = null;
     switch (elegir.scene.value) {
@@ -72,15 +69,15 @@ export function iniciarLaboratorio() {
         return perforacion.definir();
       }
       case 'cinema':
-        cine = new Cine(ESCENAS_CINE, proyecto, vista.celular);
+        cine = new Cine(ESCENAS, proyecto, vista.celular);
         return cine.definir();
       case 'map':
-        mapa = new Mapa(PROYECTOS[proyecto].mapa, vista.anchoPagina);
+        mapa = new Mapa(DATOS[proyecto]!.mapa, vista.anchoPagina);
         return mapa.definir();
       case 'shore':
         return crearOrilla(
           AMBIENTES[ambiente],
-          PROYECTOS[proyecto].escena,
+          escenaDe(proyecto),
           vista.celular,
         );
       case 'element':
@@ -92,7 +89,7 @@ export function iniciarLaboratorio() {
 
   /** El mapa mide lo que piden sus islas; lo demás ocupa la pantalla. */
   const ajustarAlto = () => {
-    const datos = PROYECTOS[elegir.project.value as IdProyecto].mapa;
+    const datos = DATOS[elegir.project.value]!.mapa;
     const { alto } = trazarMapa(datos, seccion.clientWidth);
     seccion.style.height =
       elegir.scene.value === 'map' ? `${Math.round(alto)}px` : '';

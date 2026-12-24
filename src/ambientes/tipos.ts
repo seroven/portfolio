@@ -2,8 +2,6 @@ import type { Group } from 'three';
 import type { Pinguino } from '../motor/elementos/pinguino';
 import type { Taller } from '../motor/elementos/taller';
 import type { DefinicionMundo } from '../motor/nucleo/mundo';
-import type { NombreAmbiente } from './base';
-import type { DatosMapa } from './mapa/mapa';
 
 /**
  * Paisaje base. Lo usan la lámina de la landing y la orilla de la ficha.
@@ -46,11 +44,4 @@ export interface EscenaProyecto {
   /** Lo que acompaña al público en el cine. */
   cine(taller: TallerCine): void;
   publicoSeMece?: boolean;
-}
-
-/** Todo lo que un proyecto aporta al paisaje. */
-export interface AmbienteProyecto {
-  ambiente: NombreAmbiente;
-  escena: EscenaProyecto;
-  mapa: DatosMapa;
 }

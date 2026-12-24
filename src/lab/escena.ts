@@ -2,7 +2,8 @@ import { AMBIENTES } from '../ambientes/base';
 import { Cine } from '../ambientes/cine';
 import { crearOrilla } from '../ambientes/orilla';
 import { Portada } from '../ambientes/portada/portada';
-import { PROYECTOS, type IdProyecto } from '../ambientes/proyectos';
+import { ESCENAS, escenaDe } from '../ambientes/escenas';
+import { DATOS } from '../proyectos/datos';
 import type { Escena } from '../motor/nucleo/escena';
 import type { Vista } from '../motor/nucleo/vista';
 import { obtenerMotor } from '../motor/motor';
@@ -21,18 +22,14 @@ declare global {
   }
 }
 
-/** Escena de cada página de prueba: la portada, el cine o una ficha. */
-export type EscenaLab = 'portada' | 'cine' | IdProyecto;
-
-const ESCENAS_CINE = Object.fromEntries(
-  Object.entries(PROYECTOS).map(([id, { escena }]) => [id, escena]),
-);
+/** Escena de cada página de prueba: la portada, el cine o el id de una ficha. */
+export type EscenaLab = string;
 
 const definir = (id: EscenaLab, { celular }: Vista) => {
   if (id === 'portada') return new Portada().definir();
-  if (id === 'cine') return new Cine(ESCENAS_CINE, 'epla', celular).definir();
-  const { ambiente, escena } = PROYECTOS[id];
-  return crearOrilla(AMBIENTES[ambiente], escena, celular);
+  if (id === 'cine') return new Cine(ESCENAS, 'epla', celular).definir();
+  const { ambiente } = DATOS[id]!;
+  return crearOrilla(AMBIENTES[ambiente], escenaDe(id), celular);
 };
 
 export function iniciarEscena() {
@@ -51,7 +48,7 @@ export function iniciarEscena() {
       motor.agregar({
         lienzo,
         seccion: lienzo.parentElement!,
-        definir: (vista) => definir(lienzo.dataset.escena as EscenaLab, vista),
+        definir: (vista) => definir(lienzo.dataset.escena!, vista),
       }),
     );
     motor.pintar();

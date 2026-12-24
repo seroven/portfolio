@@ -1,7 +1,7 @@
 ---
 import Pagina from '../components/base/Pagina.astro';
 import { esperaCine, esperaOrilla, esperaPortada } from '../ambientes/espera';
-import { PROYECTOS } from '../ambientes/proyectos';
+import { DATOS } from '../proyectos/datos';
 import type { EscenaLab } from './escena';
 
 interface Props {
@@ -15,7 +15,7 @@ const espera =
     ? esperaPortada()
     : escena === 'cine'
       ? esperaCine()
-      : esperaOrilla(PROYECTOS[escena].ambiente);
+      : esperaOrilla(DATOS[escena]!.ambiente);
 ---
 
 <Pagina titulo={titulo}>
