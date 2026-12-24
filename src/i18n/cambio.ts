@@ -19,6 +19,8 @@ function traducirAtributos() {
 /** El primer bloque de texto que se ve entero por arriba. */
 const loQueSeLee = () =>
   [...document.querySelectorAll('main [data-idioma]')]
+    // Lo fijo a la pantalla no se mueve aunque cambie el alto de la página.
+    .filter((texto) => !texto.closest('[data-fijo]'))
     .map((texto) => texto.parentElement!)
     .find((bloque) => {
       const { top, height } = bloque.getBoundingClientRect();

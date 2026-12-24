@@ -25,6 +25,13 @@ interface Props {
   import { iniciarNavegacion } from '../../navegacion/navegacion';
   import { iniciarPaseo } from '../../navegacion/paseo';
 
+  // La entrada de nubes es para quien abre la landing: quien ya entró al sitio,
+  // por la página que sea, no la ve después.
+  try {
+    sessionStorage.setItem('entrada', 'vista');
+  } catch {
+    // Almacenamiento bloqueado: tampoco se muestra.
+  }
   iniciarNavegacion();
   iniciarPaseo();
 </script>

@@ -1,0 +1,140 @@
+---
+import { CONTACTO } from '../../navegacion/secciones';
+import Boton from '../base/Boton.astro';
+import BotonCv from '../base/BotonCv.astro';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+
+interface Props {
+  /** Adónde lleva "Ver proyectos". */
+  proyectos: string;
+}
+---
+
+<div class="presentacion" data-portada>
+  <Titulo nivel={1} tamano="portada">
+    <span class="palabra" translate="no">
+      <span>Sebastián</span>
+    </span>{' '}
+    <span class="palabra" translate="no">
+      <span>Rodríguez</span>
+    </span>
+  </Titulo>
+  <p>
+    <strong>
+      <Texto clave="portada.cargo" />
+    </strong>
+    <Texto clave="portada.frase" />
+  </p>
+  <div class="acciones">
+    <Boton href={Astro.props.proyectos}>
+      <Texto clave="portada.proyectos" />
+    </Boton>
+    <Boton tipo="secundario" class="contactar" href={CONTACTO.href}>
+      <Texto clave="portada.contactar" />
+    </Boton>
+    <BotonCv />
+  </div>
+</div>
+
+<style>
+  .presentacion {
+    padding: 112px var(--margen) var(--espacio-seccion);
+    color: var(--tinta);
+    text-align: center;
+  }
+
+  .presentacion :global(h1) {
+    line-height: 1;
+  }
+
+  .palabra {
+    display: inline-block;
+    overflow: hidden;
+    margin: -0.04em -0.05em -0.12em;
+    padding: 0.04em 0.05em 0.12em;
+    vertical-align: top;
+  }
+
+  .palabra > span {
+    display: inline-block;
+    animation: subir 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .palabra:nth-child(2) > span {
+    animation-delay: 0.14s;
+  }
+
+  p {
+    max-width: var(--ancho-texto);
+    margin: 18px auto 0;
+    color: var(--tinta-suave);
+    font-size: var(--letra-portada);
+    text-wrap: balance;
+    animation: llegar 0.8s 0.25s both;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--tinta);
+    font-size: var(--letra-cargo);
+    font-weight: 700;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-2);
+    margin-top: 24px;
+    animation: llegar 0.8s 0.4s both;
+  }
+
+  @keyframes subir {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes llegar {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .presentacion :global(h1) {
+      line-height: 0.84;
+    }
+
+    p {
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    strong {
+      font-size: var(--letra-cargo);
+    }
+
+    .acciones {
+      --alto: 50px;
+      --letra-boton: var(--letra-boton-portada);
+
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .acciones :global(.boton) {
+      gap: 7px;
+      padding-inline: 11px;
+    }
+
+    /* El menú ya lo tiene, y tres botones no entran. */
+    .acciones :global(.contactar) {
+      display: none;
+    }
+  }
+</style>

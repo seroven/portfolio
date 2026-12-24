@@ -1,0 +1,121 @@
+---
+import type { Nivel } from '../../content/habilidades';
+import Contenido from '../base/Contenido.astro';
+import Etiquetas from '../base/Etiquetas.astro';
+import Titulo from '../base/Titulo.astro';
+
+/** Un nivel del iceberg. La cámara le da su lugar: ver `inmersion.ts`. */
+interface Props {
+  nivel: Nivel;
+}
+
+const { titulo, frase, tecnologias } = Astro.props.nivel;
+---
+
+<article data-nivel>
+  <slot />
+  <Titulo nivel={3} class="titulo-nivel">
+    <Contenido textos={titulo} campo="titulo" />
+  </Titulo>
+  <p>
+    <Contenido textos={frase} campo="frase" />
+  </p>
+  <Etiquetas nombres={tecnologias} forma="bloque" />
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--espacio-4) var(--margen);
+    color: var(--papel);
+  }
+
+  article :global(.titulo-nivel) {
+    font-size: var(--titulo-nivel);
+    line-height: 0.8;
+  }
+
+  p {
+    max-width: 16em;
+    margin-top: 22px;
+    font-size: var(--letra-nivel);
+    font-weight: 600;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  article :global(ul) {
+    width: min(31vw, 450px);
+    margin-top: 30px;
+  }
+
+  article :global(ul.compacta) {
+    margin-top: 22px;
+  }
+
+  /* Los bloques suben flotando a medida que se llega a su nivel. */
+  article :global(li) {
+    transform: translateY(
+      calc((1 - var(--llega, 1)) * (50px + var(--orden) * 34px))
+    );
+  }
+
+  @media (scripting: enabled) {
+    article {
+      position: absolute;
+      top: 0;
+      left: var(--margen);
+      z-index: 2;
+      width: min(38vw, 560px);
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 1100px),
+    (min-width: 801px) and (max-height: 700px) {
+    article :global(ul.compacta) {
+      width: min(34vw, 450px);
+      margin-top: 16px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    article {
+      right: 18px;
+      justify-content: flex-end;
+      width: auto;
+      padding-bottom: 30px;
+    }
+
+    article :global(.titulo-nivel) {
+      white-space: nowrap;
+    }
+
+    p {
+      max-width: none;
+      margin-top: 12px;
+    }
+
+    article :global(ul) {
+      width: auto;
+      margin-top: 16px;
+    }
+
+    article :global(ul.compacta) {
+      margin-top: 14px;
+    }
+
+    /* Deja libre la esquina de "Volver arriba". */
+    article :global(ul)::after {
+      content: '';
+      width: 54px;
+      height: 40px;
+    }
+  }
+</style>

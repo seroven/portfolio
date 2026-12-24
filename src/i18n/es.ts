@@ -11,6 +11,12 @@ export const es = {
   'nav.principal': 'Principal',
   'nav.proyectos': 'Proyectos',
   pendiente: 'Pendiente',
+  'habilidades.mias': 'Mis habilidades',
+  'portada.contactar': 'Contactarme',
+  'portada.frase':
+    'Convierto procesos lentos en sistemas que la gente usa todos los días.',
+  'portada.proyectos': 'Ver proyectos',
+  'puente.frase': 'Todo eso, puesto a trabajar.',
   'portada.cargo': 'Desarrollador full-stack: web, móvil e IA.',
 };
 

@@ -14,5 +14,10 @@ export const en: Record<Clave, string> = {
   'nav.principal': 'Main',
   'nav.proyectos': 'Projects',
   pendiente: 'Pending',
+  'habilidades.mias': 'My skills',
+  'portada.contactar': 'Contact me',
+  'portada.frase': 'I turn slow processes into systems people use every day.',
+  'portada.proyectos': 'See projects',
+  'puente.frase': 'All of that, put to work.',
   'portada.cargo': 'Full-stack developer: web, mobile and AI.',
 };

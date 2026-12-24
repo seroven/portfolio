@@ -1,0 +1,199 @@
+---
+import { esperaPortada } from '../../ambientes/espera';
+import { HABILIDADES } from '../../content/habilidades';
+import { FONDO, PARADA } from '../../landing/paradas';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+import Nivel from './Nivel.astro';
+import Portada from './Portada.astro';
+
+/**
+ * Portada y habilidades: una sola escena fija que se recorre al bajar. Los
+ * textos son HTML y se leen aunque el 3D no llegue.
+ */
+interface Props {
+  /** Adónde lleva "Ver proyectos". */
+  proyectos: string;
+}
+---
+
+<section
+  data-inmersion
+  style={`--espera: ${esperaPortada()}; --parada: ${PARADA * 100}svh`}
+>
+  <script is:inline>
+    // La entrada de nubes sale una vez por sesión y solo al abrir la landing.
+    (() => {
+      let vista = true;
+      try {
+        vista = !!sessionStorage.getItem('entrada');
+      } catch {
+        // Almacenamiento bloqueado: mejor ninguna entrada que una repetida.
+      }
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!vista && !quieto && !location.hash) {
+        document.currentScript.parentElement.dataset.entrada = '';
+      }
+    })();
+  </script>
+  <div class="fijo" data-fijo>
+    <canvas aria-hidden="true"></canvas>
+    <Portada proyectos={Astro.props.proyectos} />
+    <h2 class="oculto">
+      <Texto clave="nav.habilidades" />
+    </h2>
+    {HABILIDADES.map((nivel, i) => (
+      <Nivel {nivel}>
+        {i === 0 && (
+          <strong class="mias">
+            <Texto clave="habilidades.mias" />
+          </strong>
+        )}
+      </Nivel>
+    ))}
+    <div class="puente" data-puente>
+      <Titulo tamano="gigante">
+        <Texto clave="nav.proyectos" />
+      </Titulo>
+      <p>
+        <Texto clave="puente.frase" />
+      </p>
+    </div>
+  </div>
+  <i class="ancla" id="skills" style="--n: 1"></i>
+  <i class="ancla" id="projects" style={`--n: ${FONDO}`}></i>
+</section>
+
+<script>
+  import { iniciarInmersion } from '../../landing/inmersion';
+
+  iniciarInmersion();
+</script>
+
+<style>
+  section {
+    position: relative;
+  }
+
+  .fijo {
+    color: var(--papel);
+    background: linear-gradient(var(--nieve) 420px, var(--mar) 420px);
+  }
+
+  canvas {
+    display: none;
+  }
+
+  .oculto {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .mias {
+    margin-bottom: var(--espacio-2);
+    font-size: var(--letra-boton-mediano);
+  }
+
+  .puente {
+    padding: var(--espacio-seccion) 18px;
+    text-align: center;
+  }
+
+  .puente p {
+    margin-top: clamp(18px, 2.4vw, 34px);
+    font-size: var(--letra-destacada);
+    font-weight: 600;
+  }
+
+  .ancla {
+    position: absolute;
+    top: calc(var(--n) * var(--parada));
+    width: 1px;
+    height: 1px;
+  }
+
+  /* Sin JavaScript todo queda en fila, sobre fondos lisos. */
+  @media (scripting: enabled) {
+    /* El último tramo queda debajo de la lámina que sube a taparlo. */
+    section {
+      height: 720svh;
+      margin-bottom: -100svh;
+    }
+
+    .fijo {
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      height: 100svh;
+      min-height: 560px;
+      background: var(--espera);
+    }
+
+    /* Lo que va a verse primero son nubes, no el paisaje. */
+    [data-entrada] .fijo {
+      background: var(--hielo);
+    }
+
+    .fijo[data-hondo] {
+      background: var(--mar);
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      will-change: transform;
+    }
+
+    .fijo :global([data-portada]) {
+      position: absolute;
+      inset: clamp(108px, 15.6svh, 170px) 0 auto;
+      z-index: 2;
+      padding: 0 18px;
+      will-change: transform, opacity;
+    }
+
+    .puente {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-block: 0 6svh;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* El primer nivel cae sobre el cielo, que es claro. */
+  @media (scripting: enabled) and (min-width: 801px) {
+    .fijo:not([data-hondo]) > :global([data-nivel]:nth-of-type(1)) {
+      justify-content: flex-start;
+      padding-top: 15svh;
+      color: var(--tinta);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .fijo :global([data-portada]) {
+      inset-block-start: clamp(86px, 12.6svh, 112px);
+    }
+
+    .fijo::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: 68%;
+      background: linear-gradient(transparent, var(--mar) 40%);
+      opacity: var(--velo, 0);
+      pointer-events: none;
+    }
+  }
+</style>

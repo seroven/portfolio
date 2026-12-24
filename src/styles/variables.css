@@ -6,6 +6,7 @@
   /* Colores base */
   --papel: #fffdf4;
   --nieve: #e9f1ec;
+  --hielo-claro: #d6e8e8;
   --hielo: #c4dee2;
   --hielo-medio: #8fbfce;
   --hielo-oscuro: #5f93ad;
@@ -67,6 +68,11 @@
   --cifra: clamp(50px, 5.8vw, 92px);
   --cifra-chica: 42px;
 
+  --titulo-nivel: clamp(58px, 6.2vw, 104px);
+  --letra-nivel: clamp(19px, 1.65vw, 25px);
+  --letra-portada: clamp(17px, 1.4vw, 20px);
+  --letra-cargo: 1.22em;
+  --letra-boton-portada: var(--letra-boton);
   --letra-destacada: clamp(21px, 2vw, 31px);
   --letra-entrada: clamp(18px, 1.5vw, 22px);
   --letra-media: 18px;
@@ -121,6 +127,11 @@
     --titulo-portada: clamp(48px, 15.4vw, 76px);
     --titulo-ficha: clamp(54px, 17vw, 124px);
     --cifra-chica: 32px;
+    --titulo-nivel: clamp(46px, 14.6vw, 72px);
+    --letra-nivel: 18px;
+    --letra-portada: 16.5px;
+    --letra-cargo: min(1.08em, 4.7vw);
+    --letra-boton-portada: min(20px, 5.2vw);
     --letra-destacada: 21px;
     --letra-bloque: 20px;
     --letra-bloque-chico: 18px;
@@ -167,7 +178,7 @@
 
   /* El botón claro se perdería sobre la nieve. */
   --secundario: var(--hielo);
-  --secundario-encima: #d6e8e8;
+  --secundario-encima: var(--hielo-claro);
   --secundario-sombra: var(--hielo-oscuro);
 }
 
