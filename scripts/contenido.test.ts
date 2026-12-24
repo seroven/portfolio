@@ -11,6 +11,7 @@ import {
 } from '../src/proyectos/esquema.ts';
 import {
   revisarProyectos,
+  sinConfirmar,
   sinTraducir,
   type Carpeta,
 } from '../src/proyectos/revision.ts';
@@ -153,4 +154,18 @@ test('cuenta lo que está en español y no en inglés', () => {
   // Si tampoco está en español, no es una traducción pendiente.
   assert.equal(sinTraducir({ ...textos, frase: null }, textos), 0);
   assert.equal(sinTraducir(textos, { ...textos, decisiones: [par] }), 2);
+});
+
+test('dice qué islas no tienen tecnología', () => {
+  const [primera, ...resto] = Object.entries(textos.islas);
+  const es = {
+    ...textos,
+    islas: Object.fromEntries([
+      primera!,
+      ...resto.map(([id, isla]) => [id, { ...isla, tecnologia: 'x' }]),
+    ]),
+  };
+  assert.deepEqual(sinConfirmar([{ id: 'epla', es, medios: [] }]), [
+    `epla: la isla "${primera![0]}" no tiene tecnología`,
+  ]);
 });

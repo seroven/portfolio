@@ -8,6 +8,7 @@ import { esquemaDatos, type Datos, type Textos } from './esquema';
 import {
   portadaDe,
   revisarProyectos,
+  sinConfirmar,
   sinTraducir,
   type Carpeta,
 } from './revision';
@@ -75,6 +76,10 @@ async function leer(): Promise<Proyecto[]> {
         piezas: Object.keys(PIEZAS),
       }),
     );
+  }
+  // Al preparar producción se pone esta variable: ver docs/contenido.md.
+  if (process.env.DESPLIEGUE === 'produccion') {
+    errores.push(...sinConfirmar(carpetas));
   }
   if (errores.length) {
     throw new Error(

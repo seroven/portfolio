@@ -132,6 +132,14 @@ export function revisarProyectos(carpetas: Carpeta[], hay: Disponible) {
   return errores;
 }
 
+/** Las piezas que todavía dicen "Por confirmar". Con alguna no se publica. */
+export const sinConfirmar = (carpetas: Carpeta[]) =>
+  carpetas.flatMap(({ id, es }) =>
+    Object.entries(es?.islas ?? {})
+      .filter(([, { tecnologia }]) => !tecnologia)
+      .map(([isla]) => `${id}: la isla "${isla}" no tiene tecnología`),
+  );
+
 const vacio = (valor: unknown) => valor === null || valor === undefined;
 
 /** Cuántos textos están en español y todavía no en inglés. */
