@@ -1,15 +1,15 @@
 ---
 import type { Idioma } from '../../i18n/idiomas';
+import Pixeles from './Pixeles.astro';
 
-/** Cada letra es un píxel; sus colores están en variables.css. */
 const COLORES = {
-  R: 'rojo',
-  r: 'rojo-oscuro',
-  O: 'oro',
-  o: 'oro-oscuro',
-  A: 'azul',
-  B: 'blanco',
-} as const;
+  R: 'bandera-rojo',
+  r: 'bandera-rojo-oscuro',
+  O: 'bandera-oro',
+  o: 'bandera-oro-oscuro',
+  A: 'bandera-azul',
+  B: 'bandera-blanco',
+};
 
 const DIBUJOS: Record<Idioma, string[]> = {
   es: [
@@ -44,35 +44,6 @@ const DIBUJOS: Record<Idioma, string[]> = {
 interface Props {
   idioma: Idioma;
 }
-
-const dibujo = DIBUJOS[Astro.props.idioma];
-const trazos = Object.entries(COLORES).flatMap(([letra, color]) => {
-  const trazo = dibujo
-    .flatMap((fila, y) =>
-      [...fila.matchAll(new RegExp(`${letra}+`, 'g'))].map(
-        ({ 0: tramo, index }) =>
-          `M${index} ${y}h${tramo.length}v1h-${tramo.length}z`,
-      ),
-    )
-    .join('');
-  return trazo ? [{ color, trazo }] : [];
-});
 ---
 
-<svg
-  viewBox="0 0 16 11"
-  width="32"
-  height="22"
-  shape-rendering="crispEdges"
-  aria-hidden="true"
->
-  {trazos.map(({ color, trazo }) => (
-    <path style={`fill: var(--bandera-${color})`} d={trazo} />
-  ))}
-</svg>
-
-<style>
-  svg {
-    display: block;
-  }
-</style>
+<Pixeles filas={DIBUJOS[Astro.props.idioma]} colores={COLORES} />
