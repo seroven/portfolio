@@ -83,7 +83,10 @@ function actualizar() {
 
   if (Math.abs(y - antes) > 6) {
     subiendo = y < antes;
-    const viajando = performance.now() < quietaHasta;
+    const ahora = performance.now();
+    const viajando = ahora < quietaHasta;
+    // El viaje dura lo que se tarde en llegar, no un tiempo fijo.
+    if (viajando) quietaHasta = Math.max(quietaHasta, ahora + 300);
     const oculta = !subiendo && y > 160 && !abierto && !viajando;
     barra.toggleAttribute('data-oculta', oculta);
     antes = y;
@@ -160,6 +163,10 @@ export function iniciarNavegacion() {
   };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
+  // Si el visitante toma el control, deja de ser un viaje.
+  for (const evento of ['wheel', 'touchmove']) {
+    addEventListener(evento, () => (quietaHasta = 0), { passive: true });
+  }
   // Antes que el router de Astro, para poder detenerlo.
   document.addEventListener('click', alTocar, { capture: true });
   document.addEventListener('keydown', ({ key }) => {
