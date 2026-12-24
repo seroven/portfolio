@@ -26,24 +26,24 @@ npm run dev
 
 El sitio queda en http://localhost:4321.
 
-Para ejecutar las pruebas hace falta descargar el navegador una sola vez:
+Para ejecutar las pruebas hace falta descargar los navegadores una sola vez:
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 ```
 
 ## Comandos
 
-| Comando                | Qué hace                                           |
-| ---------------------- | -------------------------------------------------- |
-| `npm run dev`          | Levanta el sitio en modo desarrollo                |
-| `npm run build`        | Compila el sitio en `dist/`                        |
-| `npm run preview`      | Muestra el sitio ya compilado                      |
-| `npm run check`        | Revisa los tipos                                   |
-| `npm run lint`         | Revisa el código con ESLint                        |
-| `npm run format`       | Da formato con Prettier                            |
-| `npm run format:check` | Comprueba el formato sin cambiar archivos          |
-| `npm test`             | Compila y prueba el sitio en computadora y celular |
+| Comando                | Qué hace                                              |
+| ---------------------- | ----------------------------------------------------- |
+| `npm run dev`          | Levanta el sitio en modo desarrollo                   |
+| `npm run build`        | Compila el sitio en `dist/`                           |
+| `npm run preview`      | Muestra el sitio ya compilado                         |
+| `npm run check`        | Revisa los tipos                                      |
+| `npm run lint`         | Revisa el código con ESLint                           |
+| `npm run format`       | Da formato con Prettier                               |
+| `npm run format:check` | Comprueba el formato sin cambiar archivos             |
+| `npm test`             | Compila y prueba en Chrome, Android, Firefox e iPhone |
 
 `npm test` usa el puerto 4321: cierra antes `npm run dev`.
 
