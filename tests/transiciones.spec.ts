@@ -1,0 +1,335 @@
+import { expect, test, type Page } from '@playwright/test';
+
+declare global {
+  interface Window {
+    contextos: number;
+  }
+}
+
+let errores: string[];
+
+// El WebKit de Playwright en Windows no reproduce video: se queda cargando para
+// siempre. Ahí se quitan los videos y se prueba todo lo demás.
+test.beforeEach(async ({ page, browserName }) => {
+  if (browserName === 'webkit') {
+    await page.route(/\/lab(\/projects.*)?$/, async (ruta) => {
+      const respuesta = await ruta.fetch();
+      const html = await respuesta.text();
+      await ruta.fulfill({
+        response: respuesta,
+        body: html.replace(/ src="[^"]+\.webm"/g, ''),
+      });
+    });
+  }
+  errores = [];
+  page.on('pageerror', (error) => errores.push(error.message));
+  await page.addInitScript(() => {
+    window.contextos = 0;
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: unknown[]
+    ) {
+      if (String(args[0]).startsWith('webgl')) window.contextos++;
+      return Reflect.apply(original, this, args);
+    } as typeof original;
+  });
+});
+
+test.afterEach(() => expect(errores).toEqual([]));
+
+/** Espera a que la escena esté dibujada en la página actual. */
+const escenaLista = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(() => {
+        const lienzo =
+          document.querySelector<HTMLCanvasElement>('[data-escena]');
+        return lienzo?.getContext('2d')?.getImageData(2, 2, 1, 1).data[3];
+      }),
+    )
+    .toBe(255);
+
+const videoVisible = (page: Page) => page.locator('video:visible');
+
+const enMarcha = async (page: Page) => {
+  if (page.context().browser()?.browserType().name() === 'webkit') return;
+  await expect
+    .poll(() =>
+      videoVisible(page).evaluate(
+        (v: HTMLVideoElement) => !v.paused && v.currentTime > 0,
+      ),
+    )
+    .toBe(true);
+};
+
+test('la escena sigue viva y no se crea otro contexto WebGL', async ({
+  page,
+}) => {
+  await page.goto('/lab');
+  await escenaLista(page);
+  const antes = await page.evaluate(() => window.lab!.medir().cuadros);
+
+  await page.getByRole('link', { name: 'Ir al cine' }).click();
+  await expect(page).toHaveURL('/lab/projects');
+  await page.getByRole('link', { name: 'Ver EPLA' }).click();
+  await expect(page).toHaveURL('/lab/projects/epla');
+  await escenaLista(page);
+
+  // El contador solo sigue si nunca se recargó la página.
+  expect(
+    await page.evaluate(() => window.lab!.medir().cuadros),
+  ).toBeGreaterThan(antes);
+  expect(await page.evaluate(() => window.contextos)).toBe(1);
+});
+
+test('el video sigue en marcha del cine a la ficha y al volver', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Hace falta un iPhone real.');
+  await page.goto('/lab/projects');
+  await page.getByRole('button', { name: 'ERP' }).click();
+  await enMarcha(page);
+  await videoVisible(page).evaluate((v: HTMLVideoElement) => {
+    v.dataset.marca = 'original';
+    v.dataset.cortes = '0';
+    for (const tipo of ['pause', 'emptied']) {
+      v.addEventListener(tipo, () => (v.dataset.cortes += tipo));
+    }
+  });
+
+  await page.getByRole('link', { name: 'Ver ERP' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ERP');
+  await expect(videoVisible(page)).toHaveAttribute('data-marca', 'original');
+  await enMarcha(page);
+
+  await page.goBack();
+  await expect(page).toHaveURL('/lab/projects');
+  // El cine conserva el proyecto que se estaba viendo.
+  await expect(page.getByRole('button', { name: 'ERP' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(videoVisible(page)).toHaveAttribute('data-marca', 'original');
+  await enMarcha(page);
+  await expect(videoVisible(page)).toHaveAttribute('data-cortes', '0');
+});
+
+test('el nombre y la ventana viajan hasta la ficha', async ({ page }) => {
+  await page.goto('/lab/projects');
+  test.skip(
+    !(await page.evaluate(() => 'startViewTransition' in document)),
+    'Este navegador cambia de página sin animación.',
+  );
+  await page.evaluate(() => {
+    document.addEventListener('astro:after-swap', () => {
+      setTimeout(() => {
+        const grupos = document
+          .getAnimations()
+          .map((a) => (a.effect as KeyframeEffect).pseudoElement ?? '');
+        document.body.dataset.viajan = grupos.join(' ');
+      }, 250);
+    });
+  });
+  await page.getByRole('link', { name: 'Ver EPLA' }).click();
+  const cuerpo = page.locator('body');
+  await expect(cuerpo).toHaveAttribute('data-viajan', /group\(ventana-epla\)/);
+  await expect(cuerpo).toHaveAttribute('data-viajan', /group\(nombre-epla\)/);
+});
+
+test('atrás, adelante, recarga y entrada directa', async ({ page }) => {
+  await page.goto('/lab/projects/seima');
+  const titulo = page.getByRole('heading', { level: 1 });
+  await expect(titulo).toHaveText('SEIMA');
+  await escenaLista(page);
+  await enMarcha(page);
+
+  await page.evaluate(() => scrollTo(0, 300));
+  await page.getByRole('link', { name: 'Siguiente proyecto' }).click();
+  await expect(titulo).toHaveText('EPLA');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+
+  await page.goBack();
+  await expect(titulo).toHaveText('SEIMA');
+
+  await page.goForward();
+  await expect(titulo).toHaveText('EPLA');
+
+  await page.reload();
+  await expect(titulo).toHaveText('EPLA');
+  await escenaLista(page);
+});
+
+test('restaura la posición al volver', async ({ page }) => {
+  await page.goto('/lab');
+  await page.evaluate(() => scrollTo(0, 250));
+  await page.evaluate(() =>
+    document.querySelector<HTMLElement>('a[href="/lab/projects"]')!.click(),
+  );
+  await expect(page).toHaveURL('/lab/projects');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect(page).toHaveURL('/lab');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(250);
+});
+
+test('clics seguidos y cambios de idea no rompen la navegación', async ({
+  page,
+}) => {
+  await page.goto('/lab/projects');
+  await page.getByRole('link', { name: 'Ver EPLA' }).dblclick();
+  await expect(page).toHaveURL('/lab/projects/epla');
+
+  // Cambia de destino mientras la transición anterior sigue en curso.
+  await page.getByRole('link', { name: 'Siguiente proyecto' }).click();
+  await page.waitForTimeout(120);
+  await page.evaluate(() => history.back());
+  await page.waitForTimeout(120);
+  await page.evaluate(() => history.forward());
+
+  await expect(page).toHaveURL('/lab/projects/erp');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ERP');
+  await expect(page.locator('[data-escena]')).toHaveCount(1);
+  await escenaLista(page);
+  await enMarcha(page);
+  expect(await page.evaluate(() => window.contextos)).toBe(1);
+});
+
+test.describe('idioma', () => {
+  test.use({ locale: 'en-US' });
+
+  test('se conserva al navegar sin recargar', async ({ page }) => {
+    await page.goto('/lab');
+    await page.evaluate(() => {
+      sessionStorage.setItem('idiomas', '');
+      new MutationObserver(() => {
+        sessionStorage.setItem(
+          'idiomas',
+          sessionStorage.getItem('idiomas') + document.documentElement.lang,
+        );
+      }).observe(document.documentElement, { attributeFilter: ['lang'] });
+    });
+    await page.getByRole('link', { name: 'Ir a EPLA' }).click();
+    await expect(page).toHaveURL('/lab/projects/epla');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    expect(
+      await page.evaluate(() => sessionStorage.getItem('idiomas')),
+    ).not.toContain('es');
+  });
+});
+
+test.describe('solo Chromium', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium');
+
+  test('no hay destellos en ningún cuadro', async ({ page, context }) => {
+    // Un fondo magenta delata cualquier instante en que la escena no cubra.
+    await page.addInitScript(() => {
+      const poner = () =>
+        document.documentElement.style.setProperty(
+          'background',
+          '#ff00ff',
+          'important',
+        );
+      document.addEventListener('DOMContentLoaded', poner);
+      document.addEventListener('astro:after-swap', poner);
+    });
+    await page.goto('/lab/projects');
+    await escenaLista(page);
+    await enMarcha(page);
+
+    const cdp = await context.newCDPSession(page);
+    const cuadros: string[] = [];
+    cdp.on('Page.screencastFrame', ({ data, sessionId }) => {
+      cuadros.push(data);
+      void cdp.send('Page.screencastFrameAck', { sessionId });
+    });
+    await cdp.send('Page.startScreencast', { format: 'png', maxWidth: 640 });
+    await page.getByRole('link', { name: 'Ver EPLA' }).click();
+    await expect(page).toHaveURL('/lab/projects/epla');
+    await page.waitForTimeout(900);
+    await page.goBack();
+    await expect(page).toHaveURL('/lab/projects');
+    await page.waitForTimeout(900);
+    await cdp.send('Page.stopScreencast');
+
+    const peor = await page.evaluate(async (lista) => {
+      let maximo = 0;
+      for (const png of lista) {
+        const imagen = await createImageBitmap(
+          await (await fetch(`data:image/png;base64,${png}`)).blob(),
+        );
+        const lienzo = new OffscreenCanvas(imagen.width, imagen.height);
+        const ctx = lienzo.getContext('2d')!;
+        ctx.drawImage(imagen, 0, 0);
+        const { data } = ctx.getImageData(0, 0, lienzo.width, lienzo.height);
+        let malos = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const verde = data[i + 1]!;
+          if (data[i]! - verde > 60 && data[i + 2]! - verde > 60) malos++;
+        }
+        maximo = Math.max(maximo, malos / (data.length / 4));
+      }
+      return maximo;
+    }, cuadros);
+
+    expect(cuadros.length).toBeGreaterThan(15);
+    expect(peor).toBeLessThan(0.001);
+  });
+
+  test('20 navegaciones no acumulan memoria', async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Basta con medirla una vez.');
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const vuelta = async (veces: number) => {
+      for (let i = 0; i < veces; i++) {
+        const id = ['epla', 'erp', 'seima'][i % 3]!;
+        // Clic directo: esperar a que todo quede quieto solo alarga la prueba.
+        const clic = (selector: string) =>
+          page.evaluate(
+            (s) => document.querySelector<HTMLElement>(s)!.click(),
+            selector,
+          );
+        await clic(`[data-elige="${id}"]`);
+        await clic(`[data-ventana="${id}"]`);
+        await expect(page.locator('h1.nombre')).toBeVisible();
+        await clic('main a[href="/lab/projects"]');
+        await expect(page.locator('[data-elige]').first()).toBeVisible();
+      }
+    };
+    const medir = async () => {
+      await page.waitForTimeout(900);
+      await cdp.send('HeapProfiler.collectGarbage');
+      const { metrics } = await cdp.send('Performance.getMetrics');
+      const valor = (n: string) => metrics.find((m) => m.name === n)!.value;
+      return {
+        megas: valor('JSHeapUsedSize') / 1024 / 1024,
+        nodos: valor('Nodes'),
+        oyentes: valor('JSEventListeners'),
+        ...(await page.evaluate(() => window.lab!.medir())),
+      };
+    };
+
+    await page.goto('/lab/projects');
+    // Los videos retienen un par de páginas hasta estabilizarse. Se calienta
+    // antes de medir: una fuga seguiría creciendo.
+    await vuelta(10);
+    const antes = await medir();
+    await vuelta(10); // 20 navegaciones: ida y vuelta.
+    const despues = await medir();
+    test.info().annotations.push({
+      type: 'memoria',
+      description: JSON.stringify({ antes, despues }),
+    });
+
+    expect(despues.geometrias).toBe(antes.geometrias);
+    expect(despues.texturas).toBe(antes.texturas);
+    expect(despues.megas - antes.megas).toBeLessThan(1);
+    expect(despues.nodos - antes.nodos).toBeLessThan(200);
+    expect(await page.evaluate(() => window.contextos)).toBe(1);
+  });
+});

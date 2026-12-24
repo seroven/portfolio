@@ -9,6 +9,16 @@ export default defineConfig({
   projects: [
     { name: 'computadora', use: { ...devices['Desktop Chrome'] } },
     { name: 'celular', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'firefox',
+      testMatch: 'transiciones.spec.ts',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'iphone',
+      testMatch: 'transiciones.spec.ts',
+      use: { ...devices['iPhone 15'] },
+    },
   ],
   // Se prueba el sitio compilado, igual que en producción.
   webServer: {
