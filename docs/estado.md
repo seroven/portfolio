@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; todavía no están en las páginas. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing, `/projects` y las fichas son provisionales: solo sirven para navegar.
+Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; todavía no están en las páginas. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada y sus habilidades. Lo que sigue en ella, `/projects` y las fichas son provisionales: solo sirven para navegar.
 
 ## Qué sigue
 
-1. Página: portada y habilidades
+1. Página: láminas de proyectos destacados en la landing
 2. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos
@@ -29,6 +29,8 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 
 ## Pendiente de otras tareas
 
+- El CV lista Go en Backend, pero las habilidades del plan no: decidir si se suma en `src/content/habilidades.ts`.
+- Los textos en inglés de la portada y las habilidades ya están, pero falta que alguien con buen nivel los revise.
 - El CV: poner `es.pdf` y `en.pdf` en `src/cv` y el botón aparece solo. El del prototipo no se subió porque el repositorio es público: antes hay que revisar qué datos lleva.
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.

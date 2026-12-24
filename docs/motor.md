@@ -26,6 +26,7 @@ const escena = motor?.agregar({ seccion, lienzo, definir });
 ```
 
 - `definir(vista)` devuelve el mundo. Se llama al verse por primera vez y otra vez si se pasa a celular.
+- `alDibujar()` avisa después de cada cuadro. Con eso los textos de la portada viajan con la cámara (`src/landing/inmersion.ts`).
 - `escena.crear()` adelanta ese trabajo. `escena.pausada` la detiene.
 - `motor.quitar(escena)` libera su memoria.
 - `motor.pintar()` dibuja en el momento; hace falta en `astro:after-swap`.

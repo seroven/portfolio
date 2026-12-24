@@ -60,6 +60,7 @@ npx playwright install chromium firefox webkit
 | `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
 | `src/proyectos`         | Lee y valida ese contenido                          |
 | `src/navegacion`        | Barra, menú y volver arriba                         |
+| `src/landing`           | Lo que mueve la landing al bajar                    |
 | `src/cv`                | El CV en cada idioma                                |
 | `src/i18n`              | Textos de la interfaz por idioma                    |
 | `src/styles`            | Estilos globales                                    |

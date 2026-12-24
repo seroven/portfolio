@@ -4,6 +4,9 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **El nombre y la barra no esperan a la entrada de nubes.** En el prototipo aparecían al abrirse; ahora salen al instante y las nubes se abren detrás. La primera visita tarda segundos en preparar el 3D y un reclutador no debe esperar para saber de quién es la página.
+- **La entrada sale una vez por sesión y solo al abrir la landing.** Quien llega por una ficha, a una sección o pidió menos movimiento no la ve. Cualquier clic, tecla o desplazamiento la acorta.
+- **`#projects` es la última parada de la inmersión**, donde se lee "Proyectos", y cada lámina tiene el id de su proyecto.
 - **Las secciones de la landing son `#skills`, `#projects`, `#experience` y `#contact`.** "Proyectos", en la barra, lleva al cine (`/projects`), como en el prototipo.
 - **La barra se conserva al navegar** en vez de crearse en cada página, para que el pingüino no vuelva a empezar.
 - **"Volver arriba" se esconde si taparía algo, salvo al subir.** En celular los textos van de lado a lado y, si nunca pudiera taparlos, casi no aparecería. Quien sube lo está buscando.
