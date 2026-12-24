@@ -1,0 +1,43 @@
+---
+import Contenido from '../../components/base/Contenido.astro';
+import Texto from '../../components/base/Texto.astro';
+import Titulo from '../../components/base/Titulo.astro';
+import Sitio from '../../components/navegacion/Sitio.astro';
+import { textos } from '../../i18n/textos';
+import { obtenerProyectos } from '../../proyectos/proyectos';
+
+// Provisional: aquí va el cine.
+const proyectos = await obtenerProyectos();
+---
+
+<Sitio titulo={textos('nav.proyectos')}>
+  <main>
+    <Titulo nivel={1}>
+      <Texto clave="nav.proyectos" />
+    </Titulo>
+    {proyectos.map(({ id, nombre, textos: { es, en } }) => (
+      <section>
+        <a href={`/projects/${id}`}>
+          <Titulo tamano="parte">
+            <span translate="no">{nombre}</span>
+          </Titulo>
+        </a>
+        <p>
+          <Contenido textos={{ es: es.frase, en: en.frase }} campo="frase" />
+        </p>
+      </section>
+    ))}
+  </main>
+</Sitio>
+
+<style>
+  main {
+    display: grid;
+    gap: var(--espacio-5);
+    padding: 112px var(--margen) var(--espacio-seccion);
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

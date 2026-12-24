@@ -1,0 +1,83 @@
+---
+import { CONTACTO, SECCIONES } from '../../navegacion/secciones';
+import Boton from '../base/Boton.astro';
+import BotonCv from '../base/BotonCv.astro';
+import Texto from '../base/Texto.astro';
+
+/** El menú de celular. Queda debajo de la barra, que tiene el botón de cerrar. */
+---
+
+<div id="menu" data-menu="cerrado">
+  <a href="/">
+    <Texto clave="nav.inicio" />
+  </a>
+  {SECCIONES.map(({ id, clave, href }) => (
+    <a {href} data-seccion-enlace={id}>
+      <Texto {clave} />
+    </a>
+  ))}
+  <div class="acciones">
+    <Boton href={CONTACTO.href} data-seccion-enlace={CONTACTO.id}>
+      <Texto clave={CONTACTO.clave} />
+    </Boton>
+    <BotonCv />
+  </div>
+</div>
+
+<style>
+  #menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--capa-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 96px var(--margen) 32px;
+    color: var(--papel);
+    background: var(--tinta);
+    transition:
+      opacity var(--breve),
+      transform var(--breve),
+      visibility var(--breve);
+  }
+
+  #menu[data-menu='cerrado'] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  #menu > a {
+    flex: none;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--menu-linea);
+    color: inherit;
+    font: 400 var(--letra-menu) / 1.5 var(--fuente-titulo);
+    font-synthesis: none;
+    text-decoration: none;
+  }
+
+  #menu > a[aria-current] {
+    color: var(--naranja-claro);
+  }
+
+  .acciones {
+    display: grid;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: var(--espacio-4);
+  }
+
+  /* Con el menú abierto, lo de atrás no se desplaza. */
+  :global(:root:has([data-menu='abierto'])) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 801px) {
+    #menu {
+      display: none;
+    }
+  }
+</style>

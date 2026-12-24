@@ -34,6 +34,12 @@
   --oscuro-luz: #3f7896;
   --oscuro-sombra: var(--abismo);
 
+  /* Barra y sus dibujos */
+  --blanco: #fff;
+  --iceberg-hondo: #3a7391;
+  --pinguino: #23405c;
+  --menu-linea: #31506a;
+
   /* Botón de idioma */
   --placa-bandera: #0c2036;
   --fondo-globo: #12253a;
@@ -71,6 +77,9 @@
   --letra-boton-mediano: 20px;
   --letra-boton-chico: 19px;
   --letra-placa: 18px;
+  --letra-barra: 19px;
+  --letra-marca-celular: min(20px, 4.55vw);
+  --letra-menu: 38px;
   --letra-bloque: 25px;
   --letra-bloque-chico: 21px;
 

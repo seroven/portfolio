@@ -1,0 +1,377 @@
+---
+import { atributo } from '../../i18n/idiomas';
+import { textos } from '../../i18n/textos';
+import { CONTACTO, SECCIONES } from '../../navegacion/secciones';
+import Boton from '../base/Boton.astro';
+import BotonIdioma from '../base/BotonIdioma.astro';
+import Pixeles from '../base/Pixeles.astro';
+import Texto from '../base/Texto.astro';
+
+const PINGUINO = [
+  '.............',
+  '....NNNNN....',
+  '...NNNNNNN...',
+  '...BBBBBBB...',
+  '...PPPPPPP...',
+  '...PBPPPBP...',
+  '...PPCCCPP...',
+  '..PPBBBBBPP..',
+  '.PPBBBBBBBPP.',
+  '.P.BBBBBBB.P.',
+  '..PBBBBBBBP..',
+  '..PBBBBBBBP..',
+  '...PBBBBBP...',
+  '...CCC.CCC...',
+];
+const COLORES = {
+  N: 'naranja',
+  B: 'papel',
+  P: 'pinguino',
+  C: 'naranja-claro',
+};
+
+const enLanding = Astro.url.pathname === '/';
+const inicio = textos('nav.inicio');
+---
+
+<header data-barra data-clara={enLanding}>
+  <span class="pinguino" data-pinguino aria-hidden="true">
+    <Pixeles filas={PINGUINO} colores={COLORES} />
+  </span>
+  <div class="barra">
+    <span class="placa recorte recorte-chico"></span>
+    <a
+      class="marca"
+      href="/"
+      data-inicio
+      {...atributo('aria-label', {
+        es: `Sebastián Rodríguez, ${inicio.es.toLowerCase()}`,
+        en: `Sebastián Rodríguez, ${inicio.en.toLowerCase()}`,
+      })}
+    >
+      <svg viewBox="0 0 15 15" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="luz" d="M6 0h2v1h1v2h2v2h1v1H3V5h1V3h1V1h1z"></path>
+        <path class="sombra" d="M8 1h1v2h2v2h1v1H9V4H8z"></path>
+        <path class="linea" d="M0 7h15v1H0z"></path>
+        <path
+          class="hondo"
+          d="M2 9h11v2h-1v1h-2v2H8v1H6v-1H5v-2H3v-1H2z"
+        ></path>
+      </svg>
+      <span class="nombre" translate="no">
+        Sebastián Rodríguez
+      </span>
+    </a>
+    <nav {...atributo('aria-label', textos('nav.principal'))}>
+      {SECCIONES.map(({ id, clave, href }) => (
+        <a
+          class="seccion recorte recorte-chico"
+          {href}
+          data-seccion-enlace={id}
+        >
+          <Texto {clave} />
+        </a>
+      ))}
+      <Boton
+        tamano="chico"
+        class="contacto"
+        href={CONTACTO.href}
+        data-seccion-enlace={CONTACTO.id}
+      >
+        <Texto clave={CONTACTO.clave} />
+      </Boton>
+    </nav>
+    <BotonIdioma />
+    <Boton
+      tipo="secundario"
+      tamano="chico"
+      class="abrir"
+      data-abrir-menu
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <span class="menu">
+        <Texto clave="nav.menu" />
+      </span>
+      <span class="cerrar">
+        <Texto clave="nav.cerrar" />
+      </span>
+    </Boton>
+  </div>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    inset: 27px 0 auto;
+    z-index: var(--capa-barra);
+    width: min(940px, var(--ancho));
+    margin-inline: auto;
+    transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.3, 1);
+    pointer-events: none;
+  }
+
+  /* Con el teclado se llega a la barra aunque esté escondida. */
+  header[data-oculta]:not(:has(:focus-visible)) {
+    transform: translateY(-140px);
+  }
+
+  .barra {
+    --cara: var(--oscuro);
+    --luz: var(--oscuro-luz);
+    --sombra: var(--oscuro-sombra);
+    --elegido: var(--oscuro-encima);
+    --separacion-globo: 12px;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding: 1px 6px 4px 14px;
+    color: var(--papel);
+    transition: color var(--breve);
+    pointer-events: auto;
+  }
+
+  header[data-clara] .barra {
+    --cara: var(--papel);
+    --luz: var(--blanco);
+    --sombra: var(--hielo-medio);
+    --elegido: var(--hielo);
+
+    color: var(--tinta);
+  }
+
+  /* El recorte va en una placa aparte: si no, cortaría el globo del idioma. */
+  .placa {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cara);
+    box-shadow:
+      inset 0 2px var(--luz),
+      inset 0 -3px var(--sombra);
+    transition:
+      background var(--breve),
+      box-shadow var(--breve);
+  }
+
+  .marca {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--toque);
+    color: inherit;
+    font: 400 var(--letra-boton-mediano) / 1 var(--fuente-titulo);
+    font-synthesis: none;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .marca svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+
+  .luz {
+    fill: var(--papel);
+  }
+
+  .sombra {
+    fill: var(--hielo-medio);
+  }
+
+  .linea {
+    fill: var(--naranja);
+  }
+
+  .hondo {
+    fill: var(--iceberg-hondo);
+  }
+
+  header[data-clara] .luz {
+    fill: var(--hielo);
+  }
+
+  header[data-clara] .sombra {
+    fill: var(--hielo-oscuro);
+  }
+
+  .nombre {
+    transition:
+      opacity var(--breve),
+      transform var(--breve);
+  }
+
+  nav {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  .seccion {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    padding: 0 13px 1px;
+    color: inherit;
+    font: 400 var(--letra-barra) / 1 var(--fuente-titulo);
+    font-synthesis: none;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background var(--instante);
+  }
+
+  .seccion:is(:hover, [aria-current]) {
+    background: var(--elegido);
+  }
+
+  .seccion:focus-visible,
+  .marca:focus-visible {
+    outline-offset: -5px;
+  }
+
+  nav :global(.contacto) {
+    margin-left: 8px;
+  }
+
+  .barra :global(.abrir) {
+    display: none;
+  }
+
+  :global(.abrir[aria-expanded='false']) .cerrar,
+  :global(.abrir[aria-expanded='true']) .menu {
+    display: none;
+  }
+
+  .pinguino {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    translate: 30px;
+  }
+
+  .pinguino :global(svg) {
+    transform-origin: 50% 100%;
+  }
+
+  .pinguino[data-gesto='camina'] :global(svg) {
+    animation: camina 0.36s steps(1) infinite;
+  }
+
+  .pinguino[data-gesto='salta'] :global(svg) {
+    animation: salta 0.42s steps(4);
+  }
+
+  @keyframes camina {
+    0% {
+      transform: rotate(calc(var(--lado, 1) * 8deg));
+    }
+
+    50% {
+      transform: rotate(calc(var(--lado, 1) * -3deg)) translateY(-2px);
+    }
+  }
+
+  @keyframes salta {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 960px) {
+    .barra {
+      gap: 10px;
+    }
+
+    .marca {
+      font-size: var(--letra);
+    }
+
+    .seccion {
+      padding-inline: 9px;
+      font-size: var(--letra-media);
+    }
+
+    nav :global(.contacto) {
+      margin-left: 4px;
+    }
+  }
+
+  /* Aquí está el iPad de pie: el español entra justo. */
+  @media (min-width: 801px) and (max-width: 860px) {
+    .seccion {
+      padding-inline: 7px;
+    }
+
+    nav :global(.contacto) {
+      padding-inline: 12px;
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 819px) {
+    .marca svg {
+      display: none;
+    }
+  }
+
+  @media (max-width: 800px) {
+    header {
+      top: 10px;
+      width: calc(100% - 20px);
+    }
+
+    .barra {
+      --separacion-globo: 8px;
+
+      gap: 0;
+      min-height: 50px;
+      padding: 1px 5px 4px 11px;
+    }
+
+    header[data-clara] .placa {
+      visibility: hidden;
+    }
+
+    /* En la portada el nombre ya se ve en grande. */
+    header[data-clara] .nombre {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .marca {
+      gap: 8px;
+      margin-right: auto;
+      font-size: var(--letra-marca-celular);
+    }
+
+    nav,
+    .pinguino {
+      display: none;
+    }
+
+    .barra :global(.abrir) {
+      --alto: var(--toque);
+      --cara: var(--hielo);
+      --cara-encima: var(--nieve);
+      --luz: var(--nieve);
+      --sombra: var(--hielo-oscuro);
+
+      display: inline-flex;
+      margin-left: 6px;
+      padding-inline: 11px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .marca svg {
+      display: none;
+    }
+  }
+</style>

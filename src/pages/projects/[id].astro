@@ -1,0 +1,37 @@
+---
+import Contenido from '../../components/base/Contenido.astro';
+import Titulo from '../../components/base/Titulo.astro';
+import Sitio from '../../components/navegacion/Sitio.astro';
+import { obtenerProyectos } from '../../proyectos/proyectos';
+
+export async function getStaticPaths() {
+  const proyectos = await obtenerProyectos();
+  return proyectos.map((proyecto) => ({
+    params: { id: proyecto.id },
+    props: { proyecto },
+  }));
+}
+
+// Provisional: aquí va la ficha.
+const { nombre, ambiente, textos } = Astro.props.proyecto;
+const { es, en } = textos;
+---
+
+<Sitio titulo={nombre}>
+  <main data-ambiente={ambiente}>
+    <Titulo nivel={1} tamano="ficha">
+      <span translate="no">{nombre}</span>
+    </Titulo>
+    <p>
+      <Contenido textos={{ es: es.frase, en: en.frase }} campo="frase" />
+    </p>
+  </main>
+</Sitio>
+
+<style>
+  main {
+    min-height: 150svh;
+    padding: 112px var(--margen) var(--espacio-seccion);
+    background: var(--fondo);
+  }
+</style>

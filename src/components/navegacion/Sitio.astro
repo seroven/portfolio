@@ -1,0 +1,30 @@
+---
+import type { EnIdiomas } from '../../i18n/idiomas';
+import Pagina from '../base/Pagina.astro';
+import Barra from './Barra.astro';
+import Menu from './Menu.astro';
+import VolverArriba from './VolverArriba.astro';
+
+/** Una página del sitio, con su navegación. Las de prueba usan `Pagina`. */
+interface Props {
+  titulo: string | EnIdiomas;
+}
+---
+
+<Pagina titulo={Astro.props.titulo}>
+  {/* Es la misma en todas las páginas: el pingüino no vuelve a empezar. */}
+  <div transition:persist="navegacion">
+    <Barra />
+    <Menu />
+  </div>
+  <slot />
+  <VolverArriba />
+</Pagina>
+
+<script>
+  import { iniciarNavegacion } from '../../navegacion/navegacion';
+  import { iniciarPaseo } from '../../navegacion/paseo';
+
+  iniciarNavegacion();
+  iniciarPaseo();
+</script>

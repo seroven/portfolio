@@ -1,22 +1,37 @@
 ---
-import Pagina from '../components/base/Pagina.astro';
-import Titulo from '../components/base/Titulo.astro';
 import Texto from '../components/base/Texto.astro';
+import Titulo from '../components/base/Titulo.astro';
+import Sitio from '../components/navegacion/Sitio.astro';
+import { CONTACTO, SECCIONES } from '../navegacion/secciones';
+
+// Provisional: cada sección se reemplaza en su tarea. El orden es el final.
+const [proyectos, habilidades, experiencia] = SECCIONES;
+const secciones = [habilidades!, proyectos!, experiencia!, CONTACTO];
 ---
 
-<Pagina titulo="Sebastián Rodríguez">
+<Sitio titulo="Sebastián Rodríguez">
   <main>
-    <Titulo nivel={1} tamano="portada">
-      <span translate="no">Sebastián Rodríguez</span>
-    </Titulo>
-    <p>
-      <Texto clave="portada.cargo" />
-    </p>
+    <section>
+      <Titulo nivel={1} tamano="portada">
+        <span translate="no">Sebastián Rodríguez</span>
+      </Titulo>
+      <p>
+        <Texto clave="portada.cargo" />
+      </p>
+    </section>
+    {secciones.map(({ id, clave }) => (
+      <section {id}>
+        <Titulo>
+          <Texto {clave} />
+        </Titulo>
+      </section>
+    ))}
   </main>
-</Pagina>
+</Sitio>
 
 <style>
-  main {
-    padding: var(--espacio-seccion) var(--margen);
+  section {
+    min-height: 100svh;
+    padding: 112px var(--margen) var(--espacio-seccion);
   }
 </style>

@@ -1,4 +1,4 @@
-import { globSync } from 'node:fs';
+import { globSync, readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 test.use({ locale: 'es-PE' });
@@ -99,11 +99,17 @@ test('con el almacenamiento bloqueado también cambia', async ({ page }) => {
   await expect(page).toHaveTitle('Language lab');
 });
 
-/** Las páginas del sitio, sin las de prueba ni las que tienen parámetros. */
+const proyectos = readdirSync('src/content/proyectos');
+/** Las páginas del sitio, sin las de prueba. */
 const paginas = globSync('src/pages/**/*.astro')
   .map((ruta) => ruta.replaceAll('\\', '/').replace('src/pages', ''))
-  .filter((ruta) => !ruta.startsWith('/lab/') && !ruta.includes('['))
-  .map((ruta) => ruta.replace(/(\/index)?\.astro$/, '') || '/');
+  .filter((ruta) => !ruta.startsWith('/lab/'))
+  .map((ruta) => ruta.replace(/(\/index)?\.astro$/, '') || '/')
+  .flatMap((ruta) =>
+    ruta.includes('[id]')
+      ? proyectos.map((id) => ruta.replace('[id]', id))
+      : [ruta],
+  );
 
 for (const pagina of paginas) {
   test(`${pagina} no deja textos sin traducir`, async ({ page }) => {

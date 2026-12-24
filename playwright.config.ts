@@ -11,12 +11,12 @@ export default defineConfig({
     { name: 'celular', use: { ...devices['Pixel 7'] } },
     {
       name: 'firefox',
-      testMatch: /(transiciones|cambio-idioma)\.spec\.ts/,
+      testMatch: /(transiciones|cambio-idioma|navegacion)\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'iphone',
-      testMatch: /(transiciones|cambio-idioma)\.spec\.ts/,
+      testMatch: /(transiciones|cambio-idioma|navegacion)\.spec\.ts/,
       use: { ...devices['iPhone 15'] },
     },
   ],
