@@ -1,0 +1,78 @@
+---
+import type { Idioma } from '../../i18n/idiomas';
+
+/** Cada letra es un píxel; sus colores están en variables.css. */
+const COLORES = {
+  R: 'rojo',
+  r: 'rojo-oscuro',
+  O: 'oro',
+  o: 'oro-oscuro',
+  A: 'azul',
+  B: 'blanco',
+} as const;
+
+const DIBUJOS: Record<Idioma, string[]> = {
+  es: [
+    'RRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRR',
+    'rrrrrrrrrrrrrrrr',
+    'OOOOoOOOOOOOOOOO',
+    'OOORBROOOOOOOOOO',
+    'OOOBRBOOOOOOOOOO',
+    'OOORBROOOOOOOOOO',
+    'ooooRooooooooooo',
+    'RRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRR',
+    'rrrrrrrrrrrrrrrr',
+  ],
+  en: [
+    'AAAAAAARRRRRRRRR',
+    'ABABABABBBBBBBBB',
+    'AAAAAAARRRRRRRRR',
+    'ABABABABBBBBBBBB',
+    'AAAAAAARRRRRRRRR',
+    'AAAAAAABBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+    'BBBBBBBBBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+    'BBBBBBBBBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+  ],
+};
+
+/** España para el español y Estados Unidos para el inglés. */
+interface Props {
+  idioma: Idioma;
+}
+
+const dibujo = DIBUJOS[Astro.props.idioma];
+const trazos = Object.entries(COLORES).flatMap(([letra, color]) => {
+  const trazo = dibujo
+    .flatMap((fila, y) =>
+      [...fila.matchAll(new RegExp(`${letra}+`, 'g'))].map(
+        ({ 0: tramo, index }) =>
+          `M${index} ${y}h${tramo.length}v1h-${tramo.length}z`,
+      ),
+    )
+    .join('');
+  return trazo ? [{ color, trazo }] : [];
+});
+---
+
+<svg
+  viewBox="0 0 16 11"
+  width="32"
+  height="22"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  {trazos.map(({ color, trazo }) => (
+    <path style={`fill: var(--bandera-${color})`} d={trazo} />
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+  }
+</style>

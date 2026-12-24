@@ -2,13 +2,17 @@
 import { ClientRouter } from 'astro:transitions';
 import figtree from '../../fuentes/figtree.woff2?url';
 import jersey from '../../fuentes/jersey-10.woff2?url';
+import type { EnIdiomas } from '../../i18n/idiomas';
 import '../../styles/global.css';
 
 interface Props {
-  titulo: string;
+  /** Un solo texto si no se traduce, como un nombre. */
+  titulo: string | EnIdiomas;
 }
 
 const { titulo } = Astro.props;
+const { es, en } =
+  typeof titulo === 'string' ? { es: titulo, en: titulo } : titulo;
 ---
 
 <!doctype html>
@@ -49,7 +53,7 @@ const { titulo } = Astro.props;
       />
     ))}
     <ClientRouter />
-    <title>{titulo}</title>
+    <title data-traducir="texto" data-es={es} data-en={en}>{es}</title>
   </head>
   <body>
     <slot />
@@ -58,8 +62,10 @@ const { titulo } = Astro.props;
 
 <script>
   import { iniciarAparicion } from '../../animaciones/aparecer';
+  import { iniciarIdioma } from '../../i18n/cambio';
   import { cuidarDireccion } from '../../transiciones/direccion';
 
+  iniciarIdioma();
   cuidarDireccion();
   iniciarAparicion();
 </script>

@@ -7,6 +7,7 @@ import Dato from '../../../components/base/Dato.astro';
 import Pagina from '../../../components/base/Pagina.astro';
 import Titulo from '../../../components/base/Titulo.astro';
 import Ventana from '../../../components/base/Ventana.astro';
+import { atributo } from '../../../i18n/idiomas';
 import type { Textos } from '../../../proyectos/esquema';
 import { obtenerProyectos } from '../../../proyectos/proyectos';
 
@@ -50,7 +51,10 @@ const en = (leer: (t: Textos) => string | null) => ({
                 <video
                   src={video}
                   poster={portada.src}
-                  aria-label={textos.es.videos[i]}
+                  {...atributo('aria-label', {
+                    es: textos.es.videos[i] ?? '',
+                    en: textos.en.videos[i] ?? '',
+                  })}
                   muted
                   loop
                   playsinline
@@ -111,6 +115,10 @@ const en = (leer: (t: Textos) => string | null) => ({
                 {imagen && (
                   <Image
                     src={imagen}
+                    {...atributo('alt', {
+                      es: textos.es.funciones[i]!.alternativo ?? '',
+                      en: textos.en.funciones[i]!.alternativo ?? '',
+                    })}
                     alt={textos.es.funciones[i]!.alternativo ?? ''}
                   />
                 )}

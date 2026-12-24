@@ -1,0 +1,68 @@
+---
+import BotonIdioma from '../../components/base/BotonIdioma.astro';
+import Contenido from '../../components/base/Contenido.astro';
+import Pagina from '../../components/base/Pagina.astro';
+import Titulo from '../../components/base/Titulo.astro';
+import { atributo } from '../../i18n/idiomas';
+
+const corto = { es: 'Un texto corto.', en: 'A short text.' };
+/** Mide muy distinto en cada idioma: mueve todo lo que tiene debajo. */
+const largo = {
+  es: 'Este texto ocupa varias líneas en español. '.repeat(12),
+  en: 'Much shorter in English.',
+};
+---
+
+<Pagina titulo={{ es: 'Laboratorio de idiomas', en: 'Language lab' }}>
+  <header>
+    <BotonIdioma />
+  </header>
+  <main>
+    <Titulo nivel={1}>
+      <Contenido textos={{ es: 'Idiomas', en: 'Languages' }} campo="titulo" />
+    </Titulo>
+    {Array.from({ length: 12 }, (_, i) => (
+      <section>
+        <Titulo tamano="parte">
+          <Contenido
+            textos={{ es: `Parte ${i + 1}`, en: `Part ${i + 1}` }}
+            campo="parte"
+          />
+        </Titulo>
+        <p>
+          <Contenido textos={i % 2 ? corto : largo} campo="texto" />
+        </p>
+      </section>
+    ))}
+    <div
+      role="img"
+      {...atributo('aria-label', { es: 'Un cuadro', en: 'A square' })}
+    />
+    <a href="/lab/content">
+      <Contenido textos={{ es: 'Otra página', en: 'Other page' }} campo="a" />
+    </a>
+  </main>
+</Pagina>
+
+<style>
+  header {
+    position: fixed;
+    top: 14px;
+    right: var(--margen);
+    z-index: var(--capa-barra);
+  }
+
+  main {
+    display: grid;
+    gap: var(--espacio-5);
+    padding: var(--espacio-seccion) var(--margen);
+  }
+
+  p {
+    max-width: var(--ancho-texto);
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

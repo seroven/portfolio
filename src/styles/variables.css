@@ -34,6 +34,16 @@
   --oscuro-luz: #3f7896;
   --oscuro-sombra: var(--abismo);
 
+  /* Botón de idioma */
+  --placa-bandera: #0c2036;
+  --fondo-globo: #12253a;
+  --bandera-rojo: #c93a22;
+  --bandera-rojo-oscuro: #9c2a1c;
+  --bandera-oro: #f5b83d;
+  --bandera-oro-oscuro: #d98f22;
+  --bandera-azul: #23487a;
+  --bandera-blanco: #f4f1e4;
+
   /* Lo que todavía no está escrito */
   --pendiente: #ffe9d2;
   --pendiente-texto: #8f2a12;
