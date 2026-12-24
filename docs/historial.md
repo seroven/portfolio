@@ -4,8 +4,9 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Mapa del sistema.** "Por dentro" ya es el mapa 3D de cada proyecto: los pasos se recorren solos o se eligen, y al tocar una isla se lee qué hace. Sin 3D queda la lista. La compilación de producción falla si una isla no tiene tecnología. Toca `PorDentro.astro`, `src/ficha/mapa.ts`, `src/ambientes/mapa` y `src/proyectos/revision.ts`.
 - **Dirección al volver atrás.** Si se vuelve mientras entra otra página, la dirección se corrige al poner la página y no al terminar de cargarla. Toca `src/transiciones/direccion.ts`.
-- **Ficha.** `/projects/[id]` ya tiene su estructura fija, igual para los 7 proyectos, con la orilla detrás, las capturas que se amplían y una página 404. "Por dentro" muestra el texto; falta su mapa. Toca `src/components/ficha` y `src/ficha`.
+- **Ficha.** `/projects/[id]` ya tiene su estructura fija, igual para los 7 proyectos, con la orilla detrás, las capturas que se amplían y una página 404. Toca `src/components/ficha` y `src/ficha`.
 - **Cine.** `/projects` ya es el autocine con todos los proyectos: lista con páginas de 5, pantalla, mouse, teclado y gestos, y recuerda el proyecto al volver. Toca `src/cine`, `src/components/cine` y `src/ambientes/cine.ts`. Safari se cerraba al salir de una página que cabe entera en la pantalla: la raíz lleva `overflow-y: scroll` (`base.css`). Visto en el WebKit de las pruebas, falta un iPhone real.
 - **Láminas de los proyectos principales.** Cinco láminas que salen del contenido, cada una con su ambiente; el nombre y la ventana viajan a la ficha. Suma el campo `tecnologias`. Toca `src/landing/laminas.ts`, `Lamina`, `Medios` y `src/transiciones/viaje.ts`.
 - **Portada y habilidades.** La landing ya usa el motor 3D: el nombre sobre el iceberg y cinco niveles que se recorren al bajar. Toca `src/landing`, `src/components/landing`, `src/content/habilidades.ts` y la portada del motor.

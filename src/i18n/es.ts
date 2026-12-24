@@ -26,6 +26,9 @@ export const es = {
   'ficha.ampliar': 'Ampliar captura',
   'ficha.captura': 'Captura ampliada',
   'ficha.decisiones': 'Lo que decidí',
+  'ficha.confirmar': 'Por confirmar',
+  'ficha.dentro.mapa':
+    'Cada isla es una pieza del sistema. Sigue a los pingüinos para ver por dónde pasa la información, o toca una isla para saber qué hace.',
   'ficha.dentro': 'Por dentro',
   'ficha.dentro.frase':
     'Cada pieza del sistema, con su tecnología y lo que hace. Abajo, el camino que sigue la información.',

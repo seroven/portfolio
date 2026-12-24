@@ -1,4 +1,5 @@
 ---
+import { mapaEnCss } from '../../ambientes/mapa/mapa';
 import type { Proyecto } from '../../proyectos/proyectos';
 import { enAmbos } from '../../proyectos/textos';
 import { atributo } from '../../i18n/idiomas';
@@ -8,61 +9,99 @@ import Texto from '../base/Texto.astro';
 import Titulo from '../base/Titulo.astro';
 import Hielo from './Hielo.astro';
 
-/** Las piezas del sistema, su tecnología y los pasos que da la información. */
+/**
+ * Las piezas del sistema, su tecnología y los pasos que da la información. Con
+ * 3D son carteles sobre un mapa (`src/ficha/mapa.ts`); sin él, una lista.
+ */
 interface Props {
-  proyecto: Pick<Proyecto, 'mapa' | 'textos'>;
+  proyecto: Pick<Proyecto, 'id' | 'mapa' | 'textos'>;
 }
 
-const { mapa, textos } = Astro.props.proyecto;
+const { id: proyecto, mapa, textos } = Astro.props.proyecto;
 const ambos = enAmbos(textos);
+const css = mapaEnCss(mapa);
 ---
 
-<section data-ambiente="noche">
+<section data-ambiente="noche" data-dentro>
   <Hielo />
   <div class="inicio">
     <Titulo data-aparece>
       <Texto clave="ficha.dentro" />
     </Titulo>
     <p data-aparece>
-      <Texto clave="ficha.dentro.frase" />
+      <span class="sin-mapa">
+        <Texto clave="ficha.dentro.frase" />
+      </span>
+      <span class="con-mapa">
+        <Texto clave="ficha.dentro.mapa" />
+      </span>
     </p>
   </div>
-  <ul role="list" {...atributo('aria-label', interfaz('ficha.piezas'))}>
-    {mapa.islas.map(({ id }, i) => (
-      <li class="recorte recorte-chico">
-        <Titulo nivel={3} class="pieza">
-          <Contenido
-            textos={ambos((t) => t.islas[id]!.nombre)}
-            campo={`isla-${i + 1}-nombre`}
-          />
-        </Titulo>
-        <p class="tecnologia">
-          <Contenido
-            textos={ambos((t) => t.islas[id]!.tecnologia)}
-            campo={`isla-${i + 1}-tecnologia`}
-          />
-        </p>
-        <p>
-          <Contenido
-            textos={ambos((t) => t.islas[id]!.funcion)}
-            campo={`isla-${i + 1}-funcion`}
-          />
-        </p>
-      </li>
-    ))}
-  </ul>
+  <div class="sistema">
+    <div class="mapa" style={css.mapa}>
+      <div class="escena" data-mapa={proyecto}>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <ul role="list" {...atributo('aria-label', interfaz('ficha.piezas'))}>
+        {mapa.islas.map(({ id }, i) => {
+          const tecnologia = ambos((t) => t.islas[id]!.tecnologia);
+          return (
+            <li data-isla={id} style={css.islas[i]}>
+              <div class="cartel recorte recorte-chico">
+                <Titulo nivel={3} class="pieza" id={`isla-${id}`}>
+                  <Contenido
+                    textos={ambos((t) => t.islas[id]!.nombre)}
+                    campo={`isla-${i + 1}-nombre`}
+                  />
+                </Titulo>
+                <p class:list={['tecnologia', { falta: !tecnologia.es }]}>
+                  {tecnologia.es ? (
+                    <Contenido
+                      textos={tecnologia}
+                      campo={`isla-${i + 1}-tecnologia`}
+                    />
+                  ) : (
+                    <Texto clave="ficha.confirmar" />
+                  )}
+                </p>
+                <p class="funcion" id={`funcion-${id}`}>
+                  <Contenido
+                    textos={ambos((t) => t.islas[id]!.funcion)}
+                    campo={`isla-${i + 1}-funcion`}
+                  />
+                </p>
+              </div>
+              <button
+                type="button"
+                hidden
+                aria-expanded="false"
+                aria-controls={`funcion-${id}`}
+                aria-labelledby={`isla-${id}`}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
   <ol role="list" {...atributo('aria-label', interfaz('ficha.pasos'))}>
-    {mapa.pasos.map((_, i) => (
+    {mapa.pasos.map((rutas, i) => (
       <li data-aparece style={`--fila: ${i}`}>
         <span class="numero" translate="no">
           {i + 1}
         </span>
-        <p>
+        <p id={`paso-${i}`}>
           <Contenido
             textos={ambos((t) => t.pasos[i]!)}
             campo={`paso-${i + 1}-texto`}
           />
         </p>
+        <button
+          type="button"
+          hidden
+          data-paso={[...new Set(rutas.flat())].join(' ')}
+          aria-labelledby={`paso-${i}`}
+        />
       </li>
     ))}
   </ol>
@@ -89,6 +128,16 @@ const ambos = enAmbos(textos);
     line-height: 1.42;
   }
 
+  .sistema {
+    container-type: inline-size;
+    margin-top: var(--espacio-5);
+  }
+
+  .escena,
+  .con-mapa {
+    display: none;
+  }
+
   ul,
   ol {
     display: grid;
@@ -99,21 +148,24 @@ const ambos = enAmbos(textos);
   ul {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: var(--espacio-3);
-    margin-top: var(--espacio-5);
   }
 
   ul li {
+    display: grid;
+  }
+
+  .cartel {
     padding: 16px 18px 22px;
     color: var(--texto-suave);
     background: var(--oscuro);
     box-shadow:
       inset 0 3px var(--oscuro-luz),
-      inset 0 -5px var(--mar);
+      inset 0 -5px var(--oscuro-sombra);
     font-size: var(--letra);
     line-height: 1.4;
   }
 
-  ul :global(.pieza) {
+  .cartel :global(.pieza) {
     color: var(--papel);
     font-size: var(--letra-bloque);
     line-height: 1;
@@ -121,8 +173,11 @@ const ambos = enAmbos(textos);
 
   .tecnologia {
     margin: 6px 0 10px;
-    color: var(--miel);
     font-weight: 600;
+  }
+
+  .falta {
+    color: var(--miel);
   }
 
   ol {
@@ -132,6 +187,7 @@ const ambos = enAmbos(textos);
   }
 
   ol li {
+    position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: start;
@@ -156,6 +212,210 @@ const ambos = enAmbos(textos);
 
     ul {
       gap: var(--espacio-2);
+    }
+  }
+
+  /* Los botones cubren su isla o su paso: el texto sigue siendo texto. */
+  button {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  [data-con-mapa] {
+    & .sin-mapa {
+      display: none;
+    }
+
+    & .con-mapa {
+      display: inline;
+    }
+
+    /* El mapa va de lado a lado. */
+    & .sistema {
+      margin: 10px calc(var(--margen) * -1) 0;
+    }
+
+    & .mapa {
+      --u: var(--unidad);
+      /* Las islas vecinas están a 9 unidades o más: así los carteles no se tapan. */
+      --ancho-cartel: min(224px, 8.8 * var(--u));
+
+      position: relative;
+      height: var(--alto);
+    }
+
+    & .escena {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        transparent,
+        black 90px calc(100% - 90px),
+        transparent
+      );
+    }
+
+    & canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    /* Deja pasar los toques al agua y a los pingüinos. */
+    & ul {
+      display: block;
+      pointer-events: none;
+    }
+
+    & ul li {
+      --mitad: calc(var(--ancho-cartel) / 2 + 8px);
+
+      position: absolute;
+      top: var(--y);
+      left: clamp(
+        var(--mitad),
+        50cqw + var(--x) * var(--u),
+        100cqw - var(--mitad)
+      );
+      z-index: var(--capa);
+      width: max-content;
+      min-width: 112px;
+      max-width: var(--ancho-cartel);
+      transform: translateX(-50%);
+      pointer-events: auto;
+    }
+
+    /* También se toca la pieza que está sobre la isla. */
+    & ul button {
+      top: calc(var(--u) * -5);
+      min-width: calc(var(--u) * 5);
+    }
+
+    & ul li:has([aria-expanded='true']) {
+      z-index: 20;
+    }
+
+    & .cartel {
+      padding: 8px 13px 12px;
+      font-size: var(--letra-cartel);
+      line-height: 1.25;
+      text-align: center;
+      transition: background var(--breve);
+    }
+
+    & .cartel :global(.pieza) {
+      font-size: var(--letra-boton);
+    }
+
+    & .tecnologia {
+      margin: 3px 0 0;
+    }
+
+    & .funcion {
+      display: none;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 2px solid var(--borde);
+      font-weight: 500;
+    }
+
+    & li:has([aria-expanded='true']) .funcion {
+      display: block;
+    }
+
+    & [data-activa] .cartel {
+      color: var(--tinta-suave);
+      background: var(--cine-proyector);
+      box-shadow:
+        inset 0 3px var(--papel),
+        inset 0 -5px var(--naranja-claro);
+    }
+
+    & [data-activa] .cartel :global(.pieza) {
+      color: var(--tinta);
+    }
+
+    & [data-activa] .falta {
+      color: var(--pendiente-texto);
+    }
+
+    & button:focus-visible {
+      outline: none;
+    }
+
+    & li:has(button:focus-visible) :is(.cartel, .numero) {
+      outline: var(--foco-grosor) solid var(--foco);
+      outline-offset: -5px;
+    }
+
+    & ol li:has(button:focus-visible) {
+      outline: var(--foco-grosor) solid var(--foco);
+      outline-offset: 4px;
+    }
+
+    & ol li:has(button:focus-visible) .numero {
+      outline: none;
+    }
+
+    & .numero {
+      color: var(--hielo-oscuro);
+    }
+
+    & ol li:is(:hover, :has([aria-current])) {
+      color: var(--papel);
+    }
+
+    & ol li:has([aria-current]) {
+      border-color: var(--acento);
+    }
+
+    & ol li:has([aria-current]) .numero {
+      color: var(--acento);
+    }
+
+    @media (hover: hover) {
+      & li:hover:not([data-activa]) .cartel {
+        background: var(--oscuro-encima);
+      }
+    }
+
+    /* El motor mira el ancho de la sección, no el de la ventana. */
+    @container (max-width: 800px) {
+      & .mapa {
+        --u: var(--unidad-celular);
+        --ancho-cartel: min(156px, 50cqw - 12px);
+
+        height: var(--alto-celular);
+      }
+
+      & ul li {
+        top: var(--y-celular);
+        left: clamp(
+          var(--mitad),
+          50cqw + var(--x-celular) * var(--u),
+          100cqw - var(--mitad)
+        );
+        min-width: 96px;
+      }
+
+      /* Sin llegar al cartel de la fila de arriba. */
+      & ul button {
+        top: max(var(--u) * -5, -96px);
+      }
+
+      & .cartel {
+        padding: 7px 10px 11px;
+      }
+
+      & .cartel :global(.pieza) {
+        font-size: var(--letra-bloque-chico);
+      }
     }
   }
 </style>

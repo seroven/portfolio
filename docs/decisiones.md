@@ -4,7 +4,9 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
-- **"Por dentro" es primero texto y después mapa.** Las piezas, sus tecnologías y los pasos están en el HTML. El mapa 3D se monta encima en su propia tarea, y sin WebGL queda el texto.
+- **Producción no se publica con tecnologías "Por confirmar".** Lo pide el plan. Se revisa al compilar con `DESPLIEGUE=produccion`; `staging` sigue compilando para poder ver el avance.
+- **Con menos movimiento, el mapa muestra el paso ya recorrido.** No camina nadie, pero elegir un paso sigue marcando su camino.
+- **"Por dentro" es primero texto y después mapa.** Las piezas, sus tecnologías y los pasos están en el HTML. El mapa 3D se monta encima, y sin WebGL queda el texto.
 - **Cada captura es un enlace a su imagen.** Con JavaScript abre el visor; sin él, la imagen.
 - **En el cine, con el mouse se elige al pasar y se entra con un clic.** Con el dedo, el primer toque elige y el segundo entra. Con el teclado se elige al enfocar y se entra con Enter.
 - **La lista del cine son enlaces, y los de otras páginas también se alcanzan con Tab.** Al enfocarlos, la lista pasa a su página. Así quien usa lector de pantalla los tiene todos.

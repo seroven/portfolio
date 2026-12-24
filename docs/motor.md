@@ -31,7 +31,7 @@ const escena = motor?.agregar({ seccion, lienzo, definir });
 - `motor.quitar(escena)` libera su memoria.
 - `motor.pintar()` dibuja en el momento; hace falta en `astro:after-swap`.
 - La portada y la perforación se recorren cambiando `meta`.
-- `cine.pantalla` dice dónde va el video y `trazarMapa()` dónde van los textos del mapa.
+- `cine.pantalla` dice dónde va el video y `mapaEnCss()` dónde van los carteles del mapa.
 
 ## La primera carga
 

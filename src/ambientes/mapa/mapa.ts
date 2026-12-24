@@ -53,6 +53,13 @@ export interface TrazoMapa {
 const SEN = Math.sin(INCLINACION_ISLA);
 /** Alto de cada fila en celular, en píxeles. */
 const FILA = 212;
+/** Del centro de una isla a su cartel, en unidades del mundo. */
+const HASTA_CARTEL = 3.1;
+/** Lugar para la pieza de la primera fila, en unidades. */
+const SOBRE_ISLA = 5.7;
+/** Unidades que caben a lo ancho, y píxeles que sobran arriba y abajo. */
+const COMPUTADORA = { unidades: 43, maximo: 40, arriba: 6, abajo: 96 };
+const CELULAR = { unidades: 21, maximo: Infinity, arriba: 14, abajo: 78 };
 /** Unidades por segundo de quien lleva los datos. */
 const RAPIDEZ = 5.4;
 /** Los caminos pasan por delante de las islas. */
@@ -61,21 +68,52 @@ const AGUA = 0.18;
 
 export function trazarMapa(datos: DatosMapa, anchoPagina: number): TrazoMapa {
   const celular = anchoPagina <= ANCHO_CELULAR;
-  const unidad = celular ? anchoPagina / 21 : Math.min(anchoPagina / 43, 40);
+  const { unidades, maximo, arriba, abajo } = celular ? CELULAR : COMPUTADORA;
+  const unidad = Math.min(anchoPagina / unidades, maximo);
   const puntos = datos.islas.map(
     ({ lugar, enCelular: [x, fila] }): [number, number] =>
       celular ? [x, fila * (FILA / (SEN * unidad))] : lugar,
   );
   const zs = puntos.map(([, z]) => z);
   const z0 = Math.min(...zs);
-  const techo = 5.7 * unidad + (celular ? 14 : 6);
-  const largo = (Math.max(...zs) - z0 + 3.1) * SEN * unidad;
+  const techo = SOBRE_ISLA * unidad + arriba;
+  const largo = (Math.max(...zs) - z0 + HASTA_CARTEL) * SEN * unidad;
+  return { unidad, puntos, z0, techo, alto: techo + largo + abajo };
+}
+
+/**
+ * Lo mismo que `trazarMapa`, en CSS: el alto del mapa y el lugar de cada
+ * cartel. Así están en su sitio antes de la escena y al cambiar el ancho. Los
+ * porcentajes son del ancho del mapa, que debe ser un contenedor (`cqw`).
+ */
+export function mapaEnCss({ islas }: DatosMapa) {
+  const n = (x: number) => Number(x.toFixed(3));
+  const zs = islas.map(({ lugar: [, z] }) => z);
+  const filas = islas.map(({ enCelular: [, fila] }) => fila);
+  const z0 = Math.min(...zs);
+  const primera = Math.min(...filas);
+  const ancho = (z: number) =>
+    `calc(${n(SOBRE_ISLA + (z - z0 + HASTA_CARTEL) * SEN)} * var(--u) + ${COMPUTADORA.arriba}px)`;
+  const celular = (fila: number) =>
+    `calc(${n(SOBRE_ISLA + HASTA_CARTEL * SEN)} * var(--u) + ${(fila - primera) * FILA + CELULAR.arriba}px)`;
+  const { unidades, maximo } = COMPUTADORA;
   return {
-    unidad,
-    puntos,
-    z0,
-    techo,
-    alto: techo + largo + (celular ? 78 : 96),
+    mapa: [
+      `--unidad: min(100cqw / ${unidades}, ${maximo}px)`,
+      `--unidad-celular: 100cqw / ${CELULAR.unidades}`,
+      `--alto: calc(${ancho(Math.max(...zs))} + ${COMPUTADORA.abajo}px)`,
+      `--alto-celular: calc(${celular(Math.max(...filas))} + ${CELULAR.abajo}px)`,
+    ].join('; '),
+    islas: islas.map(({ lugar: [x, z], enCelular: [xc, fila] }) =>
+      [
+        // La zona que se toca sube sobre la isla: el cartel de arriba gana.
+        `--capa: ${1 + zs.filter((otra) => otra > z).length}`,
+        `--x: ${x}`,
+        `--y: ${ancho(z)}`,
+        `--x-celular: ${xc}`,
+        `--y-celular: ${celular(fila)}`,
+      ].join('; '),
+    ),
   };
 }
 
@@ -132,10 +170,14 @@ export class Mapa implements Actor {
     private readonly anchoPagina: number,
   ) {}
 
-  /** Salta a un paso de la historia. */
-  irAPaso(paso: number) {
+  /**
+   * Salta a un paso de la historia. `terminado` lo muestra ya recorrido, para
+   * quien pidió menos movimiento.
+   */
+  irAPaso(paso: number, terminado = false) {
     this.empezar(paso % this.datos.pasos.length);
     this.espera = 0;
+    if (terminado) this.enPaso = this.duracion;
   }
 
   siguiente() {

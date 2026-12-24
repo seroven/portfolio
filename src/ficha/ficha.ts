@@ -1,7 +1,10 @@
 import type { NombreAmbiente } from '../ambientes/base';
+import { conectarMapa, ponerMapa, quitarMapa } from './mapa';
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Se sabe al intentarlo: sin él, las fichas siguientes ya no lo esperan. */
+let sinMotor = false;
 let orilla: ReturnType<Motor3D['montarOrilla']> = null;
 
 function montar() {
@@ -15,6 +18,9 @@ function montar() {
     id!,
     ambiente as NombreAmbiente,
   );
+  if (orilla) return conectarMapa(motor3D.montarMapa);
+  sinMotor = true;
+  quitarMapa();
 }
 
 /** Los videos corren solo mientras se ven. */
@@ -42,7 +48,9 @@ const pintar = () => orilla?.pintar();
 function conectar() {
   orilla?.desmontar();
   orilla = null;
+  conectarMapa(null);
   if (!document.querySelector('[data-orilla]')) return;
+  if (!sinMotor) ponerMapa();
   if (motor3D) {
     montar();
     // Se dibuja antes de que el navegador tome la imagen de la página nueva.
@@ -55,7 +63,9 @@ function conectar() {
       montar();
     },
     () => {
-      // Sin el motor queda el fondo liso, que se lee igual.
+      // Sin el motor quedan el fondo liso y el texto, que se leen igual.
+      sinMotor = true;
+      quitarMapa();
     },
   );
 }
