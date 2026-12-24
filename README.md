@@ -39,7 +39,8 @@ npx playwright install chromium firefox webkit
 | `npm run dev`          | Levanta el sitio en modo desarrollo                   |
 | `npm run build`        | Compila el sitio en `dist/`                           |
 | `npm run preview`      | Muestra el sitio ya compilado                         |
-| `npm run check`        | Revisa los tipos                                      |
+| `npm run check`        | Revisa los tipos y los documentos de proyecto         |
+| `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta    |
 | `npm run lint`         | Revisa el código con ESLint                           |
 | `npm run format`       | Da formato con Prettier                               |
 | `npm run format:check` | Comprueba el formato sin cambiar archivos             |
@@ -49,24 +50,32 @@ npx playwright install chromium firefox webkit
 
 ## Estructura
 
-| Carpeta                 | Contenido                                          |
-| ----------------------- | -------------------------------------------------- |
-| `src/pages`             | Páginas y rutas                                    |
-| `src/components`        | Componentes de `base`, `landing`, `cine` y `ficha` |
-| `src/motor`             | Núcleo del motor 3D                                |
-| `src/ambientes`         | Escenas, con una carpeta por proyecto              |
-| `src/transiciones`      | Transiciones entre páginas                         |
-| `src/content/proyectos` | Contenido, con una carpeta por proyecto            |
-| `src/i18n`              | Textos de la interfaz por idioma                   |
-| `src/styles`            | Estilos globales                                   |
-| `public`                | Archivos que se publican sin procesar              |
-| `docs/proyectos`        | Documento de cada proyecto                         |
-| `docs/pautas`           | Lo que se pide al agente de cada código            |
-| `tests`                 | Pruebas de Playwright                              |
+| Carpeta                 | Contenido                                           |
+| ----------------------- | --------------------------------------------------- |
+| `src/pages`             | Páginas y rutas                                     |
+| `src/components`        | Componentes de `base`, `landing`, `cine` y `ficha`  |
+| `src/motor`             | Núcleo del motor 3D                                 |
+| `src/ambientes`         | Escenas, con una carpeta por proyecto               |
+| `src/transiciones`      | Transiciones entre páginas                          |
+| `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
+| `src/i18n`              | Textos de la interfaz por idioma                    |
+| `src/styles`            | Estilos globales                                    |
+| `public`                | Archivos que se publican sin procesar               |
+| `docs/proyectos`        | Documento de cada proyecto                          |
+| `docs/pautas`           | Lo que se pide al agente de cada código             |
+| `docs/plantillas`       | Templates del documento de proyecto y de las pautas |
+| `scripts`               | Revisión de los documentos                          |
+| `tests`                 | Pruebas de Playwright                               |
 
 ## Cómo agregar un proyecto
 
-Cada proyecto tiene un documento en `docs/proyectos/`, una carpeta en `src/content/proyectos/` y otra en `src/ambientes/`. El proceso todavía no está listo: faltan los templates y el modelo de contenido. Mientras tanto, [docs/estructura-proyecto.md](docs/estructura-proyecto.md) explica qué lleva una ficha.
+Cada proyecto tiene un documento en `docs/proyectos/`, una carpeta en `src/content/proyectos/` y otra en `src/ambientes/`. El documento se copia de [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md), que explica cada campo, y se revisa así:
+
+```sh
+npm run proyectos -- --actualizar
+```
+
+Llevarlo a la web todavía no está listo: falta el modelo de contenido.
 
 ## Documentos
 

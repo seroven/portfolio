@@ -2,7 +2,7 @@
 
 Todas las fichas tienen las mismas secciones, en el mismo orden. Se diferencian por su contenido y su ambientación.
 
-Aquí se explica para qué sirve cada sección. Los campos y sus máximos se definen solo en `docs/plantillas/proyecto.md`, que se crea en la tarea "Base: templates".
+Aquí se explica para qué sirve cada sección. Los campos y sus máximos se definen solo en [`plantillas/proyecto.md`](plantillas/proyecto.md).
 
 1. **Encabezado.** Dice qué es el proyecto en una frase. Lleva "Todos los proyectos", el nombre, la descripción y de 0 a 3 enlaces. Es el único lugar con enlaces externos.
 2. **Aplicación.** Muestra el producto funcionando en la primera pantalla, sin esperar animaciones. Un video por plataforma: navegador, celular o ambos.

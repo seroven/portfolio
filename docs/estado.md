@@ -6,13 +6,12 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 1, la base. El repositorio compila y tiene pruebas, documentación, elección de idioma al cargar y navegación sin recargar. La portada es provisional: solo muestra el nombre y una frase.
+Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates de proyecto, elección de idioma al cargar y navegación sin recargar. La portada es provisional: solo muestra el nombre y una frase.
 
 ## Qué sigue
 
-1. Base: templates del documento de proyecto y de las pautas
-2. Base: documentos iniciales de los 7 proyectos
-3. Motor 3D, estilos, modelo de contenido e idiomas
+1. Base: documentos iniciales de los 7 proyectos
+2. Motor 3D, estilos, modelo de contenido e idiomas
 
 ## Pendiente de otras tareas
 

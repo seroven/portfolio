@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Templates.** Se crearon el documento de proyecto y las pautas, con un script que los revisa, para que todos los proyectos tengan la misma estructura. Toca `docs/plantillas` y `scripts`.
 - **Prueba técnica de transiciones.** Se comprobó que las transiciones funcionan con una dirección real por página, para fijar la arquitectura antes de construirlas. Toca `src/lab`, `src/pages/lab`, `src/components/base/Pagina.astro` y las pruebas.
 - **Documentación.** Se escribieron el diseño, la estructura de la ficha, el estado y este historial, con capturas del prototipo, para que una sesión nueva entienda el proyecto leyendo solo el repositorio. Toca `docs/`, `CLAUDE.md` y `README.md`.
 - **Idioma.** Se elige antes de mostrar la página, sin cambiar la ruta, para evitar el destello del otro idioma. Toca `src/i18n` y `src/components/base`.
