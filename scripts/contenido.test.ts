@@ -9,7 +9,11 @@ import {
   type Datos,
   type Textos,
 } from '../src/proyectos/esquema.ts';
-import { revisarProyectos, type Carpeta } from '../src/proyectos/revision.ts';
+import {
+  revisarProyectos,
+  sinTraducir,
+  type Carpeta,
+} from '../src/proyectos/revision.ts';
 import { compararDatos, escribirTextos } from './contenido.ts';
 import { leer, maximo } from './documento.ts';
 
@@ -141,4 +145,12 @@ test('avisa si los datos dejan de coincidir con el documento', () => {
   assert.deepEqual(compararDatos(documento, epla), []);
   const otros = { ...epla, plataforma: 'web' as const };
   assert.match(compararDatos(documento, otros).join(), /plataforma/);
+});
+
+test('cuenta lo que está en español y no en inglés', () => {
+  assert.equal(sinTraducir(textos, textos), 0);
+  assert.equal(sinTraducir(textos, { ...textos, frase: null }), 1);
+  // Si tampoco está en español, no es una traducción pendiente.
+  assert.equal(sinTraducir({ ...textos, frase: null }, textos), 0);
+  assert.equal(sinTraducir(textos, { ...textos, decisiones: [par] }), 2);
 });

@@ -131,3 +131,17 @@ export function revisarProyectos(carpetas: Carpeta[], hay: Disponible) {
   }
   return errores;
 }
+
+const vacio = (valor: unknown) => valor === null || valor === undefined;
+
+/** Cuántos textos están en español y todavía no en inglés. */
+export function sinTraducir(es: unknown, en: unknown): number {
+  if (typeof es !== 'object' || es === null) {
+    return !vacio(es) && vacio(en) ? 1 : 0;
+  }
+  const otro = (en ?? {}) as Record<string, unknown>;
+  return Object.entries(es).reduce(
+    (total, [clave, valor]) => total + sinTraducir(valor, otro[clave]),
+    0,
+  );
+}

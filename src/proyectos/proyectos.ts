@@ -5,7 +5,12 @@ import { PIEZAS } from '../ambientes/mapa/piezas';
 import type { Idioma } from '../i18n/idiomas';
 import { DATOS } from './datos';
 import { esquemaDatos, type Datos, type Textos } from './esquema';
-import { portadaDe, revisarProyectos, type Carpeta } from './revision';
+import {
+  portadaDe,
+  revisarProyectos,
+  sinTraducir,
+  type Carpeta,
+} from './revision';
 
 const imagenes = import.meta.glob<{ default: ImageMetadata }>(
   '../content/proyectos/*/medios/*.{avif,jpg,png,webp}',
@@ -75,6 +80,14 @@ async function leer(): Promise<Proyecto[]> {
     throw new Error(
       `Hay errores en src/content/proyectos:\n${errores.map((e) => `  - ${e}`).join('\n')}`,
     );
+  }
+
+  const faltan = carpetas.flatMap(({ id, es, en }) => {
+    const cuantos = sinTraducir(es, en);
+    return cuantos ? [`${id} ${cuantos}`] : [];
+  });
+  if (faltan.length) {
+    console.warn(`Textos sin traducir al inglés: ${faltan.join(', ')}.`);
   }
 
   return Object.entries(DATOS).map(([id, datos]) => ({
