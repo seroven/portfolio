@@ -1,5 +1,6 @@
 import type { NombreAmbiente } from '../ambientes/base';
 import type { Escena } from '../motor/nucleo/escena';
+import { enRatoLibre } from '../motor/ocio';
 
 const limitar = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -106,15 +107,12 @@ let motor3D: Motor3D | null = null;
  */
 function adelantar([escena, ...resto]: Escena[]) {
   if (!escena) return;
-  const crear = () => {
+  enRatoLibre(() => {
     // Puede que ya se haya cambiado de página.
     if (!escenas.includes(escena)) return;
     escena.crear();
     adelantar(resto);
-  };
-  // Safari no tiene requestIdleCallback.
-  if ('requestIdleCallback' in window) requestIdleCallback(crear);
-  else setTimeout(crear, 200);
+  });
 }
 
 function montar() {
