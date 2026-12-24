@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar y navegación sin recargar. La portada es provisional: solo muestra el nombre y una frase.
+Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Las escenas se ven en `/lab/engine`; todavía no están en las páginas. La portada es provisional: solo muestra el nombre y una frase.
 
 ## Qué sigue
 
-1. Motor 3D, estilos, modelo de contenido e idiomas
+1. Estilos, modelo de contenido e idiomas
 
 ## Proyectos
 
@@ -30,9 +30,13 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 
 - El botón de idioma se hace con la barra. Hasta entonces, el visitante no puede cambiarlo a mano.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
+- Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
+- Crear una escena tarda entre 60 y 210 ms en esa computadora, así que en un celular se puede notar al navegar. En "Navegación" hay que adelantarla con `escena.crear()` o conservarla entre páginas.
+- Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
+- Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - El borde de hielo entre la landing y la ficha no se probó: se hace en "Navegación: transiciones según el contexto".
-- El mapa del ERP une dos islas sin que nadie camine entre ellas. Al hacer el modelo de contenido, decidir si el template guarda esas uniones.
-- Borrar `/lab`, `src/lab` y `public/lab` cuando las páginas reales tengan estas pruebas. No debe llegar a producción.
+- El mapa del ERP une dos islas sin que nadie camine entre ellas. El motor ya lo admite (`uniones`); falta decidir si el template las guarda.
+- Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 
 ## Bloqueado
 

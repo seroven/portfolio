@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Motor 3D.** Se pasó el motor del prototipo a módulos, con los 5 ambientes, las 7 escenas, el mapa, la portada y la perforación, para poder sumar ambientes y proyectos sin tocar el núcleo. Toca `src/motor`, `src/ambientes`, `src/lab` y las pruebas.
 - **Documentos de los 7 proyectos.** Se crearon con lo ya decidido y con los textos del prototipo como referencia, para saber qué falta en cada uno. Toca `docs/proyectos` y `docs/plantillas/proyecto.md`.
 - **Templates.** Se crearon el documento de proyecto y las pautas, con un script que los revisa, para que todos los proyectos tengan la misma estructura. Toca `docs/plantillas` y `scripts`.
 - **Prueba técnica de transiciones.** Se comprobó que las transiciones funcionan con una dirección real por página, para fijar la arquitectura antes de construirlas. Toca `src/lab`, `src/pages/lab`, `src/components/base/Pagina.astro` y las pruebas.

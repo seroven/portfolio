@@ -4,6 +4,12 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **El motor se comprobó contra el prototipo píxel por píxel.** Se compararon 74 vistas, en computadora y celular, con la misma semilla y el mismo instante: todas salieron idénticas. Esa comparación no queda en las pruebas, porque el prototipo solo existe en local.
+- **Las nubes de la portada usan una imagen, `nubes.webp`.** Guarda la silueta y la luz de cada nube, y los colores los pone el sombreador. Viene del prototipo y es la única excepción al arte dibujado por código; no es de terceros.
+- **Un ambiente nunca sabe qué proyecto lleva encima**, ni al revés. Así cualquier escena funciona sobre cualquier ambiente.
+- **El viento de la orilla pertenece al ambiente ventisca**, no a EVA como en el prototipo.
+- **Si el equipo no llega a 60 cuadros por segundo, baja a 30 parejos.** Se nota menos que los saltos.
+- **Con menos movimiento no hay ciclo.** Cada escena se dibuja quieta y ya armada, y solo se repite al desplazarse o cambiar de tamaño.
 - **La escena de la orilla tiene su propio campo en el template** (`animacion-orilla`). Es lo más propio de cada ficha y no cabía en los demás.
 - **El video web se graba en 1280 × 800 y la captura web en 1600 × 1000.** En celular, ambos en 1080 × 2280.
 - **Cada campo lleva su estado en cada idioma.** El español puede estar definido y el inglés faltar.

@@ -1,0 +1,54 @@
+# Motor 3D
+
+Cómo está hecho el paisaje y dónde tocar cada cosa. Los colores y el movimiento están en [diseno.md](diseno.md).
+
+## Las piezas
+
+| Carpeta                     | Qué hay                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `src/motor/motor.ts`        | El ciclo: qué se dibuja, cuándo se detiene, toques y tamaño                            |
+| `src/motor/nucleo`          | Mundo, terreno, cámara, renderizador, materiales y paletas                             |
+| `src/motor/sombreadores`    | Cómo se pinta cada superficie y el acabado en píxeles                                  |
+| `src/motor/elementos`       | Lo que puede aparecer en cualquier escena: pingüinos, foca, aves, ballena, faro, robot |
+| `src/ambientes/base`        | Los 5 ambientes, uno por archivo                                                       |
+| `src/ambientes/<proyecto>`  | La escena de ese proyecto (`escena.ts`) y su mapa (`mapa.ts`)                          |
+| `src/ambientes/portada`     | El iceberg del inicio, con una sala por archivo                                        |
+| `src/ambientes/perforacion` | La perforación del cierre                                                              |
+| `src/ambientes/mapa`        | El mapa del sistema y las piezas que puede llevar una isla                             |
+
+El ambiente y el proyecto no se conocen: `orilla.ts` junta cualquiera de los dos. `cine.ts` reúne las escenas de todos.
+
+## Cómo se usa
+
+```ts
+const motor = obtenerMotor(); // null si no hay WebGL
+const escena = motor?.agregar({ seccion, lienzo, definir });
+```
+
+- `definir(vista)` devuelve el mundo. Se llama al verse por primera vez y otra vez si se pasa a celular.
+- `escena.crear()` adelanta ese trabajo. `escena.pausada` la detiene.
+- `motor.quitar(escena)` libera su memoria.
+- `motor.pintar()` dibuja en el momento; hace falta en `astro:after-swap`.
+- La portada y la perforación se recorren cambiando `meta`.
+- `cine.pantalla` dice dónde va el video y `trazarMapa()` dónde van los textos del mapa.
+
+## Agregar un ambiente
+
+1. Crear su archivo en `src/ambientes/base`, con su `lamina` y su `orilla`.
+2. Sumarlo a la lista de `src/ambientes/base/index.ts`.
+
+Si usa colores nuevos, su paleta va en `src/motor/nucleo/paletas.ts`.
+
+## Agregar un proyecto
+
+1. Crear su carpeta con `escena.ts`, `mapa.ts` e `index.ts`. En la escena, `orilla`, `rastro` y `cine`.
+2. Sumarlo a la lista de `src/ambientes/proyectos.ts`.
+
+## Verlo
+
+`/lab/engine` muestra cada ambiente, escena y elemento por separado. Lo elegido queda en la dirección, para compartirlo. Por ejemplo: `/lab/engine?scene=shore&project=eva&ambient=ventisca`.
+
+## Lo que no se debe cambiar sin querer
+
+- **El orden en que se piden números al azar.** Cada mundo usa una semilla fija: si se agrega un elemento antes que otro, cambia el lugar de todos los que siguen.
+- **El orden de los materiales** en `paletas.ts`: los sombreadores usan su posición.

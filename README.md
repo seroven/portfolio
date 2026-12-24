@@ -54,8 +54,8 @@ npx playwright install chromium firefox webkit
 | ----------------------- | --------------------------------------------------- |
 | `src/pages`             | Páginas y rutas                                     |
 | `src/components`        | Componentes de `base`, `landing`, `cine` y `ficha`  |
-| `src/motor`             | Núcleo del motor 3D                                 |
-| `src/ambientes`         | Escenas, con una carpeta por proyecto               |
+| `src/motor`             | Núcleo y elementos del motor 3D                     |
+| `src/ambientes`         | Ambientes y escenas, con una carpeta por proyecto   |
 | `src/transiciones`      | Transiciones entre páginas                          |
 | `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
 | `src/i18n`              | Textos de la interfaz por idioma                    |
@@ -83,6 +83,7 @@ Llevarlo a la web todavía no está listo: falta el modelo de contenido.
 - [Historial](docs/historial.md): qué cambió y por qué
 - [Decisiones](docs/decisiones.md): lo decidido y lo descartado
 - [Diseño](docs/diseno.md): colores, tipografías, botones y movimiento
+- [Motor 3D](docs/motor.md): cómo está hecho el paisaje y cómo sumar un ambiente
 - [Estructura de la ficha](docs/estructura-proyecto.md): para qué sirve cada sección
 
 ## Ramas
