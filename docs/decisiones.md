@@ -4,6 +4,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **La escena de la orilla tiene su propio campo en el template** (`animacion-orilla`). Es lo más propio de cada ficha y no cabía en los demás.
+- **El video web se graba en 1280 × 800 y la captura web en 1600 × 1000.** En celular, ambos en 1080 × 2280.
 - **Cada campo lleva su estado en cada idioma.** El español puede estar definido y el inglés faltar.
 - **Un texto "Por afinar" que supera su máximo solo avisa; uno "Definido" falla.** Los textos de referencia se van a rehacer, pero nada aprobado puede pasarse.
 - **La lista de pendientes la escribe el script** a partir de los estados, para que nunca los contradiga.
