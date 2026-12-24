@@ -1,0 +1,48 @@
+---
+import Boton from '../components/base/Boton.astro';
+import Texto from '../components/base/Texto.astro';
+import Titulo from '../components/base/Titulo.astro';
+import Sitio from '../components/navegacion/Sitio.astro';
+import { textos } from '../i18n/textos';
+---
+
+<Sitio titulo={textos('perdida.titulo')}>
+  <main data-ambiente="noche">
+    <Titulo nivel={1} tamano="portada">
+      <Texto clave="perdida.titulo" />
+    </Titulo>
+    <p>
+      <Texto clave="perdida.frase" />
+    </p>
+    <div class="acciones">
+      <Boton href="/projects">
+        <Texto clave="portada.proyectos" />
+      </Boton>
+      <Boton tipo="secundario" href="/">
+        <Texto clave="nav.inicio" />
+      </Boton>
+    </div>
+  </main>
+</Sitio>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    gap: var(--espacio-4);
+    min-height: 100svh;
+    padding: 112px var(--margen) var(--espacio-5);
+    background: var(--fondo);
+  }
+
+  p {
+    max-width: 25em;
+    font-size: var(--letra-entrada);
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+  }
+</style>
