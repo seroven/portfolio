@@ -32,7 +32,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
 - Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
 - Crear una escena tarda entre 60 y 210 ms en esa computadora, así que en un celular se puede notar al navegar. En "Navegación" hay que adelantarla con `escena.crear()` o conservarla entre páginas.
-- En Windows, la primera visita a la portada congela la página unos 2 segundos mientras se compilan los sombreadores, y Firefox tarda unos 4 en mostrarla. El prototipo tarda lo mismo. Falta compilarlos sin bloquear y mostrar algo mientras tanto.
+- En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - El borde de hielo entre la landing y la ficha no se probó: se hace en "Navegación: transiciones según el contexto".

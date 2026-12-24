@@ -4,6 +4,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **La página responde aunque la escena tarde.** Los sombreadores se compilan sin bloquear y mientras tanto se ve un fondo con los colores de la escena. En Firefox eso retrasa la escena cerca de un segundo frente a compilar bloqueando: se prefiere poder leer y hacer clic desde el principio.
 - **Al terminar cada navegación, la dirección se ajusta a la página que se ve.** Si se vuelve atrás justo mientras entra otra, el router de Astro puede dejar la dirección de una con el contenido de la otra. Lo corrige `src/transiciones/direccion.ts`.
 - **El motor se comprobó contra el prototipo píxel por píxel.** Se compararon 74 vistas, en computadora y celular, con la misma semilla y el mismo instante: todas salieron idénticas. Esa comparación no queda en las pruebas, porque el prototipo solo existe en local.
 - **Las nubes de la portada usan una imagen, `nubes.webp`.** Guarda la silueta y la luz de cada nube, y los colores los pone el sombreador. Viene del prototipo y es la única excepción al arte dibujado por código; no es de terceros.

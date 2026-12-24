@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Primera carga sin congelarse.** La página ya no se detiene mientras se preparan las escenas; hay un fondo de espera con sus colores y una entrada suave. Toca `src/motor`, `src/ambientes`, `src/lab` y las pruebas.
 - **Dirección y página siempre iguales.** Se corrigió un caso en que volver atrás muy rápido las dejaba distintas. Toca `src/transiciones`, `src/components/base/Pagina.astro` y las pruebas.
 - **Motor 3D.** Se pasó el motor del prototipo a módulos, con los 5 ambientes, las 7 escenas, el mapa, la portada y la perforación, para poder sumar ambientes y proyectos sin tocar el núcleo. Toca `src/motor`, `src/ambientes`, `src/lab` y las pruebas.
 - **Documentos de los 7 proyectos.** Se crearon con lo ya decidido y con los textos del prototipo como referencia, para saber qué falta en cada uno. Toca `docs/proyectos` y `docs/plantillas/proyecto.md`.

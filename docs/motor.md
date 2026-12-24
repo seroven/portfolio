@@ -32,9 +32,15 @@ const escena = motor?.agregar({ seccion, lienzo, definir });
 - La portada y la perforación se recorren cambiando `meta`.
 - `cine.pantalla` dice dónde va el video y `trazarMapa()` dónde van los textos del mapa.
 
+## La primera carga
+
+Los sombreadores se compilan una vez por visita y en Windows tardan segundos. `Renderizador.preparar()` los compila todos al empezar, sin detener la página, y nada se dibuja hasta que terminan. Mientras tanto se ve un fondo en CSS con los colores de la escena, de `src/ambientes/espera.ts`: cada página lo pone en su HTML. Después la escena entra con una transición corta.
+
+Un sombreador nuevo va en `cuerpos`, en `materiales.ts`, y queda incluido. Si se compila fuera de ahí, congela la página al aparecer; una prueba lo detecta.
+
 ## Agregar un ambiente
 
-1. Crear su archivo en `src/ambientes/base`, con su `lamina` y su `orilla`.
+1. Crear su archivo en `src/ambientes/base`, con su `lamina`, su `orilla` y su `fondo`, que da color a la espera.
 2. Sumarlo a la lista de `src/ambientes/base/index.ts`.
 
 Si usa colores nuevos, su paleta va en `src/motor/nucleo/paletas.ts`.
