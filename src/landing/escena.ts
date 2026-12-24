@@ -1,3 +1,4 @@
+import { AMBIENTES, type NombreAmbiente } from '../ambientes/base';
 import { Portada } from '../ambientes/portada/portada';
 import { obtenerMotor } from '../motor/motor';
 import type { Escena } from '../motor/nucleo/escena';
@@ -37,6 +38,21 @@ export function montarPortada(opciones: Opciones) {
     alDibujar: () => alDibujar(portada.avance),
   });
   return { portada, escena };
+}
+
+/** Pone el paisaje de un proyecto en su lámina. `null` si no hay WebGL. */
+export function montarLamina(
+  seccion: HTMLElement,
+  lienzo: HTMLCanvasElement,
+  ambiente: NombreAmbiente,
+) {
+  return (
+    obtenerMotor()?.agregar({
+      seccion,
+      lienzo,
+      definir: ({ celular }) => AMBIENTES[ambiente].lamina(celular),
+    }) ?? null
+  );
 }
 
 export const desmontar = (escena: Escena) => obtenerMotor()?.quitar(escena);

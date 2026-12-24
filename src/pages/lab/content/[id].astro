@@ -68,8 +68,8 @@ const en = (leer: (t: Textos) => string | null) => ({
 
     {textos.es.numeros.length > 0 && (
       <section data-seccion="numeros">
-        {textos.es.numeros.map(({ cifra }, i) => (
-          <Dato valor={cifra ?? '?'}>
+        {textos.es.numeros.map((_, i) => (
+          <Dato valor={en((t) => t.numeros[i]!.cifra)}>
             <Contenido
               textos={en((t) => t.numeros[i]!.texto)}
               campo={`numero-${i + 1}-texto`}

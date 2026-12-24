@@ -1,0 +1,93 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import Celular from './Celular.astro';
+import Ventana from './Ventana.astro';
+
+/**
+ * Los videos de un proyecto en sus marcos: una ventana, un celular o ambos.
+ * Ocupa lo que quepa en la caja donde se pone, que debe tener alto propio. El
+ * espacio es el mismo con o sin video.
+ */
+interface Props {
+  id: string;
+  videos: Proyecto['videos'];
+  /** Nombre fijo para la transición. En la landing lo pone `viaje.ts`. */
+  viaja?: boolean;
+}
+
+const { id, videos, viaja = false } = Astro.props;
+const MARCOS = { navegador: Ventana, celular: Celular };
+const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
+---
+
+<div class="caja">
+  <div
+    class:list={['escena', forma]}
+    data-viaja="ventana"
+    style={viaja ? `view-transition-name: ventana-${id}` : undefined}
+  >
+    {videos.map(({ marco, video, portada }, i) => {
+      const Marco = MARCOS[marco];
+      return (
+        <Marco class={`marco-${marco}`}>
+          {video && (
+            <video
+              transition:persist={`video-${id}-${i}`}
+              src={video}
+              poster={portada?.src}
+              muted
+              loop
+              playsinline
+              preload="none"
+            />
+          )}
+        </Marco>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .caja {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    container-type: size;
+  }
+
+  .escena {
+    position: relative;
+    view-transition-class: viaja ventana;
+  }
+
+  /* 34 px es la barra de la ventana y 18, el borde del celular. */
+  .navegador {
+    width: min(100cqw, (100cqh - 34px) * 1.6);
+  }
+
+  .celular {
+    width: min(100cqw, (100cqh - 18px) * 9 / 19);
+  }
+
+  .ambos {
+    width: min(100cqw, 100cqh * 1.6);
+    aspect-ratio: 16 / 10;
+  }
+
+  .ambos :global(.marco-navegador) {
+    width: 84%;
+  }
+
+  .ambos :global(.marco-celular) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25%;
+  }
+
+  @media (max-width: 800px) {
+    .escena {
+      --marco: 5px;
+    }
+  }
+</style>

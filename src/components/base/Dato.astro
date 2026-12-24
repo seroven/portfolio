@@ -1,6 +1,10 @@
 ---
+import type { Idioma } from '../../i18n/idiomas';
+import Contenido from './Contenido.astro';
+
 interface Props {
-  valor: string;
+  /** Con palabras, como "3–4 semanas", va en los dos idiomas. */
+  valor: string | Record<Idioma, string | null>;
   tamano?: 'grande' | 'chico';
 }
 
@@ -8,7 +12,13 @@ const { valor, tamano = 'grande' } = Astro.props;
 ---
 
 <p class={tamano}>
-  <strong>{valor}</strong>
+  <strong>
+    {typeof valor === 'string' ? (
+      valor
+    ) : (
+      <Contenido textos={valor} campo="cifra" />
+    )}
+  </strong>
   <span>
     <slot />
   </span>
@@ -16,7 +26,7 @@ const { valor, tamano = 'grande' } = Astro.props;
 
 <style>
   strong,
-  span {
+  p > span {
     display: block;
   }
 
@@ -26,7 +36,7 @@ const { valor, tamano = 'grande' } = Astro.props;
     font-synthesis: none;
   }
 
-  span {
+  p > span {
     max-width: 17em;
     margin-top: var(--espacio-2);
     font-size: var(--letra-media);
@@ -37,7 +47,7 @@ const { valor, tamano = 'grande' } = Astro.props;
     font-size: var(--cifra-chica);
   }
 
-  .chico span {
+  .chico > span {
     margin-top: var(--espacio-1);
     font-size: var(--letra-chica);
   }

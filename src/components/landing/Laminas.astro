@@ -1,0 +1,23 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Lamina from './Lamina.astro';
+
+interface Props {
+  proyectos: ComponentProps<typeof Lamina>['proyecto'][];
+}
+
+const { proyectos } = Astro.props;
+---
+
+{proyectos.map((proyecto, i) => (
+  <Lamina {proyecto} ultima={i === proyectos.length - 1} />
+))}
+
+<script>
+  import { iniciarLaminas } from '../../landing/laminas';
+  import { iniciarViaje } from '../../transiciones/viaje';
+
+  iniciarLaminas();
+  // Después: necesita las láminas ya colocadas en la página nueva.
+  iniciarViaje();
+</script>

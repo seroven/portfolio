@@ -16,6 +16,9 @@ export const es = {
   'portada.frase':
     'Convierto procesos lentos en sistemas que la gente usa todos los días.',
   'portada.proyectos': 'Ver proyectos',
+  'lamina.rol': 'Mi rol',
+  'lamina.todos': 'Ver todos',
+  'lamina.ver': 'Ver proyecto',
   'puente.frase': 'Todo eso, puesto a trabajar.',
   'portada.cargo': 'Desarrollador full-stack: web, móvil e IA.',
 };

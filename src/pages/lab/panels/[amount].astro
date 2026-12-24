@@ -1,0 +1,39 @@
+---
+import Pagina from '../../../components/base/Pagina.astro';
+import Laminas from '../../../components/landing/Laminas.astro';
+import { obtenerProyectos } from '../../../proyectos/proyectos';
+
+/** El recorrido con 4 y con 5 láminas, con videos de prueba. */
+export function getStaticPaths() {
+  return [4, 5].map((cantidad) => ({
+    params: { amount: String(cantidad) },
+    props: { cantidad },
+  }));
+}
+
+const DE_PRUEBA = ['epla', 'erp', 'seima'];
+const proyectos = (await obtenerProyectos())
+  .slice(0, Astro.props.cantidad)
+  .map((proyecto) => ({
+    ...proyecto,
+    videos: proyecto.videos.map((v, i) => ({
+      ...v,
+      video: `/lab/${DE_PRUEBA[(proyecto.orden + i) % 3]}.webm`,
+    })),
+  }));
+---
+
+<Pagina titulo={`Prueba: ${proyectos.length} láminas`}>
+  <main>
+    <Laminas {proyectos} />
+    <section></section>
+  </main>
+</Pagina>
+
+<style>
+  section {
+    position: relative;
+    height: 100svh;
+    background: var(--fondo);
+  }
+</style>

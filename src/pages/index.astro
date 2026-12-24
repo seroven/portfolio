@@ -1,8 +1,8 @@
 ---
-import Contenido from '../components/base/Contenido.astro';
 import Texto from '../components/base/Texto.astro';
 import Titulo from '../components/base/Titulo.astro';
 import Inmersion from '../components/landing/Inmersion.astro';
+import Laminas from '../components/landing/Laminas.astro';
 import Sitio from '../components/navegacion/Sitio.astro';
 import { CONTACTO, SECCIONES } from '../navegacion/secciones';
 import { obtenerProyectos } from '../proyectos/proyectos';
@@ -16,19 +16,8 @@ const experiencia = SECCIONES.find(({ id }) => id === 'experience')!;
 <Sitio titulo="Sebastián Rodríguez">
   <main>
     <Inmersion proyectos={`/#${principales[0]!.id}`} />
-    {/* Provisional: las láminas, la experiencia y el contacto. */}
-    {principales.map(({ id, nombre, ambiente, textos: { es, en } }) => (
-      <section {id} data-ambiente={ambiente}>
-        <a href={`/projects/${id}`}>
-          <Titulo tamano="gigante">
-            <span translate="no">{nombre}</span>
-          </Titulo>
-        </a>
-        <p>
-          <Contenido textos={{ es: es.frase, en: en.frase }} campo="frase" />
-        </p>
-      </section>
-    ))}
+    <Laminas proyectos={principales} />
+    {/* Provisional: la experiencia y el contacto. */}
     {[experiencia, CONTACTO].map(({ id, clave }) => (
       <section {id}>
         <Titulo>
@@ -46,9 +35,5 @@ const experiencia = SECCIONES.find(({ id }) => id === 'experience')!;
     min-height: 100svh;
     padding: 112px var(--margen) var(--espacio-seccion);
     background: var(--fondo);
-  }
-
-  a {
-    color: inherit;
   }
 </style>

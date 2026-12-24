@@ -9,8 +9,8 @@ export interface Nivel {
 }
 
 /**
- * Un nivel del iceberg por área, de arriba abajo. Deben ser las mismas del CV:
- * si cambia uno, se cambia el otro.
+ * Un nivel del iceberg por área, de arriba abajo. Son las del CV, salvo
+ * Go, que se dejó fuera a propósito: si cambia uno, se cambia el otro.
  */
 export const HABILIDADES: Nivel[] = [
   {

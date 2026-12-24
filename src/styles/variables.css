@@ -73,6 +73,7 @@
   --letra-portada: clamp(17px, 1.4vw, 20px);
   --letra-cargo: 1.22em;
   --letra-boton-portada: var(--letra-boton);
+  --letra-lamina: 19px;
   --letra-destacada: clamp(21px, 2vw, 31px);
   --letra-entrada: clamp(18px, 1.5vw, 22px);
   --letra-media: 18px;
@@ -108,6 +109,8 @@
 
   /* Capas, de atrás hacia delante */
   --capa-contenido: 2;
+  --capa-borde: 4;
+  --capa-sombra: 5;
   --capa-transicion: 5;
   --capa-volver: 24;
   --capa-menu: 29;
@@ -132,6 +135,7 @@
     --letra-portada: 16.5px;
     --letra-cargo: min(1.08em, 4.7vw);
     --letra-boton-portada: min(20px, 5.2vw);
+    --letra-lamina: 16.5px;
     --letra-destacada: 21px;
     --letra-bloque: 20px;
     --letra-bloque-chico: 18px;

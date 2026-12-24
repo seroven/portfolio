@@ -18,6 +18,9 @@ export const en: Record<Clave, string> = {
   'portada.contactar': 'Contact me',
   'portada.frase': 'I turn slow processes into systems people use every day.',
   'portada.proyectos': 'See projects',
+  'lamina.rol': 'My role',
+  'lamina.todos': 'See all',
+  'lamina.ver': 'See project',
   'puente.frase': 'All of that, put to work.',
   'portada.cargo': 'Full-stack developer: web, mobile and AI.',
 };

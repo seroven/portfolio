@@ -113,7 +113,7 @@ test('volver arriba no tapa lo que se lee', async ({ page }) => {
   await page.goto('/');
   // Un texto de lado a lado y otro corto, que deja libre la esquina.
   await page.evaluate(() => {
-    const [largo, corto] = ['epla', 'experience'].map((id) =>
+    const [largo, corto] = ['experience', 'contact'].map((id) =>
       document.getElementById(id)!,
     );
     const llenar = (s: HTMLElement, texto: string) =>
@@ -126,13 +126,24 @@ test('volver arriba no tapa lo que se lee', async ({ page }) => {
     page
       .locator(`#${id}`)
       .evaluate((s) => s.getBoundingClientRect().top + scrollY);
-  await desplazar(page, (await arriba('epla')) + 200);
-  await expect(volver(page)).toBeHidden();
   await desplazar(page, (await arriba('experience')) + 200);
+  await expect(volver(page)).toBeHidden();
+  await desplazar(page, (await arriba('contact')) + 200);
   await expect(volver(page)).toBeVisible();
   // Quien sube lo está buscando: ahí sí aparece.
-  await desplazar(page, (await arriba('epla')) + 400);
+  await desplazar(page, (await arriba('experience')) + 400);
   await expect(volver(page)).toBeVisible();
+});
+
+test('volver arriba no tapa la imagen de una lámina', async ({ page }) => {
+  await page.goto('/');
+  // La imagen entra con movimiento, después de que termina el scroll.
+  const top = await page
+    .locator('#epla')
+    .evaluate((s) => s.getBoundingClientRect().top + scrollY);
+  await desplazar(page, top + 200);
+  await expect(page.locator('#epla')).toHaveAttribute('data-aqui');
+  await expect(volver(page)).toBeHidden();
 });
 
 test.describe('menú de celular', () => {

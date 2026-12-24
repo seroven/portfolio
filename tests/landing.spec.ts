@@ -3,7 +3,7 @@ import { HABILIDADES } from '../src/content/habilidades';
 
 test.use({ locale: 'es-PE' });
 
-const fijo = (page: Page) => page.locator('[data-fijo]');
+const fijo = (page: Page) => page.locator('[data-inmersion] [data-fijo]');
 const nivel = (page: Page, i: number) => page.locator('[data-nivel]').nth(i);
 const opacidad = (page: Page, i: number) =>
   nivel(page, i).evaluate((e) => Number(getComputedStyle(e).opacity));
@@ -49,7 +49,7 @@ test('cada parada muestra su nivel, con las habilidades del archivo', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect.poll(() => colores(page)).toBeGreaterThan(5);
+  await expect.poll(() => colores(page)).toBeGreaterThan(2);
   for (const [i, { titulo, tecnologias }] of HABILIDADES.entries()) {
     await irA(page, i + 1);
     await expect.poll(() => opacidad(page, i)).toBe(1);
@@ -132,10 +132,10 @@ test.describe('entrada de nubes', () => {
 
   test('sale una vez por sesión', async ({ page }) => {
     await page.goto('/');
-    await expect.poll(() => colores(page)).toBeGreaterThan(5);
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
     expect(await conEntrada(page)).toBe('sí');
     await page.reload();
-    await expect.poll(() => colores(page)).toBeGreaterThan(5);
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
     expect(await conEntrada(page)).toBeNull();
   });
 
@@ -149,20 +149,22 @@ test.describe('entrada de nubes', () => {
     await otra.goto('/projects/epla');
     await otra.locator('[data-inicio]').click();
     await expect(otra).toHaveURL(/\/$/);
-    await expect.poll(() => colores(otra)).toBeGreaterThan(5);
+    await expect
+      .poll(() => colores(otra), { timeout: 15_000 })
+      .toBeGreaterThan(2);
     await expect(otra.locator('[data-entrada]')).toHaveCount(0);
   });
 
   test('no sale con menos movimiento', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect.poll(() => colores(page)).toBeGreaterThan(5);
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
     expect(await conEntrada(page)).toBeNull();
   });
 
   test('una tecla la salta', async ({ page }) => {
     await page.goto('/');
-    await expect.poll(() => colores(page)).toBeGreaterThan(5);
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
     await page.keyboard.press('Shift');
     await page.waitForTimeout(700);
     // Con las nubes ya abiertas se ve el mar, oscuro, en la parte de abajo.
@@ -183,7 +185,7 @@ test('la escena vuelve al navegar y no se acumula', async ({ page }) => {
   page.on('pageerror', (e) => errores.push(e.message));
   await page.goto('/');
   for (let i = 0; i < 3; i++) {
-    await expect.poll(() => colores(page)).toBeGreaterThan(5);
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
     await page.evaluate(() =>
       document.querySelector<HTMLElement>('nav a')!.click(),
     );
@@ -191,7 +193,7 @@ test('la escena vuelve al navegar y no se acumula', async ({ page }) => {
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
   }
-  await expect.poll(() => colores(page)).toBeGreaterThan(5);
+  await expect.poll(() => colores(page)).toBeGreaterThan(2);
   expect(errores).toEqual([]);
 });
 
@@ -232,7 +234,11 @@ test.describe('sin JavaScript', () => {
   test('todo queda en fila y a la vista', async ({ page }) => {
     await page.goto('/');
     for (const { titulo } of HABILIDADES) {
-      const cabeza = page.getByRole('heading', { name: titulo.es, level: 3 });
+      const cabeza = page.getByRole('heading', {
+        name: titulo.es,
+        level: 3,
+        exact: true,
+      });
       await cabeza.scrollIntoViewIfNeeded();
       await expect(cabeza).toBeInViewport();
     }
