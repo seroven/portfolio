@@ -1,0 +1,171 @@
+/*
+ * Todo valor visual vive aquí. Los componentes y las páginas usan estas
+ * variables; una prueba avisa si alguno escribe un color o un tamaño a mano.
+ */
+:root {
+  /* Colores base */
+  --papel: #fffdf4;
+  --nieve: #e9f1ec;
+  --hielo: #c4dee2;
+  --hielo-medio: #8fbfce;
+  --hielo-oscuro: #5f93ad;
+  --tinta: #0f1c2e;
+  --tinta-suave: #23384c;
+  --mar: #102740;
+  --mar-medio: #143049;
+  --mar-claro: #1b4059;
+  --abismo: #0a1626;
+  --naranja: #f05a22;
+  --naranja-claro: #ff8a3c;
+  --naranja-oscuro: #cf4315;
+  --miel: #ffc27a;
+
+  /* Botones y placas: fondo, bisel claro, bisel oscuro y texto */
+  --principal: var(--naranja-oscuro);
+  --principal-encima: #dd4f1d;
+  --principal-luz: var(--naranja-claro);
+  --principal-sombra: #7d2310;
+  --secundario: var(--nieve);
+  --secundario-encima: var(--papel);
+  --secundario-luz: var(--papel);
+  --secundario-sombra: var(--hielo-medio);
+  --oscuro: #1b3a54;
+  --oscuro-encima: #2f6484;
+  --oscuro-luz: #3f7896;
+  --oscuro-sombra: var(--abismo);
+
+  /* Letra */
+  --fuente-titulo: Jersey, Figtree, sans-serif;
+  --fuente-texto: Figtree, system-ui, sans-serif;
+
+  --titulo-gigante: clamp(62px, 11.5vw, 200px);
+  --titulo-portada: clamp(54px, 7.6vw, 128px);
+  --titulo-ficha: clamp(60px, 7.4vw, 124px);
+  --titulo-seccion: clamp(38px, 4vw, 62px);
+  --titulo-parte: clamp(30px, 2.9vw, 44px);
+  --titulo-menor: 28px;
+  --cifra: clamp(50px, 5.8vw, 92px);
+  --cifra-chica: 42px;
+
+  --letra-destacada: clamp(21px, 2vw, 31px);
+  --letra-entrada: clamp(18px, 1.5vw, 22px);
+  --letra-media: 18px;
+  --letra: 17px;
+  --letra-chica: 15px;
+
+  --letra-boton: 23px;
+  --letra-boton-mediano: 20px;
+  --letra-boton-chico: 19px;
+  --letra-placa: 18px;
+  --letra-bloque: 25px;
+  --letra-bloque-chico: 21px;
+
+  /* Espacios */
+  --margen: max(4vw, 18px, calc(50vw - 700px));
+  --ancho: calc(100vw - 2 * var(--margen));
+  --ancho-texto: 34em;
+  --espacio-1: 8px;
+  --espacio-2: 12px;
+  --espacio-3: 18px;
+  --espacio-4: 24px;
+  --espacio-5: 40px;
+  --espacio-seccion: clamp(56px, 8vw, 112px);
+  --toque: 44px;
+
+  /* Esquinas en escalones: ver .recorte en base.css */
+  --escalon: 4px;
+  --escalon-chico: 3px;
+  --foco-grosor: 3px;
+
+  /* Capas, de atrás hacia delante */
+  --capa-contenido: 2;
+  --capa-transicion: 5;
+  --capa-volver: 24;
+  --capa-menu: 29;
+  --capa-barra: 30;
+
+  /* Movimiento */
+  --instante: 0.12s;
+  --breve: 0.25s;
+  --normal: 0.6s;
+  --viaje: 1s;
+  --curva: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@media (max-width: 800px) {
+  :root {
+    --titulo-gigante: clamp(46px, 16vw, 128px);
+    --titulo-portada: clamp(48px, 15.4vw, 76px);
+    --titulo-ficha: clamp(54px, 17vw, 124px);
+    --cifra-chica: 32px;
+    --letra-destacada: 21px;
+    --letra-bloque: 20px;
+    --letra-bloque-chico: 18px;
+  }
+}
+
+/*
+ * Ambientes. Se eligen con data-ambiente en cualquier elemento, y todo lo de
+ * dentro toma sus colores.
+ */
+:root,
+[data-ambiente='noche'] {
+  --fondo: #081227;
+  --fondo-ficha: #0a1626;
+  --texto: var(--papel);
+  --texto-suave: #dcebec;
+  --borde: #3a6b94;
+  --acento: var(--naranja-claro);
+  --dato: var(--papel);
+  --foco: var(--naranja);
+}
+
+[data-ambiente='dia'] {
+  --fondo: var(--mar);
+  --fondo-ficha: var(--mar);
+  --texto: var(--papel);
+  --texto-suave: #dcebec;
+  --borde: var(--hielo-medio);
+  --acento: var(--naranja-claro);
+  --dato: var(--papel);
+  --foco: var(--naranja);
+}
+
+/* También es el fondo claro de la ficha, sea cual sea el proyecto. */
+[data-ambiente='hielo'] {
+  --fondo: var(--nieve);
+  --fondo-ficha: var(--nieve);
+  --texto: var(--tinta);
+  --texto-suave: var(--tinta-suave);
+  --borde: var(--hielo-medio);
+  --acento: var(--naranja-oscuro);
+  --dato: var(--naranja-oscuro);
+  --foco: var(--naranja-oscuro);
+
+  /* El botón claro se perdería sobre la nieve. */
+  --secundario: var(--hielo);
+  --secundario-encima: #d6e8e8;
+  --secundario-sombra: var(--hielo-oscuro);
+}
+
+[data-ambiente='ventisca'] {
+  --fondo: #363b5a;
+  --fondo-ficha: #2b2f4a;
+  --texto: #f7f5f2;
+  --texto-suave: #dfe1ea;
+  --borde: #9a9fba;
+  --acento: var(--miel);
+  --dato: #f7f5f2;
+  --foco: var(--naranja-claro);
+}
+
+[data-ambiente='atardecer'] {
+  --fondo: #5a2a33;
+  --fondo-ficha: #4a2432;
+  --texto: #fff3dc;
+  --texto-suave: #fbdcb4;
+  --borde: #f0bd92;
+  --acento: var(--miel);
+  --dato: #fff3dc;
+  --foco: var(--naranja-claro);
+}

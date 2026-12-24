@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import figtree from '../../fuentes/figtree.woff2?url';
+import jersey from '../../fuentes/jersey-10.woff2?url';
 import '../../styles/global.css';
 
 interface Props {
@@ -37,6 +39,15 @@ const { titulo } = Astro.props;
         });
       })();
     </script>
+    {[jersey, figtree].map((fuente) => (
+      <link
+        rel="preload"
+        href={fuente}
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
+    ))}
     <ClientRouter />
     <title>{titulo}</title>
   </head>
@@ -46,7 +57,9 @@ const { titulo } = Astro.props;
 </html>
 
 <script>
+  import { iniciarAparicion } from '../../animaciones/aparecer';
   import { cuidarDireccion } from '../../transiciones/direccion';
 
   cuidarDireccion();
+  iniciarAparicion();
 </script>

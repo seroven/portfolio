@@ -1,0 +1,135 @@
+@font-face {
+  font-family: Figtree;
+  src: url('../fuentes/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* Jersey es chica para su tamaño: se agranda para que mida como Figtree. */
+@font-face {
+  font-family: Jersey;
+  src: url('../fuentes/jersey-10.woff2') format('woff2');
+  font-display: block;
+  size-adjust: 142%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* El fondo va solo aquí: en body taparía las escenas, que van detrás. */
+html {
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  color: var(--texto);
+  font: var(--letra) / 1.5 var(--fuente-texto);
+}
+
+[data-ambiente] {
+  color: var(--texto);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+/*
+ * Esquinas en escalones de píxel. Es una clase y no una variable porque el
+ * escalón cambia según la pieza.
+ */
+.recorte {
+  --e: var(--escalon);
+
+  clip-path: polygon(
+    0 calc(2 * var(--e)),
+    var(--e) calc(2 * var(--e)),
+    var(--e) var(--e),
+    calc(2 * var(--e)) var(--e),
+    calc(2 * var(--e)) 0,
+    calc(100% - 2 * var(--e)) 0,
+    calc(100% - 2 * var(--e)) var(--e),
+    calc(100% - var(--e)) var(--e),
+    calc(100% - var(--e)) calc(2 * var(--e)),
+    100% calc(2 * var(--e)),
+    100% calc(100% - 2 * var(--e)),
+    calc(100% - var(--e)) calc(100% - 2 * var(--e)),
+    calc(100% - var(--e)) calc(100% - var(--e)),
+    calc(100% - 2 * var(--e)) calc(100% - var(--e)),
+    calc(100% - 2 * var(--e)) 100%,
+    calc(2 * var(--e)) 100%,
+    calc(2 * var(--e)) calc(100% - var(--e)),
+    var(--e) calc(100% - var(--e)),
+    var(--e) calc(100% - 2 * var(--e)),
+    0 calc(100% - 2 * var(--e))
+  );
+}
+
+.recorte-chico {
+  --e: var(--escalon-chico);
+}
+
+canvas {
+  image-rendering: pixelated;
+}
+
+:focus-visible {
+  outline: var(--foco-grosor) solid var(--foco);
+  outline-offset: 3px;
+}
+
+/*
+ * Aparición al bajar: basta con poner data-aparece. Sin JavaScript o con menos
+ * movimiento, el contenido se ve desde el principio.
+ */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-aparece] {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+
+  [data-aparece='lado'] {
+    transform: translateX(-26px);
+  }
+
+  [data-aparece][data-visible] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--normal) ease-out,
+      transform var(--normal) var(--curva);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
