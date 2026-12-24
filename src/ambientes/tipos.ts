@@ -1,10 +1,9 @@
 import type { Group } from 'three';
 import type { Pinguino } from '../motor/elementos/pinguino';
 import type { Taller } from '../motor/elementos/taller';
-import type { DefinicionMundo, Mundo } from '../motor/nucleo/mundo';
-
-export type NombreAmbiente =
-  'dia' | 'hielo' | 'ventisca' | 'atardecer' | 'noche';
+import type { DefinicionMundo } from '../motor/nucleo/mundo';
+import type { NombreAmbiente } from './base';
+import type { DatosMapa } from './mapa/mapa';
 
 /**
  * Paisaje base. Lo usan la lámina de la landing y la orilla de la ficha.
@@ -47,4 +46,9 @@ export interface EscenaProyecto {
   publicoSeMece?: boolean;
 }
 
-export type Poblar = (mundo: Mundo) => void;
+/** Todo lo que un proyecto aporta al paisaje. */
+export interface AmbienteProyecto {
+  ambiente: NombreAmbiente;
+  escena: EscenaProyecto;
+  mapa: DatosMapa;
+}

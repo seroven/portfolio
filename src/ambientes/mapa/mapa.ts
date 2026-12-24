@@ -138,6 +138,10 @@ export class Mapa implements Actor {
     this.espera = 0;
   }
 
+  siguiente() {
+    this.irAPaso(this.paso + 1);
+  }
+
   definir(): DefinicionMundo {
     const { datos, anchoPagina } = this;
     const celular = anchoPagina <= ANCHO_CELULAR;
@@ -159,6 +163,7 @@ export class Mapa implements Actor {
       lisura: 0.03,
       inclinacion: INCLINACION_ISLA,
       camaraMovil: true,
+      dependeDelAncho: true,
       altura: (x, z) =>
         Math.max(-9, alturaIslas(islas, x, z, rugosidad(x, z, datos.forma))),
       encuadrar: (vista) => this.encuadrar(vista),

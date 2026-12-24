@@ -23,7 +23,14 @@ import {
 } from 'three';
 import { acabado } from '../sombreadores/acabado';
 import { CAPA_SIN_SOMBRA, malla, sinSombra } from './formas';
-import { crearMaterial, ESCALON, LEJOS, liso, uniformes } from './materiales';
+import {
+  crearMaterial,
+  ESCALON,
+  LEJOS,
+  liberarMateriales,
+  liso,
+  uniformes,
+} from './materiales';
 import { crearAzar } from './matematicas';
 import type { Mundo } from './mundo';
 import { PALETAS } from './paletas';
@@ -82,6 +89,8 @@ export interface Mirada {
  */
 export class Renderizador {
   readonly nevada = new Nevada();
+  /** Ya se cargó el molde de nubes, o se sabe que no va a llegar. */
+  nubesListas = false;
   private readonly gl: WebGLRenderer;
   private readonly escena = new Scene();
   private readonly mar: Mesh;
@@ -163,11 +172,15 @@ export class Renderizador {
     );
   }
 
-  /** Carga el molde de las nubes. Solo lo necesita el cielo de la portada. */
+  /** Carga el molde de las nubes. Si falla, la portada sigue sin ellas. */
   async cargarNubes() {
-    if (uniformes.moldeNubes.value) return;
     const url = new URL('./nubes.webp', import.meta.url).href;
-    uniformes.moldeNubes.value = await new TextureLoader().loadAsync(url);
+    try {
+      uniformes.moldeNubes.value = await new TextureLoader().loadAsync(url);
+    } catch {
+      console.warn('No se pudo cargar el molde de nubes.');
+    }
+    this.nubesListas = true;
   }
 
   dibujar(vista: Vista, mundo: Mundo): Mirada {
@@ -230,6 +243,19 @@ export class Renderizador {
   medir() {
     const { geometries, textures } = this.gl.info.memory;
     return { geometrias: geometries, texturas: textures };
+  }
+
+  destruir() {
+    this.sombras.depthTexture?.dispose();
+    this.sombras.dispose();
+    this.materialSombra.dispose();
+    uniformes.moldeNubes.value?.dispose();
+    uniformes.moldeNubes.value = null;
+    liberarMateriales();
+    for (const raiz of [this.escena, this.escenaAcabado]) {
+      raiz.traverse((objeto) => (objeto as Partial<Mesh>).geometry?.dispose());
+    }
+    this.gl.dispose();
   }
 
   private asegurarTamano(ancho: number, alto: number) {

@@ -1,0 +1,189 @@
+import { limitar, acercar, mezclar } from './nucleo/matematicas';
+import { Escena, type OpcionesEscena } from './nucleo/escena';
+import { puntero } from './nucleo/puntero';
+import { Renderizador } from './nucleo/renderizador';
+
+/** Más de esto entre dos cuadros es un tirón: no se recupera de golpe. */
+const DT_MAXIMO = 0.06;
+/** Un cuadro que tarda más que esto, en ms, no llega a 60 por segundo. */
+const CUADRO_LENTO = 21;
+const LENTOS_SEGUIDOS = 40;
+/** Al cargar siempre hay tirones: no cuentan. */
+const CALENTAMIENTO = 4000;
+
+/**
+ * Mueve y dibuja las escenas de la página. Solo trabaja con lo que se ve, se
+ * detiene si la pestaña está oculta y, si el visitante pidió menos
+ * movimiento, deja cada escena quieta y ya armada.
+ */
+export class Motor {
+  private readonly renderizador = new Renderizador();
+  private readonly escenas: Escena[] = [];
+  private readonly limpieza = new AbortController();
+  private readonly quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  private readonly medidor = new ResizeObserver(() => this.medir());
+  private cuadro = 0;
+  private anterior = 0;
+  private lentos = 0;
+  private saltar = false;
+  private cuadros = 0;
+
+  constructor() {
+    const { signal } = this.limpieza;
+    const pasivo = { signal, passive: true };
+    const reiniciar = () => this.iniciar();
+    document.addEventListener('visibilitychange', reiniciar, { signal });
+    this.quieto.addEventListener('change', reiniciar, { signal });
+    // Cubre el zoom y el cambio de pantalla, que no cambian la sección.
+    addEventListener('resize', () => this.medir(), pasivo);
+    addEventListener('scroll', () => this.pedirQuieto(), pasivo);
+    addEventListener(
+      'pointermove',
+      ({ pointerType, clientX }) => {
+        if (pointerType === 'mouse') {
+          puntero.meta = (clientX / innerWidth) * 2 - 1;
+        }
+      },
+      pasivo,
+    );
+    document.addEventListener('pointerdown', (e) => this.tocar(e), pasivo);
+    void this.renderizador.cargarNubes().then(() => this.pedirQuieto());
+  }
+
+  agregar(opciones: OpcionesEscena): Escena {
+    const escena = new Escena(this.renderizador, opciones);
+    this.escenas.push(escena);
+    // En el orden de la página: las de abajo tapan a las de arriba.
+    this.escenas.sort((a, b) =>
+      a.seccion.compareDocumentPosition(b.seccion) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
+    );
+    this.medidor.observe(escena.seccion);
+    this.iniciar();
+    return escena;
+  }
+
+  quitar(escena: Escena) {
+    const i = this.escenas.indexOf(escena);
+    if (i < 0) return;
+    this.escenas.splice(i, 1);
+    this.medidor.unobserve(escena.seccion);
+    escena.destruir();
+    if (!this.escenas.length) this.detener();
+  }
+
+  /** Dibuja ahora mismo lo que se ve, sin avanzar el tiempo. */
+  pintar() {
+    for (const escena of this.visibles()) {
+      if (this.quieto.matches) escena.actualizar(0);
+      escena.dibujar();
+    }
+    this.cuadros++;
+  }
+
+  /** Datos para el laboratorio y las pruebas. */
+  estado() {
+    return {
+      cuadros: this.cuadros,
+      aMediaVelocidad: this.lentos > LENTOS_SEGUIDOS,
+      ...this.renderizador.medir(),
+    };
+  }
+
+  destruir() {
+    this.detener();
+    this.limpieza.abort();
+    this.medidor.disconnect();
+    for (const escena of this.escenas.splice(0)) escena.destruir();
+    this.renderizador.destruir();
+  }
+
+  private iniciar() {
+    this.detener();
+    if (document.hidden || !this.escenas.length) return;
+    if (this.quieto.matches) this.pedirQuieto();
+    else this.cuadro = requestAnimationFrame(this.ciclo);
+  }
+
+  private detener() {
+    cancelAnimationFrame(this.cuadro);
+    this.cuadro = 0;
+    this.anterior = 0;
+  }
+
+  /** En modo quieto no hay ciclo: se dibuja una vez cuando algo cambia. */
+  private pedirQuieto() {
+    if (!this.quieto.matches || this.cuadro || document.hidden) return;
+    this.cuadro = requestAnimationFrame(() => {
+      this.cuadro = 0;
+      this.pintar();
+    });
+  }
+
+  private medir() {
+    for (const escena of this.escenas) escena.medir();
+    // Cambiar el tamaño borra el lienzo: se dibuja antes de que se note.
+    if (!document.hidden) this.pintar();
+  }
+
+  private readonly ciclo = (ahora: number) => {
+    this.cuadro = requestAnimationFrame(this.ciclo);
+    // Si el equipo no llega a 60, van 30 parejos en vez de ir a saltos.
+    if (this.lentos > LENTOS_SEGUIDOS && (this.saltar = !this.saltar)) return;
+
+    const pasaron = this.anterior ? ahora - this.anterior : 0;
+    this.anterior = ahora;
+    if (this.lentos <= LENTOS_SEGUIDOS && ahora > CALENTAMIENTO) {
+      const cambio = pasaron > CUADRO_LENTO ? 1 : -0.5;
+      this.lentos = limitar(this.lentos + cambio, 0, LENTOS_SEGUIDOS + 1);
+    }
+
+    const dt = Math.min(DT_MAXIMO, pasaron / 1000);
+    puntero.x = mezclar(puntero.x, puntero.meta, acercar(dt, 3));
+    this.renderizador.nevada.actualizar(dt);
+    for (const escena of this.visibles()) {
+      if (dt) escena.actualizar(dt);
+      escena.dibujar();
+    }
+    this.cuadros++;
+  };
+
+  /** De abajo hacia arriba, hasta la primera que cubre toda la pantalla. */
+  private visibles() {
+    const alto = innerHeight;
+    const lista: Escena[] = [];
+    for (const escena of this.escenas.toReversed()) {
+      const { top, bottom, height } = escena.seccion.getBoundingClientRect();
+      if (!height || bottom <= 0 || top >= alto) continue;
+      lista.push(escena);
+      if (top <= 0 && bottom >= alto) break;
+    }
+    return lista;
+  }
+
+  private tocar({ target, clientX, clientY }: PointerEvent) {
+    if (!(target instanceof Element) || target.closest('a, button')) return;
+    const escena = this.visibles().find((e) => e.seccion.contains(target));
+    if (!this.quieto.matches) escena?.tocar(clientX, clientY);
+  }
+}
+
+let motor: Motor | null | undefined;
+
+/**
+ * El motor del sitio, uno solo. Devuelve `null` si el navegador no tiene
+ * WebGL: la página debe entenderse igual sin las escenas.
+ */
+export function obtenerMotor() {
+  if (motor === undefined) {
+    try {
+      motor = new Motor();
+    } catch (error) {
+      console.warn('Sin WebGL, las escenas no se dibujan.', error);
+      motor = null;
+    }
+  }
+  return motor;
+}

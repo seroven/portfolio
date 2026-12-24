@@ -94,6 +94,12 @@ export function crearMaterial(tipo: Tipo, material = 0, tono = -1) {
   return hecho;
 }
 
+/** Solo al apagar el motor: los mundos comparten los materiales. */
+export function liberarMateriales() {
+  for (const material of hechos.values()) material.dispose();
+  hechos.clear();
+}
+
 /** Material que recibe luz y sombra. */
 export const con = (nombre: NombreMaterial) =>
   crearMaterial('solido', MATERIALES.indexOf(nombre));

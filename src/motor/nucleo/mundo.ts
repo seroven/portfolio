@@ -19,6 +19,8 @@ import type { Vista } from './vista';
 /** Algo que se mueve dentro de un mundo. */
 export interface Actor {
   actualizar(dt: number, t: number): void;
+  /** Tocaron la página en ese punto del suelo. */
+  tocar?(x: number, z: number): void;
 }
 
 /** Qué parte del mundo se ve y a qué tamaño. */
@@ -53,6 +55,8 @@ export interface DefinicionMundo extends Rejilla {
   lamparas?: [number, number][];
   /** La cámara se mueve: el lienzo lleva margen para desplazarse sin saltos. */
   camaraMovil?: boolean;
+  /** En celular, el terreno cambia con el ancho exacto de la página. */
+  dependeDelAncho?: boolean;
   encuadrar(vista: Vista, mundo: Mundo): Encuadre;
   poblar?(mundo: Mundo): void;
 }
@@ -174,6 +178,11 @@ export class Mundo {
   /** Una onda circular en el agua. */
   ondear(x: number, z: number) {
     this.ondas[this.onda++ % MAX_ONDAS].set(x, z, this.tiempo);
+  }
+
+  tocar(x: number, z: number) {
+    this.ondear(x, z);
+    for (const actor of this.actores) actor.tocar?.(x, z);
   }
 
   /** Gotas de agua o de nieve que saltan y caen. */

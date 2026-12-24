@@ -61,8 +61,9 @@ export class Caminante implements Actor {
     this.y = terreno.suelo(x, z);
   }
 
-  /** Se detiene y salta de gusto un momento. */
-  alegrar() {
+  /** Si tocan cerca, se detiene y salta de gusto un momento. */
+  tocar(x: number, z: number) {
+    if (Math.hypot(this.x - x, this.z - z - 1.6) >= 3) return;
     this.alegria = 1.6;
     this.meta = null;
   }

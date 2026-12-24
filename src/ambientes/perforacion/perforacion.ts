@@ -7,7 +7,7 @@ import { limitar, mezclar, suavizar } from '../../motor/nucleo/matematicas';
 import type { DefinicionMundo, Mundo } from '../../motor/nucleo/mundo';
 import { puntero } from '../../motor/nucleo/puntero';
 import type { Vista } from '../../motor/nucleo/vista';
-import type { Recorrido } from '../recorrido';
+import { Recorrido } from '../recorrido';
 import { Broca } from './broca';
 import { ponerErp, ponerObra, ponerServicios } from './etapas';
 import { ETAPAS, PISO_RADIO, SUELO_ETAPA } from './medidas';
@@ -36,11 +36,9 @@ function elegirToma(parada: number, celular: boolean, proporcion: number) {
 
 /**
  * El cierre: una perforación donde cada capa de hielo es una etapa y al fondo
- * hay una sala con radio. El scroll baja la broca cambiando `paso`, de 0 a 4.
+ * hay una sala con radio. El scroll baja la broca cambiando `meta`, de 0 a 4.
  */
-export class Perforacion implements Recorrido {
-  paso = 0;
-
+export class Perforacion extends Recorrido {
   definir(): DefinicionMundo {
     return {
       paleta: 'noche',
@@ -60,6 +58,7 @@ export class Perforacion implements Recorrido {
 
   private armar(mundo: Mundo) {
     const { actores, azar } = mundo;
+    actores.push({ actualizar: (dt) => this.avanzar(dt) });
     const crearTaller = (y = 0) => {
       const raiz = new Group();
       raiz.position.y = y;

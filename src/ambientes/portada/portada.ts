@@ -6,7 +6,7 @@ import type { Actor, DefinicionMundo, Mundo } from '../../motor/nucleo/mundo';
 import { puntero } from '../../motor/nucleo/puntero';
 import type { Vista } from '../../motor/nucleo/vista';
 import { alturaIslas, rugosidad, type Isla } from '../base/comun';
-import type { Recorrido } from '../recorrido';
+import { Recorrido } from '../recorrido';
 import { ponerDatos } from './datos';
 import { ponerDespliegue } from './despliegue';
 import {
@@ -57,10 +57,9 @@ function elegirToma(
 
 /**
  * El inicio: un iceberg en corte donde cada sala es una capa del sistema.
- * El scroll baja la cámara cambiando `paso`, de 0 a 6.
+ * El scroll baja la cámara cambiando `meta`, de 0 a 6.
  */
-export class Portada implements Actor, Recorrido {
-  paso = 0;
+export class Portada extends Recorrido implements Actor {
   private readonly iceberg = new Group();
   private readonly talleres: Taller[] = [];
   private mundo: Mundo | null = null;
@@ -138,9 +137,10 @@ export class Portada implements Actor, Recorrido {
   actualizar(dt: number, t: number) {
     const { mundo } = this;
     if (!mundo) return;
+    this.avanzar(dt);
     if (this.entrando) {
       // Si ya bajaron con el scroll, la entrada se apura.
-      const duracion = this.paso > 0.03 ? 0.9 : 2.5;
+      const duracion = this.meta > 0.03 ? 0.9 : 2.5;
       mundo.entrada = dt ? Math.min(1, mundo.entrada + dt / duracion) : 1;
       this.entrando = mundo.entrada < 1;
     }
