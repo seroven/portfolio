@@ -158,7 +158,7 @@ Reglas
 - **video-n-accion** (Falta):
   <!-- Qué ocurre, de principio a fin. Ejemplo: abre la app, elige una playa y activa el aviso -->
 - **video-n-medidas** (Falta):
-  <!-- Navegador: 1600 × 1000. Celular: 1080 × 2280. Corto, sin sonido y en bucle. Ejemplo: 1080 × 2280 -->
+  <!-- Navegador: 1280 × 800. Celular: 1080 × 2280. De 6 a 10 segundos, sin sonido y en bucle. Ejemplo: 1080 × 2280 -->
 - **video-n-archivo** (Falta):
   <!-- Ejemplo: video-celular.mp4 -->
 - **video-n-alternativo**
@@ -173,7 +173,7 @@ Reglas
 - **captura-n-accion** (Falta):
   <!-- Qué debe verse en pantalla. Ejemplo: la curva del día con la hora actual marcada -->
 - **captura-n-medidas** (Falta):
-  <!-- Las mismas del video. Ejemplo: 1080 × 2280 -->
+  <!-- Navegador: 1600 × 1000. Celular: 1080 × 2280. Ejemplo: 1080 × 2280 -->
 - **captura-n-archivo** (Falta):
   <!-- Ejemplo: captura-1.png -->
 - **captura-n-alternativo**
@@ -185,6 +185,8 @@ Reglas
 
 - **animacion-cine** (Falta):
   <!-- Qué aparece alrededor del público al elegirlo. Ejemplo: redes y boyas junto a los asientos -->
+- **animacion-orilla** (Falta):
+  <!-- La escena propia del proyecto en su ficha y qué hacen los pingüinos. Ejemplo: un muelle con botes donde los pingüinos revisan la marea -->
 - **animacion-suelo** (Falta):
   <!-- El rastro en el hielo de la ficha. Ejemplo: una soga con boyas que se mecen -->
 - **animacion-lamina** (Falta; solo principal):
