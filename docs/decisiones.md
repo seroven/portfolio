@@ -14,3 +14,22 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **La prueba técnica de transiciones va antes que los templates.** Es el mayor riesgo y puede cambiar la arquitectura.
 - **Las métricas que ya están en el CV se pueden publicar.** Las capturas y los videos usan información ficticia.
 - **TypeScript se queda en la versión 6.** `@astrojs/check` y `typescript-eslint` todavía no admiten la 7.
+
+## Del prototipo
+
+Decisiones tomadas:
+
+- **Todo el arte se genera por código.** Da identidad propia y evita licencias y recursos de terceros. Las tipografías son la excepción.
+- **El fondo acompaña y no compite con el contenido.** Un reclutador debe encontrar rápido lo que busca.
+- **En la ficha, lo primero que se ve es el proyecto.** Una animación por delante retrasa lo importante.
+- **Las nubes aparecen solo en la entrada inicial**, durante 2,5 segundos. Repetidas al navegar resultaban pesadas.
+- **Hay hasta 5 proyectos principales**, en la landing y el cine. Los secundarios van solo en el cine. Así la landing no se alarga.
+- **El sitio es estático.** No necesita servidor ni base de datos, y agregar un proyecto es editar archivos.
+
+Ideas descartadas:
+
+- **Nubes u otra capa que tape toda la pantalla al navegar.** Cansa y corta el recorrido.
+- **Texto dentro de las transiciones.** No da tiempo de leerlo.
+- **Filtros en el listado.** Con tan pocos proyectos no ayudan.
+- **Panel administrativo.** Los archivos por proyecto lo reemplazan.
+- **La misma animación para todos los proyectos.** Les quita identidad.
