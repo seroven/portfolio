@@ -18,9 +18,13 @@ Del documento de cada proyecto salen la lámina de la landing, el cine y la fich
 1. Cambiarlo en `docs/proyectos/<id>.md`.
 2. Ejecutar `npm run proyectos -- --actualizar`.
 
+## La lámina de la landing
+
+Sale sola para los proyectos de tipo principal, en su `orden`. Usa la frase, el rol, las tecnologías, la primera decisión, las primeras cifras y los videos.
+
 ## Cambiar las habilidades
 
-Están en `src/content/habilidades.ts`, un nivel del iceberg por área. Deben ser las mismas del CV. Los niveles son 5 porque el iceberg tiene 5 salas.
+Están en `src/content/habilidades.ts`, un nivel del iceberg por área. Son las del CV, salvo Go. Los niveles son 5 porque el iceberg tiene 5 salas.
 
 ## Agregar un proyecto
 

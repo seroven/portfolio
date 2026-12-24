@@ -60,6 +60,7 @@ Están en `src/components/base`. Las páginas del sitio usan `Sitio`, en `src/co
 | `Etiqueta`, `Etiquetas` | Tecnologías: `placa` en listas compactas, `bloque` de hielo que flota        |
 | `Dato`                  | Una cifra con su explicación                                                 |
 | `Ventana`, `Celular`    | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
+| `Medios`                | Los videos de un proyecto: ventana, celular o ambos, en el espacio que haya  |
 | `BotonIdioma`           | La bandera de la barra, con su globo                                         |
 | `Texto`, `Contenido`    | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
 | `Pixeles`               | Un dibujo escrito por filas, donde cada letra es un píxel                    |

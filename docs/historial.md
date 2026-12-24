@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Láminas de los proyectos principales.** Cinco láminas que salen del contenido, cada una con su ambiente; el nombre y la ventana viajan a la ficha. Suma el campo `tecnologias`. Toca `src/landing/laminas.ts`, `Lamina`, `Medios` y `src/transiciones/viaje.ts`.
 - **Portada y habilidades.** La landing ya usa el motor 3D: el nombre sobre el iceberg y cinco niveles que se recorren al bajar. Toca `src/landing`, `src/components/landing`, `src/content/habilidades.ts` y la portada del motor.
 - **Barra y navegación.** Están la barra con la bandera, el menú de celular, "Volver arriba" y el botón del CV, para llegar a todo desde cualquier página. El cine, las fichas y las secciones existen con contenido provisional. Toca `src/navegacion`, `src/components/navegacion` y `src/pages`.
 - **Cambio de idioma.** Está la bandera en pixel art y cambia textos, atributos y título sin recargar ni mover la página, para que quien llegue del extranjero pueda elegir. Toca `src/i18n`, `src/components/base`, `Pagina.astro` y `/lab/languages`.

@@ -4,6 +4,13 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **Go no se suma a las habilidades**, aunque esté en el CV.
+- **El teléfono va solo en el CV**, no en la página.
+- **Cada lámina tiene dos textos.** Al llegar, la frase, el rol y las tecnologías; a mitad de camino, la primera decisión y hasta dos cifras. El prototipo no mostraba el rol ni las tecnologías.
+- **Las tecnologías principales son un campo aparte** (`tecnologias`, hasta 4). Las del mapa describen cada pieza y no sirven como lista corta.
+- **Si dos cifras son largas, la lámina muestra solo la primera.** Juntas no entran en la columna. La ficha las lleva todas.
+- **Los marcos vacíos reemplazan a las pantallas de ejemplo del prototipo** hasta que existan los videos. Inventar pantallas sería mostrar algo que no es el producto.
+- **Solo la lámina que se abre lleva nombre de transición.** Si lo llevaran todas, las tapadas saldrían por encima durante el viaje.
 - **El nombre y la barra no esperan a la entrada de nubes.** En el prototipo aparecían al abrirse; ahora salen al instante y las nubes se abren detrás. La primera visita tarda segundos en preparar el 3D y un reclutador no debe esperar para saber de quién es la página.
 - **La entrada sale una vez por sesión y solo al abrir la landing.** Quien llega por una ficha, a una sección o pidió menos movimiento no la ve. Cualquier clic, tecla o desplazamiento la acorta.
 - **`#projects` es la última parada de la inmersión**, donde se lee "Proyectos", y cada lámina tiene el id de su proyecto.
