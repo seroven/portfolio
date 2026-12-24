@@ -50,8 +50,13 @@ function tapaAlgo(boton: HTMLElement) {
       (x) => [x, y] as const,
     ),
   );
+  // Lo que quedó debajo de una lámina ya no se ve: no cuenta.
   const debajo = new Set(
-    puntos.flatMap(([x, y]) => document.elementsFromPoint(x, y)),
+    puntos.flatMap(([x, y]) => {
+      const pila = document.elementsFromPoint(x, y);
+      const tope = pila.findIndex((e) => e.matches('[data-fijo]'));
+      return tope < 0 ? pila : pila.slice(0, tope);
+    }),
   );
   return [...debajo].some((elemento) => {
     if (!elemento.closest('main')) return false;
@@ -71,7 +76,32 @@ function tapaAlgo(boton: HTMLElement) {
 let antes = 0;
 let subiendo = false;
 /** Mientras se viaja a una sección, la barra se queda a la vista. */
-let quietaHasta = 0;
+let viajando = false;
+let reloj: ReturnType<typeof setTimeout> | undefined;
+/** No todos los navegadores avisan cuándo termina el desplazamiento. */
+const AVISA = 'onscrollend' in globalThis;
+
+function terminarViaje() {
+  clearTimeout(reloj);
+  viajando = false;
+  // Lo que falte por contar del viaje no debe esconder la barra.
+  antes = scrollY;
+}
+
+/**
+ * Solo termina al llegar: crear un paisaje a mitad de camino puede detener la
+ * página, y con un tiempo fijo la barra se escondía.
+ */
+function viajar() {
+  viajando = true;
+  esperarLlegada();
+}
+
+function esperarLlegada() {
+  if (!viajando || AVISA) return;
+  clearTimeout(reloj);
+  reloj = setTimeout(terminarViaje, 1500);
+}
 
 function actualizar() {
   const barra = uno('[data-barra]');
@@ -83,10 +113,7 @@ function actualizar() {
 
   if (Math.abs(y - antes) > 6) {
     subiendo = y < antes;
-    const ahora = performance.now();
-    const viajando = ahora < quietaHasta;
-    // El viaje dura lo que se tarde en llegar, no un tiempo fijo.
-    if (viajando) quietaHasta = Math.max(quietaHasta, ahora + 300);
+    esperarLlegada();
     const oculta = !subiendo && y > 160 && !abierto && !viajando;
     barra.toggleAttribute('data-oculta', oculta);
     antes = y;
@@ -112,7 +139,7 @@ function ponerMenu(abierto: boolean) {
 }
 
 function subir() {
-  quietaHasta = performance.now() + 1500;
+  viajar();
   scrollTo({ top: 0, behavior: conCalma() ? 'instant' : 'smooth' });
 }
 
@@ -137,7 +164,7 @@ function alTocar(evento: MouseEvent) {
   if (enlace.pathname !== '/') return;
   if (enlace.hash) {
     // El salto lo hace el router; aquí solo se pide que sea un recorrido.
-    quietaHasta = performance.now() + 1500;
+    viajar();
     if (conCalma()) return;
     const raiz = document.documentElement;
     raiz.style.scrollBehavior = 'smooth';
@@ -163,9 +190,13 @@ export function iniciarNavegacion() {
   };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
+  // Lo que entra con movimiento puede acabar debajo de "Volver arriba".
+  document.addEventListener('transitionend', pedir);
   // Si el visitante toma el control, deja de ser un viaje.
-  for (const evento of ['wheel', 'touchmove']) {
-    addEventListener(evento, () => (quietaHasta = 0), { passive: true });
+  for (const evento of ['wheel', 'touchmove', 'scrollend']) {
+    addEventListener(evento, () => viajando && terminarViaje(), {
+      passive: true,
+    });
   }
   // Antes que el router de Astro, para poder detenerlo.
   document.addEventListener('click', alTocar, { capture: true });
