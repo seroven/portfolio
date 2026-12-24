@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 declare global {
   interface Window {
     contextos: number;
+    soltar?: boolean;
   }
 }
 
@@ -48,7 +49,7 @@ const escenaLista = (page: Page) =>
             document.querySelector<HTMLCanvasElement>('[data-escena]');
           return lienzo?.getContext('2d')?.getImageData(2, 2, 1, 1).data[3];
         }),
-      // Con la caché vacía, Firefox tarda unos 4 s en compilar los sombreadores.
+      // Con la caché vacía, Firefox tarda unos 4 s en preparar los sombreadores.
       { timeout: 15_000 },
     )
     .toBe(255);
@@ -84,6 +85,42 @@ test('la escena sigue viva y no se crea otro contexto WebGL', async ({
     await page.evaluate(() => window.lab!.medir().cuadros),
   ).toBeGreaterThan(antes);
   expect(await page.evaluate(() => window.contextos)).toBe(1);
+});
+
+test('la página se puede usar mientras se prepara la escena', async ({
+  page,
+}) => {
+  // La tarjeta gráfica no avisa que terminó hasta que la prueba lo permite.
+  await page.addInitScript(() => {
+    const { prototype } = WebGL2RenderingContext;
+    const original = prototype.getSyncParameter;
+    prototype.getSyncParameter = function (...args) {
+      return window.soltar ? original.apply(this, args) : this.UNSIGNALED;
+    };
+  });
+  const alfa = () =>
+    page
+      .locator('[data-escena]')
+      .evaluate(
+        (e: HTMLCanvasElement) =>
+          e.getContext('2d')!.getImageData(2, 2, 1, 1).data[3],
+      );
+  const espera = () =>
+    page.locator('.fondo').evaluate((e) => getComputedStyle(e).backgroundImage);
+
+  await page.goto('/lab');
+  await page.waitForTimeout(500);
+  expect(await alfa()).toBe(0);
+  const portada = await espera();
+  expect(portada).toContain('linear-gradient');
+
+  await page.getByRole('link', { name: 'Ir a EPLA' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('EPLA');
+  expect(await alfa()).toBe(0);
+  expect(await espera()).not.toBe(portada);
+
+  await page.evaluate(() => (window.soltar = true));
+  await escenaLista(page);
 });
 
 test('el video sigue en marcha del cine a la ficha y al volver', async ({
@@ -264,12 +301,14 @@ test.describe('solo Chromium', () => {
   test('no hay destellos en ningún cuadro', async ({ page, context }) => {
     // Un fondo magenta delata cualquier instante en que la escena no cubra.
     await page.addInitScript(() => {
-      const poner = () =>
-        document.documentElement.style.setProperty(
-          'background',
-          '#ff00ff',
-          'important',
-        );
+      // También el de espera, que si no taparía el hueco.
+      const poner = () => {
+        for (const e of document.querySelectorAll<HTMLElement>(
+          'html, .fondo',
+        )) {
+          e.style.setProperty('background', '#ff00ff', 'important');
+        }
+      };
       document.addEventListener('DOMContentLoaded', poner);
       document.addEventListener('astro:after-swap', poner);
     });

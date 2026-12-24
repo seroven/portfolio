@@ -19,6 +19,7 @@ const monticulos: Monticulo[] = [
 
 /** Placa blanca cruzada por un canal. Usa la paleta del día. */
 export const hielo: AmbienteBase = {
+  fondo: 'nieve',
   lamina: () => ({
     paleta: 'dia',
     x0: -30,

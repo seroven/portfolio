@@ -10,6 +10,7 @@ import { costa, orillaAbierta } from './comun';
 
 /** Tormenta de nieve con un faro que la barre y una fila hacia la cabaña. */
 export const ventisca: AmbienteBase = {
+  fondo: 'mar',
   lamina: (celular) => {
     const faro: [number, number] = celular ? [6.4, -23] : [15, -7.6];
     return costa({

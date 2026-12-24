@@ -50,6 +50,7 @@ function crearCarpa() {
 
 /** Noche con aurora y un campamento donde todos duermen. */
 export const noche: AmbienteBase = {
+  fondo: 'mar',
   lamina: () =>
     costa({
       paleta: 'noche',

@@ -1,5 +1,7 @@
 ---
 import Pagina from '../components/base/Pagina.astro';
+import { esperaCine, esperaOrilla, esperaPortada } from '../ambientes/espera';
+import { PROYECTOS } from '../ambientes/proyectos';
 import type { EscenaLab } from './escena';
 
 interface Props {
@@ -8,10 +10,16 @@ interface Props {
 }
 
 const { titulo, escena } = Astro.props;
+const espera =
+  escena === 'portada'
+    ? esperaPortada()
+    : escena === 'cine'
+      ? esperaCine()
+      : esperaOrilla(PROYECTOS[escena].ambiente);
 ---
 
 <Pagina titulo={titulo}>
-  <div class="fondo">
+  <div class="fondo" style={`background: ${espera}`}>
     <canvas data-escena={escena} aria-hidden="true"></canvas>
   </div>
   <main>

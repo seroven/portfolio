@@ -6,6 +6,7 @@ import { costa, orillaAbierta } from './comun';
 
 /** Costa de día, con témpanos, una foca y una ballena. */
 export const dia: AmbienteBase = {
+  fondo: 'mar',
   lamina: () =>
     costa({
       paleta: 'dia',

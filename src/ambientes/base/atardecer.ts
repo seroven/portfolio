@@ -6,6 +6,7 @@ import { costa, orillaAbierta } from './comun';
 
 /** Costa al atardecer, con una bandada grande. */
 export const atardecer: AmbienteBase = {
+  fondo: 'mar',
   lamina: () =>
     costa({
       paleta: 'atardecer',

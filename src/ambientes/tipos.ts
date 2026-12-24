@@ -10,6 +10,8 @@ import type { DatosMapa } from './mapa/mapa';
  * Define paleta, terreno, clima y luz; nunca objetos de un proyecto.
  */
 export interface AmbienteBase {
+  /** Lo que más se ve. Da color a la página mientras se prepara la escena. */
+  fondo: 'mar' | 'nieve';
   lamina(celular: boolean): DefinicionMundo;
   orilla(celular: boolean): DefinicionMundo;
 }
