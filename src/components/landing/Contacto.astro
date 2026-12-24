@@ -1,0 +1,117 @@
+---
+import { CORREO, REDES } from '../../content/contacto';
+import Boton from '../base/Boton.astro';
+import BotonCv from '../base/BotonCv.astro';
+import Contenido from '../base/Contenido.astro';
+import Enlace from '../base/Enlace.astro';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+import Etapa from './Etapa.astro';
+
+/** La sala de radio, al fondo de la perforación. */
+---
+
+<Etapa como="footer">
+  <Titulo class="titulo-contacto">
+    <Texto clave="contacto.titulo" />
+  </Titulo>
+  <p>
+    <Texto clave="contacto.frase" />
+  </p>
+  <div class="acciones">
+    {CORREO && (
+      <Boton data-copiar-correo>
+        <span aria-live="polite">
+          <span data-dice="copiar">
+            <Texto clave="contacto.copiar" />
+          </span>
+          <span data-dice="copiado" hidden>
+            <Texto clave="contacto.copiado" />
+          </span>
+          <span data-dice="fallo" hidden>
+            <Texto clave="contacto.fallo" />
+          </span>
+        </span>
+      </Boton>
+    )}
+    {REDES.map(({ nombre, url }) => (
+      <Boton
+        tipo="secundario"
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        translate="no"
+      >
+        {nombre}
+      </Boton>
+    ))}
+    <BotonCv />
+  </div>
+  <div class="correo">
+    {CORREO ? (
+      <Enlace suelto href={`mailto:${CORREO}`} translate="no" data-correo>
+        {CORREO}
+      </Enlace>
+    ) : (
+      <Contenido textos={{ es: null, en: null }} campo="CORREO_CONTACTO" />
+    )}
+  </div>
+</Etapa>
+
+<style>
+  :global([data-etapa] .titulo.titulo-contacto) {
+    font-size: var(--titulo-contacto);
+    line-height: 0.82;
+  }
+
+  p {
+    max-width: 24em;
+    margin-top: 20px;
+    font-size: var(--letra-entrada);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .correo {
+    margin-top: 20px;
+    font-size: var(--letra-correo);
+  }
+
+  /* Sin JavaScript no puede copiar: queda el enlace de abajo. */
+  @media (scripting: none) {
+    .acciones :global([data-copiar-correo]) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 800px) {
+    p {
+      margin-top: var(--espacio-2);
+    }
+
+    .acciones {
+      --alto: 50px;
+      --letra-boton: 21px;
+
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .acciones :global(.boton) {
+      padding-inline: 13px;
+    }
+
+    /* Deja libre la esquina de "Volver arriba". */
+    .correo {
+      max-width: calc(100% - 58px);
+      margin-top: var(--espacio-1);
+    }
+  }
+</style>

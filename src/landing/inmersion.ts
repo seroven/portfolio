@@ -1,9 +1,8 @@
 import type { Portada } from '../ambientes/portada/portada';
 import type { Escena } from '../motor/nucleo/escena';
 import { ENTRADA, FONDO, PARADA } from './paradas';
+import { limitar, mostrar } from './textos';
 
-const limitar = (x: number, minimo = 0, maximo = 1) =>
-  Math.min(maximo, Math.max(minimo, x));
 const mezclar = (a: number, b: number, t: number) => a + (b - a) * t;
 const buscar = (selector: string) =>
   document.querySelector<HTMLElement>(selector);
@@ -16,14 +15,6 @@ let portada: Portada | null = null;
 let escena: Escena | null = null;
 /** La escena ya se dibujó: la cámara manda sobre los textos. */
 let viva = false;
-
-function mostrar(elemento: HTMLElement, opacidad: number, y: number) {
-  const { style } = elemento;
-  style.opacity = opacidad.toFixed(3);
-  style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-  // Lo que no se ve se puede leer con un lector de pantalla, pero no estorba.
-  style.pointerEvents = opacidad ? 'auto' : 'none';
-}
 
 /** Cada texto viaja con su sala, según por dónde va la cámara. */
 function colocarNiveles(fijo: HTMLElement, avance: number) {

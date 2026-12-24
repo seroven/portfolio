@@ -15,6 +15,8 @@
   --mar: #102740;
   --mar-medio: #143049;
   --mar-claro: #1b4059;
+  --hielo-borde: #a5d2d8;
+  --hondo: #0f2340;
   --abismo: #0a1626;
   --naranja: #f05a22;
   --naranja-claro: #ff8a3c;
@@ -74,6 +76,13 @@
 
   --titulo-cine: clamp(44px, min(5.4vw, 8.2svh), 88px);
   --titulo-nivel: clamp(58px, 6.2vw, 104px);
+  --titulo-experiencia: clamp(58px, 6.6vw, 112px);
+  --titulo-puesto: clamp(40px, 3.9vw, 64px);
+  --titulo-contacto: clamp(46px, 5.1vw, 92px);
+  --letra-fecha: 22px;
+  --letra-logro: clamp(17px, 1.35vw, 20px);
+  --letra-correo: 18px;
+  --hueco-logros: 14px;
   --letra-nivel: clamp(19px, 1.65vw, 25px);
   --letra-portada: clamp(17px, 1.4vw, 20px);
   --letra-cargo: 1.22em;
@@ -139,6 +148,13 @@
     --cifra-chica: 32px;
     --titulo-cine: min(10vw, 40px);
     --titulo-nivel: clamp(46px, 14.6vw, 72px);
+    --titulo-experiencia: clamp(46px, 14vw, 66px);
+    --titulo-puesto: 38px;
+    --titulo-contacto: clamp(40px, 12.2vw, 60px);
+    --letra-fecha: 19px;
+    --letra-logro: 16px;
+    --letra-correo: clamp(12.5px, 3.85vw, 16px);
+    --hueco-logros: 9px;
     --letra-nivel: 18px;
     --letra-portada: 16.5px;
     --letra-cargo: min(1.08em, 4.7vw);
@@ -147,6 +163,16 @@
     --letra-destacada: 21px;
     --letra-bloque: 20px;
     --letra-bloque-chico: 18px;
+  }
+}
+
+/* Celulares bajos: los logros deben caber en la mitad de abajo. */
+@media (max-width: 800px) and (max-height: 700px) {
+  :root {
+    --titulo-puesto: 32px;
+    --letra-fecha: 17px;
+    --letra-logro: 15px;
+    --hueco-logros: 6px;
   }
 }
 

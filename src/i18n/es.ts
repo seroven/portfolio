@@ -1,6 +1,15 @@
 export const es = {
   'idioma.cambiar': 'Cambiar a inglés',
   'cv.descargar': 'Descargar CV',
+  'contacto.copiado': 'Correo copiado',
+  'contacto.copiar': 'Copiar mi correo',
+  'contacto.fallo': 'Cópialo desde aquí abajo',
+  'contacto.frase':
+    'Estoy en Lima (UTC−5) y disponible para trabajo remoto. Escríbeme, aquí abajo hay señal.',
+  'contacto.titulo': '¿Construimos algo?',
+  'experiencia.estudios': 'Estudios',
+  'experiencia.frase':
+    'El hielo guarda el tiempo por capas. Mientras más bajas, más atrás.',
   'nav.arriba': 'Volver arriba',
   'nav.cerrar': 'Cerrar',
   'nav.contacto': 'Contacto',

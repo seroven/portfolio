@@ -44,6 +44,13 @@ export const esperaPortada = () =>
     [color('dia', 'mar', 0), 100],
   );
 
+export const esperaPerforacion = () =>
+  franjas(
+    [color('noche', 'cielo', 0), 62],
+    [color('noche', 'hielo', 1), 73],
+    [color('noche', 'hielo', 0), 100],
+  );
+
 export const esperaCine = () => franjas([color('noche', 'mar', 0), 100]);
 
 export const esperaOrilla = (ambiente: NombreAmbiente) => {

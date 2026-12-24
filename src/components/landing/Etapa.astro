@@ -1,0 +1,47 @@
+---
+/** Una parada de la perforación. La cámara le da su lugar: `perforacion.ts`. */
+interface Props {
+  como: 'div' | 'article' | 'footer';
+}
+
+const { como: Elemento } = Astro.props;
+---
+
+<Elemento class="etapa" data-etapa>
+  <slot />
+</Elemento>
+
+<style>
+  .etapa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--espacio-5) var(--margen);
+  }
+
+  @media (scripting: enabled) {
+    .etapa {
+      position: absolute;
+      top: 0;
+      left: var(--margen);
+      z-index: var(--capa-contenido);
+      width: min(42vw, 600px);
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+  }
+
+  @media (scripting: enabled) and (max-width: 800px) {
+    .etapa {
+      right: 18px;
+      left: 18px;
+      justify-content: flex-end;
+      width: auto;
+      padding-bottom: 30px;
+    }
+  }
+</style>

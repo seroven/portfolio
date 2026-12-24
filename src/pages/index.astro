@@ -1,39 +1,19 @@
 ---
-import Texto from '../components/base/Texto.astro';
-import Titulo from '../components/base/Titulo.astro';
 import Inmersion from '../components/landing/Inmersion.astro';
 import Laminas from '../components/landing/Laminas.astro';
+import Perforacion from '../components/landing/Perforacion.astro';
 import Sitio from '../components/navegacion/Sitio.astro';
-import { CONTACTO, SECCIONES } from '../navegacion/secciones';
 import { obtenerProyectos } from '../proyectos/proyectos';
 
 const principales = (await obtenerProyectos()).filter(
   ({ tipo }) => tipo === 'principal',
 );
-const experiencia = SECCIONES.find(({ id }) => id === 'experience')!;
 ---
 
 <Sitio titulo="Sebastián Rodríguez">
   <main>
     <Inmersion proyectos={`/#${principales[0]!.id}`} />
     <Laminas proyectos={principales} />
-    {/* Provisional: la experiencia y el contacto. */}
-    {[experiencia, CONTACTO].map(({ id, clave }) => (
-      <section {id}>
-        <Titulo>
-          <Texto {clave} />
-        </Titulo>
-      </section>
-    ))}
+    <Perforacion />
   </main>
 </Sitio>
-
-<style>
-  section {
-    position: relative;
-    z-index: 1;
-    min-height: 100svh;
-    padding: 112px var(--margen) var(--espacio-seccion);
-    background: var(--fondo);
-  }
-</style>

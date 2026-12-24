@@ -1,4 +1,5 @@
 import { AMBIENTES, type NombreAmbiente } from '../ambientes/base';
+import { Perforacion } from '../ambientes/perforacion/perforacion';
 import { Portada } from '../ambientes/portada/portada';
 import { obtenerMotor } from '../motor/motor';
 import type { Escena } from '../motor/nucleo/escena';
@@ -53,6 +54,25 @@ export function montarLamina(
       definir: ({ celular }) => AMBIENTES[ambiente].lamina(celular),
     }) ?? null
   );
+}
+
+/** Pone la perforación del cierre. `null` si no hay WebGL. */
+export function montarPerforacion(
+  seccion: HTMLElement,
+  lienzo: HTMLCanvasElement,
+  /** Después de cada cuadro, con la parada por la que va la cámara. */
+  alDibujar: (avance: number) => void,
+) {
+  const motor = obtenerMotor();
+  if (!motor) return null;
+  const perforacion = new Perforacion();
+  const escena = motor.agregar({
+    seccion,
+    lienzo,
+    definir: () => perforacion.definir(),
+    alDibujar: () => alDibujar(perforacion.paso),
+  });
+  return { perforacion, escena };
 }
 
 export const desmontar = (escena: Escena) => obtenerMotor()?.quitar(escena);

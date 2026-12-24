@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La [ficha](estructura-proyecto.md) también, con el [mapa](contenido.md#el-mapa-de-por-dentro) de "Por dentro". La experiencia y el contacto son provisionales: solo sirven para navegar.
+Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La [ficha](estructura-proyecto.md) también, con el [mapa](contenido.md#el-mapa-de-por-dentro) de "Por dentro". La experiencia y el [contacto](contenido.md#experiencia-y-contacto) cierran la landing.
 
 ## Qué sigue
 
-1. Página: experiencia y contacto
+1. Navegación: transiciones según el contexto
 2. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos
@@ -30,6 +30,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 ## Pendiente de otras tareas
 
 - Los textos en inglés de la portada y las habilidades ya están, pero falta que alguien con buen nivel los revise.
+- Poner el correo en `CORREO_CONTACTO` para compilar: en local con un `.env` y, al preparar el despliegue, en su configuración.
 - El CV: poner `es.pdf` y `en.pdf` en `src/cv` y el botón aparece solo. Puede llevar el teléfono; faltan los archivos finales.
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.

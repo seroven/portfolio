@@ -26,6 +26,12 @@ Sale sola para los proyectos de tipo principal, en su `orden`. Usa la frase, el 
 
 Las islas, las rutas y su lugar van en `datos.ts`; los textos, en el documento. Una isla sin tecnología dice "Por confirmar", y con alguna así no se puede publicar: la compilación de producción se hace con `DESPLIEGUE=produccion` y falla diciendo cuáles son.
 
+## Experiencia y contacto
+
+Los puestos y los estudios están en `src/content/experiencia.ts`; las redes, en `src/content/contacto.ts`. Hay una capa de hielo dibujada por puesto: si se suma uno, hay que dibujar la suya y subir `ETAPAS` en `src/landing/paradas.ts`.
+
+El correo no se escribe en el repositorio: se copia `.env.example` como `.env` y se pone ahí.
+
 ## El cine
 
 Muestra todos los proyectos, 5 por página: primero los principales y después los secundarios, cada grupo en su `orden`. Con 5 o menos no hay botones de página.

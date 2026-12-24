@@ -4,6 +4,9 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **El correo de contacto se pone al compilar, no en el repositorio**, que es público. Va en `CORREO_CONTACTO`; sin él se ve la marca de pendiente y producción no compila.
+- **Los estudios van en la capa más honda**, con el puesto más antiguo, que es donde caen por fecha. El prototipo no los mostraba.
+- **La experiencia va en un archivo con los dos idiomas juntos**, como las habilidades, y no en uno por idioma: así no se desfasan.
 - **Producción no se publica con tecnologías "Por confirmar".** Lo pide el plan. Se revisa al compilar con `DESPLIEGUE=produccion`; `staging` sigue compilando para poder ver el avance.
 - **Con menos movimiento, el mapa muestra el paso ya recorrido.** No camina nadie, pero elegir un paso sigue marcando su camino.
 - **"Por dentro" es primero texto y después mapa.** Las piezas, sus tecnologías y los pasos están en el HTML. El mapa 3D se monta encima, y sin WebGL queda el texto.

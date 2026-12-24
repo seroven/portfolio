@@ -24,6 +24,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4321',
     url,
+    env: { CORREO_CONTACTO: 'hola@example.com' },
     reuseExistingServer: false,
   },
 });

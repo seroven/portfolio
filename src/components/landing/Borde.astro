@@ -1,0 +1,17 @@
+---
+/** Borde de hielo de lo que sube a tapar lo anterior: ver `laminas.ts`. */
+---
+
+<div data-borde></div>
+
+<style>
+  div {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: var(--capa-borde);
+    display: none;
+    height: 90px;
+    background: var(--borde);
+    pointer-events: none;
+  }
+</style>

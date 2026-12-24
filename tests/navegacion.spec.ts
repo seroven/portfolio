@@ -113,25 +113,27 @@ test('volver arriba no tapa lo que se lee', async ({ page }) => {
   await page.goto('/');
   // Un texto de lado a lado y otro corto, que deja libre la esquina.
   await page.evaluate(() => {
-    const [largo, corto] = ['experience', 'contact'].map((id) =>
-      document.getElementById(id)!,
-    );
+    const [largo, corto] = ['largo', 'corto'].map((id) => {
+      const seccion = document.createElement('section');
+      seccion.id = id;
+      document.querySelector('main')!.append(seccion);
+      return seccion;
+    });
     const llenar = (s: HTMLElement, texto: string) =>
       (s.innerHTML = `<p>${texto}<br></p>`.repeat(60));
     llenar(largo!, 'palabra '.repeat(80));
     llenar(corto!, 'corto');
-    largo!.style.paddingInline = '0';
   });
   const arriba = (id: string) =>
     page
       .locator(`#${id}`)
       .evaluate((s) => s.getBoundingClientRect().top + scrollY);
-  await desplazar(page, (await arriba('experience')) + 200);
+  await desplazar(page, (await arriba('largo')) + 200);
   await expect(volver(page)).toBeHidden();
-  await desplazar(page, (await arriba('contact')) + 200);
+  await desplazar(page, (await arriba('corto')) + 200);
   await expect(volver(page)).toBeVisible();
   // Quien sube lo está buscando: ahí sí aparece.
-  await desplazar(page, (await arriba('experience')) + 400);
+  await desplazar(page, (await arriba('largo')) + 400);
   await expect(volver(page)).toBeVisible();
 });
 

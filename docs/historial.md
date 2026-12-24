@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Experiencia y contacto.** El cierre de la landing ya es la perforación: una capa de hielo por puesto, los estudios y la sala de radio, con el botón que copia el correo. Toca `Perforacion`, `Experiencia` y `Contacto` en `src/components/landing`, `src/landing/perforacion.ts`, `src/content/experiencia.ts` y `src/content/contacto.ts`.
 - **Mapa del sistema.** "Por dentro" ya es el mapa 3D de cada proyecto: los pasos se recorren solos o se eligen, y al tocar una isla se lee qué hace. Sin 3D queda la lista. La compilación de producción falla si una isla no tiene tecnología. Toca `PorDentro.astro`, `src/ficha/mapa.ts`, `src/ambientes/mapa` y `src/proyectos/revision.ts`.
 - **Dirección al volver atrás.** Si se vuelve mientras entra otra página, la dirección se corrige al poner la página y no al terminar de cargarla. Toca `src/transiciones/direccion.ts`.
 - **Ficha.** `/projects/[id]` ya tiene su estructura fija, igual para los 7 proyectos, con la orilla detrás, las capturas que se amplían y una página 404. Toca `src/components/ficha` y `src/ficha`.

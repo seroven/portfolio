@@ -4,6 +4,15 @@ import type { Clave } from './es';
 export const en: Record<Clave, string> = {
   'idioma.cambiar': 'Switch to Spanish',
   'cv.descargar': 'Download résumé',
+  'contacto.copiado': 'Email copied',
+  'contacto.copiar': 'Copy my email',
+  'contacto.fallo': 'Copy it from below',
+  'contacto.frase':
+    'I’m based in Lima (UTC−5) and available for remote work. Write to me, there’s signal down here.',
+  'contacto.titulo': 'Shall we build something?',
+  'experiencia.estudios': 'Education',
+  'experiencia.frase':
+    'Ice keeps time in layers. The deeper you go, the further back.',
   'nav.arriba': 'Back to top',
   'nav.cerrar': 'Close',
   'nav.contacto': 'Contact',

@@ -8,6 +8,7 @@ import Etiquetas from '../base/Etiquetas.astro';
 import Medios from '../base/Medios.astro';
 import Texto from '../base/Texto.astro';
 import Titulo from '../base/Titulo.astro';
+import Borde from './Borde.astro';
 
 /**
  * Un proyecto principal en la landing. Se queda fija mientras se baja, cambia
@@ -114,7 +115,7 @@ const ambos = enAmbos(textos);
         <Medios {id} {videos} />
       </a>
     </div>
-    <div class="borde" data-borde></div>
+    <Borde />
     <div data-sombra></div>
   </div>
 </article>
@@ -218,16 +219,6 @@ const ambos = enAmbos(textos);
     display: block;
     width: calc(var(--ancho) * 0.61);
     min-height: 50vw;
-  }
-
-  .borde {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: var(--capa-borde);
-    display: none;
-    height: 90px;
-    background: var(--borde);
-    pointer-events: none;
   }
 
   @media (max-width: 800px) {
