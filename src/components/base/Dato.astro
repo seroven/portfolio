@@ -1,0 +1,44 @@
+---
+interface Props {
+  valor: string;
+  tamano?: 'grande' | 'chico';
+}
+
+const { valor, tamano = 'grande' } = Astro.props;
+---
+
+<p class={tamano}>
+  <strong>{valor}</strong>
+  <span>
+    <slot />
+  </span>
+</p>
+
+<style>
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    color: var(--dato);
+    font: 400 var(--cifra) / 0.86 var(--fuente-titulo);
+    font-synthesis: none;
+  }
+
+  span {
+    max-width: 17em;
+    margin-top: var(--espacio-2);
+    font-size: var(--letra-media);
+    line-height: 1.35;
+  }
+
+  .chico strong {
+    font-size: var(--cifra-chica);
+  }
+
+  .chico span {
+    margin-top: var(--espacio-1);
+    font-size: var(--letra-chica);
+  }
+</style>

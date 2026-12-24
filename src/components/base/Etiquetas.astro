@@ -1,0 +1,46 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Etiqueta from './Etiqueta.astro';
+
+interface Props {
+  nombres: string[];
+  forma?: ComponentProps<typeof Etiqueta>['forma'];
+}
+
+const { nombres, forma } = Astro.props;
+---
+
+<ul class:list={[forma, { compacta: nombres.length > 5 }]}>
+  {nombres.map((nombre, orden) => (
+    <li>
+      <Etiqueta {forma} {orden}>
+        {nombre}
+      </Etiqueta>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    align-items: flex-end;
+    gap: var(--espacio-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .bloque {
+    gap: var(--espacio-2);
+  }
+
+  li {
+    display: flex;
+  }
+
+  /* Las listas largas usan bloques más chicos. */
+  .compacta {
+    --letra-bloque: var(--letra-bloque-chico);
+  }
+</style>

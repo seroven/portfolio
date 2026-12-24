@@ -1,13 +1,22 @@
 ---
 import Pagina from '../components/base/Pagina.astro';
+import Titulo from '../components/base/Titulo.astro';
 import Texto from '../components/base/Texto.astro';
 ---
 
 <Pagina titulo="Sebastián Rodríguez">
   <main>
-    <h1>Sebastián Rodríguez</h1>
+    <Titulo nivel={1} tamano="portada">
+      Sebastián Rodríguez
+    </Titulo>
     <p>
       <Texto clave="portada.cargo" />
     </p>
   </main>
 </Pagina>
+
+<style>
+  main {
+    padding: var(--espacio-seccion) var(--margen);
+  }
+</style>
