@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; las de la ficha todavía no están en su página. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La experiencia, el contacto y las fichas son provisionales: solo sirven para navegar.
+Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La [ficha](estructura-proyecto.md) también, menos el mapa de "Por dentro". La experiencia y el contacto son provisionales: solo sirven para navegar.
 
 ## Qué sigue
 
-1. Página: ficha de detalle de proyecto con estructura fija
+1. Página: mapa del sistema en la ficha (Por dentro)
 2. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos
@@ -38,7 +38,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, decidir si producción debe fallar con textos pendientes: hoy compila y los muestra marcados.
 - EPLA (272 palabras) y ERP (253) superan las 250 de la ficha. Se corrige al rehacer sus textos.
-- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `medios/`. En `/lab/panels/5` y `/lab/cinema/7` se ven con videos de prueba.
+- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `medios/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.

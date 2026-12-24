@@ -62,6 +62,7 @@ npx playwright install chromium firefox webkit
 | `src/navegacion`        | Barra, menú y volver arriba                         |
 | `src/landing`           | Lo que mueve la landing al bajar, y sus láminas     |
 | `src/cine`              | La lista, la pantalla y la sala del cine            |
+| `src/ficha`             | La orilla, los videos y las capturas de la ficha    |
 | `src/cv`                | El CV en cada idioma                                |
 | `src/i18n`              | Textos de la interfaz por idioma                    |
 | `src/styles`            | Estilos globales                                    |

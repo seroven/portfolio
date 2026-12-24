@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Ficha.** `/projects/[id]` ya tiene su estructura fija, igual para los 7 proyectos, con la orilla detrás, las capturas que se amplían y una página 404. "Por dentro" muestra el texto; falta su mapa. Toca `src/components/ficha` y `src/ficha`.
 - **Cine.** `/projects` ya es el autocine con todos los proyectos: lista con páginas de 5, pantalla, mouse, teclado y gestos, y recuerda el proyecto al volver. Toca `src/cine`, `src/components/cine` y `src/ambientes/cine.ts`. Safari se cerraba al salir de una página que cabe entera en la pantalla: la raíz lleva `overflow-y: scroll` (`base.css`). Visto en el WebKit de las pruebas, falta un iPhone real.
 - **Láminas de los proyectos principales.** Cinco láminas que salen del contenido, cada una con su ambiente; el nombre y la ventana viajan a la ficha. Suma el campo `tecnologias`. Toca `src/landing/laminas.ts`, `Lamina`, `Medios` y `src/transiciones/viaje.ts`.
 - **Portada y habilidades.** La landing ya usa el motor 3D: el nombre sobre el iceberg y cinco niveles que se recorren al bajar. Toca `src/landing`, `src/components/landing`, `src/content/habilidades.ts` y la portada del motor.
