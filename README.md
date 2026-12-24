@@ -1,6 +1,14 @@
 # Portafolio Seroven
 
-Portafolio web de Sebastián Rodríguez, con ambiente polar en pixel art generado por código. Es un sitio estático hecho con Astro, TypeScript y Three.js.
+Portafolio web de Sebastián Rodríguez, desarrollador full-stack. Es un paisaje polar en pixel art, generado por código, donde los proyectos son lo principal.
+
+**Qué tendrá:** una landing con portada, habilidades, proyectos destacados, experiencia y contacto; un cine con todos los proyectos; y una ficha por proyecto con el problema, las decisiones, el funcionamiento y el resultado. En español e inglés, para computadora y celular.
+
+**Qué dirección sigue:** ser memorable y dar gusto mirarlo, sin dificultar que un reclutador encuentre lo que necesita.
+
+**En qué punto está:** en construcción. El detalle está en [docs/estado.md](docs/estado.md).
+
+**Tecnologías:** Astro, TypeScript, Three.js, CSS propio y Playwright. El resultado es un sitio estático.
 
 ## Requisitos
 
@@ -55,6 +63,18 @@ npx playwright install chromium
 | `docs/proyectos`        | Documento de cada proyecto                         |
 | `docs/pautas`           | Lo que se pide al agente de cada código            |
 | `tests`                 | Pruebas de Playwright                              |
+
+## Cómo agregar un proyecto
+
+Cada proyecto tiene un documento en `docs/proyectos/`, una carpeta en `src/content/proyectos/` y otra en `src/ambientes/`. El proceso todavía no está listo: faltan los templates y el modelo de contenido. Mientras tanto, [docs/estructura-proyecto.md](docs/estructura-proyecto.md) explica qué lleva una ficha.
+
+## Documentos
+
+- [Estado](docs/estado.md): dónde estamos y qué sigue
+- [Historial](docs/historial.md): qué cambió y por qué
+- [Decisiones](docs/decisiones.md): lo decidido y lo descartado
+- [Diseño](docs/diseno.md): colores, tipografías, botones y movimiento
+- [Estructura de la ficha](docs/estructura-proyecto.md): para qué sirve cada sección
 
 ## Ramas
 
