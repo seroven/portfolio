@@ -103,6 +103,14 @@ canvas {
 }
 
 /*
+ * WebKit se cierra al cambiar de página desde una que cabe entera en la
+ * pantalla, como el cine. De paso, el ancho es el mismo en todas.
+ */
+:root {
+  overflow-y: scroll;
+}
+
+/*
  * Aparición al bajar: basta con poner data-aparece. Sin JavaScript o con menos
  * movimiento, el contenido se ve desde el principio.
  */
