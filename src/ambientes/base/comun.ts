@@ -25,9 +25,9 @@ export function alturaIslas(
   return h;
 }
 
-/** Rugosidad del hielo, la misma en todos los paisajes. */
-export const rugosidad = (x: number, z: number) =>
-  ruido(x * 0.55 + 20, z * 0.55);
+/** Rugosidad del hielo. `forma` da un contorno distinto. */
+export const rugosidad = (x: number, z: number, forma = 0) =>
+  ruido(x * 0.55 + 20 + forma * 9, z * 0.55);
 
 /** Montículos sobre una placa: x, z, radio del llano y altura extra. */
 export type Monticulo = readonly [number, number, number, number];
