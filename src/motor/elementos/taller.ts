@@ -6,7 +6,7 @@ import type { Actor } from '../nucleo/mundo';
 import type { NombreMaterial } from '../nucleo/paletas';
 import { crearPinguino, posar, type Gesto, type Pinguino } from './pinguino';
 
-type Animacion = (t: number) => void;
+type Animacion = (t: number, dt: number) => void;
 
 export interface OpcionesPinguino {
   gorro?: boolean;
@@ -34,6 +34,8 @@ export class Taller implements Actor {
   constructor(
     readonly raiz: Group,
     readonly azar: Azar,
+    /** Segundos de adelanto, para que dos piezas iguales no vayan a la par. */
+    private readonly desfase = 0,
   ) {}
 
   /** Agrega una pieza en su lugar. */
@@ -59,7 +61,7 @@ export class Taller implements Actor {
     return grupo;
   };
 
-  /** Repite algo en cada cuadro, con el tiempo del mundo en segundos. */
+  /** Repite algo en cada cuadro. `t` es el tiempo del mundo y `dt` lo que avanzó. */
   animar = (animacion: Animacion) => {
     this.animaciones.push(animacion);
   };
@@ -86,8 +88,10 @@ export class Taller implements Actor {
     return p;
   };
 
-  actualizar(_dt: number, t: number) {
-    for (const animacion of this.animaciones) animacion(t);
+  actualizar(dt: number, t: number) {
+    for (const animacion of this.animaciones) {
+      animacion(t + this.desfase, dt);
+    }
     for (const { p, gesto, fase, ruta } of this.elenco) {
       if (ruta) {
         const [a, b] = ruta;

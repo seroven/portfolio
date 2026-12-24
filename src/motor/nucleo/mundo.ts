@@ -107,7 +107,7 @@ export class Mundo {
     this.lamparas = def.lamparas ?? [];
     this.terreno = new Terreno(def);
     this.tiempo = this.azar() * 40;
-    this.grupo.add(...this.terreno.capas);
+    for (const capa of this.terreno.capas) this.grupo.add(capa);
     this.crearTempanos();
     this.crearGotas();
     def.poblar?.(this);
