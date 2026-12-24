@@ -10,7 +10,7 @@ import {
   type ShaderMaterial,
 } from 'three';
 import { caja, malla, sinSombra } from './formas';
-import { con, liso } from './materiales';
+import { con, liso, MAX_ONDAS } from './materiales';
 import { crearAzar, type Azar } from './matematicas';
 import type { NombrePaleta } from './paletas';
 import { Terreno, type Rejilla } from './terreno';
@@ -61,7 +61,6 @@ export interface DefinicionMundo extends Rejilla {
   poblar?(mundo: Mundo): void;
 }
 
-const MAX_ONDAS = 8;
 const MAX_GOTAS = 26;
 
 interface Gota {

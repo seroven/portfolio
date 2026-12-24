@@ -10,6 +10,15 @@ export const ANCHO_CELULAR = 800;
 /** Píxeles extra para que una cámara móvil se desplace sin saltos. */
 export const MARGEN = 2;
 
+/** Color, normales y profundidad de cada píxel, para el acabado. */
+export const crearCapas = (ancho: number, alto: number) =>
+  new WebGLRenderTarget(ancho, alto, {
+    count: 2,
+    minFilter: NearestFilter,
+    magFilter: NearestFilter,
+    depthTexture: new DepthTexture(ancho, alto, UnsignedIntType),
+  });
+
 /** El lienzo 2D de una sección y sus medidas en píxeles grandes. */
 export class Vista {
   ancho = 0;
@@ -51,14 +60,8 @@ export class Vista {
     this.destruir();
   }
 
-  /** Color, normales y profundidad de cada píxel, para el acabado. */
   obtenerCapas() {
-    return (this.capas ??= new WebGLRenderTarget(this.ancho, this.alto, {
-      count: 2,
-      minFilter: NearestFilter,
-      magFilter: NearestFilter,
-      depthTexture: new DepthTexture(this.ancho, this.alto, UnsignedIntType),
-    }));
+    return (this.capas ??= crearCapas(this.ancho, this.alto));
   }
 
   destruir() {

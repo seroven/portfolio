@@ -32,6 +32,9 @@ const cuerpos = {
 };
 type Tipo = keyof typeof cuerpos;
 
+/** Cuántas ondas caben a la vez en el agua. Lo fija el sombreador. */
+export const MAX_ONDAS = 8;
+
 /** Un punto fuera de todo paisaje: apaga una lámpara. */
 export const LEJOS = 999;
 
@@ -49,7 +52,9 @@ export const uniformes = {
   /** x, z, giro y presencia: 1 con faro, -1 ventisca sin faro, 0 nada. */
   faro: { value: new Vector4() },
   lamparas: { value: [0, 1, 2, 3].map(() => new Vector3(LEJOS, 0, LEJOS)) },
-  ondas: { value: [] as Vector3[] },
+  ondas: {
+    value: Array.from({ length: MAX_ONDAS }, () => new Vector3(0, 0, -99)),
+  },
   alturas: { value: null as Texture | null },
   rejilla: { value: new Vector4() },
   celda: { value: 0.5 },
@@ -93,6 +98,10 @@ export function crearMaterial(tipo: Tipo, material = 0, tono = -1) {
   }
   return hecho;
 }
+
+/** Uno de cada tipo: los demás solo cambian datos, no el sombreador. */
+export const crearMuestras = () =>
+  (Object.keys(cuerpos) as Tipo[]).map((tipo) => crearMaterial(tipo));
 
 /** Solo al apagar el motor: los mundos comparten los materiales. */
 export function liberarMateriales() {

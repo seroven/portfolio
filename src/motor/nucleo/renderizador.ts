@@ -25,6 +25,7 @@ import { acabado } from '../sombreadores/acabado';
 import { CAPA_SIN_SOMBRA, malla, sinSombra } from './formas';
 import {
   crearMaterial,
+  crearMuestras,
   ESCALON,
   LEJOS,
   liberarMateriales,
@@ -35,7 +36,7 @@ import { crearAzar } from './matematicas';
 import type { Mundo } from './mundo';
 import { PALETAS } from './paletas';
 import { CELDA } from './terreno';
-import type { Vista } from './vista';
+import { crearCapas, type Vista } from './vista';
 
 const INCLINACION = 0.61;
 const PROFUNDIDAD = 150;
@@ -89,6 +90,8 @@ export interface Mirada {
  */
 export class Renderizador {
   readonly nevada = new Nevada();
+  /** Los sombreadores ya están compilados: dibujar no congela la página. */
+  listo = false;
   /** Ya se cargó el molde de nubes, o se sabe que no va a llegar. */
   nubesListas = false;
   private readonly gl: WebGLRenderer;
@@ -170,6 +173,72 @@ export class Renderizador {
         }),
       ),
     );
+  }
+
+  /**
+   * Prepara los sombreadores sin bloquear la página. En Windows tardan
+   * segundos la primera vez, y dibujar sin esperarlos la congelaría.
+   */
+  async preparar() {
+    const { gl, camara } = this;
+    const forma = new PlaneGeometry();
+    const muestras = new Scene();
+    for (const material of crearMuestras()) {
+      muestras.add(new Mesh(forma, material));
+    }
+    muestras.add(new Points(forma, liso('blanco', 3)));
+    muestras.children.forEach((muestra) => (muestra.frustumCulled = false));
+    const sombra = new Scene();
+    sombra.add(new Mesh(forma, this.materialSombra));
+    sombra.children[0].frustumCulled = false;
+    const capas = crearCapas(1, 1);
+
+    // El destino cuenta: con otro, habría que compilar de nuevo al dibujar.
+    const pasos = [
+      [this.sombras, sombra, this.camaraLuz],
+      [capas, muestras, camara],
+      [null, this.escenaAcabado, this.camaraAcabado],
+    ] as const;
+    try {
+      const enCurso = pasos.map(([destino, escena, camaraPaso]) => {
+        gl.setRenderTarget(destino);
+        return gl.compileAsync(escena, camaraPaso);
+      });
+      await Promise.all(enCurso);
+      await this.esperarTarjeta();
+      // Three.js consulta cada programa la primera vez que lo usa, y una parte
+      // de la compilación espera al primer dibujo. Van separados: consultar con
+      // un dibujo pendiente detiene la página.
+      for (const cuantos of [0, Infinity]) {
+        forma.setDrawRange(0, cuantos);
+        for (const [destino, escena, camaraPaso] of pasos) {
+          gl.setRenderTarget(destino);
+          gl.render(escena, camaraPaso);
+        }
+        await this.esperarTarjeta();
+      }
+    } finally {
+      gl.setRenderTarget(null);
+      forma.dispose();
+      capas.depthTexture?.dispose();
+      capas.dispose();
+      this.listo = true;
+    }
+  }
+
+  /** Espera a que la tarjeta termine lo pedido, sin detener la página. */
+  private async esperarTarjeta() {
+    const gl = this.gl.getContext() as WebGL2RenderingContext;
+    const senal = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!senal) return;
+    gl.flush();
+    do {
+      await new Promise((seguir) => setTimeout(seguir, 16));
+    } while (
+      !gl.isContextLost() &&
+      gl.getSyncParameter(senal, gl.SYNC_STATUS) !== gl.SIGNALED
+    );
+    gl.deleteSync(senal);
   }
 
   /** Carga el molde de las nubes. Si falla, la portada sigue sin ellas. */

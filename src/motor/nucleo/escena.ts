@@ -20,6 +20,8 @@ export class Escena {
   private mirada: Mirada | null = null;
   /** Con qué medidas se creó el mundo. */
   private creadoPara = '';
+  /** Ya se veía la página cuando todavía no se podía dibujar. */
+  private tarde = false;
 
   constructor(
     private readonly renderizador: Renderizador,
@@ -66,12 +68,25 @@ export class Escena {
 
   dibujar() {
     if (!this.vista.ancho) return;
+    const { listo, nubesListas } = this.renderizador;
     const mundo = this.crear();
     // Sin el molde de nubes, la portada aparecería con el cielo vacío.
-    if (mundo.def.tipo === 'horizonte' && !this.renderizador.nubesListas) {
+    if (!listo || (mundo.def.tipo === 'horizonte' && !nubesListas)) {
+      this.tarde = true;
       return;
     }
     this.mirada = this.renderizador.dibujar(this.vista, mundo);
+    if (this.tarde) this.aparecer();
+  }
+
+  /** Entra con suavidad sobre el fondo de espera, en vez de saltar. */
+  private aparecer() {
+    this.tarde = false;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.vista.lienzo.animate(
+      { opacity: [0, 1] },
+      { duration: 700, easing: 'ease-out' },
+    );
   }
 
   /** Un toque en la página: hace ondas en el agua y alegra a quien esté cerca. */

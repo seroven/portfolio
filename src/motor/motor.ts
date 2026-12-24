@@ -47,6 +47,7 @@ export class Motor {
       pasivo,
     );
     document.addEventListener('pointerdown', (e) => this.tocar(e), pasivo);
+    void this.renderizador.preparar().then(() => this.iniciar());
     void this.renderizador.cargarNubes().then(() => this.pedirQuieto());
   }
 
@@ -130,6 +131,11 @@ export class Motor {
 
   private readonly ciclo = (ahora: number) => {
     this.cuadro = requestAnimationFrame(this.ciclo);
+    if (!this.renderizador.listo) {
+      // Mientras tanto se arma lo que se va a ver, sin que avance el tiempo.
+      for (const escena of this.visibles()) escena.dibujar();
+      return;
+    }
     // Si el equipo no llega a 60, van 30 parejos en vez de ir a saltos.
     if (this.lentos > LENTOS_SEGUIDOS && (this.saltar = !this.saltar)) return;
 

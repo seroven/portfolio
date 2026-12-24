@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 declare global {
   interface Window {
     copias: number;
+    programas: number;
   }
 }
 
@@ -19,6 +20,13 @@ test.beforeEach(async ({ page }) => {
   // Cada escena dibujada termina en una copia al lienzo de la página.
   await page.addInitScript(() => {
     window.copias = 0;
+    window.programas = 0;
+    const { prototype } = WebGL2RenderingContext;
+    const enlazar = prototype.linkProgram;
+    prototype.linkProgram = function (programa) {
+      window.programas++;
+      enlazar.call(this, programa);
+    };
     const original = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (
       this: CanvasRenderingContext2D,
@@ -118,9 +126,12 @@ const recorridos: [string, string[], number][] = [
 for (const [escena, campos, cuantas] of recorridos) {
   test(`dibuja todas las combinaciones: ${escena}`, async ({ page }) => {
     await abrir(page, 'scene=ambient');
+    const antes = await page.evaluate(() => window.programas);
     const { vacias, total } = await recorrer(page, escena, campos);
     expect(vacias).toEqual([]);
     expect(total).toBe(cuantas);
+    // Todo se compiló antes de empezar: ninguna escena congela la página.
+    expect(await page.evaluate(() => window.programas)).toBe(antes);
   });
 }
 
@@ -131,6 +142,7 @@ for (const escena of ['home', 'drill']) {
     await page.locator('#paso').fill('3');
     await page.waitForTimeout(1200);
     expect(await imagen(page)).not.toBe(inicio);
+    expect(await page.evaluate(() => window.programas)).toBe(9);
   });
 }
 
