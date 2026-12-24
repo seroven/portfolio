@@ -11,7 +11,7 @@ Cómo está hecho el paisaje y dónde tocar cada cosa. Los colores y el movimien
 | `src/motor/sombreadores`    | Cómo se pinta cada superficie y el acabado en píxeles                                  |
 | `src/motor/elementos`       | Lo que puede aparecer en cualquier escena: pingüinos, foca, aves, ballena, faro, robot |
 | `src/ambientes/base`        | Los 5 ambientes, uno por archivo                                                       |
-| `src/ambientes/<proyecto>`  | La escena de ese proyecto (`escena.ts`) y su mapa (`mapa.ts`)                          |
+| `src/ambientes/<proyecto>`  | La escena de ese proyecto. Su mapa va en su [contenido](contenido.md)                  |
 | `src/ambientes/portada`     | El iceberg del inicio, con una sala por archivo                                        |
 | `src/ambientes/perforacion` | La perforación del cierre                                                              |
 | `src/ambientes/mapa`        | El mapa del sistema y las piezas que puede llevar una isla                             |
@@ -45,10 +45,12 @@ Un sombreador nuevo va en `cuerpos`, en `materiales.ts`, y queda incluido. Si se
 
 Si usa colores nuevos, su paleta va en `src/motor/nucleo/paletas.ts`.
 
-## Agregar un proyecto
+## Agregar la escena de un proyecto
 
-1. Crear su carpeta con `escena.ts`, `mapa.ts` e `index.ts`. En la escena, `orilla`, `rastro` y `cine`.
-2. Sumarlo a la lista de `src/ambientes/proyectos.ts`.
+1. Crear `src/ambientes/<id>/escena.ts`, con `orilla`, `rastro` y `cine`.
+2. Sumarla a la lista de `src/ambientes/escenas.ts`.
+
+El resto del proyecto está en [contenido.md](contenido.md).
 
 ## Verlo
 

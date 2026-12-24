@@ -4,6 +4,9 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
+- **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
+- **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
+- **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy EPLA y ERP se pasan.
 - **Estilos con CSS propio y variables, sin librería.** El aspecto es a medida: una librería obligaría a deshacer el suyo.
 - **Las tipografías se alojan en el sitio.** Son las versiones oficiales con los caracteres de español e inglés, 33 KB entre las dos, con su licencia al lado. No se pide nada a servidores ajenos.
 - **La página responde aunque la escena tarde.** Los sombreadores se compilan sin bloquear y mientras tanto se ve un fondo con los colores de la escena. En Firefox eso retrasa la escena cerca de un segundo frente a compilar bloqueando: se prefiere poder leer y hacer clic desde el principio.

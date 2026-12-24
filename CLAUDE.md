@@ -16,6 +16,7 @@ Según la tarea:
 - [docs/decisiones.md](docs/decisiones.md): antes de proponer un cambio de rumbo. No volver a proponer lo descartado.
 - [docs/diseno.md](docs/diseno.md): antes de tocar algo visual.
 - [docs/motor.md](docs/motor.md): antes de tocar el motor, un ambiente o una escena.
+- [docs/contenido.md](docs/contenido.md): antes de corregir un texto o agregar un proyecto. Los textos se cambian en su documento, no en `src/content`.
 - [docs/estructura-proyecto.md](docs/estructura-proyecto.md): antes de tocar una ficha.
 - [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md): antes de llenar un documento de proyecto. Si la ficha cambia, primero cambia la plantilla. `npm run proyectos -- <id>` dice qué le falta a cada uno.
 

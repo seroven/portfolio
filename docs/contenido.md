@@ -1,0 +1,38 @@
+# Contenido de los proyectos
+
+Del documento de cada proyecto salen la lámina de la landing, el cine y la ficha.
+
+## Dónde va cada cosa
+
+| Archivo                               | Qué tiene                                           | Cómo se cambia                                |
+| ------------------------------------- | --------------------------------------------------- | --------------------------------------------- |
+| `docs/proyectos/<id>.md`              | Todo lo decidido, con su estado                     | A mano. **Es el que manda**                   |
+| `src/content/proyectos/<id>/es.md`    | Los textos en español                               | No se edita: se escribe desde el documento    |
+| `src/content/proyectos/<id>/en.md`    | Los textos en inglés                                | No se edita: se escribe desde el documento    |
+| `src/content/proyectos/<id>/datos.ts` | Lo que no se traduce, y dónde va cada isla del mapa | A mano, y debe coincidir con el documento     |
+| `src/content/proyectos/<id>/medios/`  | Videos y capturas                                   | Se copian ahí                                 |
+| `src/ambientes/<id>/escena.ts`        | La orilla, el rastro y el acompañamiento del cine   | A mano. Sin ella, el proyecto va sin decorado |
+
+## Corregir un texto
+
+1. Cambiarlo en `docs/proyectos/<id>.md`.
+2. Ejecutar `npm run proyectos -- --actualizar`.
+
+## Agregar un proyecto
+
+1. Crear su documento desde la [plantilla](plantillas/proyecto.md).
+2. Copiar un `datos.ts` parecido y ajustarlo.
+3. Ejecutar `npm run proyectos -- --actualizar`.
+4. Poner sus archivos en `medios/`. La portada de un video es una imagen con su mismo nombre, en `.webp`.
+5. Si tiene [escena](motor.md#agregar-la-escena-de-un-proyecto), sumarla.
+
+El nombre de la carpeta es el id y va en la dirección.
+
+## Pendientes y errores
+
+- **Un campo vacío es un pendiente.** El sitio compila y lo marca a la vista con `Contenido.astro`.
+- **La compilación falla** si falta un campo o un archivo, si un texto supera su máximo, si dos principales repiten ambiente o si hay más de 5 principales. El mensaje dice qué proyecto y qué corregir.
+- **`npm run check` falla** si `src/content` no coincide con el documento.
+- **El total de 250 palabras** se revisa en el documento: avisa mientras los textos estén por afinar y falla cuando estén definidos.
+
+En el código, las páginas usan `obtenerProyectos()` y el navegador, `DATOS`. `/lab/content` arma un listado y las fichas solo con esto.

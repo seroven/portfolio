@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; todavía no están en las páginas. La portada es provisional: solo muestra el nombre y una frase.
+Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; todavía no están en las páginas. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La portada es provisional: solo muestra el nombre y una frase.
 
 ## Qué sigue
 
-1. Modelo de contenido e idiomas
+1. Idiomas
 
 ## Proyectos
 
@@ -33,11 +33,13 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
 - Crear una escena tarda entre 60 y 210 ms en esa computadora, así que en un celular se puede notar al navegar. En "Navegación" hay que adelantarla con `escena.crear()` o conservarla entre páginas.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
+- Al preparar el despliegue, decidir si producción debe fallar con textos pendientes: hoy compila y los muestra marcados.
+- EPLA (272 palabras) y ERP (253) superan las 250 de la ficha. Se corrige al rehacer sus textos.
 - El borde de hielo entre láminas y las pantallas de ejemplo no son componentes todavía: van con las láminas de la landing.
 - Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - El borde de hielo entre la landing y la ficha no se probó: se hace en "Navegación: transiciones según el contexto".
-- El mapa del ERP une dos islas sin que nadie camine entre ellas. El motor ya lo admite (`uniones`); falta decidir si el template las guarda.
+- El mapa del ERP une dos islas sin que nadie camine entre ellas. Están en su `datos.ts` (`uniones`), pero no en su documento; falta decidir si el template las guarda.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 
 ## Bloqueado

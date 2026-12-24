@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Modelo de contenido.** Los 7 proyectos pasaron de sus documentos a carpetas que el sitio valida, para agregar o corregir uno sin tocar páginas. Toca `src/content`, `src/proyectos`, `src/ambientes`, `scripts` y `/lab/content`.
 - **Sistema visual.** Se pasaron colores, letras y piezas del prototipo a variables y componentes, para armar las páginas sin valores a mano. Toca `src/styles`, `src/components/base`, `src/fuentes`, `src/animaciones` y `/lab/components`.
 - **Primera carga sin congelarse.** La página ya no se detiene mientras se preparan las escenas; hay un fondo de espera con sus colores y una entrada suave. Toca `src/motor`, `src/ambientes`, `src/lab` y las pruebas.
 - **Dirección y página siempre iguales.** Se corrigió un caso en que volver atrás muy rápido las dejaba distintas. Toca `src/transiciones`, `src/components/base/Pagina.astro` y las pruebas.

@@ -58,6 +58,7 @@ npx playwright install chromium firefox webkit
 | `src/ambientes`         | Ambientes y escenas, con una carpeta por proyecto   |
 | `src/transiciones`      | Transiciones entre páginas                          |
 | `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
+| `src/proyectos`         | Lee y valida ese contenido                          |
 | `src/i18n`              | Textos de la interfaz por idioma                    |
 | `src/styles`            | Estilos globales                                    |
 | `src/fuentes`           | Tipografías y sus licencias                         |
