@@ -1,0 +1,93 @@
+# Diseño
+
+El sitio es un paisaje polar en pixel art, dibujado por código. El fondo acompaña; lo que se lee y lo que se toca va siempre por delante.
+
+Los valores salen del prototipo aprobado. Las capturas de referencia están en [`capturas/`](capturas/), en computadora (1440 × 900) y celular (390 × 844).
+
+## Colores base
+
+| Nombre  | Valor     | Uso                                      |
+| ------- | --------- | ---------------------------------------- |
+| `paper` | `#fffdf4` | Texto sobre fondos oscuros y superficies |
+| `snow`  | `#e9f1ec` | Hielo, botón secundario                  |
+| `ink`   | `#0f1c2e` | Texto sobre fondos claros                |
+| `sea`   | `#102740` | Fondo oscuro general                     |
+| `hot`   | `#f05a22` | Acento: foco, detalles y gorros          |
+
+El naranja es el único acento. Marca lo que se puede hacer o lo que está activo, no decora.
+
+## Los 5 ambientes
+
+Cada ambiente define el fondo y el texto de la lámina, el fondo de la ficha y el borde de hielo que separa una lámina de la anterior.
+
+| Ambiente         | Proyecto | Lámina    | Texto     | Ficha     | Borde     |
+| ---------------- | -------- | --------- | --------- | --------- | --------- |
+| Día              | EPLA     | `#102740` | `#fffdf4` | `#102740` | `#8fbfce` |
+| Hielo blanco     | ERP      | `#e9f1ec` | `#0f1c2e` | `#e9f1ec` | `#8fbfce` |
+| Ventisca         | EVA      | `#363b5a` | `#f7f5f2` | `#2b2f4a` | `#9a9fba` |
+| Atardecer        | SEIMA    | `#5a2a33` | `#fff3dc` | `#4a2432` | `#f0bd92` |
+| Noche con aurora | Taskia   | `#081227` | `#fffdf4` | `#0a1626` | `#3a6b94` |
+
+El motor pinta cada material con 5 tonos, de oscuro a claro. Estos son los que más definen cada ambiente:
+
+| Ambiente           | Nieve                                     | Mar                                       |
+| ------------------ | ----------------------------------------- | ----------------------------------------- |
+| Día y hielo blanco | `#5f93ad #8fbfce #c4dee2 #e9f1ec #fffdf4` | `#102740 #143049 #1b4059 #2b6179 #8fbfce` |
+| Ventisca           | `#6a6f8e #9a9fba #c3c7d8 #dfe1ea #f7f5f2` | `#2b2f4a #363b5a #454b6c #62688a #a9adc6` |
+| Atardecer          | `#a85a55 #d08a6c #f0bd92 #fbdcb4 #fff3dc` | `#5a2a33 #663038 #78393c #9a5048 #f0bd92` |
+| Noche con aurora   | `#1c3a5e #27507a #3a6b94 #5a8fb0 #a5d2d8` | `#081227 #0b1a33 #102544 #17335a #5a8fb0` |
+
+La aurora usa `#0b1a33 #0f3a4a #1a6a68 #3aa88a #9be8bc`. Hielo blanco comparte la paleta del día: cambian el terreno y el fondo, no los tonos.
+
+Los proyectos principales no repiten ambiente. Los secundarios sí pueden hacerlo.
+
+## Tipografías
+
+- **Jersey 10:** títulos, botones, barra, cifras y nombres de islas. Siempre en peso 400, sin negrita simulada.
+- **Figtree:** todo lo que se lee de corrido y el contenido de las pantallas de ejemplo. Texto base de 17 px con interlineado 1,5.
+
+Los tamaños son fluidos. Por ejemplo, el nombre en la portada va de 54 a 128 px.
+
+## Botones
+
+Son bloques de píxeles con bisel: borde claro arriba de 4 px, borde oscuro abajo de 6 px y esquinas recortadas en escalones.
+
+| Tipo       | Fondo     | Bisel claro | Bisel oscuro | Texto     |
+| ---------- | --------- | ----------- | ------------ | --------- |
+| Principal  | `#cf4315` | `#ff8a3c`   | `#7d2310`    | `#fffdf4` |
+| Secundario | `#e9f1ec` | `#fffdf4`   | `#8fbfce`    | `#0f1c2e` |
+
+- Alto mínimo de 54 px, y de 50 px en la portada y el contacto del celular. Texto de 23 px.
+- Al pasar el mouse suben 2 px. Al presionarlos bajan 3 px y el bisel se reduce.
+- El foco del teclado siempre se ve, con un contorno de 3 px.
+- Un solo botón principal por grupo.
+
+## Barra
+
+- Es una placa de hielo flotante de hasta 940 px: clara en la portada y oscura en el resto. Se esconde al bajar y vuelve al subir.
+- La bandera del idioma va al final, a la derecha de Contacto. En celular va junto a "Menú".
+- El tooltip de la bandera usa el mismo estilo de la barra.
+
+## Espacios
+
+- Margen lateral: el mayor entre 4 % del ancho, 18 px y lo necesario para no pasar de 1400 px de contenido.
+- Separación entre botones: 12 px, y de 7 a 10 px en celular.
+- Las esquinas se recortan en escalones de 4 px (botones) o 3 px (barra y tooltip). No se usan esquinas redondeadas en la interfaz; solo en las pantallas de ejemplo.
+- La vista de celular empieza en 800 px o menos.
+
+## Movimiento
+
+- La entrada con nubes dura 2,5 segundos y solo ocurre al abrir la landing.
+- Las transiciones entre vistas duran cerca de 1 segundo y se pueden interrumpir.
+- Lo que comparten dos vistas viaja de una a otra. Lo que no comparten entra desde abajo con borde de hielo.
+- Si el visitante pidió menos movimiento, el cambio es inmediato.
+
+## Permitido y descartado
+
+| Permitido                                             | Descartado                                               |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| Conos y cinta de obra en el suelo de EPLA             | La misma animación para todos los proyectos              |
+| La ventana del proyecto que viaja del cine a la ficha | Nubes u otra capa que tape toda la pantalla al navegar   |
+| Ver la aplicación en la primera pantalla de la ficha  | Abrir la ficha con una animación que retrase el proyecto |
+| Banderas, pingüinos e íconos dibujados por código     | Emojis, íconos o ilustraciones de terceros               |
+| Texto que aparece al llegar                           | Texto dentro de las transiciones                         |
