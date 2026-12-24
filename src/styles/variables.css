@@ -94,6 +94,7 @@
   --letra-menu: 38px;
   --letra-bloque: 25px;
   --letra-bloque-chico: 21px;
+  --letra-numero-paso: 40px;
 
   /* Espacios */
   --margen: max(4vw, 18px, calc(50vw - 700px));

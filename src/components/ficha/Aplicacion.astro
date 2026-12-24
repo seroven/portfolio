@@ -1,0 +1,82 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import Medios from '../base/Medios.astro';
+import Texto from '../base/Texto.astro';
+
+/** El producto funcionando, en la primera pantalla. */
+interface Props {
+  proyecto: Pick<Proyecto, 'id' | 'videos' | 'textos' | 'datosFicticios'>;
+}
+
+const { id, videos, textos, datosFicticios } = Astro.props.proyecto;
+const ambos = enAmbos(textos);
+const soloCelular = videos.every(({ marco }) => marco === 'celular');
+---
+
+<figure>
+  <div class:list={['medios', { alto: soloCelular }]}>
+    <Medios
+      {id}
+      {videos}
+      viaja
+      descripciones={videos.map((_, i) => ambos((t) => t.videos[i] ?? null))}
+    />
+  </div>
+  {datosFicticios && (
+    <figcaption class="recorte recorte-chico">
+      <Texto clave="ficha.ficticios" />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  figure {
+    --ancho-ventana: 93%;
+    --ancho-celular: 21%;
+    --baja-celular: 34px;
+
+    position: relative;
+    margin: 0;
+  }
+
+  .medios {
+    height: min(100svh - 334px, var(--ancho) * 0.37 + 34px);
+    min-height: 300px;
+  }
+
+  /* No ocupa lugar: con o sin nota, la aplicación mide lo mismo. */
+  figcaption {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    padding: 5px 12px 6px;
+    color: var(--papel);
+    background: var(--tinta);
+    font-size: var(--letra-chica);
+    font-weight: 600;
+  }
+
+  @media (max-width: 800px) {
+    figure {
+      --ancho-celular: 23%;
+      --baja-celular: 26px;
+
+      margin-top: 24px;
+    }
+
+    .medios {
+      height: calc(var(--ancho) * 0.625 + 34px);
+      min-height: 0;
+    }
+
+    .alto {
+      height: 58svh;
+    }
+
+    figcaption {
+      top: calc(100% + 6px);
+      max-width: 74%;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import { atributo } from '../../i18n/idiomas';
+import { textos as interfaz } from '../../i18n/textos';
+import Contenido from '../base/Contenido.astro';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+import Hielo from './Hielo.astro';
+
+/** Las piezas del sistema, su tecnología y los pasos que da la información. */
+interface Props {
+  proyecto: Pick<Proyecto, 'mapa' | 'textos'>;
+}
+
+const { mapa, textos } = Astro.props.proyecto;
+const ambos = enAmbos(textos);
+---
+
+<section data-ambiente="noche">
+  <Hielo />
+  <div class="inicio">
+    <Titulo data-aparece>
+      <Texto clave="ficha.dentro" />
+    </Titulo>
+    <p data-aparece>
+      <Texto clave="ficha.dentro.frase" />
+    </p>
+  </div>
+  <ul role="list" {...atributo('aria-label', interfaz('ficha.piezas'))}>
+    {mapa.islas.map(({ id }, i) => (
+      <li class="recorte recorte-chico">
+        <Titulo nivel={3} class="pieza">
+          <Contenido
+            textos={ambos((t) => t.islas[id]!.nombre)}
+            campo={`isla-${i + 1}-nombre`}
+          />
+        </Titulo>
+        <p class="tecnologia">
+          <Contenido
+            textos={ambos((t) => t.islas[id]!.tecnologia)}
+            campo={`isla-${i + 1}-tecnologia`}
+          />
+        </p>
+        <p>
+          <Contenido
+            textos={ambos((t) => t.islas[id]!.funcion)}
+            campo={`isla-${i + 1}-funcion`}
+          />
+        </p>
+      </li>
+    ))}
+  </ul>
+  <ol role="list" {...atributo('aria-label', interfaz('ficha.pasos'))}>
+    {mapa.pasos.map((_, i) => (
+      <li data-aparece style={`--fila: ${i}`}>
+        <span class="numero" translate="no">
+          {i + 1}
+        </span>
+        <p>
+          <Contenido
+            textos={ambos((t) => t.pasos[i]!)}
+            campo={`paso-${i + 1}-texto`}
+          />
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  section {
+    position: relative;
+    margin-top: var(--espacio-seccion);
+    padding: clamp(56px, 7vw, 100px) var(--margen) clamp(64px, 8vw, 120px);
+    background: var(--fondo-ficha);
+  }
+
+  .inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--espacio-4) clamp(28px, 6vw, 96px);
+  }
+
+  .inicio p {
+    max-width: var(--ancho-texto);
+    color: var(--texto-suave);
+    font-size: var(--letra-entrada);
+    line-height: 1.42;
+  }
+
+  ul,
+  ol {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-5);
+  }
+
+  ul li {
+    padding: 16px 18px 22px;
+    color: var(--texto-suave);
+    background: var(--oscuro);
+    box-shadow:
+      inset 0 3px var(--oscuro-luz),
+      inset 0 -5px var(--mar);
+    font-size: var(--letra);
+    line-height: 1.4;
+  }
+
+  ul :global(.pieza) {
+    color: var(--papel);
+    font-size: var(--letra-bloque);
+    line-height: 1;
+  }
+
+  .tecnologia {
+    margin: 6px 0 10px;
+    color: var(--miel);
+    font-weight: 600;
+  }
+
+  ol {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px 22px;
+    margin-top: var(--espacio-5);
+  }
+
+  ol li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 4px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: var(--letra-media);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .numero {
+    color: var(--acento);
+    font: 400 var(--letra-numero-paso) / 0.8 var(--fuente-titulo);
+  }
+
+  @media (max-width: 800px) {
+    .inicio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    ul {
+      gap: var(--espacio-2);
+    }
+  }
+</style>

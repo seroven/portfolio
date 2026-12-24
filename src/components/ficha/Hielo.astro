@@ -1,0 +1,38 @@
+---
+/**
+ * El borde de hielo con el que una sección pisa a la anterior. Toma el fondo
+ * de la suya, que debe tener `position: relative`. El perfil lo pone `Ficha`.
+ */
+---
+
+<div class="hielo" aria-hidden="true"></div>
+
+<style>
+  .hielo {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    z-index: 1;
+    height: 48px;
+    pointer-events: none;
+  }
+
+  .hielo::before,
+  .hielo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--fondo-ficha);
+    mask: var(--silueta) 0 100% / 1920px 48px repeat-x;
+  }
+
+  .hielo::after {
+    background: var(--papel);
+    mask-image: var(--filo);
+  }
+
+  :global([data-ambiente='noche']) > .hielo::after {
+    background: var(--hielo-oscuro);
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import Boton from '../base/Boton.astro';
+import Contenido from '../base/Contenido.astro';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+import Aplicacion from './Aplicacion.astro';
+import Orilla from './Orilla.astro';
+
+/** Qué es el proyecto, con la aplicación a la vista y su orilla detrás. */
+interface Props {
+  proyecto: Pick<
+    Proyecto,
+    | 'id'
+    | 'nombre'
+    | 'ambiente'
+    | 'enlaces'
+    | 'textos'
+    | 'videos'
+    | 'datosFicticios'
+  >;
+}
+
+const { proyecto } = Astro.props;
+const { id, nombre, ambiente, enlaces, textos } = proyecto;
+---
+
+<header data-ambiente={ambiente}>
+  <Orilla {id} {ambiente} />
+  <div class="texto">
+    <Boton tipo="secundario" tamano="mediano" icono="anterior" href="/projects">
+      <Texto clave="ficha.todos" />
+    </Boton>
+    <Titulo nivel={1} tamano="ficha">
+      <span
+        class="nombre"
+        translate="no"
+        style={`view-transition-name: nombre-${id}`}
+      >
+        {nombre}
+      </span>
+    </Titulo>
+    <p>
+      <Contenido textos={enAmbos(textos)((t) => t.frase)} campo="frase" />
+    </p>
+    {enlaces.length > 0 && (
+      <div class="enlaces">
+        {enlaces.map(({ tipo, url }, i) => (
+          <Boton
+            href={url}
+            tipo={i ? 'secundario' : 'principal'}
+            target="_blank"
+            rel="noopener"
+          >
+            <Texto clave={`enlace.${tipo}`} />
+          </Boton>
+        ))}
+      </div>
+    )}
+  </div>
+  <Aplicacion {proyecto} />
+</header>
+
+<style>
+  header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+    gap: clamp(28px, 4.4vw, 76px);
+    min-height: min(86svh, 860px);
+    padding: 112px var(--margen) 156px;
+    background: var(--fondo-ficha);
+  }
+
+  .texto {
+    position: relative;
+    margin-bottom: 44px;
+  }
+
+  .texto :global(h1) {
+    margin: 30px 0 var(--espacio-3);
+  }
+
+  .nombre {
+    display: block;
+    width: max-content;
+    view-transition-class: viaja;
+  }
+
+  p {
+    max-width: 22em;
+    font-size: var(--letra-entrada);
+    line-height: 1.42;
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    margin-top: var(--espacio-4);
+  }
+
+  @media (max-width: 800px) {
+    header {
+      display: block;
+      min-height: 0;
+      padding: 84px var(--margen) 196px;
+    }
+
+    .texto {
+      margin-bottom: 0;
+    }
+
+    .texto :global(h1) {
+      margin: 24px 0 var(--espacio-2);
+    }
+
+    p {
+      max-width: none;
+    }
+
+    .enlaces {
+      --alto: 48px;
+      --letra-boton: var(--letra-boton-portada);
+
+      margin-top: var(--espacio-3);
+    }
+
+    .enlaces :global(.boton) {
+      padding-inline: 16px;
+    }
+  }
+</style>

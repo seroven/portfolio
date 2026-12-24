@@ -1,6 +1,5 @@
 ---
-import type { Idioma } from '../../i18n/idiomas';
-import type { Textos } from '../../proyectos/esquema';
+import { enAmbos } from '../../proyectos/textos';
 import type { Proyecto } from '../../proyectos/proyectos';
 import Boton from '../base/Boton.astro';
 import Contenido from '../base/Contenido.astro';
@@ -30,12 +29,7 @@ const ficha = `/projects/${id}`;
 const [una, otra] = textos.es.numeros;
 const largo = `${una?.cifra}${otra?.cifra}`.length;
 const numeros = textos.es.numeros.slice(0, largo > 14 ? 1 : 2);
-const ambos = (
-  leer: (t: Textos) => string | null,
-): Record<Idioma, string | null> => ({
-  es: leer(textos.es),
-  en: leer(textos.en),
-});
+const ambos = enAmbos(textos);
 ---
 
 <article

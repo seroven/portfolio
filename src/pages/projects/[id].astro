@@ -1,58 +1,21 @@
 ---
-import Contenido from '../../components/base/Contenido.astro';
-import Medios from '../../components/base/Medios.astro';
-import Titulo from '../../components/base/Titulo.astro';
+import Ficha from '../../components/ficha/Ficha.astro';
 import Sitio from '../../components/navegacion/Sitio.astro';
 import { obtenerProyectos } from '../../proyectos/proyectos';
 
 export async function getStaticPaths() {
   const proyectos = await obtenerProyectos();
-  return proyectos.map((proyecto) => ({
+  return proyectos.map((proyecto, i) => ({
     params: { id: proyecto.id },
-    props: { proyecto },
+    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length]! },
   }));
 }
 
-// Provisional: aquí va la ficha.
-const { id, nombre, ambiente, textos, videos } = Astro.props.proyecto;
-const { es, en } = textos;
+const { proyecto, siguiente } = Astro.props;
 ---
 
-<Sitio titulo={nombre}>
-  <main data-ambiente={ambiente}>
-    <Titulo nivel={1} tamano="ficha">
-      <span
-        class="nombre"
-        translate="no"
-        style={`view-transition-name: nombre-${id}`}
-      >
-        {nombre}
-      </span>
-    </Titulo>
-    <p>
-      <Contenido textos={{ es: es.frase, en: en.frase }} campo="frase" />
-    </p>
-    <div class="medios">
-      <Medios {id} {videos} viaja />
-    </div>
+<Sitio titulo={proyecto.nombre}>
+  <main>
+    <Ficha {proyecto} {siguiente} />
   </main>
 </Sitio>
-
-<style>
-  main {
-    min-height: 150svh;
-    padding: 112px var(--margen) var(--espacio-seccion);
-    background: var(--fondo);
-  }
-
-  .nombre {
-    display: block;
-    width: max-content;
-    view-transition-class: viaja;
-  }
-
-  .medios {
-    height: min(70svh, 62vw);
-    margin-top: var(--espacio-5);
-  }
-</style>

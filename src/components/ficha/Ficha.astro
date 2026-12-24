@@ -1,0 +1,65 @@
+---
+import { perfilDeHielo } from '../../ficha/hielo';
+import type { Proyecto } from '../../proyectos/proyectos';
+import Datos from './Datos.astro';
+import Decisiones from './Decisiones.astro';
+import Encabezado from './Encabezado.astro';
+import Funciones from './Funciones.astro';
+import Hielo from './Hielo.astro';
+import Numeros from './Numeros.astro';
+import PorDentro from './PorDentro.astro';
+import Problema from './Problema.astro';
+import Resultado from './Resultado.astro';
+import Siguiente from './Siguiente.astro';
+import Visor from './Visor.astro';
+
+/**
+ * La ficha de un proyecto. La estructura es la misma en todos y está explicada
+ * en docs/estructura-proyecto.md.
+ */
+interface Props {
+  proyecto: Proyecto;
+  siguiente: Pick<Proyecto, 'id' | 'nombre'>;
+}
+
+const { proyecto, siguiente } = Astro.props;
+const { textos } = proyecto;
+const { silueta, filo } = perfilDeHielo();
+---
+
+<div data-ficha style={`--silueta: ${silueta}; --filo: ${filo}`}>
+  <Encabezado {proyecto} />
+  <div class="cuerpo" data-ambiente="hielo">
+    <Hielo />
+    <Datos {proyecto} />
+    <Numeros {textos} />
+    <Problema {textos} />
+    <Decisiones {textos} />
+    <Funciones {proyecto} />
+    <PorDentro {proyecto} />
+    <div class="final">
+      <Hielo />
+      <Resultado {textos} />
+    </div>
+  </div>
+  <Siguiente proyecto={siguiente} />
+  <Visor />
+</div>
+
+<script>
+  import { iniciarFicha } from '../../ficha/ficha';
+
+  iniciarFicha();
+</script>
+
+<style>
+  .cuerpo,
+  .final {
+    position: relative;
+    background: var(--fondo-ficha);
+  }
+
+  .final {
+    padding-bottom: clamp(76px, 9vw, 130px);
+  }
+</style>

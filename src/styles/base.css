@@ -130,6 +130,9 @@ canvas {
     transition:
       opacity var(--normal) ease-out,
       transform var(--normal) var(--curva);
+
+    /* Lo que llega junto entra en fila: cada pieza dice su lugar. */
+    transition-delay: calc(var(--fila, 0) * 55ms);
   }
 }
 

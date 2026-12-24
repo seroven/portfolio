@@ -1,4 +1,5 @@
 ---
+import { atributo, type Idioma } from '../../i18n/idiomas';
 import type { Proyecto } from '../../proyectos/proyectos';
 import Celular from './Celular.astro';
 import Ventana from './Ventana.astro';
@@ -13,9 +14,15 @@ interface Props {
   videos: Proyecto['videos'];
   /** Nombre fijo para la transición. En la landing lo pone `viaje.ts`. */
   viaja?: boolean;
+  /** Lo que se ve en cada video, para quien no lo ve. */
+  descripciones?: Record<Idioma, string | null>[];
 }
 
-const { id, videos, viaja = false } = Astro.props;
+const { id, videos, viaja = false, descripciones = [] } = Astro.props;
+const describir = (i: number) => {
+  const { es, en } = descripciones[i] ?? {};
+  return es ? atributo('aria-label', { es, en: en ?? es }) : {};
+};
 const MARCOS = { navegador: Ventana, celular: Celular };
 const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
 ---
@@ -39,6 +46,7 @@ const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
               loop
               playsinline
               preload="none"
+              {...describir(i)}
             />
           )}
         </Marco>
@@ -75,14 +83,14 @@ const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
   }
 
   .ambos :global(.marco-navegador) {
-    width: 84%;
+    width: var(--ancho-ventana, 84%);
   }
 
   .ambos :global(.marco-celular) {
     position: absolute;
     right: 0;
-    bottom: 0;
-    width: 25%;
+    bottom: calc(var(--baja-celular, 0px) * -1);
+    width: var(--ancho-celular, 25%);
   }
 
   @media (max-width: 800px) {

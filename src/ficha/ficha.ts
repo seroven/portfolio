@@ -1,0 +1,87 @@
+import type { NombreAmbiente } from '../ambientes/base';
+
+type Motor3D = typeof import('./escena');
+let motor3D: Motor3D | null = null;
+let orilla: ReturnType<Motor3D['montarOrilla']> = null;
+
+function montar() {
+  const seccion = document.querySelector<HTMLElement>('[data-orilla]');
+  const lienzo = seccion?.querySelector('canvas');
+  if (!seccion || !lienzo || !motor3D || orilla) return;
+  const { orilla: id, ambiente } = seccion.dataset;
+  orilla = motor3D.montarOrilla(
+    seccion,
+    lienzo,
+    id!,
+    ambiente as NombreAmbiente,
+  );
+}
+
+/** Los videos corren solo mientras se ven. */
+const observador = new IntersectionObserver((entradas) => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const { target, isIntersecting } of entradas) {
+    const video = target as HTMLVideoElement;
+    // Con menos movimiento no arranca solo, pero se puede ver.
+    video.controls = quieto;
+    if (!isIntersecting) video.pause();
+    else if (!quieto) video.play().catch(() => {});
+  }
+});
+
+/** Mover un video de una página a otra puede pausarlo: se mira otra vez. */
+function reproducir() {
+  observador.disconnect();
+  for (const video of document.querySelectorAll('[data-ficha] video')) {
+    observador.observe(video);
+  }
+}
+
+const pintar = () => orilla?.pintar();
+
+function conectar() {
+  orilla?.desmontar();
+  orilla = null;
+  if (!document.querySelector('[data-orilla]')) return;
+  if (motor3D) {
+    montar();
+    // Se dibuja antes de que el navegador tome la imagen de la página nueva.
+    pintar();
+    return;
+  }
+  import('./escena').then(
+    (modulo) => {
+      motor3D = modulo;
+      montar();
+    },
+    () => {
+      // Sin el motor queda el fondo liso, que se lee igual.
+    },
+  );
+}
+
+function alTocar(evento: MouseEvent) {
+  const { target } = evento;
+  if (!(target instanceof Element)) return;
+  const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
+  if (!visor) return;
+  // Un clic en cualquier parte lo cierra. Escape ya lo hace el navegador.
+  if (visor.contains(target)) return visor.close();
+
+  const enlace = target.closest<HTMLAnchorElement>('[data-ampliar]');
+  if (!enlace || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+  evento.preventDefault();
+  const grande = visor.querySelector('img')!;
+  grande.src = enlace.href;
+  grande.alt = enlace.querySelector('img')?.alt ?? '';
+  visor.showModal();
+}
+
+/** La orilla, los videos y las capturas ampliadas de una ficha. */
+export function iniciarFicha() {
+  // Antes que el router de Astro, para que no intente abrir la imagen.
+  document.addEventListener('click', alTocar, { capture: true });
+  document.addEventListener('astro:after-swap', conectar);
+  document.addEventListener('astro:page-load', reproducir);
+  conectar();
+}

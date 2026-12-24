@@ -1,0 +1,83 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import { atributo, type EnIdiomas } from '../../i18n/idiomas';
+import Celular from '../base/Celular.astro';
+import Texto from '../base/Texto.astro';
+import Ventana from '../base/Ventana.astro';
+
+/** Una captura en su marco. Se amplía al tocarla. */
+interface Props {
+  marco: 'navegador' | 'celular';
+  /** Sin imagen queda el marco con su cuadriculado. */
+  imagen: ImageMetadata | null;
+  alternativo: EnIdiomas;
+}
+
+const { marco, imagen, alternativo } = Astro.props;
+const Marco = marco === 'celular' ? Celular : Ventana;
+const grande = imagen && (await getImage({ src: imagen, format: 'webp' })).src;
+---
+
+<div class={marco === 'celular' ? 'mar recorte' : undefined}>
+  <Marco class="marco">
+    {imagen && grande && (
+      // Sin JavaScript abre la imagen; con él, `ficha.ts` muestra el visor.
+      <a href={grande} data-ampliar data-astro-reload>
+        <Image
+          src={imagen}
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 800px) 92vw, 55vw"
+          {...atributo('alt', alternativo)}
+          alt={alternativo.es}
+        />
+        <span class="oculto">
+          <Texto clave="ficha.ampliar" />
+        </span>
+      </a>
+    )}
+  </Marco>
+</div>
+
+<style>
+  .mar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+    background: var(--mar);
+  }
+
+  /* Un piso de hielo, con el mismo perfil que separa las secciones. */
+  .mar::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 48px;
+    background: var(--hielo-medio);
+    mask: var(--silueta) 30% 100% / 1920px 48px repeat-x;
+  }
+
+  .mar :global(.marco) {
+    position: relative;
+    width: min(46%, 230px);
+  }
+
+  a {
+    display: block;
+    height: 100%;
+    cursor: zoom-in;
+  }
+
+  a:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .oculto {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+</style>

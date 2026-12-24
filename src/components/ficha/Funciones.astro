@@ -1,0 +1,88 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import Contenido from '../base/Contenido.astro';
+import Texto from '../base/Texto.astro';
+import Titulo from '../base/Titulo.astro';
+import Captura from './Captura.astro';
+
+/** Tres funciones, con una captura cada una. */
+interface Props {
+  proyecto: Pick<Proyecto, 'capturas' | 'textos'>;
+}
+
+const { capturas, textos } = Astro.props.proyecto;
+const ambos = enAmbos(textos);
+---
+
+<section>
+  <Titulo data-aparece>
+    <Texto clave="ficha.uso" />
+  </Titulo>
+  {capturas.map(({ marco, imagen }, i) => {
+    const { es, en } = ambos((t) => t.funciones[i]!.alternativo);
+    return (
+      <article>
+        <div class="foto" data-aparece>
+          <Captura
+            {marco}
+            {imagen}
+            alternativo={{ es: es ?? '', en: en ?? es ?? '' }}
+          />
+        </div>
+        <div data-aparece style="--fila: 1">
+          <Titulo nivel={3} tamano="parte">
+            <Contenido
+              textos={ambos((t) => t.funciones[i]!.titulo)}
+              campo={`funcion-${i + 1}-titulo`}
+            />
+          </Titulo>
+          <p>
+            <Contenido
+              textos={ambos((t) => t.funciones[i]!.texto)}
+              campo={`funcion-${i + 1}-texto`}
+            />
+          </p>
+        </div>
+      </article>
+    );
+  })}
+</section>
+
+<style>
+  section {
+    padding: var(--espacio-seccion) var(--margen) 0;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 26px clamp(28px, 5vw, 80px);
+    margin-top: clamp(40px, 5.4vw, 76px);
+  }
+
+  p {
+    max-width: 30em;
+    margin-top: 14px;
+    color: var(--texto-suave);
+    font-size: var(--letra-media);
+  }
+
+  /* La captura cambia de lado en cada función. */
+  @media (min-width: 801px) {
+    article:nth-of-type(odd) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    article:nth-of-type(odd) .foto {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 800px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

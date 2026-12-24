@@ -1,0 +1,61 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import Contenido from '../base/Contenido.astro';
+import Titulo from '../base/Titulo.astro';
+import Seccion from './Seccion.astro';
+
+/** Qué se eligió y por qué. */
+interface Props {
+  textos: Proyecto['textos'];
+}
+
+const { textos } = Astro.props;
+const ambos = enAmbos(textos);
+---
+
+<Seccion titulo="ficha.decisiones">
+  <ol role="list">
+    {textos.es.decisiones.map((_, i) => (
+      <li data-aparece style={`--fila: ${i}`}>
+        <Titulo nivel={3} tamano="menor">
+          <Contenido
+            textos={ambos((t) => t.decisiones[i]!.titulo)}
+            campo={`decision-${i + 1}-titulo`}
+          />
+        </Titulo>
+        <p>
+          <Contenido
+            textos={ambos((t) => t.decisiones[i]!.texto)}
+            campo={`decision-${i + 1}-texto`}
+          />
+        </p>
+      </li>
+    ))}
+  </ol>
+</Seccion>
+
+<style>
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 22px 0;
+    border-top: 3px solid var(--hielo);
+  }
+
+  li:first-child {
+    padding-top: 0;
+    border: 0;
+  }
+
+  p {
+    max-width: var(--ancho-texto);
+    margin-top: 9px;
+    color: var(--texto-suave);
+    font-size: var(--letra-media);
+    line-height: 1.48;
+  }
+</style>

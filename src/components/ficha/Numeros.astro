@@ -1,0 +1,38 @@
+---
+import type { Proyecto } from '../../proyectos/proyectos';
+import { enAmbos } from '../../proyectos/textos';
+import Contenido from '../base/Contenido.astro';
+import Dato from '../base/Dato.astro';
+
+/** Las cifras del proyecto. Sin cifras, la sección no existe. */
+interface Props {
+  textos: Proyecto['textos'];
+}
+
+const { textos } = Astro.props;
+const ambos = enAmbos(textos);
+---
+
+{textos.es.numeros.length > 0 && (
+  <section data-seccion="numeros">
+    {textos.es.numeros.map((_, i) => (
+      <div data-aparece style={`--fila: ${i}`}>
+        <Dato valor={ambos((t) => t.numeros[i]!.cifra)}>
+          <Contenido
+            textos={ambos((t) => t.numeros[i]!.texto)}
+            campo={`numero-${i + 1}-texto`}
+          />
+        </Dato>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px 40px;
+    padding: var(--espacio-seccion) var(--margen) 0;
+  }
+</style>
