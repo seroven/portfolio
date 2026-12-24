@@ -257,6 +257,15 @@ for (const espera of [50, 110, 150, 200, 240]) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('EPLA');
     await page.waitForTimeout(900);
     await page.evaluate(async (ms) => {
+      // Desde que se pone una página, su dirección es la suya.
+      const malas: string[] = [];
+      Object.assign(window, { malas });
+      document.addEventListener('astro:after-swap', () => {
+        const ruta = document.documentElement.dataset.ruta!;
+        if (ruta.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '')) {
+          malas.push(`${ruta} con ${location.pathname}`);
+        }
+      });
       document
         .querySelector<HTMLElement>('main a[href="/lab/projects/erp"]')!
         .click();
@@ -264,6 +273,9 @@ for (const espera of [50, 110, 150, 200, 240]) {
       history.back();
     }, espera);
     await debenCoincidir(page);
+    expect(
+      await page.evaluate(() => (window as { malas?: string[] }).malas),
+    ).toEqual([]);
   });
 }
 
@@ -333,6 +345,14 @@ test.describe('solo Chromium', () => {
     await page.goto('/lab/projects');
     await escenaLista(page);
     await enMarcha(page);
+    // La primera vez la escena entra con un fundido, que deja ver el fondo.
+    await expect
+      .poll(() =>
+        page
+          .locator('canvas[data-escena]')
+          .evaluate((lienzo) => lienzo.getAnimations().length),
+      )
+      .toBe(0);
 
     const cdp = await context.newCDPSession(page);
     const cuadros: string[] = [];
