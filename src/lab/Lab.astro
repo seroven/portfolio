@@ -1,17 +1,19 @@
 ---
 import Pagina from '../components/base/Pagina.astro';
-import type { Ambiente } from './escena';
+import type { EscenaLab } from './escena';
 
 interface Props {
   titulo: string;
-  ambiente: Ambiente;
+  escena: EscenaLab;
 }
 
-const { titulo, ambiente } = Astro.props;
+const { titulo, escena } = Astro.props;
 ---
 
 <Pagina titulo={titulo}>
-  <canvas data-escena data-ambiente={ambiente} aria-hidden="true"></canvas>
+  <div class="fondo">
+    <canvas data-escena={escena} aria-hidden="true"></canvas>
+  </div>
   <main>
     <slot />
   </main>
@@ -36,12 +38,15 @@ const { titulo, ambiente } = Astro.props;
     font: 18px/1.5 system-ui;
   }
 
-  [data-escena] {
+  .fondo {
     position: fixed;
     z-index: -1;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    overflow: hidden;
+  }
+
+  .fondo canvas {
+    position: absolute;
     image-rendering: pixelated;
   }
 

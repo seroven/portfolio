@@ -10,10 +10,10 @@ export function getStaticPaths() {
 }
 
 const { proyecto, siguiente } = Astro.props;
-const { id, nombre, ambiente } = proyecto;
+const { id, nombre } = proyecto;
 ---
 
-<Lab titulo={`Prueba: ${nombre}`} ambiente={ambiente}>
+<Lab titulo={`Prueba: ${nombre}`} escena={id}>
   <a href="/lab/projects">Todos los proyectos</a>
   <a href={`/lab/projects/${siguiente.id}`}>Siguiente proyecto</a>
   <h1 class="nombre" style={`view-transition-name: nombre-${id}`}>

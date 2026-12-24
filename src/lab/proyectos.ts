@@ -1,13 +1,12 @@
-import type { Ambiente } from './escena';
+import type { IdProyecto } from '../ambientes/proyectos';
 
 export interface ProyectoLab {
-  id: string;
+  id: IdProyecto;
   nombre: string;
-  ambiente: Ambiente;
 }
 
 export const proyectos: ProyectoLab[] = [
-  { id: 'epla', nombre: 'EPLA', ambiente: 'dia' },
-  { id: 'erp', nombre: 'ERP', ambiente: 'hielo' },
-  { id: 'seima', nombre: 'SEIMA', ambiente: 'atardecer' },
+  { id: 'epla', nombre: 'EPLA' },
+  { id: 'erp', nombre: 'ERP' },
+  { id: 'seima', nombre: 'SEIMA' },
 ];
