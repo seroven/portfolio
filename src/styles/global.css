@@ -1,0 +1,5 @@
+/* La página lleva los dos idiomas y solo se ve el de <html lang>. */
+:root[lang='en'] [data-idioma='es'],
+:root:not([lang='en']) [data-idioma='en'] {
+  display: none !important;
+}

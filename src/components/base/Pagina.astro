@@ -1,0 +1,37 @@
+---
+import '../../styles/global.css';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Va en línea y antes del contenido para que no se vea el otro idioma.
+      // Manda lo que eligió el visitante; si no eligió, el navegador.
+      (() => {
+        let idioma = null;
+        try {
+          idioma = localStorage.getItem('idioma');
+        } catch {
+          // Almacenamiento bloqueado: se usa el idioma del navegador.
+        }
+        if (idioma !== 'es' && idioma !== 'en') {
+          idioma = /^es\b/i.test(navigator.language) ? 'es' : 'en';
+        }
+        document.documentElement.lang = idioma;
+      })();
+    </script>
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

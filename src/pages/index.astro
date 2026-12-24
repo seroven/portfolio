@@ -1,16 +1,13 @@
 ---
+import Pagina from '../components/base/Pagina.astro';
+import Texto from '../components/base/Texto.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sebastián Rodríguez</title>
-  </head>
-  <body>
-    <main>
-      <h1>Sebastián Rodríguez</h1>
-    </main>
-  </body>
-</html>
+<Pagina titulo="Sebastián Rodríguez">
+  <main>
+    <h1>Sebastián Rodríguez</h1>
+    <p>
+      <Texto clave="portada.cargo" />
+    </p>
+  </main>
+</Pagina>

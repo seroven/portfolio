@@ -1,0 +1,17 @@
+---
+import { en } from '../../i18n/en';
+import { es, type Clave } from '../../i18n/es';
+
+interface Props {
+  clave: Clave;
+}
+
+const { clave } = Astro.props;
+---
+
+<span data-idioma="es" lang="es">
+  {es[clave]}
+</span>
+<span data-idioma="en" lang="en">
+  {en[clave]}
+</span>
