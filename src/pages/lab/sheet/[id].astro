@@ -1,0 +1,88 @@
+---
+import Ficha from '../../../components/ficha/Ficha.astro';
+import Sitio from '../../../components/navegacion/Sitio.astro';
+import { MAXIMOS, type Textos } from '../../../proyectos/esquema';
+import { obtenerProyectos, type Proyecto } from '../../../proyectos/proyectos';
+import celular from '../../../../docs/capturas/ficha-erp-celular.webp';
+import computadora from '../../../../docs/capturas/ficha-erp-computadora.webp';
+
+/**
+ * La ficha en sus casos extremos: `full`, con textos del largo máximo, 3
+ * enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras.
+ */
+export function getStaticPaths() {
+  return ['full', 'phone'].map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const [base, siguiente] = (await obtenerProyectos()) as [Proyecto, Proyecto];
+const largo = (n: number) =>
+  'Palabras de largo parecido al real '.repeat(9).slice(0, n).trim();
+const llenar = (t: Textos): Textos => ({
+  ...t,
+  frase: largo(MAXIMOS.frase),
+  problema: largo(MAXIMOS.problema),
+  resultado: largo(MAXIMOS.resultado),
+  decisiones: t.decisiones.map(() => ({
+    titulo: largo(MAXIMOS['decision-n-titulo']),
+    texto: largo(MAXIMOS['decision-n-texto']),
+  })),
+  funciones: t.funciones.map((_, i) => ({
+    titulo: largo(MAXIMOS['funcion-n-titulo']),
+    texto: largo(MAXIMOS['funcion-n-texto']),
+    alternativo: `Captura ${i + 1}`,
+  })),
+  numeros: t.numeros.map(() => ({
+    cifra: '3–4 semanas',
+    texto: largo(MAXIMOS['numero-n-texto']),
+  })),
+  islas: Object.fromEntries(
+    Object.keys(t.islas).map((isla) => [
+      isla,
+      {
+        nombre: largo(MAXIMOS['isla-n-nombre']),
+        tecnologia: largo(MAXIMOS['isla-n-tecnologia']),
+        funcion: largo(MAXIMOS['isla-n-funcion']),
+      },
+    ]),
+  ),
+  pasos: t.pasos.map(() => largo(MAXIMOS['paso-n-texto'])),
+  videos: ['Panel de prueba', 'App de prueba'],
+});
+const lleno = llenar(base.textos.es);
+const video = (marco: 'navegador' | 'celular', nombre: string) => ({
+  marco,
+  video: `/lab/${nombre}.webm`,
+  portada: null,
+});
+const deCelular = id === 'phone';
+const proyecto: Proyecto = {
+  ...base,
+  textos: deCelular
+    ? {
+        es: { ...base.textos.es, numeros: [] },
+        en: { ...base.textos.en, numeros: [] },
+      }
+    : { es: lleno, en: lleno },
+  enlaces: deCelular
+    ? []
+    : [
+        { tipo: 'web', url: 'https://example.com' },
+        { tipo: 'android', url: 'https://example.com/android' },
+        { tipo: 'ios', url: 'https://example.com/ios' },
+      ],
+  videos: deCelular
+    ? [video('celular', 'epla')]
+    : [video('navegador', 'epla'), video('celular', 'erp')],
+  capturas: base.capturas.map(({ marco }) => ({
+    marco,
+    imagen: marco === 'celular' ? celular : computadora,
+  })),
+};
+---
+
+<Sitio titulo={`Prueba: ficha ${id}`}>
+  <main>
+    <Ficha {proyecto} {siguiente} />
+  </main>
+</Sitio>
