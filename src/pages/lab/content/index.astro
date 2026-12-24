@@ -1,0 +1,39 @@
+---
+import Contenido from '../../../components/base/Contenido.astro';
+import Pagina from '../../../components/base/Pagina.astro';
+import Titulo from '../../../components/base/Titulo.astro';
+import { obtenerProyectos } from '../../../proyectos/proyectos';
+
+const proyectos = await obtenerProyectos();
+---
+
+<Pagina titulo="Laboratorio de contenido">
+  <main>
+    <Titulo nivel={1}>Todos los proyectos</Titulo>
+    <ol>
+      {proyectos.map(({ id, nombre, tipo, textos }) => (
+        <li data-tipo={tipo}>
+          <a href={`/lab/content/${id}`}>
+            <Titulo tamano="parte">{nombre}</Titulo>
+          </a>
+          <p>
+            <Contenido
+              textos={{ es: textos.es.frase, en: textos.en.frase }}
+              campo="frase"
+            />
+          </p>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Pagina>
+
+<style>
+  main {
+    padding: var(--espacio-seccion) var(--margen);
+  }
+
+  li {
+    margin-top: var(--espacio-4);
+  }
+</style>

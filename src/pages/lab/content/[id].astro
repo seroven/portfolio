@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import Boton from '../../../components/base/Boton.astro';
+import Celular from '../../../components/base/Celular.astro';
+import Contenido from '../../../components/base/Contenido.astro';
+import Dato from '../../../components/base/Dato.astro';
+import Pagina from '../../../components/base/Pagina.astro';
+import Titulo from '../../../components/base/Titulo.astro';
+import Ventana from '../../../components/base/Ventana.astro';
+import type { Textos } from '../../../proyectos/esquema';
+import { obtenerProyectos } from '../../../proyectos/proyectos';
+
+export async function getStaticPaths() {
+  const proyectos = await obtenerProyectos();
+  return proyectos.map((proyecto, i) => ({
+    params: { id: proyecto.id },
+    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length]!.id },
+  }));
+}
+
+const { proyecto, siguiente } = Astro.props;
+const { nombre, ambiente, enlaces, mapa, videos, capturas, textos } = proyecto;
+const MARCOS = { navegador: Ventana, celular: Celular };
+
+/** El mismo texto en los dos idiomas. */
+const en = (leer: (t: Textos) => string | null) => ({
+  es: leer(textos.es),
+  en: leer(textos.en),
+});
+---
+
+<Pagina titulo={`Contenido: ${nombre}`}>
+  <main data-ambiente={ambiente}>
+    <section>
+      <Titulo nivel={1} tamano="ficha">
+        {nombre}
+      </Titulo>
+      <p>
+        <Contenido textos={en((t) => t.frase)} campo="frase" />
+      </p>
+      {enlaces.map(({ tipo, url }) => (
+        <Boton href={url}>{tipo}</Boton>
+      ))}
+      <div class="medios">
+        {videos.map(({ marco, video, portada }, i) => {
+          const Marco = MARCOS[marco];
+          return (
+            <Marco>
+              {video && portada && (
+                <video
+                  src={video}
+                  poster={portada.src}
+                  aria-label={textos.es.videos[i]}
+                  muted
+                  loop
+                  playsinline
+                />
+              )}
+            </Marco>
+          );
+        })}
+      </div>
+    </section>
+
+    {textos.es.numeros.length > 0 && (
+      <section data-seccion="numeros">
+        {textos.es.numeros.map(({ cifra }, i) => (
+          <Dato valor={cifra ?? '?'}>
+            <Contenido
+              textos={en((t) => t.numeros[i]!.texto)}
+              campo={`numero-${i + 1}-texto`}
+            />
+          </Dato>
+        ))}
+      </section>
+    )}
+
+    <section>
+      <Titulo>El problema</Titulo>
+      <p>
+        <Contenido textos={en((t) => t.problema)} campo="problema" />
+      </p>
+    </section>
+
+    <section>
+      <Titulo>Lo que decidí</Titulo>
+      {textos.es.decisiones.map((_, i) => (
+        <p>
+          <strong>
+            <Contenido
+              textos={en((t) => t.decisiones[i]!.titulo)}
+              campo={`decision-${i + 1}-titulo`}
+            />
+          </strong>
+          <Contenido
+            textos={en((t) => t.decisiones[i]!.texto)}
+            campo={`decision-${i + 1}-texto`}
+          />
+        </p>
+      ))}
+    </section>
+
+    <section>
+      <Titulo>Cómo se usa</Titulo>
+      <div class="medios">
+        {capturas.map(({ marco, imagen }, i) => {
+          const Marco = MARCOS[marco];
+          return (
+            <div>
+              <Marco>
+                {imagen && (
+                  <Image
+                    src={imagen}
+                    alt={textos.es.funciones[i]!.alternativo ?? ''}
+                  />
+                )}
+              </Marco>
+              <p>
+                <Contenido
+                  textos={en((t) => t.funciones[i]!.titulo)}
+                  campo={`funcion-${i + 1}-titulo`}
+                />
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section>
+      <Titulo>Por dentro</Titulo>
+      <ul>
+        {mapa.islas.map(({ id }, i) => (
+          <li>
+            <Contenido
+              textos={en((t) => t.islas[id]!.nombre)}
+              campo={`isla-${i + 1}-nombre`}
+            />{' '}
+            ·{' '}
+            <Contenido
+              textos={en((t) => t.islas[id]!.tecnologia)}
+              campo={`isla-${i + 1}-tecnologia`}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <Titulo>El resultado</Titulo>
+      <p>
+        <Contenido textos={en((t) => t.resultado)} campo="resultado" />
+      </p>
+      <Boton href={`/lab/content/${siguiente}`} icono="siguiente">
+        Siguiente proyecto
+      </Boton>
+    </section>
+  </main>
+</Pagina>
+
+<style>
+  main {
+    display: grid;
+    gap: var(--espacio-5);
+    padding: var(--espacio-seccion) var(--margen);
+    background: var(--fondo);
+  }
+
+  section {
+    display: grid;
+    gap: var(--espacio-3);
+    justify-items: start;
+  }
+
+  .medios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    align-items: end;
+    gap: var(--espacio-4);
+    width: 100%;
+  }
+</style>

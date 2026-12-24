@@ -34,6 +34,10 @@
   --oscuro-luz: #3f7896;
   --oscuro-sombra: var(--abismo);
 
+  /* Lo que todavía no está escrito */
+  --pendiente: #ffe9d2;
+  --pendiente-texto: #8f2a12;
+
   /* Letra */
   --fuente-titulo: Jersey, Figtree, sans-serif;
   --fuente-texto: Figtree, system-ui, sans-serif;
