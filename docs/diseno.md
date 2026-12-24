@@ -2,17 +2,17 @@
 
 El sitio es un paisaje polar en pixel art, dibujado por código. El fondo acompaña; lo que se lee y lo que se toca va siempre por delante.
 
-Los valores salen del prototipo aprobado. Las capturas de referencia están en [`capturas/`](capturas/), en computadora (1440 × 900) y celular (390 × 844).
+Los valores salen del prototipo aprobado y viven en `src/styles/variables.css`; una prueba avisa si un componente escribe un color o un tamaño de letra a mano. Todas las piezas se ven, sobre los 5 ambientes, en `/lab/components`. Las capturas de referencia están en [`capturas/`](capturas/), en computadora (1440 × 900) y celular (390 × 844).
 
 ## Colores base
 
-| Nombre  | Valor     | Uso                                      |
-| ------- | --------- | ---------------------------------------- |
-| `paper` | `#fffdf4` | Texto sobre fondos oscuros y superficies |
-| `snow`  | `#e9f1ec` | Hielo, botón secundario                  |
-| `ink`   | `#0f1c2e` | Texto sobre fondos claros                |
-| `sea`   | `#102740` | Fondo oscuro general                     |
-| `hot`   | `#f05a22` | Acento: foco, detalles y gorros          |
+| Nombre    | Valor     | Uso                                      |
+| --------- | --------- | ---------------------------------------- |
+| `papel`   | `#fffdf4` | Texto sobre fondos oscuros y superficies |
+| `nieve`   | `#e9f1ec` | Hielo, botón secundario                  |
+| `tinta`   | `#0f1c2e` | Texto sobre fondos claros                |
+| `mar`     | `#102740` | Fondo oscuro general                     |
+| `naranja` | `#f05a22` | Acento: foco, detalles y gorros          |
 
 El naranja es el único acento. Marca lo que se puede hacer o lo que está activo, no decora.
 
@@ -48,6 +48,24 @@ Los proyectos principales no repiten ambiente. Los secundarios sí pueden hacerl
 
 Los tamaños son fluidos. Por ejemplo, el nombre en la portada va de 54 a 128 px.
 
+## Componentes
+
+Están en `src/components/base`. Toman los colores del ambiente en que se ponen: basta con `data-ambiente` en la sección.
+
+| Componente              | Para qué                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `Titulo`                | Títulos. El nivel y el tamaño se eligen por separado                         |
+| `Boton`                 | Acciones. Es un enlace si lleva `href`                                       |
+| `Enlace`                | Enlaces de texto; `suelto` agranda la zona que se toca                       |
+| `Etiqueta`, `Etiquetas` | Tecnologías: `placa` en listas compactas, `bloque` de hielo que flota        |
+| `Dato`                  | Una cifra con su explicación                                                 |
+| `Ventana`, `Celular`    | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
+| `Icono`                 | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
+
+Lo que aparece al bajar solo necesita `data-aparece`. Las esquinas en escalones, la clase `recorte`.
+
+Todo texto contrasta al menos 4,5 a 1 con su fondo, o 3 a 1 si se ve de 24 px o más. Una prueba lo revisa en los 5 ambientes.
+
 ## Botones
 
 Son bloques de píxeles con bisel: borde claro arriba de 4 px, borde oscuro abajo de 6 px y esquinas recortadas en escalones.
@@ -56,6 +74,9 @@ Son bloques de píxeles con bisel: borde claro arriba de 4 px, borde oscuro abaj
 | ---------- | --------- | ----------- | ------------ | --------- |
 | Principal  | `#cf4315` | `#ff8a3c`   | `#7d2310`    | `#fffdf4` |
 | Secundario | `#e9f1ec` | `#fffdf4`   | `#8fbfce`    | `#0f1c2e` |
+| Oscuro     | `#1b3a54` | `#3f7896`   | `#0a1626`    | `#fffdf4` |
+
+Sobre hielo blanco, el secundario pasa a `#c4dee2` con bisel `#5f93ad`, para no perderse en la nieve. El oscuro es para filtros y opciones que se quedan elegidas.
 
 - Alto mínimo de 54 px, y de 50 px en la portada y el contacto del celular. Texto de 23 px.
 - Al pasar el mouse suben 2 px. Al presionarlos bajan 3 px y el bisel se reduce.

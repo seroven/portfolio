@@ -60,6 +60,8 @@ npx playwright install chromium firefox webkit
 | `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
 | `src/i18n`              | Textos de la interfaz por idioma                    |
 | `src/styles`            | Estilos globales                                    |
+| `src/fuentes`           | Tipografías y sus licencias                         |
+| `src/animaciones`       | La aparición al bajar                               |
 | `public`                | Archivos que se publican sin procesar               |
 | `docs/proyectos`        | Documento de cada proyecto                          |
 | `docs/pautas`           | Lo que se pide al agente de cada código             |

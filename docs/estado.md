@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Las escenas se ven en `/lab/engine`; todavía no están en las páginas. La portada es provisional: solo muestra el nombre y una frase.
+Fase 1, la base. El repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`; todavía no están en las páginas. La portada es provisional: solo muestra el nombre y una frase.
 
 ## Qué sigue
 
-1. Estilos, modelo de contenido e idiomas
+1. Modelo de contenido e idiomas
 
 ## Proyectos
 
@@ -33,6 +33,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
 - Crear una escena tarda entre 60 y 210 ms en esa computadora, así que en un celular se puede notar al navegar. En "Navegación" hay que adelantarla con `escena.crear()` o conservarla entre páginas.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
+- El borde de hielo entre láminas y las pantallas de ejemplo no son componentes todavía: van con las láminas de la landing.
 - Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - El borde de hielo entre la landing y la ficha no se probó: se hace en "Navegación: transiciones según el contexto".
