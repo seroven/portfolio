@@ -1,3 +1,5 @@
+import { SE_FUE } from '../transiciones/saliente';
+import { SALIENTE } from '../transiciones/vista';
 import { limitar, acercar, mezclar } from './nucleo/matematicas';
 import { Escena, type OpcionesEscena } from './nucleo/escena';
 import { puntero } from './nucleo/puntero';
@@ -19,6 +21,8 @@ const CALENTAMIENTO = 4000;
 export class Motor {
   private readonly renderizador = new Renderizador();
   private readonly escenas: Escena[] = [];
+  /** Las de la página que se está yendo: se ven hasta que termine de irse. */
+  private readonly salientes = new Set<Escena>();
   private readonly limpieza = new AbortController();
   private readonly quieto = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly medidor = new ResizeObserver(() => this.medir());
@@ -47,6 +51,13 @@ export class Motor {
       pasivo,
     );
     document.addEventListener('pointerdown', (e) => this.tocar(e), pasivo);
+    document.addEventListener(
+      SE_FUE,
+      () => {
+        for (const escena of this.salientes) this.soltar(escena);
+      },
+      { signal },
+    );
     void this.renderizador.preparar().then(() => this.iniciar());
     void this.renderizador.cargarNubes().then(() => this.pedirQuieto());
   }
@@ -67,12 +78,25 @@ export class Motor {
   }
 
   quitar(escena: Escena) {
+    if (escena.seccion.closest(SALIENTE)) this.salientes.add(escena);
+    else this.soltar(escena);
+  }
+
+  private soltar(escena: Escena) {
+    this.salientes.delete(escena);
     const i = this.escenas.indexOf(escena);
     if (i < 0) return;
     this.escenas.splice(i, 1);
     this.medidor.unobserve(escena.seccion);
     escena.destruir();
     if (!this.escenas.length) this.detener();
+  }
+
+  /** Crea las escenas que haya dentro de `seccion`, sin dibujarlas. */
+  preparar(seccion: HTMLElement) {
+    for (const escena of this.escenas) {
+      if (seccion.contains(escena.seccion)) escena.crear();
+    }
   }
 
   /** Dibuja ahora mismo lo que se ve, sin avanzar el tiempo. */
@@ -156,15 +180,21 @@ export class Motor {
     this.cuadros++;
   };
 
-  /** De abajo hacia arriba, hasta la primera que cubre toda la pantalla. */
+  /**
+   * De abajo hacia arriba, hasta la primera que cubre toda la pantalla. En un
+   * cambio de página hay dos, y ninguna cuenta para tapar a la otra.
+   */
   private visibles() {
     const alto = innerHeight;
     const lista: Escena[] = [];
+    const cubiertas = new Set<Element | null>();
     for (const escena of this.escenas.toReversed()) {
+      const pagina = escena.seccion.closest(SALIENTE);
+      if (cubiertas.has(pagina)) continue;
       const { top, bottom, height } = escena.seccion.getBoundingClientRect();
       if (!height || bottom <= 0 || top >= alto) continue;
       lista.push(escena);
-      if (top <= 0 && bottom >= alto) break;
+      if (top <= 0 && bottom >= alto) cubiertas.add(pagina);
     }
     return lista;
   }

@@ -19,7 +19,6 @@ const soloCelular = videos.every(({ marco }) => marco === 'celular');
     <Medios
       {id}
       {videos}
-      viaja
       descripciones={videos.map((_, i) => ambos((t) => t.videos[i] ?? null))}
     />
   </div>

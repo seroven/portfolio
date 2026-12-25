@@ -1,10 +1,6 @@
 import { enRatoLibre } from '../motor/ocio';
+import { buscar as uno, buscarTodos as todos } from '../transiciones/vista';
 import type { montarMapa } from './escena';
-
-const uno = (selector: string) => document.querySelector<HTMLElement>(selector);
-const todos = (selector: string) => [
-  ...document.querySelectorAll<HTMLElement>(selector),
-];
 
 let mapa: ReturnType<typeof montarMapa> = null;
 

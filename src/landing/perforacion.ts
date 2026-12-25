@@ -1,11 +1,9 @@
+import { buscar, buscarTodos } from '../transiciones/vista';
 import type { Perforacion } from '../ambientes/perforacion/perforacion';
 import { enRatoLibre } from '../motor/ocio';
 import type { Escena } from '../motor/nucleo/escena';
 import { ETAPAS, TRAMO } from './paradas';
 import { limitar, mostrar } from './textos';
-
-const buscar = (selector: string) =>
-  document.querySelector<HTMLElement>(selector);
 
 let meta = 0;
 let perforacion: Perforacion | null = null;
@@ -16,7 +14,7 @@ let viva = false;
 /** Cada texto baja con su capa de hielo. */
 function colocarEtapas(avance: number) {
   const recorrido = innerWidth <= 800 ? 80 : innerHeight * 0.68;
-  document.querySelectorAll<HTMLElement>('[data-etapa]').forEach((etapa, k) => {
+  buscarTodos('[data-etapa]').forEach((etapa, k) => {
     const distancia = k - avance;
     const llega = limitar(1.55 - Math.abs(distancia) * 3.4);
     mostrar(etapa, llega, distancia * recorrido);
@@ -29,11 +27,20 @@ function seguirScroll() {
   const bajado = -seccion.getBoundingClientRect().top / innerHeight / TRAMO;
   meta = limitar(bajado, 0, ETAPAS);
   if (perforacion) perforacion.meta = meta;
-  if (!viva) colocarEtapas(meta);
+  if (viva) return;
+  // La cámara todavía no se ve: que empiece donde ya están los textos.
+  perforacion?.saltarA(meta);
+  colocarEtapas(meta);
 }
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
+export const adelantarPerforacion = () =>
+  import('./escena').then(
+    (modulo) => void (motor3D ??= modulo),
+    () => {},
+  );
 
 function montar() {
   const fijo = buscar('[data-perforacion] [data-fijo]');
@@ -105,6 +112,10 @@ async function copiarCorreo(boton: HTMLElement) {
   decir(estado);
   clearTimeout(reloj);
   reloj = setTimeout(decir, 3000, 'copiar');
+}
+
+export function guiar(guiado: boolean) {
+  if (perforacion) perforacion.guiado = guiado;
 }
 
 /** Experiencia y contacto: la cámara baja con el scroll. */

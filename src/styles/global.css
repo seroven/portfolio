@@ -1,5 +1,6 @@
 @import './variables.css';
 @import './base.css';
+@import './transiciones.css';
 
 /* La página lleva los dos idiomas y solo se ve el de <html lang>. */
 :root[lang='en'] [data-idioma='es'],

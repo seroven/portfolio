@@ -26,6 +26,12 @@ const INCLINACION = 0.2;
 /** Parada bajo el iceberg, con la bandada. */
 const FONDO = 6;
 
+/** Un viaje guiado: la cámara va de una toma a otra sin pasar por las demás. */
+export interface Atajo {
+  desde: number;
+  hasta: number;
+}
+
 /** Alto visible, punto del mundo y en qué parte del lienzo cae (0 a 1). */
 type Toma = readonly [
   alto: number,
@@ -55,6 +61,14 @@ function elegirToma(
   return [13.8, 0.1, pisoDeSala(parada - 2) + 1.45, 0.735, 0.5];
 }
 
+const mezclarTomas = (a: Toma, b: Toma, q: number): Toma => [
+  a[0] * Math.pow(b[0] / a[0], q),
+  mezclar(a[1], b[1], q),
+  mezclar(a[2], b[2], q),
+  mezclar(a[3], b[3], q),
+  mezclar(a[4], b[4], q),
+];
+
 /**
  * El inicio: un iceberg en corte donde cada sala es una capa del sistema.
  * El scroll baja la cámara cambiando `meta`, de 0 a 6.
@@ -63,6 +77,8 @@ export class Portada extends Recorrido implements Actor {
   private readonly iceberg = new Group();
   private readonly talleres: Taller[] = [];
   private mundo: Mundo | null = null;
+  private toma: Toma | null = null;
+  private atajo: (Atajo & { salida: Toma | null }) | null = null;
   private entrando = false;
   private apurada = false;
   /** Parada por la que va la cámara, ya con sus pausas. Mueve los textos. */
@@ -78,6 +94,15 @@ export class Portada extends Recorrido implements Actor {
   /** El visitante no quiere esperar: las nubes se abren enseguida. */
   saltarEntrada() {
     this.apurada = true;
+  }
+
+  /**
+   * Empieza un viaje guiado, o lo termina con `null`. Si se sale de la
+   * portada, parte de la toma en la que está la cámara.
+   */
+  irDirecto(atajo: Atajo | null, desdeAqui = false) {
+    this.guiado = !!atajo;
+    this.atajo = atajo && { ...atajo, salida: desdeAqui ? this.toma : null };
   }
 
   definir(): DefinicionMundo {
@@ -169,16 +194,27 @@ export class Portada extends Recorrido implements Actor {
     const i = Math.min(FONDO - 1, Math.floor(paso));
     const q = suavizar(0.12, 0.88, paso - i);
     this.avance = i + q;
-    const a = elegirToma(i, celular, proporcion);
-    const b = elegirToma(i + 1, celular, proporcion);
+    const tomaEn = (parada: number) => {
+      const antes = Math.min(FONDO - 1, Math.floor(parada));
+      return mezclarTomas(
+        elegirToma(antes, celular, proporcion),
+        elegirToma(antes + 1, celular, proporcion),
+        suavizar(0.12, 0.88, parada - antes),
+      );
+    };
+    let toma = tomaEn(paso);
+    if (this.atajo) {
+      const { desde, hasta, salida } = this.atajo;
+      const avance = limitar((paso - desde) / (hasta - desde || 1));
+      toma = mezclarTomas(salida ?? tomaEn(desde), tomaEn(hasta), avance);
+    }
+    this.toma = toma;
 
     // En la entrada la cámara se acerca desde lejos.
     const llega = 1 - Math.pow(1 - entrada, 2.6);
     const lejos = Math.pow(celular ? 2.5 : 3.1, 1 - llega);
-    const visible = a[0] * Math.pow(b[0] / a[0], q) * lejos;
-    const [x, y, enX, enYFinal] = [1, 2, 3, 4].map((n) =>
-      mezclar(a[n], b[n], q),
-    );
+    const [altoToma, x, y, enX, enYFinal] = toma;
+    const visible = altoToma * lejos;
     const enY = mezclar(0.6, enYFinal, llega);
     return {
       escala: alto / visible,

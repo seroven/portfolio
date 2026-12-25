@@ -18,6 +18,7 @@
   --hielo-borde: #a5d2d8;
   --hondo: #0f2340;
   --abismo: #0a1626;
+  --sombra-vista: #0a1422;
   --naranja: #f05a22;
   --naranja-claro: #ff8a3c;
   --naranja-oscuro: #cf4315;
@@ -124,11 +125,15 @@
   --foco-grosor: 3px;
 
   /* Capas, de atrás hacia delante */
+  --capa-debajo: 0;
   --capa-contenido: 2;
   --capa-borde: 4;
   --capa-sombra: 5;
+  --capa-sombra-vista: 4;
   --capa-transicion: 5;
+  --capa-viajera: 6;
   --capa-volver: 24;
+  --capa-titulo: 27;
   --capa-menu: 29;
   --capa-barra: 30;
 

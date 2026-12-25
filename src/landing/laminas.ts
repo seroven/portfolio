@@ -1,3 +1,4 @@
+import { buscar, buscarTodos } from '../transiciones/vista';
 import type { NombreAmbiente } from '../ambientes/base';
 import type { Escena } from '../motor/nucleo/escena';
 import { enRatoLibre } from '../motor/ocio';
@@ -24,10 +25,11 @@ function enPantalla(seccion: HTMLElement) {
   return top < innerHeight * 0.55 && top + height > innerHeight * 1.45;
 }
 
-/** La lámina de un proyecto, solo si es la que se está viendo. */
-export function laminaVisible(id: string) {
-  const seccion = document.querySelector<HTMLElement>(`[data-lamina="${id}"]`);
-  return seccion && enPantalla(seccion) ? seccion : null;
+/** La lámina que se está viendo, si ya está casi en su sitio. */
+export function laminaActual() {
+  const seccion = buscarTodos('[data-lamina]').find(enPantalla);
+  const alta = seccion && seccion.getBoundingClientRect().top;
+  return seccion && alta! < innerHeight * 0.3 ? seccion : null;
 }
 
 /**
@@ -60,8 +62,14 @@ function dibujarBorde(n: number, fuerza: number) {
 
 function seguirScroll() {
   const alto = innerHeight;
-  capas.forEach(({ seccion, fijo, borde }, i) => {
-    if (!i) return;
+  let anterior: Capa | undefined;
+  capas.forEach((capa, i) => {
+    const { seccion, fijo, borde } = capa;
+    // En un viaje guiado las de en medio no están: ver `recorrido.ts`.
+    if ('saltada' in seccion.dataset) return;
+    const debajo = anterior;
+    anterior = capa;
+    if (!debajo) return;
     const { top } = seccion.getBoundingClientRect();
     if (top > 0 && top < alto) {
       const corte = dibujarBorde(i - 1, limitar(top / (alto * 0.3)));
@@ -74,19 +82,18 @@ function seguirScroll() {
     }
     // La anterior se hunde y se oscurece mientras esta la tapa.
     const tapada = limitar(1 - top / alto);
-    const anterior = capas[i - 1]!;
-    anterior.fijo.style.transform =
+    debajo.fijo.style.transform =
       tapada > 0 && tapada < 1
         ? `translateY(${(-tapada * 7).toFixed(2)}%)`
         : '';
-    if (anterior.sombra) {
-      anterior.sombra.style.opacity = (tapada * 0.55).toFixed(3);
+    if (debajo.sombra) {
+      debajo.sombra.style.opacity = (tapada * 0.55).toFixed(3);
     }
   });
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const capa of laminas()) {
-    const { seccion } = capa;
+  for (const { seccion } of laminas()) {
+    if ('saltada' in seccion.dataset) continue;
     const { top } = seccion.getBoundingClientRect();
     seccion.toggleAttribute('data-aqui', top < alto * 0.55);
     seccion.toggleAttribute('data-segundo', top < -alto * 0.5);
@@ -100,6 +107,12 @@ function seguirScroll() {
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
+export const adelantarLaminas = () =>
+  import('./escena').then(
+    (modulo) => void (motor3D ??= modulo),
+    () => {},
+  );
 
 /**
  * Arma los paisajes de uno en uno y cuando el navegador está libre: crear uno
@@ -130,14 +143,12 @@ function montar() {
 function conectar() {
   for (const escena of escenas) motor3D?.desmontar(escena);
   escenas = [];
-  capas = [...document.querySelectorAll<HTMLElement>('[data-fijo]')].map(
-    (fijo) => ({
-      fijo,
-      seccion: fijo.parentElement!,
-      borde: fijo.querySelector<HTMLElement>('[data-borde]'),
-      sombra: fijo.querySelector<HTMLElement>('[data-sombra]'),
-    }),
-  );
+  capas = buscarTodos('[data-fijo]').map((fijo) => ({
+    fijo,
+    seccion: fijo.parentElement!,
+    borde: buscar('[data-borde]', fijo),
+    sombra: buscar('[data-sombra]', fijo),
+  }));
   if (!laminas().length) return;
 
   for (const { seccion } of laminas()) seccion.dataset.deGolpe = '';

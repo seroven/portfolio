@@ -12,13 +12,11 @@ import Ventana from './Ventana.astro';
 interface Props {
   id: string;
   videos: Proyecto['videos'];
-  /** Nombre fijo para la transición. En la landing lo pone `viaje.ts`. */
-  viaja?: boolean;
   /** Lo que se ve en cada video, para quien no lo ve. */
   descripciones?: Record<Idioma, string | null>[];
 }
 
-const { id, videos, viaja = false, descripciones = [] } = Astro.props;
+const { id, videos, descripciones = [] } = Astro.props;
 const describir = (i: number) => {
   const { es, en } = descripciones[i] ?? {};
   return es ? atributo('aria-label', { es, en: en ?? es }) : {};
@@ -28,11 +26,7 @@ const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
 ---
 
 <div class="caja">
-  <div
-    class:list={['escena', forma]}
-    data-viaja="ventana"
-    style={viaja ? `view-transition-name: ventana-${id}` : undefined}
-  >
+  <div class:list={['escena', forma]}>
     {videos.map(({ marco, video, portada }, i) => {
       const Marco = MARCOS[marco];
       return (
@@ -65,7 +59,6 @@ const forma = videos.length > 1 ? 'ambos' : videos[0]!.marco;
 
   .escena {
     position: relative;
-    view-transition-class: viaja ventana;
   }
 
   /* 34 px es la barra de la ventana y 18, el borde del celular. */

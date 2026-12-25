@@ -154,27 +154,3 @@ canvas {
   opacity: 0;
   pointer-events: none;
 }
-
-/*
- * Lo que viaja entre la landing y la ficha: ver src/transiciones/viaje.ts.
- * Mientras tanto se puede seguir tocando la página.
- */
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-group(.viaja) {
-  animation-duration: 0.8s;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* La ventana viaja viva: se ve siempre la nueva, con su video en marcha. */
-::view-transition-old(.ventana) {
-  display: none;
-}
-
-::view-transition-new(.ventana) {
-  width: 100%;
-  height: 100%;
-  animation: none;
-}

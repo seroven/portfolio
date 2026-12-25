@@ -140,6 +140,7 @@ test('al pasar a la ficha siguiente, el mapa es el suyo', async ({ page }) => {
   await abrirMapa(page, 'epla');
   await page.getByRole('link', { name: /^Ver proyecto erp/i }).click();
   await page.waitForURL('**/projects/erp');
+  await expect(page.locator('[data-saliente]')).toHaveCount(0);
   await expect(
     page.locator('[data-con-mapa] [data-mapa="erp"]'),
   ).toBeAttached();

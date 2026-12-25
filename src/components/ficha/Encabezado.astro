@@ -33,11 +33,7 @@ const { id, nombre, ambiente, enlaces, textos } = proyecto;
       <Texto clave="ficha.todos" />
     </Boton>
     <Titulo nivel={1} tamano="ficha">
-      <span
-        class="nombre"
-        translate="no"
-        style={`view-transition-name: nombre-${id}`}
-      >
+      <span class="nombre" translate="no" data-nombre>
         {nombre}
       </span>
     </Titulo>
@@ -86,7 +82,6 @@ const { id, nombre, ambiente, enlaces, textos } = proyecto;
   .nombre {
     display: block;
     width: max-content;
-    view-transition-class: viaja;
   }
 
   p {

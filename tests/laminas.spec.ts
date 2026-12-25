@@ -145,32 +145,13 @@ for (const [desde, elegir] of [
     await expect
       .poll(() => page.evaluate(() => Math.round(scrollY)))
       .toBe(Math.round(antes));
+    await page.waitForFunction(
+      () => !document.querySelector('[data-saliente]'),
+    );
     // Ya estaba en su sitio: no vuelve a entrar.
     expect(await opacidad(page, 'eva', '.medio')).toBe(1);
   });
 }
-
-test('solo la lámina que se abre lleva nombre de transición', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await irA(page, 'eva', 0.3);
-  await page.evaluate(() => {
-    document.addEventListener('astro:before-swap', () => {
-      const nombres = [
-        ...document.querySelectorAll<HTMLElement>('[data-lamina] [data-viaja]'),
-      ]
-        .map((e) => e.style.viewTransitionName)
-        .filter(Boolean);
-      Object.assign(window, { nombres });
-    });
-  });
-  await lamina(page, 'eva').locator('.acciones a').first().click();
-  await expect(page).toHaveURL('/projects/eva');
-  expect(
-    await page.evaluate(() => (window as { nombres?: string[] }).nombres),
-  ).toEqual(['nombre-eva', 'ventana-eva']);
-});
 
 test('con el teclado se llega a cada proyecto y se ve cuál es', async ({
   page,

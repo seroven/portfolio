@@ -1,20 +1,20 @@
 import type { Sala } from './escena';
-import { elegida, filas, marcar, uno } from './lista';
+import { elegida, filas, marcar, todos, uno } from './lista';
 import { POR_PAGINA } from './paginas';
 
 const conCalma = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function reproducir() {
   const quieto = conCalma() || document.hidden;
-  for (const video of document.querySelectorAll<HTMLVideoElement>(
-    '[data-cine] video',
-  )) {
+  for (const video of todos('[data-cine] video') as HTMLVideoElement[]) {
     if (quieto || video.closest('[hidden]')) video.pause();
     else if (video.paused) video.play().catch(() => {});
   }
 }
 
 let sala: Sala | null = null;
+/** Para acercar su cámara al pasar a una ficha o al volver. */
+export const salaActual = () => sala;
 
 function elegir(id: string) {
   if (id === elegida()) return;
@@ -119,6 +119,12 @@ function alTeclear(evento: KeyboardEvent) {
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
+export const adelantarCine = () =>
+  import('./escena').then(
+    (modulo) => void (motor3D ??= modulo),
+    () => {},
+  );
 
 function montar() {
   const cine = uno('[data-cine]');

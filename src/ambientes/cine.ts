@@ -9,7 +9,7 @@ import {
 import { Taller } from '../motor/elementos/taller';
 import { caja } from '../motor/nucleo/formas';
 import { con, liso } from '../motor/nucleo/materiales';
-import { limitar, rebotar } from '../motor/nucleo/matematicas';
+import { limitar, mezclar, rebotar } from '../motor/nucleo/matematicas';
 import type { Actor, DefinicionMundo, Mundo } from '../motor/nucleo/mundo';
 import type { Vista } from '../motor/nucleo/vista';
 import {
@@ -73,6 +73,10 @@ interface Acompanamiento {
 export class Cine implements Actor {
   /** Dónde queda la pantalla, en píxeles de página. Ahí va el video. */
   pantalla: Rectangulo = { x: 0, y: 0, ancho: 0, alto: 0 };
+
+  /** De 0 a 1, cuánto se acercó la cámara hasta que la pantalla ocupa `meta`. */
+  acercamiento = 0;
+  meta: Rectangulo = { x: 0, y: 0, ancho: 1, alto: 1 };
 
   private readonly publico: { p: Pinguino; fase: number }[] = [];
   private readonly acompanamientos = new Map<string, Acompanamiento>();
@@ -259,13 +263,30 @@ export class Cine implements Actor {
   private encuadrar({ ancho, alto, pixel, celular, anchoPagina }: Vista) {
     const { ancho: w, alto: h } = PANTALLA;
     const { arriba, techo, abajo } = ALTURAS;
-    const escala = celular
+    let escala = celular
       ? ancho / 15.8
       : Math.min(ancho / 25.5, (alto - 150 / pixel) / (arriba - abajo));
-    const centro = celular
+    let centro = celular
       ? arriba - (alto / 2 - 92 / pixel) / escala
       : (arriba + abajo) / 2 + 28 / pixel / escala;
-    const x = celular ? 0 : (-0.185 * ancho) / escala;
+    let x = celular ? 0 : (-0.185 * ancho) / escala;
+
+    const { acercamiento: k, meta } = this;
+    if (k) {
+      // Hacia dónde va el centro de la pantalla, en píxeles de página.
+      const medio = (arriba: number) => arriba - (h * COS) / 2;
+      const [mitadX, mitadY] = [anchoPagina / 2, (alto * pixel) / 2];
+      const antes = escala * pixel;
+      const enX = mezclar(mitadX - x * antes, meta.x + meta.ancho / 2, k);
+      const enY = mezclar(
+        mitadY - (medio(techo) - centro) * antes,
+        meta.y + meta.alto / 2,
+        k,
+      );
+      escala = mezclar(escala, meta.ancho / w / pixel, k);
+      x = (mitadX - enX) / (escala * pixel);
+      centro = medio(techo) + (enY - mitadY) / (escala * pixel);
+    }
 
     const unidad = escala * pixel;
     this.pantalla = {

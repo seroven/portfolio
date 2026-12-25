@@ -7,6 +7,9 @@ export class Recorrido {
   /** Adónde va. La cámara la alcanza de a poco. */
   meta = 0;
 
+  /** En un viaje guiado sigue al scroll más de cerca. */
+  guiado = false;
+
   /** Va directo, sin recorrer el camino. */
   saltarA(paso: number) {
     this.paso = this.meta = paso;
@@ -14,7 +17,10 @@ export class Recorrido {
 
   protected avanzar(dt: number) {
     const lejos = Math.abs(this.paso - this.meta) > 2.5;
+    const rapidez = this.guiado ? 16 : 7;
     this.paso =
-      !dt || lejos ? this.meta : mezclar(this.paso, this.meta, acercar(dt, 7));
+      !dt || lejos
+        ? this.meta
+        : mezclar(this.paso, this.meta, acercar(dt, rapidez));
   }
 }

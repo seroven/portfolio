@@ -75,5 +75,8 @@ export function montarPerforacion(
   return { perforacion, escena };
 }
 
+/** Crea ya las escenas de una sección: hacerlo a mitad de un viaje se nota. */
+export const preparar = (seccion: HTMLElement) =>
+  obtenerMotor()?.preparar(seccion);
 export const desmontar = (escena: Escena) => obtenerMotor()?.quitar(escena);
 export const pintar = () => obtenerMotor()?.pintar();

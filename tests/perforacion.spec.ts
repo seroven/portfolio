@@ -180,3 +180,37 @@ test.describe('sin JavaScript', () => {
     await expect(page.getByRole('link', { name: CORREO })).toBeVisible();
   });
 });
+
+test('si se baja antes de que llegue el 3D, los textos no retroceden', async ({
+  page,
+}) => {
+  // La tarjeta gráfica no avisa que terminó hasta que la prueba lo permite.
+  await page.addInitScript(() => {
+    const { prototype } = WebGL2RenderingContext;
+    const original = prototype.getSyncParameter;
+    prototype.getSyncParameter = function (...args) {
+      return 'soltar' in window ? original.apply(this, args) : this.UNSIGNALED;
+    };
+  });
+  await page.goto('/');
+  await page.waitForTimeout(1500);
+  await irA(page, 2);
+  await expect.poll(() => opacidad(page, 2)).toBe(1);
+  const minima = await page.evaluate(async () => {
+    Object.assign(window, { soltar: true });
+    const lienzo = document.querySelector<HTMLCanvasElement>(
+      '[data-perforacion] canvas',
+    )!;
+    const etapa = document.querySelectorAll<HTMLElement>('[data-etapa]')[2]!;
+    const dibujado = () =>
+      lienzo.getContext('2d')!.getImageData(9, 9, 1, 1).data[3] === 255;
+    let menor = 1;
+    for (let despues = 0; despues < 30;) {
+      await new Promise(requestAnimationFrame);
+      if (dibujado()) despues++;
+      menor = Math.min(menor, Number(etapa.style.opacity));
+    }
+    return menor;
+  });
+  expect(minima).toBeGreaterThan(0.95);
+});

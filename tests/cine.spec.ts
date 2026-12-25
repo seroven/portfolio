@@ -108,31 +108,6 @@ test('llegar por un enlace desde una ficha también la recuerda', async ({
   await muestra(page, 'vocalis');
 });
 
-test('el nombre y la pantalla viajan aunque se abra la ficha directo', async ({
-  page,
-}) => {
-  await page.goto('/projects/eva');
-  await page.evaluate(() => {
-    // Se mira antes de que el navegador tome la imagen de la página nueva.
-    document.addEventListener('astro:after-swap', () =>
-      queueMicrotask(() =>
-        Object.assign(window, {
-          nombres: [...document.querySelectorAll<HTMLElement>('[data-viaja]')]
-            .map((e) => e.style.viewTransitionName)
-            .filter(Boolean),
-        }),
-      ),
-    );
-    document.querySelector<HTMLElement>('nav a[href="/projects"]')!.click();
-  });
-  await expect(page).toHaveURL('/projects');
-  await expect
-    .poll(() =>
-      page.evaluate(() => (window as { nombres?: string[] }).nombres?.sort()),
-    )
-    .toEqual(['nombre-eva', 'ventana-eva']);
-});
-
 test('deslizar la lista cambia de página', async ({ page }) => {
   test.skip(!enCelular(page), 'es un gesto de celular');
   await page.goto('/projects');

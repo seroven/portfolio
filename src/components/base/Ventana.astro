@@ -8,7 +8,7 @@ const { class: clase, ...resto } = Astro.props;
 ---
 
 <div class:list={['ventana recorte', clase]} {...resto}>
-  <div class="pantalla">
+  <div class="pantalla" data-pelicula>
     <slot />
   </div>
 </div>

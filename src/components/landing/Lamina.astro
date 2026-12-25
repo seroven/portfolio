@@ -45,7 +45,7 @@ const ambos = enAmbos(textos);
       <div class="columna">
         <Titulo nivel={3} class="nombre" id={`nombre-${id}`}>
           {/* Con teclado basta el botón, que lleva al mismo lugar. */}
-          <a href={ficha} tabindex="-1" translate="no" data-viaja="nombre">
+          <a href={ficha} tabindex="-1" translate="no" data-nombre>
             {nombre}
           </a>
         </Titulo>
@@ -167,7 +167,6 @@ const ambos = enAmbos(textos);
     display: block;
     color: inherit;
     text-decoration: none;
-    view-transition-class: viaja;
   }
 
   .textos {

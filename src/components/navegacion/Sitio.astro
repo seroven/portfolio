@@ -2,6 +2,7 @@
 import type { EnIdiomas } from '../../i18n/idiomas';
 import Pagina from '../base/Pagina.astro';
 import Barra from './Barra.astro';
+import Canto from './Canto.astro';
 import Menu from './Menu.astro';
 import VolverArriba from './VolverArriba.astro';
 
@@ -18,13 +19,17 @@ interface Props {
     <Menu />
   </div>
   <slot />
-  <VolverArriba />
+  <div transition:persist="volver">
+    <VolverArriba />
+  </div>
+  <Canto />
 </Pagina>
 
 <script>
   import { recordarElegido } from '../../cine/lista';
-  import { iniciarViaje } from '../../transiciones/viaje';
+  import { iniciarTransiciones } from '../../transiciones/transiciones';
   import { iniciarNavegacion } from '../../navegacion/navegacion';
+  import { iniciarPaginas } from '../../navegacion/paginas';
   import { iniciarPaseo } from '../../navegacion/paseo';
 
   // La entrada de nubes es para quien abre la landing: quien ya entró al sitio,
@@ -35,7 +40,8 @@ interface Props {
     // Almacenamiento bloqueado: tampoco se muestra.
   }
   iniciarNavegacion();
+  iniciarPaginas();
   iniciarPaseo();
   recordarElegido();
-  iniciarViaje();
+  iniciarTransiciones();
 </script>

@@ -22,7 +22,7 @@ const ficha = `/projects/${id}`;
     </p>
     <Titulo tamano="ficha" id={`nombre-${id}`}>
       {/* Con teclado basta el botón, que lleva al mismo lugar. */}
-      <a href={ficha} tabindex="-1" translate="no">
+      <a href={ficha} tabindex="-1" translate="no" data-siguiente={id}>
         {nombre}
       </a>
     </Titulo>

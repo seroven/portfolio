@@ -1,11 +1,10 @@
-import type { Portada } from '../ambientes/portada/portada';
+import { buscar } from '../transiciones/vista';
+import type { Atajo, Portada } from '../ambientes/portada/portada';
 import type { Escena } from '../motor/nucleo/escena';
 import { ENTRADA, FONDO, PARADA } from './paradas';
 import { limitar, mostrar } from './textos';
 
 const mezclar = (a: number, b: number, t: number) => a + (b - a) * t;
-const buscar = (selector: string) =>
-  document.querySelector<HTMLElement>(selector);
 
 /** A qué altura está cada nivel en computadora, en altos de pantalla. */
 const ALTURAS = [0, 0.42, 0.665, 0.91, 1.155, 1.85];
@@ -67,7 +66,10 @@ function seguirScroll() {
   fijo.toggleAttribute('data-hondo', !viva && meta > 0.4);
 
   if (portada) portada.meta = meta;
-  if (!viva) colocarNiveles(fijo, meta);
+  if (viva) return;
+  // La cámara todavía no se ve: que empiece donde ya están los textos.
+  portada?.saltarA(meta);
+  colocarNiveles(fijo, meta);
 }
 
 function quitarEspera() {
@@ -83,6 +85,12 @@ function saltarEntrada() {
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
+export const adelantarInmersion = () =>
+  import('./escena').then(
+    (modulo) => void (motor3D ??= modulo),
+    () => {},
+  );
 
 function montar() {
   const fijo = buscar('[data-inmersion] [data-fijo]');
@@ -139,6 +147,12 @@ function conectar() {
     () => quitarEspera(),
   );
 }
+
+/** Un viaje guiado de la cámara: ver `transiciones/recorrido.ts`. */
+export const irDirecto = (atajo: Atajo | null, desdeAqui?: boolean) =>
+  portada?.irDirecto(atajo, desdeAqui);
+/** La parada por la que va la cámara. */
+export const paradaActual = () => portada?.paso ?? meta;
 
 export function iniciarInmersion() {
   addEventListener('scroll', seguirScroll, { passive: true });

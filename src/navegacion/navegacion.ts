@@ -1,9 +1,12 @@
+import { terminarMovimiento } from '../transiciones/mover';
+import { viajar } from '../transiciones/recorrido';
+import { SE_FUE } from '../transiciones/saliente';
+import { barra as cambio, conCalma } from '../transiciones/vista';
 import { CONTACTO, SECCIONES } from './secciones';
 
 const IDS = [...SECCIONES, CONTACTO].map(({ id }) => id);
 const uno = (selector: string) => document.querySelector<HTMLElement>(selector);
 const enLanding = () => location.pathname === '/';
-const conCalma = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const menuAbierto = () => uno('[data-menu]')?.dataset.menu === 'abierto';
 
@@ -74,38 +77,82 @@ function tapaAlgo(boton: HTMLElement) {
 }
 
 let antes = 0;
+let posicion = 0;
 let subiendo = false;
-/** Mientras se viaja a una sección, la barra se queda a la vista. */
+/** Mientras la página va sola a un lugar, la barra se queda a la vista. */
 let viajando = false;
+/** Es un viaje con la cámara, que sí avisa cuándo termina. */
+let conCamara = false;
 let reloj: ReturnType<typeof setTimeout> | undefined;
 /** No todos los navegadores avisan cuándo termina el desplazamiento. */
 const AVISA = 'onscrollend' in globalThis;
 
 function terminarViaje() {
   clearTimeout(reloj);
-  viajando = false;
+  viajando = conCamara = false;
   // Lo que falte por contar del viaje no debe esconder la barra.
-  antes = scrollY;
+  antes = posicion = scrollY;
 }
 
 /**
  * Solo termina al llegar: crear un paisaje a mitad de camino puede detener la
  * página, y con un tiempo fijo la barra se escondía.
  */
-function viajar() {
+function acompanar() {
   viajando = true;
+  uno('[data-barra]')?.removeAttribute('data-oculta');
   esperarLlegada();
 }
 
+/**
+ * Con la página ya en su destino, vuelve a `desde` y hace el recorrido con la
+ * cámara. Así la dirección y el historial los lleva el router, como siempre.
+ */
+function recorrer(desde: number) {
+  if (conCalma() || !enLanding() || Math.abs(scrollY - desde) < 4) return;
+  conCamara = true;
+  acompanar();
+  viajar(desde, terminarViaje);
+}
+
+/** Si lo que se ve es la landing: al volver, la dirección cambia antes. */
+const seVeLanding = () =>
+  enLanding() && document.documentElement.dataset.ruta === '/';
+
+/** El router atiende el clic en `document`; después se hace el recorrido. */
+function recorrerAlLlegar() {
+  if (!seVeLanding()) return;
+  terminarMovimiento();
+  const desde = scrollY;
+  addEventListener('click', () => seVeLanding() && recorrer(desde), {
+    once: true,
+  });
+}
+
+/**
+ * Atrás y adelante dentro de la landing también son un recorrido. El router ya
+ * movió la página, así que se parte de la última posición que se vio.
+ */
+function alVolver({ state }: PopStateEvent) {
+  if (!state || !seVeLanding()) return;
+  const desde = posicion;
+  if (conCamara) {
+    // Las secciones que faltaban ya están: ahora sí se puede ir a su lugar.
+    terminarMovimiento();
+    scrollTo({ top: state.scrollY, behavior: 'instant' });
+  }
+  recorrer(desde);
+}
+
 function esperarLlegada() {
-  if (!viajando || AVISA) return;
+  if (!viajando || conCamara || AVISA) return;
   clearTimeout(reloj);
   reloj = setTimeout(terminarViaje, 1500);
 }
 
 function actualizar() {
   const barra = uno('[data-barra]');
-  if (!barra) return;
+  if (!barra || cambio.espera) return;
   const y = scrollY;
   const abierto = menuAbierto();
   const clara = enLanding() && y < innerHeight * 0.3 && !abierto;
@@ -134,12 +181,19 @@ function ponerMenu(abierto: boolean) {
   uno('[data-abrir-menu]')?.setAttribute('aria-expanded', String(abierto));
   // Lo de atrás no se puede enfocar ni leer: el foco se queda en barra y menú.
   uno('main')?.toggleAttribute('inert', abierto);
+  if (cambio.espera) return;
   uno('[data-barra]')?.removeAttribute('data-oculta');
   actualizar();
 }
 
 function subir() {
-  viajar();
+  terminarMovimiento();
+  if (enLanding()) {
+    const desde = scrollY;
+    scrollTo({ top: 0, behavior: 'instant' });
+    return recorrer(desde);
+  }
+  acompanar();
   scrollTo({ top: 0, behavior: conCalma() ? 'instant' : 'smooth' });
 }
 
@@ -163,12 +217,7 @@ function alTocar(evento: MouseEvent) {
   if (!enlace || enlace.origin !== location.origin || !enLanding()) return;
   if (enlace.pathname !== '/') return;
   if (enlace.hash) {
-    // El salto lo hace el router; aquí solo se pide que sea un recorrido.
-    viajar();
-    if (conCalma()) return;
-    const raiz = document.documentElement;
-    raiz.style.scrollBehavior = 'smooth';
-    setTimeout(() => (raiz.style.scrollBehavior = ''), 100);
+    recorrerAlLlegar();
   } else {
     // Ya se está en el inicio: subir en vez de cargar la misma página.
     evento.preventDefault();
@@ -194,10 +243,12 @@ export function iniciarNavegacion() {
   document.addEventListener('transitionend', pedir);
   // Si el visitante toma el control, deja de ser un viaje.
   for (const evento of ['wheel', 'touchmove', 'scrollend']) {
-    addEventListener(evento, () => viajando && terminarViaje(), {
+    addEventListener(evento, () => viajando && !conCamara && terminarViaje(), {
       passive: true,
     });
   }
+  addEventListener('scroll', () => (posicion = scrollY), { passive: true });
+  addEventListener('popstate', alVolver);
   // Antes que el router de Astro, para poder detenerlo.
   document.addEventListener('click', alTocar, { capture: true });
   document.addEventListener('keydown', ({ key }) => {
@@ -211,9 +262,11 @@ export function iniciarNavegacion() {
   );
 
   document.addEventListener('astro:after-swap', () => ponerMenu(false));
-  document.addEventListener('astro:page-load', () => {
-    antes = scrollY;
-    subiendo = false;
-    ponerMenu(false);
-  });
+  for (const evento of ['astro:page-load', SE_FUE]) {
+    document.addEventListener(evento, () => {
+      antes = scrollY;
+      subiendo = false;
+      ponerMenu(false);
+    });
+  }
 }

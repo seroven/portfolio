@@ -1,14 +1,21 @@
 import type { NombreAmbiente } from '../ambientes/base';
+import { buscar } from '../transiciones/vista';
 import { conectarMapa, ponerMapa, quitarMapa } from './mapa';
 
 type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
+/** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
+export const adelantarFicha = () =>
+  import('./escena').then(
+    (modulo) => void (motor3D ??= modulo),
+    () => {},
+  );
 /** Se sabe al intentarlo: sin él, las fichas siguientes ya no lo esperan. */
 let sinMotor = false;
 let orilla: ReturnType<Motor3D['montarOrilla']> = null;
 
 function montar() {
-  const seccion = document.querySelector<HTMLElement>('[data-orilla]');
+  const seccion = buscar('[data-orilla]');
   const lienzo = seccion?.querySelector('canvas');
   if (!seccion || !lienzo || !motor3D || orilla) return;
   const { orilla: id, ambiente } = seccion.dataset;
@@ -49,7 +56,7 @@ function conectar() {
   orilla?.desmontar();
   orilla = null;
   conectarMapa(null);
-  if (!document.querySelector('[data-orilla]')) return;
+  if (!buscar('[data-orilla]')) return;
   if (!sinMotor) ponerMapa();
   if (motor3D) {
     montar();
