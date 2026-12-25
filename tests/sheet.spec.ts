@@ -100,6 +100,46 @@ test('las capturas se amplían y se cierran con clic o Escape', async ({
   await expect(screenshot).toBeFocused();
 });
 
+test('la captura crece desde su lugar y vuelve a él', async ({ page }) => {
+  await page.goto('/projects/eva');
+  const link = page.getByRole('link', { name: /Ampliar/ }).first();
+  await link.scrollIntoViewIfNeeded();
+  const section = link.locator('xpath=ancestor::*[@data-appear]');
+  await expect(section).toHaveAttribute('data-visible');
+  await section.evaluate((e) =>
+    Promise.all(e.getAnimations().map(({ finished }) => finished)),
+  );
+  /** Abre o cierra, y mide el alto de la imagen en ese instante. */
+  const heights = (selector: string) =>
+    page.evaluate(async (selector) => {
+      const image = document.querySelector('[data-viewer] img')!;
+      const height = () => image.getBoundingClientRect().height;
+      document.querySelector<HTMLElement>(selector)!.click();
+      const start = height();
+      const motions = image.getAnimations();
+      await Promise.all(motions.map(({ finished }) => finished));
+      return { start, moves: motions.length };
+    }, selector);
+  const small = (await link.locator('img').boundingBox())!.height;
+  const opening = await heights('[data-enlarge]');
+  expect(opening.moves).toBe(1);
+  expect(Math.abs(opening.start - small)).toBeLessThan(3);
+  const big = (await viewer(page).locator('img').boundingBox())!.height;
+  const closing = await heights('[data-viewer] img');
+  expect(closing.moves).toBe(1);
+  expect(Math.abs(closing.start - big)).toBeLessThan(3);
+  await expect(viewer(page)).toBeHidden();
+
+  // Cerrar a mitad de camino, y con menos movimiento.
+  await link.click();
+  await page.keyboard.press('Escape');
+  await expect(viewer(page)).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect((await heights('[data-enlarge]')).moves).toBe(0);
+  await viewer(page).locator('img').click();
+  await expect(viewer(page)).toBeHidden();
+});
+
 test('los videos corren solo mientras se ven', async ({ page }) => {
   await page.goto('/lab/sheet/full');
   const onPause = () =>

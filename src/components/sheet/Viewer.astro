@@ -26,6 +26,11 @@ import LocalText from '../base/LocalText.astro';
     cursor: zoom-out;
   }
 
+  /* El fondo lo pone el visor, que oscurece poco a poco: ver `viewer.ts`. */
+  dialog::backdrop {
+    background: none;
+  }
+
   dialog[open] {
     display: flex;
     flex-direction: column;
@@ -39,6 +44,8 @@ import LocalText from '../base/LocalText.astro';
     min-height: 0;
     max-width: 100%;
     max-height: calc(100% - 62px);
+    height: auto;
+    background: center / contain no-repeat;
     object-fit: contain;
   }
 </style>

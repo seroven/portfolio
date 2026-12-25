@@ -5,6 +5,7 @@ import { find } from '../transitions/view';
 import { initGalleries } from './gallery';
 import { connectMap, putMap, removeMap } from './map';
 import { initPlaylists, preparePlaylists } from './playlist';
+import { initViewer } from './viewer';
 
 type Engine3D = typeof import('./scene');
 let engine3D: Engine3D | null = null;
@@ -82,27 +83,9 @@ function connect() {
   );
 }
 
-function onTouch(ev: MouseEvent) {
-  const { target } = ev;
-  if (!(target instanceof Element)) return;
-  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
-  if (!viewer) return;
-  // Un clic en cualquier parte lo cierra. Escape ya lo hace el navegador.
-  if (viewer.contains(target)) return viewer.close();
-
-  const link = target.closest<HTMLAnchorElement>('[data-enlarge]');
-  if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-  ev.preventDefault();
-  const big = viewer.querySelector('img')!;
-  big.src = link.href;
-  big.alt = link.querySelector('img')?.alt ?? '';
-  viewer.showModal();
-}
-
 /** La orilla, los videos y las capturas ampliadas de una ficha. */
 export function initSheet() {
-  // Antes que el router de Astro, para que no intente abrir la imagen.
-  document.addEventListener('click', onTouch, { capture: true });
+  initViewer();
   document.addEventListener('astro:after-swap', connect);
   document.addEventListener('astro:page-load', play);
   document.addEventListener(PAUSE_CHANGE, play);
