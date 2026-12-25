@@ -14,7 +14,11 @@ type Field = ProjectDoc['fields'][number];
 const value = (field: Field) => field.values.get('es') ?? field.values.get('');
 const isOpen = (field: Field) =>
   ['Falta', 'Por afinar'].includes(value(field)?.state ?? '');
-const regex = (key: string) => new RegExp(`^${key.replace('-n', '-(\\d+)')}$`);
+const regex = (key: string) =>
+  new RegExp(`^${key.replace('-n-', '-(\\d+)-')}$`);
+
+/** Lo que el otro agente debe respetar al responder y al armar la demostración. */
+const LIMITS = ['se-puede-mostrar', 'no-debe-aparecer'];
 
 /** Junta lo de cada pieza: todo lo de la isla 1, después lo de la 2… */
 function group(linesOfText: string[]): string[] {
@@ -42,7 +46,9 @@ export function writeBrief(project: string, docTemplate: string): string {
 
   const defined = fields
     .filter((c) => value(c)?.state === 'Definido' && value(c)!.text)
-    .filter(({ section }) => !/^[2678]\. /.test(section))
+    .filter(
+      ({ section, key }) => !/^[2678]\. /.test(section) || LIMITS.includes(key),
+    )
     .map((c) => `- **${c.key}**: ${value(c)!.text}`);
 
   const ask = (lineOfText: string): string[] => {
@@ -94,6 +100,12 @@ const PRIVATE: [RegExp, string][] = [
   [/\b(?:sk|pk|ghp|gho|xox[bp]|AKIA|AIza|eyJ)[\w-]{12,}/, 'una clave'],
   [/(?:password|contraseña|secret|token|api_?key)\s*[:=]\s*\S+/i, 'una clave'],
 ];
+/** `isla-7-id` da el grupo `isla`, el número 7 y el campo `id`. */
+const numbered = (key: string) => {
+  const [, group, n, field] = /^([a-z]+)-(\d+)-(.+)$/.exec(key) ?? [];
+  return group ? { group, n: Number(n), field } : null;
+};
+
 const NO_DATA = /^(?:no encontrado|por confirmar)\.?$/i;
 
 export function checkAnswer(answer: string, brief: string) {
@@ -105,6 +117,16 @@ export function checkAnswer(answer: string, brief: string) {
   const linesOfText = answer.replace(/\r/g, '').split('\n');
   const givenKeys = new Set<string>();
 
+  /** El agente puede sumar islas o pasos: siguen las reglas de los pedidos. */
+  const findAdded = (key: string) => {
+    const added = numbered(key);
+    const similar = requests.filter(
+      (c) => added && numbered(c.key)?.group === added.group,
+    );
+    if (similar.some((c) => numbered(c.key)!.n >= added!.n)) return;
+    return similar.find((c) => numbered(c.key)!.field === added!.field);
+  };
+
   linesOfText.forEach((lineOfText, i) => {
     for (const [shape, what] of PRIVATE) {
       if (shape.test(lineOfText)) errors.push(`línea ${i + 1}: lleva ${what}.`);
@@ -115,7 +137,8 @@ export function checkAnswer(answer: string, brief: string) {
     if (!parts) return;
     const [, key = '', text = ''] = parts;
     const where = `línea ${i + 1}, ${key}`;
-    const requested = requests.find((c) => regex(c.key).test(key));
+    const requested =
+      requests.find((c) => regex(c.key).test(key)) ?? findAdded(key);
     if (!requested) {
       errors.push(`${where}: no se pidió.`);
       return;
@@ -150,11 +173,16 @@ export function checkAnswer(answer: string, brief: string) {
     }
   });
 
+  const dropped = new Set<string>();
   for (const { key } of requests) {
-    if (![...givenKeys].some((given) => regex(key).test(given))) {
-      errors.push(`${key}: no vino en la respuesta.`);
-    }
+    if ([...givenKeys].some((given) => regex(key).test(given))) continue;
+    const { group, n } = numbered(key) ?? {};
+    // Quitar una isla entera es una propuesta; dejarla a medias, un olvido.
+    if (group && ![...givenKeys].some((k) => k.startsWith(`${group}-${n}-`))) {
+      dropped.add(`${group}-${n}`);
+    } else errors.push(`${key}: no vino en la respuesta.`);
   }
+  for (const piece of dropped) notices.push(`${piece}: el agente la quitó.`);
   return { errors, notices };
 }
 

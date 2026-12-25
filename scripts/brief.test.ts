@@ -130,3 +130,45 @@ test('una parte sin pieza avisa que hay que ampliar el catálogo', () => {
   assert.deepEqual(errors, []);
   assert.match(notices.join(), /cola de mensajes.*catálogo/);
 });
+
+const MAP = `# Pautas: Faro
+
+## 3. Lo que debes averiguar
+
+- **isla-1-id**: nombre corto
+- **isla-1-nombre** (máx. 20): cómo se llama
+- **isla-2-id**: nombre corto
+- **isla-2-nombre** (máx. 20): cómo se llama
+`;
+const islands = (...keys: string[]) =>
+  keys.map((key) => `- **isla-${key}**: Faro\n  fuente: src/a.ts`).join('\n');
+
+test('la respuesta puede sumar o quitar islas enteras', () => {
+  assert.deepEqual(
+    checkAnswer(
+      islands('1-id', '1-nombre', '2-id', '2-nombre', '3-id', '3-nombre'),
+      MAP,
+    ),
+    { errors: [], notices: [] },
+  );
+  const { errors, notices } = checkAnswer(islands('1-id', '1-nombre'), MAP);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(notices, ['isla-2: el agente la quitó.']);
+});
+
+test('una isla a medias es un error', () => {
+  const { errors } = checkAnswer(islands('1-id', '1-nombre', '2-id'), MAP);
+  assert.deepEqual(errors, ['isla-2-nombre: no vino en la respuesta.']);
+});
+
+test('las pautas dicen qué no puede aparecer', () => {
+  const limits = `${DOCUMENT}
+## 2. Permisos y límites
+
+- **no-debe-aparecer** (Definido): nombres de obras
+`;
+  assert.match(
+    writeBrief(limits, base),
+    /- \*\*no-debe-aparecer\*\*: nombres de obras/,
+  );
+});

@@ -30,6 +30,15 @@ Escribe solo en español; la traducción se hace después. Usa frases simples, s
 
 Las islas y los pasos muestran el sistema funcionando: qué pasa desde que alguien lo usa hasta que obtiene su resultado. Cómo se programa no va ahí; si es una decisión importante, va en las decisiones.
 
+Las piezas del mapa son un catálogo cerrado. Se eligen por lo que son, no por su tecnología:
+
+- Interfaz: `web` página o panel, `mobile` app de celular, `form` formulario que es el centro del producto, `mic` entrada por voz, `lighthouse` entrada común a varias aplicaciones.
+- Lógica: `api` servidor, `clock` tareas programadas o en segundo plano, `rules` reglas escritas que otra pieza sigue.
+- Datos: `db` base de datos, `photos` almacén de archivos, `doc` documento que el sistema produce.
+- IA: `ai` modelo o agente.
+- Externos: `chat` canal de mensajes, `email` correos y avisos, `antenna` otro sistema conectado, `music` catálogo de música, `lyrics` servicio de letras.
+- Despliegue: `crane` cómo se publica y dónde corre.
+
 - **frase** (máx. 90): qué es, en una frase.
 - **problema** (máx. 220): por qué hizo falta y a quién le dolía.
 - **resultado** (máx. 180): en qué quedó o quién lo usa.
