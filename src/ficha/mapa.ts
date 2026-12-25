@@ -4,10 +4,16 @@ import type { montarMapa } from './escena';
 
 let mapa: ReturnType<typeof montarMapa> = null;
 
-/** Le pone a cada pingüino uno de sus nombres, distinto de una visita a otra. */
+/**
+ * Le pone a cada pingüino uno de sus nombres, al azar en cada visita. Se sortea
+ * una vez por pieza: las islas iguales traen su lista corrida y no coinciden.
+ */
 function nombrarPinguinos() {
-  const azar = Math.random();
+  const sorteo = new Map<string, number>();
   for (const isla of todos('[data-isla]')) {
+    const pieza = isla.dataset.pieza!;
+    const azar = sorteo.get(pieza) ?? Math.random();
+    sorteo.set(pieza, azar);
     const nombres = isla.querySelectorAll<HTMLElement>('[data-pinguino]');
     nombres.forEach((nombre, i) => {
       nombre.hidden = i !== Math.floor(azar * nombres.length);

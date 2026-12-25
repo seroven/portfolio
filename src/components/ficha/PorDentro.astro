@@ -55,7 +55,7 @@ const nombres = mapa.islas.map(({ pieza }, i) => {
         {mapa.islas.map(({ id, pieza }, i) => {
           const tecnologia = ambos((t) => t.islas[id]!.tecnologia);
           return (
-            <li data-isla={id} style={css.islas[i]}>
+            <li data-isla={id} data-pieza={pieza} style={css.islas[i]}>
               <div class="cartel recorte recorte-chico">
                 <Titulo nivel={3} class="pieza" id={`isla-${id}`}>
                   <Contenido
