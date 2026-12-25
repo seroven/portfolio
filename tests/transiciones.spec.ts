@@ -301,14 +301,20 @@ for (const espera of [0, 60, 120, 300]) {
       () =>
         void document.addEventListener(
           'astro:after-swap',
-          () => setTimeout(() => history.back(), 50),
+          () => {
+            addEventListener('popstate', () => {
+              Object.assign(window, { arrepentido: true });
+            });
+            setTimeout(() => history.back(), 50);
+          },
           { once: true },
         ),
     );
-    const antes = await page.evaluate(() => history.length);
     await entrar();
-    await page.waitForFunction((n) => history.length > n, antes);
-    await page.waitForTimeout(50 + espera);
+    // El segundo clic va cuando el navegador ya volvió. Antes sería un clic hacia
+    // la página en la que se está, y lo correcto es terminar en la portada.
+    await page.waitForFunction(() => 'arrepentido' in window);
+    await page.waitForTimeout(espera);
     await entrar();
     await page.waitForTimeout(2500);
     await expect(page).toHaveURL('/projects');

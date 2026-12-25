@@ -260,7 +260,8 @@ for (const { ms, ahorra } of [
     const alEmpezar = await ancho();
     await expect
       .poll(() => page.evaluate(() => window.lab!.medir().cuadros))
-      .toBeGreaterThan(200);
+      // Bastan 82 cuadros lentos para bajarla.
+      .toBeGreaterThan(120);
     if (ahorra) expect(await ancho()).toBeLessThan(alEmpezar);
     else expect(await ancho()).toBe(alEmpezar);
   });
