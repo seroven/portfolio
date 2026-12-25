@@ -146,8 +146,12 @@ for (const pagina of [
       await page.setViewportSize({ width, height });
       const { sobra, encima } = await page.evaluate(() => {
         const limite = document.documentElement.clientWidth;
+        // El lienzo del mapa lleva un margen a propósito y su caja lo recorta:
+        // la que no puede sobrar es la caja.
         const todos = [...document.querySelectorAll('[data-ficha] *')].filter(
-          (e) => e.checkVisibility() && !e.closest('[data-orilla]'),
+          (e) =>
+            e.checkVisibility() &&
+            !e.closest('[data-orilla], [data-mapa] canvas'),
         );
         const caja = (s: string) =>
           document.querySelector(s)!.getBoundingClientRect();
