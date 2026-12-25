@@ -7,6 +7,7 @@ import {
   adelantarPerforacion,
   iniciarPerforacion,
 } from '../landing/perforacion';
+import { iniciarLugar } from '../landing/lugar';
 import type { Vista } from '../transiciones/tipos';
 
 let iniciadas = false;
@@ -19,6 +20,8 @@ let iniciadas = false;
 export function iniciarPaginas() {
   if (iniciadas) return;
   iniciadas = true;
+  // Primero: lo demás se coloca según dónde quedó la página.
+  iniciarLugar();
   iniciarInmersion();
   iniciarLaminas();
   iniciarPerforacion();
