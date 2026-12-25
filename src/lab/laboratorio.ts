@@ -69,7 +69,7 @@ export function iniciarLaboratorio() {
         return perforacion.definir();
       }
       case 'cinema':
-        cine = new Cine(ESCENAS, proyecto, vista.celular);
+        cine = new Cine(ESCENAS, proyecto, vista.estrecha);
         return cine.definir();
       case 'map':
         mapa = new Mapa(DATOS[proyecto]!.mapa, vista.anchoPagina);
@@ -83,7 +83,7 @@ export function iniciarLaboratorio() {
       case 'element':
         return definirElemento(elegir.element.value, paletaDe(ambiente));
       default:
-        return AMBIENTES[ambiente].lamina(vista.celular);
+        return AMBIENTES[ambiente].lamina(vista.estrecha);
     }
   };
 

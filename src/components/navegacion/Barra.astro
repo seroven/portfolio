@@ -375,6 +375,17 @@ const inicio = textos('nav.inicio');
     }
   }
 
+  /* En un celular acostado cada píxel de alto cuenta. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    header {
+      top: 6px;
+    }
+
+    .pinguino {
+      display: none;
+    }
+  }
+
   @media (max-width: 350px) {
     .marca svg {
       display: none;

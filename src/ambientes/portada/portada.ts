@@ -43,13 +43,13 @@ type Toma = readonly [
 
 function elegirToma(
   parada: number,
-  celular: boolean,
+  enColumna: boolean,
   proporcion: number,
 ): Toma {
   if (parada === FONDO) {
-    return [celular ? 14.5 / proporcion : 20, 0, -23.4, 0.5, 0.5];
+    return [enColumna ? 14.5 / proporcion : 20, 0, -23.4, 0.5, 0.5];
   }
-  if (celular) {
+  if (enColumna) {
     if (parada === 0) return [19.5 / proporcion, -0.6, 0, 0.5, 0.735];
     if (parada === 1) return [11 / proporcion, 1.7, 2.6, 0.5, 0.33];
     return [12.6 / proporcion, 0, pisoDeSala(parada - 2) + 1.45, 0.5, 0.33];
@@ -193,7 +193,7 @@ export class Portada extends Recorrido implements Actor {
     );
   }
 
-  private encuadrar({ ancho, alto, celular }: Vista, { entrada }: Mundo) {
+  private encuadrar({ ancho, alto, enColumna }: Vista, { entrada }: Mundo) {
     const proporcion = ancho / alto;
     const paso = limitar(this.paso, 0, FONDO);
     const i = Math.min(FONDO - 1, Math.floor(paso));
@@ -202,8 +202,8 @@ export class Portada extends Recorrido implements Actor {
     const tomaEn = (parada: number) => {
       const antes = Math.min(FONDO - 1, Math.floor(parada));
       return mezclarTomas(
-        elegirToma(antes, celular, proporcion),
-        elegirToma(antes + 1, celular, proporcion),
+        elegirToma(antes, enColumna, proporcion),
+        elegirToma(antes + 1, enColumna, proporcion),
         suavizar(0.12, 0.88, parada - antes),
       );
     };
@@ -217,7 +217,7 @@ export class Portada extends Recorrido implements Actor {
 
     // En la entrada la cámara se acerca desde lejos.
     const llega = 1 - Math.pow(1 - entrada, 2.6);
-    const lejos = Math.pow(celular ? 2.5 : 3.1, 1 - llega);
+    const lejos = Math.pow(enColumna ? 2.5 : 3.1, 1 - llega);
     const [altoToma, x, y, enX, enYFinal] = toma;
     const visible = altoToma * lejos;
     const enY = mezclar(0.6, enYFinal, llega);
@@ -226,7 +226,7 @@ export class Portada extends Recorrido implements Actor {
       x:
         x -
         (enX - 0.5) * visible * proporcion +
-        puntero.x * (celular ? 0 : 0.5),
+        puntero.x * (enColumna ? 0 : 0.5),
       y: y + ((enY - 0.5) * visible) / Math.cos(INCLINACION),
     };
   }

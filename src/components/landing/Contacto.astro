@@ -91,7 +91,7 @@ import Etapa from './Etapa.astro';
     }
   }
 
-  @media (max-width: 800px) {
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
     p {
       margin-top: var(--espacio-2);
     }
@@ -112,6 +112,46 @@ import Etapa from './Etapa.astro';
     .correo {
       max-width: calc(100% - 58px);
       margin-top: var(--espacio-1);
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    p {
+      margin-top: 10px;
+    }
+
+    .acciones {
+      --alto: 44px;
+      --letra-boton: var(--letra-boton-mediano);
+
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .acciones :global(.boton) {
+      padding-inline: 13px;
+    }
+
+    .correo {
+      margin-top: 6px;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 801px) {
+    p {
+      margin-top: var(--espacio-4);
+    }
+
+    .acciones {
+      --alto: 58px;
+      --letra-boton: 25px;
+
+      gap: var(--espacio-2);
+      margin-top: 30px;
+    }
+
+    .correo {
+      margin-top: var(--espacio-3);
     }
   }
 </style>

@@ -68,4 +68,11 @@ const { forma = 'placa', orden = 0 } = Astro.props;
       translate: 0 8px;
     }
   }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .placa {
+      min-height: 26px;
+      padding: 3px 9px 5px;
+    }
+  }
 </style>

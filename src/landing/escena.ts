@@ -51,7 +51,7 @@ export function montarLamina(
     obtenerMotor()?.agregar({
       seccion,
       lienzo,
-      definir: ({ celular }) => AMBIENTES[ambiente].lamina(celular),
+      definir: ({ estrecha }) => AMBIENTES[ambiente].lamina(estrecha),
     }) ?? null
   );
 }

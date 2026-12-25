@@ -137,4 +137,17 @@ interface Props {
       display: none;
     }
   }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    p {
+      margin-top: 10px;
+    }
+
+    .acciones {
+      --alto: 44px;
+      --letra-boton: var(--letra-boton-mediano);
+
+      margin-top: 12px;
+    }
+  }
 </style>

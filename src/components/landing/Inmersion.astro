@@ -185,7 +185,8 @@ interface Props {
   }
 
   /* El primer nivel cae sobre el cielo, que es claro. */
-  @media (scripting: enabled) and (min-width: 801px) {
+  @media (scripting: enabled) and (orientation: landscape) and (min-width: 801px),
+    (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
     .fijo:not([data-hondo]) > :global([data-nivel]:nth-of-type(1)) {
       justify-content: flex-start;
       padding-top: 15svh;
@@ -197,7 +198,9 @@ interface Props {
     .fijo :global([data-portada]) {
       inset-block-start: clamp(86px, 12.6svh, 112px);
     }
+  }
 
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
     .fijo::after {
       content: '';
       position: absolute;
@@ -207,6 +210,25 @@ interface Props {
       background: linear-gradient(transparent, var(--mar) 40%);
       opacity: var(--velo, 0);
       pointer-events: none;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .fijo {
+      min-height: 0;
+    }
+
+    .fijo :global([data-portada]) {
+      inset-block-start: max(60px, 19svh);
+    }
+
+    .fijo:not([data-hondo]) > :global([data-nivel]:nth-of-type(1)) {
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .puente {
+      padding-bottom: 0;
     }
   }
 </style>

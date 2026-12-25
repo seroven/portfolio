@@ -80,7 +80,8 @@ const recorrido = ETAPAS * TRAMO * 100;
     }
   }
 
-  @media (scripting: enabled) and (max-width: 800px) {
+  @media (scripting: enabled) and (orientation: portrait),
+    (scripting: enabled) and (max-width: 800px) and (min-height: 561px) {
     .fijo::after {
       content: '';
       position: absolute;
@@ -88,6 +89,23 @@ const recorrido = ETAPAS * TRAMO * 100;
       z-index: 1;
       height: 72%;
       background: linear-gradient(transparent, var(--hondo) 38%);
+      pointer-events: none;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .fijo {
+      min-height: 0;
+    }
+
+    /* El texto ocupa más de la mitad: se separa de lo que haya detrás. */
+    .fijo::after {
+      content: '';
+      position: absolute;
+      inset: 0 25% 0 0;
+      z-index: 1;
+      background: linear-gradient(90deg, var(--hondo) 55%, transparent);
+      opacity: 0.8;
       pointer-events: none;
     }
   }

@@ -109,4 +109,19 @@ const { nombres, forma } = Astro.props;
       --relleno-bloque: 9px 11px 11px;
     }
   }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .bloque,
+    .bloque.compacta {
+      --letra-bloque: 16px;
+      --relleno-bloque: 5px 8px 8px;
+
+      gap: 5px;
+    }
+
+    .bloque li:nth-child(even),
+    .bloque.compacta li:nth-child(even) {
+      --relleno-bloque: 6px 8px 9px;
+    }
+  }
 </style>

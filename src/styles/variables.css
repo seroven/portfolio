@@ -181,6 +181,47 @@
   }
 }
 
+/* Tableta de pie: el texto tiene media pantalla para él. */
+@media (orientation: portrait) and (min-width: 801px) {
+  :root {
+    --titulo-nivel: min(11vw, 128px);
+    --titulo-experiencia: min(11vw, 128px);
+    --titulo-puesto: min(5.6vw, 72px);
+    --titulo-contacto: min(9vw, 112px);
+    --letra-fecha: 26px;
+    --letra-logro: 21px;
+    --letra-nivel: 27px;
+    --letra-entrada: 24px;
+    --letra-correo: 21px;
+  }
+}
+
+/* Celular acostado: hay ancho, pero hasta el último título compite por alto. */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root {
+    --titulo-gigante: min(24svh, 11vw);
+    --titulo-portada: min(17svh, 9vw);
+    --titulo-cine: min(9.6svh, 36px);
+    --titulo-nivel: min(15svh, 52px);
+    --titulo-experiencia: min(17svh, 60px);
+    --titulo-puesto: min(8.6svh, 28px);
+    --titulo-contacto: min(13svh, 46px);
+    --letra-fecha: 16px;
+    --letra-logro: 14px;
+    --letra-correo: 15px;
+    --hueco-logros: 4px;
+    --letra-nivel: 16px;
+    --letra-portada: 16px;
+    --letra-lamina: 14px;
+    --letra-destacada: 19px;
+    --letra-entrada: 15.5px;
+    --letra-menu: 26px;
+    --letra-placa: 15.5px;
+    --titulo-menor: 20px;
+    --titulo-ficha: min(20svh, 72px);
+  }
+}
+
 /*
  * Ambientes. Se eligen con data-ambiente en cualquier elemento, y todo lo de
  * dentro toma sus colores.

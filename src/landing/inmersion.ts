@@ -1,3 +1,4 @@
+import { enColumna } from '../formas';
 import { buscar } from '../transiciones/vista';
 import type { Atajo, Portada } from '../ambientes/portada/portada';
 import type { Escena } from '../motor/nucleo/escena';
@@ -20,7 +21,7 @@ let esperando = false;
 /** Cada texto viaja con su sala, según por dónde va la cámara. */
 function colocarNiveles(fijo: HTMLElement, avance: number) {
   const alto = fijo.clientHeight;
-  const celular = innerWidth <= 800;
+  const columna = enColumna();
   const entre = limitar(avance - 1, 0, 5);
   const i = Math.min(4, Math.floor(entre));
   const camara = mezclar(ALTURAS[i]!, ALTURAS[i + 1]!, entre - i);
@@ -28,7 +29,7 @@ function colocarNiveles(fijo: HTMLElement, avance: number) {
   fijo.querySelectorAll<HTMLElement>('[data-nivel]').forEach((nivel, k) => {
     const distancia = k + 1 - avance;
     const llega = limitar(1.55 - Math.abs(distancia) * 3.4);
-    const y = celular
+    const y = columna
       ? distancia * 70
       : (ALTURAS[k]! - camara) * alto +
         (avance < 1 ? (1 - avance) * alto * 0.3 : 0);

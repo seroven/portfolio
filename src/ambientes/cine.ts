@@ -34,6 +34,12 @@ const ALTURAS = {
   abajo: -6.2 * SEN,
 };
 
+/** De pie, a partir de este ancho la pantalla le deja sitio a la lista. */
+const DE_PIE = { desde: 480, lista: 460, minimo: 640 };
+
+/** En un celular acostado: alto de la barra, lo que queda libre y el centro. */
+const ECHADO = { arriba: 66, libre: 84, ancho: 0.45, centro: 0.74 };
+
 /**
  * Las mismas cuentas de `encuadrar`, en CSS: la pantalla está en su sitio
  * antes de que exista la escena, o para siempre si no hay WebGL.
@@ -44,6 +50,9 @@ export const pantallaEnCss = () => {
   return {
     unidad: `min(100vw / 25.5, (100svh - 150px) / ${n(arriba - abajo)})`,
     arriba: `calc(50svh + 28px - ${n(techo - (arriba + abajo) / 2)} * var(--u))`,
+    unidadEchado: `min(${ECHADO.ancho * 100}vw / ${PANTALLA.ancho}, (100svh - ${ECHADO.libre}px) / ${n(PANTALLA.alto * COS)})`,
+    arribaEchado: `${ECHADO.arriba}px`,
+    unidadDePie: `min(100vw / 15.8, (max(100svh, ${DE_PIE.minimo}px) - ${DE_PIE.lista}px) / ${n(arriba - techo + PANTALLA.alto * COS)})`,
     arribaCelular: `calc(92px + ${n(arriba - techo)} * var(--u))`,
     ancho: PANTALLA.ancho,
     alto: n(PANTALLA.alto * COS),
@@ -260,16 +269,30 @@ export class Cine implements Actor {
     });
   }
 
-  private encuadrar({ ancho, alto, pixel, celular, anchoPagina }: Vista) {
+  private encuadrar(vista: Vista) {
+    const { ancho, alto, pixel, echada, estrecha, anchoPagina } = vista;
     const { ancho: w, alto: h } = PANTALLA;
     const { arriba, techo, abajo } = ALTURAS;
-    let escala = celular
+    let escala = estrecha
       ? ancho / 15.8
       : Math.min(ancho / 25.5, (alto - 150 / pixel) / (arriba - abajo));
-    let centro = celular
+    if (estrecha && anchoPagina > DE_PIE.desde) {
+      const libre = (alto - DE_PIE.lista / pixel) / (arriba - techo + h * COS);
+      escala = Math.min(escala, libre);
+    }
+    let centro = estrecha
       ? arriba - (alto / 2 - 92 / pixel) / escala
       : (arriba + abajo) / 2 + 28 / pixel / escala;
-    let x = celular ? 0 : (-0.185 * ancho) / escala;
+    let x = estrecha ? 0 : (-0.185 * ancho) / escala;
+
+    if (echada) {
+      escala = Math.min(
+        (ancho * ECHADO.ancho) / w,
+        (alto - ECHADO.libre / pixel) / (h * COS),
+      );
+      centro = techo - (alto / 2 - ECHADO.arriba / pixel) / escala;
+      x = ((0.5 - ECHADO.centro) * ancho) / escala;
+    }
 
     const { acercamiento: k, meta } = this;
     if (k) {

@@ -147,13 +147,13 @@ const ultimo = EXPERIENCIA.length - 1;
   }
 
   /* La nieve queda más abajo que el centro. */
-  @media (scripting: enabled) and (min-width: 801px) {
+  @media (scripting: enabled) and (min-width: 801px) and (orientation: landscape) {
     .superficie {
       padding-bottom: 13svh;
     }
   }
 
-  @media (max-width: 800px) {
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
     .superficie p,
     .empresa {
       margin-top: var(--espacio-1);
@@ -178,6 +178,66 @@ const ultimo = EXPERIENCIA.length - 1;
     /* Deja libre la esquina de "Volver arriba". */
     li:last-child {
       padding-right: 58px;
+    }
+
+    .superficie :global(ul)::after {
+      content: '';
+      width: 54px;
+      height: 40px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .superficie {
+      padding-bottom: 6svh;
+    }
+
+    .superficie p {
+      margin-top: 10px;
+    }
+
+    .superficie :global(ul) {
+      margin-top: 12px;
+    }
+
+    .fechas {
+      margin-bottom: 8px;
+      padding: 5px 10px 8px;
+    }
+
+    .empresa {
+      margin-top: 4px;
+    }
+
+    ul {
+      max-width: none;
+      line-height: 1.32;
+    }
+
+    li {
+      padding-left: 20px;
+    }
+
+    .estudios,
+    .estudios ul {
+      margin-top: 8px;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 801px) {
+    ul {
+      max-width: 32em;
+    }
+
+    .superficie p,
+    .empresa {
+      margin-top: var(--espacio-3);
+    }
+
+    .superficie :global(ul) {
+      --letra-bloque: 25px;
+
+      margin-top: var(--espacio-4);
     }
   }
 </style>

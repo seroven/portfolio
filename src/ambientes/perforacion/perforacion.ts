@@ -18,8 +18,9 @@ const INCLINACION = 0.2;
 const ULTIMA = 4;
 
 /** Alto visible, punto del mundo y en qué parte del lienzo cae (0 a 1). */
-function elegirToma(parada: number, celular: boolean, proporcion: number) {
-  if (celular) {
+function elegirToma(parada: number, { ancho, alto, enColumna, echada }: Vista) {
+  const proporcion = ancho / alto;
+  if (enColumna) {
     if (parada === 0) return [15 / proporcion, 0, 1.6, 0.5, 0.3];
     if (parada === ULTIMA) {
       return [13 / proporcion, 2, PISO_RADIO + 2.4, 0.5, 0.27];
@@ -31,7 +32,8 @@ function elegirToma(parada: number, celular: boolean, proporcion: number) {
     const visible = Math.max(15.2, 26.5 / proporcion);
     return [visible, 2, PISO_RADIO + 2.4, 0.715, 0.52];
   }
-  return [13, 2.6, ETAPAS[parada - 1], 0.73, 0.52];
+  // Con la pantalla baja el texto ocupa más ancho: la broca se corre.
+  return [13, 2.6, ETAPAS[parada - 1], echada ? 0.78 : 0.73, 0.52];
 }
 
 /**
@@ -93,20 +95,21 @@ export class Perforacion extends Recorrido {
     );
   }
 
-  private encuadrar({ ancho, alto, celular }: Vista) {
+  private encuadrar(vista: Vista) {
+    const { ancho, alto, enColumna } = vista;
     const proporcion = ancho / alto;
     const paso = limitar(this.paso, 0, ULTIMA);
     const i = Math.min(ULTIMA - 1, Math.floor(paso));
     const q = suavizar(0.12, 0.88, paso - i);
-    const a = elegirToma(i, celular, proporcion);
-    const b = elegirToma(i + 1, celular, proporcion);
+    const a = elegirToma(i, vista);
+    const b = elegirToma(i + 1, vista);
     const [visible, x, y, enX, enY] = a.map((n, j) => mezclar(n, b[j], q));
     return {
       escala: alto / visible,
       x:
         x -
         (enX - 0.5) * visible * proporcion +
-        puntero.x * (celular ? 0 : 0.4),
+        puntero.x * (enColumna ? 0 : 0.4),
       y: y + ((enY - 0.5) * visible) / Math.cos(INCLINACION),
     };
   }

@@ -1,3 +1,4 @@
+import { enColumna } from '../formas';
 import { buscar, buscarTodos } from '../transiciones/vista';
 import type { Perforacion } from '../ambientes/perforacion/perforacion';
 import { enRatoLibre } from '../motor/ocio';
@@ -13,7 +14,7 @@ let viva = false;
 
 /** Cada texto baja con su capa de hielo. */
 function colocarEtapas(avance: number) {
-  const recorrido = innerWidth <= 800 ? 80 : innerHeight * 0.68;
+  const recorrido = enColumna() ? 80 : innerHeight * 0.68;
   buscarTodos('[data-etapa]').forEach((etapa, k) => {
     const distancia = k - avance;
     const llega = limitar(1.55 - Math.abs(distancia) * 3.4);

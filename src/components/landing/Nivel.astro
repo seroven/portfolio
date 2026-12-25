@@ -77,15 +77,15 @@ const { titulo, frase, tecnologias } = Astro.props.nivel;
     }
   }
 
-  @media (min-width: 801px) and (max-width: 1100px),
-    (min-width: 801px) and (max-height: 700px) {
+  @media (orientation: landscape) and (min-width: 801px) and (max-width: 1100px),
+    (orientation: landscape) and (min-width: 801px) and (max-height: 700px) {
     article :global(ul.compacta) {
       width: min(34vw, 450px);
       margin-top: 16px;
     }
   }
 
-  @media (max-width: 800px) {
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
     article {
       right: 18px;
       justify-content: flex-end;
@@ -95,6 +95,11 @@ const { titulo, frase, tecnologias } = Astro.props.nivel;
 
     article :global(.titulo-nivel) {
       white-space: nowrap;
+    }
+
+    /* "Web & mobile" es más largo que cualquier título en español. */
+    :global(html[lang='en']) article :global(.titulo-nivel) {
+      font-size: min(var(--titulo-nivel), 13.2vw);
     }
 
     p {
@@ -116,6 +121,55 @@ const { titulo, frase, tecnologias } = Astro.props.nivel;
       content: '';
       width: 54px;
       height: 40px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    article {
+      /* Hasta la cabina del ascensor, que se acerca si la pantalla es más alta. */
+      width: max(36vw, min(43vw, 100vw - 118svh));
+      padding-block: 10px;
+    }
+
+    p {
+      max-width: none;
+      margin-top: 10px;
+    }
+
+    article :global(:is(ul, ul.compacta)) {
+      width: auto;
+      margin-top: 12px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 330px) {
+    article :global(.mias) {
+      margin-bottom: 4px;
+    }
+
+    p,
+    article :global(:is(ul, ul.compacta)) {
+      margin-top: 7px;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: portrait) and (min-width: 801px) {
+    article {
+      right: var(--margen);
+      justify-content: flex-start;
+      padding-top: 54svh;
+    }
+
+    p {
+      margin-top: 24px;
+    }
+
+    article :global(:is(ul, ul.compacta)) {
+      --letra-bloque: 25px;
+      --relleno-bloque: 10px 15px 14px;
+
+      gap: 12px;
+      margin-top: 30px;
     }
   }
 </style>

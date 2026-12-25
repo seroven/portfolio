@@ -26,8 +26,8 @@ export function montarSala(opciones: Opciones) {
     seccion,
     lienzo,
     // Se llama otra vez al girar el celular: la sala nueva conserva lo elegido.
-    definir: ({ celular }) => {
-      cine = new Cine(escenas, elegido, celular);
+    definir: ({ estrecha }) => {
+      cine = new Cine(escenas, elegido, estrecha);
       return cine.definir();
     },
     alDibujar: () => {

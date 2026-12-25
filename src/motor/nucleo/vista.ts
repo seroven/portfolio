@@ -1,3 +1,4 @@
+import { echado, enColumna } from '../../formas';
 import {
   DepthTexture,
   NearestFilter,
@@ -26,9 +27,17 @@ export class Vista {
   /** Tamaño de un píxel grande, en píxeles de página. */
   pixel = 1;
   celular = false;
+  /** Pantalla baja y ancha: ver `formas.ts`. */
+  echada = false;
+  /** El texto va debajo de lo que se dibuja. */
+  enColumna = false;
   /** Ancho y alto de la sección, en píxeles de página. */
   anchoPagina = 0;
   altoPagina = 0;
+  /** Ancho de celular, y de pie. */
+  get estrecha() {
+    return this.celular && !this.echada;
+  }
   readonly contexto: CanvasRenderingContext2D;
   private capas: WebGLRenderTarget | null = null;
 
@@ -47,7 +56,10 @@ export class Vista {
     this.anchoPagina = anchoPagina;
     this.altoPagina = altoPagina;
     this.celular = anchoPagina <= ANCHO_CELULAR;
-    const css = this.celular ? 1.25 : Math.max(2, anchoPagina / 640);
+    this.echada = echado();
+    this.enColumna = enColumna();
+    const css =
+      this.celular || this.echada ? 1.25 : Math.max(2, anchoPagina / 640);
     // El píxel grande ocupa un número entero de píxeles de la pantalla.
     this.pixel = Math.max(1, Math.round(css * densidad)) / densidad;
     const ancho = Math.ceil(anchoPagina / this.pixel) + margen;

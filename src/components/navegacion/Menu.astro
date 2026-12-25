@@ -75,6 +75,22 @@ import Texto from '../base/Texto.astro';
     overflow: hidden;
   }
 
+  @media (orientation: landscape) and (max-height: 560px) {
+    #menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+      gap: 4px 28px;
+      padding-block: 68px 14px;
+    }
+
+    .acciones {
+      grid-column: 1 / -1;
+      grid-auto-flow: column;
+      padding-top: var(--espacio-3);
+    }
+  }
+
   @media (min-width: 801px) {
     #menu {
       display: none;

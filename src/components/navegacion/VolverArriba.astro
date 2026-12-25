@@ -46,4 +46,14 @@ import Boton from '../base/Boton.astro';
       width: 48px;
     }
   }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    :global(.volver.volver) {
+      --alto: 44px;
+
+      right: 10px;
+      bottom: 10px;
+      width: 46px;
+    }
+  }
 </style>

@@ -50,8 +50,8 @@ export class Escena {
   }
 
   private medidas({ dependeDelAncho }: DefinicionMundo) {
-    const { celular, anchoPagina } = this.vista;
-    return `${celular} ${celular && dependeDelAncho ? anchoPagina : ''}`;
+    const { celular, echada, anchoPagina } = this.vista;
+    return `${celular} ${echada} ${celular && dependeDelAncho ? anchoPagina : ''}`;
   }
 
   /** Ajusta el lienzo a la sección. */

@@ -53,14 +53,17 @@ export function alturaMonticulos(
 
 /** Cámara quieta de las láminas de la landing. */
 const encuadrarLamina =
-  (subir: (celular: boolean) => number, centro = 2) =>
-  ({ ancho, alto, celular }: Vista) => {
-    const escala = ancho / (celular ? 17 : 34);
+  (subir: (celular: boolean) => number, centro = 2, altoMaximo = Infinity) =>
+  ({ ancho, alto, estrecha }: Vista) => {
+    // En una tableta de pie se acerca antes de enseñar el final del terreno.
+    const escala = estrecha
+      ? ancho / 17
+      : Math.max(ancho / 34, alto / altoMaximo);
     const visible = alto / escala / Math.sin(0.61);
-    return { escala, x: 0, z: centro - visible * subir(celular) };
+    return { escala, x: 0, z: centro - visible * subir(estrecha) };
   };
 
-export const encuadrarCentro = encuadrarLamina(() => 0, 0);
+export const encuadrarCentro = encuadrarLamina(() => 0, 0, 35);
 
 interface Costa extends Pick<
   DefinicionMundo,
