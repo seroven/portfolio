@@ -50,11 +50,20 @@ Si ya hay 5 principales, muestra la lista y que Sebastián elija cuál pasa a se
 
 Sin acceso al código, haz las mismas preguntas a Sebastián.
 
-### 4. Aprobación del contenido
+### 4. Arquitectura
+
+Sigue `docs/arquitectura.md`: ahí están las categorías, las piezas y cuándo se usa cada una.
+
+1. Responde las seis capas del documento. "No tiene" lleva su motivo; lo que no se sabe queda en "Falta" y se pregunta. El despliegue también se responde siempre.
+2. Asigna una pieza a **cada** cosa de esas capas, por lo que es y no por su tecnología.
+3. Si alguna no tiene pieza que la represente, no uses la más parecida. Propón a Sebastián una pieza nueva, con su categoría, qué se vería, cómo se movería y a qué otro proyecto le serviría. Si tampoco cabe en una categoría, propón la categoría. **Nada de eso se dibuja sin su aprobación.**
+4. Elige las islas, de 3 a 7, y los pasos. Muestra el mapa como una lista: categoría, pieza, nombre, tecnología y función. Di qué quedó sin isla y por qué.
+
+### 5. Aprobación del contenido
 
 Muéstrale los textos completos y lo que sigue pendiente. Lo que apruebe pasa a "Definido". Después escribe el inglés: se redacta, no se traduce palabra por palabra.
 
-### 5. Videos y capturas
+### 6. Videos y capturas
 
 1. Pídelos con las medidas, la pantalla y la acción que dice el documento, siempre con datos inventados.
 2. Ponlos en `src/content/proyectos/<id>/medios/`. Cada video lleva su portada: su primer cuadro, con el mismo nombre y en `.webp`.
@@ -67,18 +76,19 @@ Si un video pesa de más y `ffmpeg` está instalado:
 ffmpeg -i original.mp4 -an -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart video.mp4
 ```
 
-### 6. Ambientación
+### 7. Ambientación
 
 Sigue [ambientacion.md](ambientacion.md).
 
-### 7. Construir
+### 8. Construir
 
-1. Copia un `datos.ts` parecido y ajústalo al documento. El lugar de cada isla del mapa se ve en la ficha, en computadora y en celular.
-2. Escribe `src/ambientes/<id>/escena.ts` con la opción aprobada. La base y las piezas disponibles están en [escena.md](escena.md).
-3. `npm run proyectos -- --actualizar` y `npm run check`.
-4. Con el sitio compilado y servido, ejecuta `npm run fijas` y `npm run vistas`, cada uno con la dirección, y `npm run capturas`. Mira las imágenes antes de subirlas.
+1. Si se aprobó una pieza o una categoría, súmala primero, en su propio commit. Los lugares están en `docs/arquitectura.md`.
+2. Copia un `datos.ts` parecido y ajústalo al documento. El lugar de cada isla del mapa se ve en la ficha, en computadora y en celular.
+3. Escribe `src/ambientes/<id>/escena.ts` con la opción aprobada. La base y las piezas disponibles están en [escena.md](escena.md).
+4. `npm run proyectos -- --actualizar` y `npm run check`.
+5. Con el sitio compilado y servido, ejecuta `npm run fijas` y `npm run vistas`, cada uno con la dirección, y `npm run capturas`. Mira las imágenes antes de subirlas.
 
-### 8. Entregar
+### 9. Entregar
 
 Recorre [lista.md](lista.md) y muestra a Sebastián capturas en computadora y celular.
 
