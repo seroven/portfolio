@@ -30,7 +30,10 @@ const colores = (page: Page) =>
       return vistos.size;
     });
 
-test('el texto principal no espera al 3D', async ({ page }) => {
+test('después de la primera visita, el texto no espera al 3D', async ({
+  page,
+}) => {
+  await page.addInitScript(() => sessionStorage.setItem('entrada', 'vista'));
   // El motor no llega nunca.
   await page.route(/escena.*\.js|motor.*\.js/, () => {});
   await page.goto('/', { waitUntil: 'commit' });
@@ -162,10 +165,35 @@ test.describe('entrada de nubes', () => {
     expect(await conEntrada(page)).toBeNull();
   });
 
+  test('el nombre y la barra salen cuando se abren las nubes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const nombre = page.getByRole('heading', { level: 1 });
+    const barra = page.locator('[data-barra]');
+    await expect(nombre).toBeHidden();
+    await expect(barra).toBeHidden();
+    // Con las nubes ya dibujadas, todavía esperan.
+    await expect.poll(() => colores(page)).toBeGreaterThan(2);
+    await expect(nombre).toBeHidden();
+    await expect(nombre).toBeVisible({ timeout: 8000 });
+    await expect(barra).toBeVisible();
+  });
+
+  test('si el 3D no llega, el nombre sale solo', async ({ page }) => {
+    await page.route(/\/escena\.[^/]*\.js/, () => {});
+    await page.goto('/', { waitUntil: 'commit' });
+    const nombre = page.locator('main h1');
+    await expect(nombre).toBeHidden();
+    await expect(nombre).toBeVisible({ timeout: 11_000 });
+  });
+
   test('una tecla la salta', async ({ page }) => {
     await page.goto('/');
     await expect.poll(() => colores(page)).toBeGreaterThan(2);
     await page.keyboard.press('Shift');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('[data-barra]')).toBeVisible();
     await page.waitForTimeout(700);
     // Con las nubes ya abiertas se ve el mar, oscuro, en la parte de abajo.
     const claridad = await fijo(page)

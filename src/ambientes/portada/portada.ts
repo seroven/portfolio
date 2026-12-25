@@ -91,6 +91,11 @@ export class Portada extends Recorrido implements Actor {
     this.entrando = true;
   }
 
+  /** Las nubes ya se abrieron lo bastante para mostrar el nombre. */
+  get despejada() {
+    return !this.mundo || this.mundo.entrada > 0.62;
+  }
+
   /** El visitante no quiere esperar: las nubes se abren enseguida. */
   saltarEntrada() {
     this.apurada = true;

@@ -32,6 +32,8 @@ for (const { navegador, elegido, espera } of casos) {
         await page.evaluate(() => sessionStorage.getItem('al-aparecer')),
       ).toBe(espera);
       await expect(page.locator('html')).toHaveAttribute('lang', espera);
+      // El texto sale cuando se abren las nubes de la portada.
+      await expect(page.locator('main h1')).toBeVisible();
       await expect(page.getByText(ES)).toBeVisible({
         visible: espera === 'es',
       });

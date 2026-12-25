@@ -14,7 +14,7 @@ export function iniciarPaseo() {
     const barra = pinguino?.parentElement;
     const seVe =
       !document.hidden &&
-      pinguino?.checkVisibility() &&
+      pinguino?.checkVisibility({ visibilityProperty: true }) &&
       !('oculta' in barra!.dataset);
     if (!pinguino || !barra || !seVe) return void setTimeout(pasear, 1500);
 

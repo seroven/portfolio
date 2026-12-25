@@ -14,6 +14,8 @@ let portada: Portada | null = null;
 let escena: Escena | null = null;
 /** La escena ya se dibujó: la cámara manda sobre los textos. */
 let viva = false;
+/** El nombre y la barra siguen ocultos tras las nubes. */
+let esperando = false;
 
 /** Cada texto viaja con su sala, según por dónde va la cámara. */
 function colocarNiveles(fijo: HTMLElement, avance: number) {
@@ -72,15 +74,23 @@ function seguirScroll() {
   colocarNiveles(fijo, meta);
 }
 
+/** Muestra el nombre y la barra, que esperan a que se abran las nubes. */
 function quitarEspera() {
+  esperando = false;
   buscar('[data-inmersion]')?.removeAttribute(`data-${ENTRADA}`);
+  for (const evento of SALTAN) removeEventListener(evento, saltarEntrada);
 }
 
-const SALTAN = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
+const SALTAN = [
+  'pointerdown',
+  'click',
+  'keydown',
+  'wheel',
+  'touchmove',
+] as const;
 function saltarEntrada() {
   portada?.saltarEntrada();
   quitarEspera();
-  for (const evento of SALTAN) removeEventListener(evento, saltarEntrada);
 }
 
 type Motor3D = typeof import('./escena');
@@ -105,32 +115,33 @@ function montar() {
     alDibujar: (avance) => {
       if (!viva) {
         viva = true;
-        quitarEspera();
         seguirScroll();
       }
+      if (esperando && portada?.despejada) quitarEspera();
       colocarNiveles(fijo, avance);
     },
   });
   if (!montada) return quitarEspera();
   ({ portada, escena } = montada);
   portada.saltarA(meta);
-  if (conEntrada) {
-    for (const evento of SALTAN) {
-      addEventListener(evento, saltarEntrada, { passive: true });
-    }
-  }
 }
 
 function desmontar() {
   if (escena) motor3D?.desmontar(escena);
   portada = escena = null;
   viva = false;
-  for (const evento of SALTAN) removeEventListener(evento, saltarEntrada);
 }
 
 function conectar() {
   desmontar();
-  if (!buscar('[data-inmersion]')) return;
+  const seccion = buscar('[data-inmersion]');
+  if (!seccion) return;
+  if (ENTRADA in seccion.dataset) {
+    esperando = true;
+    for (const evento of SALTAN) {
+      addEventListener(evento, saltarEntrada, { passive: true });
+    }
+  }
   seguirScroll();
   if (motor3D) {
     montar();

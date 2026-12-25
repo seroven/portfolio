@@ -111,6 +111,11 @@ const inicio = textos('nav.inicio');
     pointer-events: none;
   }
 
+  /* Sale junto con el nombre, cuando se abren las nubes de la portada. */
+  :global(html:has([data-entrada])) header {
+    visibility: hidden;
+  }
+
   /* Con el teclado se llega a la barra aunque esté escondida. */
   header[data-oculta]:not(:has(:focus-visible)) {
     transform: translateY(-140px);

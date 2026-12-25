@@ -32,7 +32,10 @@ interface Props {
       }
       const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!vista && !quieto && !location.hash) {
-        document.currentScript.parentElement.dataset.entrada = '';
+        const { dataset } = document.currentScript.parentElement;
+        dataset.entrada = '';
+        // Si el 3D no llega, el nombre no se queda esperando.
+        setTimeout(() => delete dataset.entrada, 9000);
       }
     })();
   </script>
@@ -136,6 +139,15 @@ interface Props {
     /* Lo que va a verse primero son nubes, no el paisaje. */
     [data-entrada] .fijo {
       background: var(--hielo);
+    }
+
+    /* El nombre espera a que se abran las nubes, y la barra con él. */
+    [data-entrada] :global([data-portada]) {
+      visibility: hidden !important;
+    }
+
+    [data-entrada] :global([data-portada] *) {
+      animation: none;
     }
 
     .fijo[data-hondo] {
