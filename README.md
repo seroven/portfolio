@@ -34,17 +34,18 @@ npx playwright install chromium firefox webkit
 
 ## Comandos
 
-| Comando                | Qué hace                                              |
-| ---------------------- | ----------------------------------------------------- |
-| `npm run dev`          | Levanta el sitio en modo desarrollo                   |
-| `npm run build`        | Compila el sitio en `dist/`                           |
-| `npm run preview`      | Muestra el sitio ya compilado                         |
-| `npm run check`        | Revisa los tipos y los documentos de proyecto         |
-| `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta    |
-| `npm run lint`         | Revisa el código con ESLint                           |
-| `npm run format`       | Da formato con Prettier                               |
-| `npm run format:check` | Comprueba el formato sin cambiar archivos             |
-| `npm test`             | Compila y prueba en Chrome, Android, Firefox e iPhone |
+| Comando                | Qué hace                                                  |
+| ---------------------- | --------------------------------------------------------- |
+| `npm run dev`          | Levanta el sitio en modo desarrollo                       |
+| `npm run build`        | Compila el sitio en `dist/`                               |
+| `npm run preview`      | Muestra el sitio ya compilado                             |
+| `npm run check`        | Revisa los tipos y los documentos de proyecto             |
+| `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta        |
+| `npm run fijas`        | Rehace las imágenes de las escenas para quien no tiene 3D |
+| `npm run lint`         | Revisa el código con ESLint                               |
+| `npm run format`       | Da formato con Prettier                                   |
+| `npm run format:check` | Comprueba el formato sin cambiar archivos                 |
+| `npm test`             | Compila y prueba en Chrome, Android, Firefox e iPhone     |
 
 `npm test` usa el puerto 4321: cierra antes `npm run dev`.
 

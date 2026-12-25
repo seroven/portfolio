@@ -56,6 +56,8 @@ Si usa colores nuevos, su paleta va en `src/motor/nucleo/paletas.ts`.
 
 El resto del proyecto está en [contenido.md](contenido.md).
 
+Al terminar, `npm run fijas` hace la imagen que se ve sin WebGL.
+
 ## Verlo
 
 `/lab/engine` muestra cada ambiente, escena y elemento por separado. Lo elegido queda en la dirección, para compartirlo. Por ejemplo: `/lab/engine?scene=shore&project=eva&ambient=ventisca`.

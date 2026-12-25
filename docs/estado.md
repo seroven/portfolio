@@ -10,7 +10,9 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Lo que falta de Idiomas, junto con los textos de cada proyecto
+1. Pruebas automáticas, rendimiento y buscadores (SEO)
+2. Skills para agregar proyectos
+3. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos
 
@@ -33,6 +35,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - El CV: poner `es.pdf` y `en.pdf` en `src/cv` y el botón aparece solo. Puede llevar el teléfono; faltan los archivos finales.
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
+- Recorrer el sitio con un lector de pantalla real (NVDA en Windows, TalkBack en Android). Solo se revisó con axe y con pruebas de teclado y foco.
 - Ver en un Android real el celular echado y el giro: se comprobó con tamaños simulados, sin las barras del navegador de verdad.
 - Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
 - Crear una escena tarda entre 60 y 210 ms en esa computadora. Ocurre antes de que empiece la transición, no a mitad; falta ver cuánto se nota en un celular.

@@ -138,6 +138,15 @@ La composición depende de la forma de la pantalla, no solo del ancho. `src/form
 
 - Si el visitante pidió menos movimiento, el cambio es inmediato.
 
+## Accesibilidad
+
+- **Foco:** al cambiar de página o de sección pasa al título al que se llegó, salvo que el visitante ya esté haciendo otra cosa (`src/navegacion/foco.ts`).
+- **Primer Tab:** ofrece "Saltar al contenido".
+- **Videos:** se repiten solos, así que cada uno lleva un botón de pausa. Vale para todo el sitio. Con menos movimiento no arrancan.
+- **Sin WebGL:** cada escena es una imagen quieta hecha con el mismo motor, que solo se descarga en ese caso. Se rehacen con `npm run fijas` al cambiar el arte o agregar un proyecto.
+- **Contraste:** 4,5 en textos y 3 en títulos, contra lo que tienen detrás. Lo que puede quedar sobre algo claro lleva una sombra de su fondo.
+- `tests/accesibilidad.spec.ts` pasa axe por todas las páginas y prueba lo anterior.
+
 ## Permitido y descartado
 
 | Permitido                                             | Descartado                                               |
