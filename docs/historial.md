@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **El mapa mueve tantos pingüinos como rutas tenga el paso.** Eran dos fijos y la tercera ruta quedaba apagada. Toca `src/environments/map/map.ts`.
+- **EPLA completa.** Textos en los dos idiomas, cifras, mapa, 7 videos (4 web y 3 de la app) y 8 capturas. El bot de WhatsApp pasa a ser una mención y una isla, como proyecto aparte, y el mapa ya no lleva IA. Las pruebas y `/lab/sheet` dejan de depender de que EPLA esté vacía. Toca `docs/proyectos/epla.md`, `src/content/projects/epla`, `src/pages/lab/sheet` y las pruebas.
 - **La landing pasa todos los videos y las capturas se abren con suavidad.** En la landing van en bucle, sin controles y en el orden de la ficha; al entrar a ella se sigue en el mismo video. Las capturas crecen desde su lugar. La nota "Demostración con datos ficticios" sale también en la landing, debajo de la ventana, y en el cine. Vale para todos los proyectos. Toca `src/motion/clips.ts`, `src/sheet/viewer.ts`, `Media`, `Panel`, `Cinema`, `SampleNote`, la plantilla y la skill.
 - **El video del cine salía ampliado al llegar desde una ficha.** El video viaja vivo entre páginas y los estilos del cine solo reconocían a los suyos. Toca `Cinema.astro` y `tests/changes.spec.ts`.
 - **EVA completa.** Es el primer proyecto con su contenido definitivo: textos en los dos idiomas, cifras, mapa, 4 videos y 6 capturas. En el mapa, el reloj pasa a ser las reglas periódicas. Los nombres de los videos se ven solo si caben en una fila. Toca `docs/proyectos/eva.md`, `src/content/projects/eva` y `Playlist`.

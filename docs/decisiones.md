@@ -4,10 +4,11 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-25
 
+- **Las cifras de EPLA son de su momento de mayor uso, y la ficha lo dice.** La app se presenta como "para Android e iOS", sin decir "publicada", hasta que esté en las tiendas.
 - **Videos y capturas no tienen tope por proyecto**. Las plataformas son extensas y una sola imagen no las cuenta. Qué se muestra se elige al llenar cada proyecto. Cada video dura 15 segundos como mucho.
 - **Las capturas se pasan a mano y los videos solos**. Una captura se lee a su ritmo; un video ya se mueve. Los botones van debajo, con el nombre y cuántas hay, y no encima, para no tapar la imagen. Con una sola no hay controles.
 - **Los nombres de los videos se ven solo si caben en una fila: hasta 4, de 36 letras en total, de un solo aparato y con ancho.** En los demás casos hay flechas: otra fila de botones achicaría el video y taparía la escena. Por eso conviene que los nombres sean cortos.
-- **En la landing y el cine sale solo el primer video.** Ahí se invita a entrar; lo demás está en la ficha.
+- **En el cine sale solo el primer video.** Ahí se invita a entrar; lo demás está en la ficha.
 - **Todo nombre del código va en inglés.** Lo pidió Sebastián: el repositorio es público y apunta a trabajos en el extranjero. Se hizo antes del contenido y del despliegue, cuando costaba menos. Reemplaza la regla de nombrar en español.
 - **La documentación, los comentarios y los campos de los documentos de proyecto siguen en español.** `scripts/content.ts` y `scripts/document.ts` traducen entre el documento y el código. Las piezas del mapa sí van en inglés también en el documento, porque son nombres del catálogo.
 - **En el mapa habla el pingüino.** El nombre de la isla va suelto sobre el agua y la descripción sale en un globo. Cambia el prototipo a pedido de Sebastián: el cartel era pesado y al abrirse saltaba. Se comparó con otras dos opciones, sin caja y placa fina.
@@ -62,7 +63,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **La pausa es para los videos, no para el 3D.** Las escenas se detienen con la preferencia de menos movimiento del equipo.
 - **La composición depende de la forma de la pantalla, no solo del ancho.** Con el corte único de 800 px, un celular echado recibía el diseño de computadora sin alto para mostrarlo, y en una tableta de pie el texto caía sobre el dibujo. El prototipo no resolvía esos tamaños; en computadora y en celular de pie se sigue viendo igual que él.
 - **El límite de "echada" es 560 px de alto.** Cubre los celulares y un monitor de 1920 × 1080 con zoom al 200 %, sin alcanzar a una laptop con las barras del navegador.
-- **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy EPLA y ERP se pasan.
+- **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy se pasa el ERP.
 - **Estilos con CSS propio y variables, sin librería.** El aspecto es a medida: una librería obligaría a deshacer el suyo.
 - **Las tipografías se alojan en el sitio.** Son las versiones oficiales con los caracteres de español e inglés, 33 KB entre las dos, con su licencia al lado. No se pide nada a servidores ajenos.
 - **La página responde aunque la escena tarde.** Los sombreadores se compilan sin bloquear y mientras tanto se ve un fondo con los colores de la escena. En Firefox eso retrasa la escena cerca de un segundo frente a compilar bloqueando: se prefiere poder leer y hacer clic desde el principio.
