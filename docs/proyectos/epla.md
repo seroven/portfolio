@@ -94,16 +94,16 @@
   - es (Definido): ~3.000
   - en (Definido): ~3,000
 - **numero-1-texto** (máx. 50)
-  - es (Definido): usuarios en su mejor momento
-  - en (Definido): users at its peak
+  - es (Definido): usuarios
+  - en (Definido): users
 - **numero-1-fuente** (Definido): estimación de Sebastián del momento de mayor uso, diciembre de 2026; también en el CV
 
 - **numero-2-cifra**
   - es (Definido): ~5.000
   - en (Definido): ~5,000
 - **numero-2-texto** (máx. 50)
-  - es (Definido): reportes al mes en su mejor momento
-  - en (Definido): reports per month at its peak
+  - es (Definido): reportes al mes
+  - en (Definido): reports per month
 - **numero-2-fuente** (Definido): estimación de Sebastián del momento de mayor uso, diciembre de 2026; también en el CV
 
 - **numero-3-cifra**

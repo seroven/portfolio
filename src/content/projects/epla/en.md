@@ -22,9 +22,9 @@ features:
     text: "Monthly reports, times and red cards."
 stats:
   - figure: "~3,000"
-    text: "users at its peak"
+    text: "users"
   - figure: "~5,000"
-    text: "reports per month at its peak"
+    text: "reports per month"
   - figure: "2–3 s"
     text: "for loads that used to take 2 to 3 minutes"
 islands:

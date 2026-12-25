@@ -22,9 +22,9 @@ features:
     text: "Reportes por mes, tiempos y tarjetas rojas."
 stats:
   - figure: "~3.000"
-    text: "usuarios en su mejor momento"
+    text: "usuarios"
   - figure: "~5.000"
-    text: "reportes al mes en su mejor momento"
+    text: "reportes al mes"
   - figure: "2–3 s"
     text: "en cargas que tomaban de 2 a 3 minutos"
 islands:
