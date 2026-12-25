@@ -279,6 +279,45 @@ for (const espera of [50, 110, 150, 200, 240]) {
   });
 }
 
+for (const espera of [0, 60, 120, 300]) {
+  test(`arrepentirse y volver a entrar a los ${espera} ms conserva el historial`, async ({
+    page,
+  }) => {
+    // Sin la entrada de nubes, que taparía la barra.
+    await page.addInitScript(() => sessionStorage.setItem('entrada', 'vista'));
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    // Mientras el navegador fotografía la página, el mouse no llega a nada: el
+    // clic se lanza desde dentro. La tecla lo cuenta como gesto de una persona;
+    // sin gesto, el navegador se salta esa entrada al volver.
+    const entrar = async () => {
+      await page.keyboard.press('a');
+      await page
+        .locator('[data-barra] a[href="/projects"]')
+        .evaluate((enlace: HTMLElement) => enlace.click());
+    };
+    // Vuelve atrás apenas se pone la página, antes de que termine de cargar.
+    await page.evaluate(
+      () =>
+        void document.addEventListener(
+          'astro:after-swap',
+          () => setTimeout(() => history.back(), 50),
+          { once: true },
+        ),
+    );
+    const antes = await page.evaluate(() => history.length);
+    await entrar();
+    await page.waitForFunction((n) => history.length > n, antes);
+    await page.waitForTimeout(50 + espera);
+    await entrar();
+    await page.waitForTimeout(2500);
+    await expect(page).toHaveURL('/projects');
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+    await expect(page.locator('[data-inmersion]')).toHaveCount(1);
+  });
+}
+
 test('clics seguidos y cambios de idea no rompen la navegación', async ({
   page,
 }) => {
