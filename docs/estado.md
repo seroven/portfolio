@@ -11,7 +11,7 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 ## Qué sigue
 
 1. Rendimiento
-2. Skills para agregar proyectos
+2. Probar la skill `agregar-proyecto` completando EPLA
 3. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos

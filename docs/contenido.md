@@ -42,6 +42,8 @@ Están en `src/content/habilidades.ts`, un nivel del iceberg por área. Son las 
 
 ## Agregar un proyecto
 
+Con Claude Code, la skill `agregar-proyecto` lleva todo el proceso, y también completa uno a medias. A mano:
+
 1. Crear su documento desde la [plantilla](plantillas/proyecto.md).
 2. Copiar un `datos.ts` parecido y ajustarlo.
 3. Ejecutar `npm run proyectos -- --actualizar`.

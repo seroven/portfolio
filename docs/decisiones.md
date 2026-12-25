@@ -36,6 +36,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
 - **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
 - **Sin WebGL se ve una imagen por escena, no una por parada.** Las habilidades muestran la portada apagada y la experiencia, su superficie. Son 30 imágenes y 350 KB en el repositorio; una por parada las triplicaría para muy pocos visitantes.
+- **Límites de los medios:** 3 MB por video, 2 MB por captura y 250 KB por portada. Los videos van en MP4, que es lo que todos los navegadores leen. Los revisa `npm run medios`.
+- **El motivo de una ambientación va en el documento de su proyecto**, no aquí, para que un agente pueda rehacer la ficha leyendo un solo archivo.
 - **Buscadores y vistas previas, solo en español.** El idioma no tiene dirección propia.
 - **Solo producción sale en buscadores.** El resto lleva `noindex`. `robots.txt` no bloquea: el buscador tiene que poder leer esa marca.
 - **La imagen de compartir lleva la escena y el nombre, no textos del proyecto.** Así no envejece cuando cambia el contenido.

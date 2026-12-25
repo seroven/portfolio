@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Skill `agregar-proyecto`.** Suma un proyecto o completa uno, con la conversación de ambientación incluida. Trae `npm run pautas` y `npm run medios`. Falta probarla con un proyecto real. Toca `.claude/skills` y `scripts`.
 - **Buscadores y enlaces compartidos.** Cada página tiene título, descripción e imagen propios, más mapa del sitio, datos estructurados e ícono. Falta el dominio (`SITIO_URL`). Toca `src/buscadores`, `src/components/base/Cabeza.astro` y `scripts/vistas.ts`.
 - **Volver atrás ya no saca del sitio.** Pasaba al arrepentirse en plena transición y entrar otra vez enseguida. Toca `src/transiciones/direccion.ts`.
 - **Pruebas.** Todas las rutas se revisan en busca de errores, archivos que no cargan y desborde. Cada escena se compara con su captura. Las listas de proyectos salen del contenido. Toca `tests/sitio.spec.ts`, `tests/escenas.spec.ts` y `tests/apoyo`.
