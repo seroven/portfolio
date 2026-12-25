@@ -16,6 +16,8 @@
     "format:check": "prettier --check .",
     "test": "npm run test:docs && playwright test",
     "proyectos": "node scripts/proyectos.ts",
+    "pautas": "node scripts/pautas.ts",
+    "medios": "node scripts/medios.ts",
     "fijas": "node scripts/fijas.ts",
     "vistas": "node scripts/vistas.ts",
     "capturas": "playwright test escenas --update-snapshots",
