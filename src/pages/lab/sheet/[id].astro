@@ -90,7 +90,10 @@ const MANY = {
 const manyTexts: ProjectTexts = {
   ...full,
   videos: MANY.videos.map((_, i) => ({
-    title: i ? `Video ${i + 1}` : len(MAX_LENGTHS['video-n-titulo']),
+    title:
+      i || id === 'names'
+        ? `Video ${i + 1}`
+        : len(MAX_LENGTHS['video-n-titulo']),
     altText: `Video de prueba ${i + 1}`,
   })),
   screenshots: MANY.screenshots.map((_, i) => ({

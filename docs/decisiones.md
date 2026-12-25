@@ -6,7 +6,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 - **Videos y capturas no tienen tope por proyecto**. Las plataformas son extensas y una sola imagen no las cuenta. Qué se muestra se elige al llenar cada proyecto. Cada video dura 15 segundos como mucho.
 - **Las capturas se pasan a mano y los videos solos**. Una captura se lee a su ritmo; un video ya se mueve. Los botones van debajo, con el nombre y cuántas hay, y no encima, para no tapar la imagen. Con una sola no hay controles.
-- **Los nombres de los videos se ven solo si son hasta 4, de un solo aparato y con ancho.** En los demás casos hay flechas: otra fila de botones achicaría el video.
+- **Los nombres de los videos se ven solo si caben en una fila: hasta 4, de 36 letras en total, de un solo aparato y con ancho.** En los demás casos hay flechas: otra fila de botones achicaría el video y taparía la escena. Por eso conviene que los nombres sean cortos.
 - **En la landing y el cine sale solo el primer video.** Ahí se invita a entrar; lo demás está en la ficha.
 - **Todo nombre del código va en inglés.** Lo pidió Sebastián: el repositorio es público y apunta a trabajos en el extranjero. Se hizo antes del contenido y del despliegue, cuando costaba menos. Reemplaza la regla de nombrar en español.
 - **La documentación, los comentarios y los campos de los documentos de proyecto siguen en español.** `scripts/content.ts` y `scripts/document.ts` traducen entre el documento y el código. Las piezas del mapa sí van en inglés también en el documento, porque son nombres del catálogo.

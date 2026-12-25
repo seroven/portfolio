@@ -192,6 +192,23 @@ test('con ancho, pocos videos se eligen por su nombre', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/lab/sheet/names');
   const third = page.getByRole('button', { name: 'Video 3' });
+  for (const [route, width] of [
+    ['/lab/sheet/names', 1101],
+    ['/projects/eva', 1101],
+    ['/projects/eva', 1366],
+  ] as const) {
+    await page.setViewportSize({ width, height: 768 });
+    await page.goto(route);
+    const names = page.locator('[data-pick]');
+    await expect(names.first()).toBeVisible();
+    // Todos en la misma fila.
+    const rows = await names.evaluateAll(
+      (l) => new Set(l.map((e) => (e as HTMLElement).offsetTop)).size,
+    );
+    expect(rows, `${route} a ${width}`).toBe(1);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/lab/sheet/names');
   await expect(third).toHaveAttribute('aria-pressed', 'false');
   await third.click();
   await expect(third).toHaveAttribute('aria-pressed', 'true');

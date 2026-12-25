@@ -259,6 +259,8 @@
   --body-color-soft: var(--ink-soft);
   --edge: var(--ice-medium);
   --accent: var(--orange-dark);
+  /* Más oscuro que el acento: en letra chica no llegaba al contraste mínimo. */
+  --accent-small: #b83a10;
   --fact: var(--orange-dark);
   --focus: var(--orange-dark);
 

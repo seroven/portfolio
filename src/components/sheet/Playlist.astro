@@ -9,7 +9,7 @@ import PauseButton from '../base/PauseButton.astro';
 import ProjectText from '../base/ProjectText.astro';
 
 /**
- * Los videos de un aparato, que pasan solos. Si son pocos, hay ancho y no hay
+ * Los videos de un aparato, que pasan solos. Si caben en una fila y no hay
  * otra lista al lado, se ven sus nombres; si no, cuál es y dos botones.
  */
 interface Props {
@@ -23,13 +23,19 @@ interface Props {
 }
 
 const { device, clips, titleOf, shared, pause } = Astro.props;
-/** Más nombres pasarían a otra fila y achicarían el video. */
-const MAX_NAMES = 4;
-const withNames = !shared && clips.length <= MAX_NAMES;
 const titles = clips.map(({ index }) => ({
   texts: titleOf(index),
   field: `video-${index + 1}-titulo`,
 }));
+/** Más nombres, o más largos, pasarían a otra fila y empujarían la página. */
+const MAX_NAMES = 4;
+const MAX_LETTERS = 36;
+const fits = (['es', 'en'] as const).every(
+  (language) =>
+    titles.map(({ texts }) => texts[language] ?? '').join('').length <=
+    MAX_LETTERS,
+);
+const withNames = !shared && clips.length <= MAX_NAMES && fits;
 const label = device === 'browser' ? 'video.browser' : 'video.phone';
 ---
 
@@ -101,7 +107,7 @@ const label = device === 'browser' ? 'video.browser' : 'video.phone';
   }
 
   .compact > :global(.pager) {
-    --accent: var(--honey);
+    --accent-small: var(--honey);
 
     flex: 1;
   }
