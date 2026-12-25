@@ -41,7 +41,7 @@ export const en: Record<Clave, string> = {
   'ficha.decisiones': 'What I decided',
   'ficha.confirmar': 'To be confirmed',
   'ficha.dentro.mapa':
-    'Each island is a piece of the system. Follow the penguins to see where the information goes, or tap an island to learn what it does.',
+    'Each island is a piece of the system. Follow the penguins to see where the information goes, or visit an island and let its penguin tell you what it does.',
   'ficha.dentro': 'Under the hood',
   'ficha.dentro.frase':
     'Every piece of the system, with its technology and what it does. Below, the path the information follows.',

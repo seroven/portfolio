@@ -1,6 +1,7 @@
 ---
 import { mapaEnCss } from '../../ambientes/mapa/mapa';
 import { categoriaDe } from '../../proyectos/arquitectura';
+import { PINGUINOS } from '../../content/pinguinos';
 import type { Proyecto } from '../../proyectos/proyectos';
 import { enAmbos } from '../../proyectos/textos';
 import { atributo } from '../../i18n/idiomas';
@@ -21,6 +22,13 @@ interface Props {
 const { id: proyecto, mapa, textos } = Astro.props.proyecto;
 const ambos = enAmbos(textos);
 const css = mapaEnCss(mapa);
+
+/** Los nombres posibles de cada pingüino. Dos piezas iguales no coinciden. */
+const nombres = mapa.islas.map(({ pieza }, i) => {
+  const lista = PINGUINOS[pieza];
+  const antes = mapa.islas.slice(0, i).filter((o) => o.pieza === pieza).length;
+  return lista.map((_, k) => lista[(k + antes) % lista.length]!);
+});
 ---
 
 <section data-ambiente="noche" data-dentro>
@@ -65,7 +73,12 @@ const css = mapaEnCss(mapa);
                     <Texto clave="ficha.confirmar" />
                   )}
                 </p>
-                <div class="funcion" id={`funcion-${id}`}>
+                <div class="funcion recorte recorte-chico" id={`funcion-${id}`}>
+                  {nombres[i]!.map((nombre, k) => (
+                    <p class="pinguino" data-pinguino hidden={k > 0}>
+                      <Contenido textos={nombre} campo="pinguinos.ts" />
+                    </p>
+                  ))}
                   <p class="categoria">
                     <Texto clave={`ficha.categoria.${categoriaDe(pieza)!}`} />
                   </p>
@@ -190,6 +203,16 @@ const css = mapaEnCss(mapa);
     font-weight: 700;
   }
 
+  /* En la lista no hay globo que recortar. */
+  section:not([data-con-mapa]) .funcion {
+    clip-path: none;
+  }
+
+  /* Solo se presenta donde se le ve. */
+  .pinguino {
+    display: none;
+  }
+
   ol {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 14px 22px;
@@ -246,7 +269,8 @@ const css = mapaEnCss(mapa);
 
     /* El mapa va de lado a lado. */
     & .sistema {
-      margin: 10px calc(var(--margen) * -1) 0;
+      /* Arriba queda lugar para el globo de la primera fila. */
+      margin: 56px calc(var(--margen) * -1) 0;
     }
 
     & .mapa {
@@ -285,14 +309,21 @@ const css = mapaEnCss(mapa);
 
     & ul li {
       --mitad: calc(var(--ancho-cartel) / 2 + 8px);
-
-      position: absolute;
-      top: var(--y);
-      left: clamp(
+      --centro: clamp(
         var(--mitad),
         50cqw + var(--x) * var(--u),
         100cqw - var(--mitad)
       );
+      /* Dónde está el pingüino, que es quien habla. */
+      --pinguino: calc(
+        50cqw + (var(--x) + var(--lado) * var(--hasta-pinguino)) * var(--u)
+      );
+      --lado-globo: var(--lado);
+      --sobre-pinguino: calc(100% + 3.9 * var(--u));
+
+      position: absolute;
+      top: var(--y);
+      left: var(--centro);
       z-index: var(--capa);
       width: max-content;
       min-width: 112px;
@@ -311,48 +342,123 @@ const css = mapaEnCss(mapa);
       z-index: 20;
     }
 
+    /* El nombre va suelto sobre el agua, con un borde de píxeles. */
     & .cartel {
-      padding: 8px 13px 12px;
+      padding: 4px 6px 6px;
+      clip-path: none;
+      background: none;
+      box-shadow: none;
       font-size: var(--letra-cartel);
       line-height: 1.25;
       text-align: center;
-      transition: background var(--breve);
     }
 
     & .cartel :global(.pieza) {
-      font-size: var(--letra-boton);
+      font-size: var(--letra-isla);
+    }
+
+    & .cartel :global(.pieza),
+    & .tecnologia {
+      text-shadow:
+        2px 0 var(--abismo),
+        -2px 0 var(--abismo),
+        0 2px var(--abismo),
+        0 -2px var(--abismo),
+        2px 2px var(--abismo),
+        -2px 2px var(--abismo),
+        2px -2px var(--abismo),
+        -2px -2px var(--abismo),
+        0 4px var(--abismo),
+        2px 4px var(--abismo),
+        -2px 4px var(--abismo);
     }
 
     & .tecnologia {
       margin: 3px 0 0;
     }
 
+    & [data-activa] .cartel :global(.pieza) {
+      color: var(--miel);
+    }
+
+    & [data-activa] .tecnologia:not(.falta) {
+      color: var(--cine-proyector);
+    }
+
+    /* El globo se abre hacia el lado del pingüino, para no tapar la pieza. */
     & .funcion {
-      display: none;
-      margin-top: 7px;
-      padding-top: 7px;
-      border-top: 2px solid var(--borde);
+      --globo: 224px;
+
+      position: absolute;
+      bottom: var(--sobre-pinguino);
+      left: calc(
+        50% - var(--centro) +
+          clamp(
+            var(--globo) / 2 + 8px,
+            var(--pinguino) + var(--lado-globo) * (var(--globo) / 2 - 22px),
+            100cqw - var(--globo) / 2 - 8px
+          )
+      );
+      display: block;
+      visibility: hidden;
+      width: var(--globo);
+      margin-left: calc(var(--globo) / -2);
+      padding: 11px 14px 14px;
+      color: var(--tinta-suave);
+      background: var(--papel);
+      box-shadow: inset 0 -4px var(--hielo);
       font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+      pointer-events: none;
+      transform-origin: bottom;
+    }
+
+    & .pinguino:not([hidden]) {
+      display: block;
+      color: var(--tinta);
+      font: 400 var(--letra-bloque-chico) / 1 var(--fuente-titulo);
+    }
+
+    & .categoria {
+      margin: 1px 0 3px;
+      color: var(--naranja-oscuro);
+    }
+
+    /* La punta del globo, en escalones. */
+    & ul li::after {
+      position: absolute;
+      bottom: calc(var(--sobre-pinguino) - 11px);
+      left: calc(50% - var(--centro) + var(--pinguino) - 7px);
+      width: 15px;
+      height: 12px;
+      visibility: hidden;
+      background: var(--papel);
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 33%,
+        80% 33%,
+        80% 66%,
+        60% 66%,
+        60% 100%,
+        40% 100%,
+        40% 66%,
+        20% 66%,
+        20% 33%,
+        0 33%
+      );
+      content: '';
+      pointer-events: none;
     }
 
     & li:has([aria-expanded='true']) .funcion {
-      display: block;
+      visibility: visible;
+      animation: abrir 0.2s steps(5);
     }
 
-    & [data-activa] .cartel {
-      color: var(--tinta-suave);
-      background: var(--cine-proyector);
-      box-shadow:
-        inset 0 3px var(--papel),
-        inset 0 -5px var(--naranja-claro);
-    }
-
-    & [data-activa] .cartel :global(.pieza) {
-      color: var(--tinta);
-    }
-
-    & [data-activa] .falta {
-      color: var(--pendiente-texto);
+    & li:has([aria-expanded='true'])::after {
+      visibility: visible;
     }
 
     & button:focus-visible {
@@ -389,12 +495,6 @@ const css = mapaEnCss(mapa);
       color: var(--acento);
     }
 
-    @media (hover: hover) {
-      & li:hover:not([data-activa]) .cartel {
-        background: var(--oscuro-encima);
-      }
-    }
-
     /* El motor mira el ancho de la sección, no el de la ventana. */
     @container (max-width: 800px) {
       & .mapa {
@@ -406,11 +506,17 @@ const css = mapaEnCss(mapa);
 
       & ul li {
         top: var(--y-celular);
-        left: clamp(
+        --centro: clamp(
           var(--mitad),
           50cqw + var(--x-celular) * var(--u),
           100cqw - var(--mitad)
         );
+        --pinguino: calc(
+          50cqw +
+            (var(--x-celular) + var(--lado-celular) * var(--hasta-pinguino)) *
+            var(--u)
+        );
+        --lado-globo: var(--lado-celular);
         min-width: 96px;
       }
 
@@ -420,12 +526,22 @@ const css = mapaEnCss(mapa);
       }
 
       & .cartel {
-        padding: 7px 10px 11px;
+        padding-inline: 0;
+      }
+
+      & .funcion {
+        --globo: 186px;
       }
 
       & .cartel :global(.pieza) {
-        font-size: var(--letra-bloque-chico);
+        font-size: var(--letra-isla-chica);
       }
+    }
+  }
+
+  @keyframes abrir {
+    from {
+      transform: scaleY(0.08);
     }
   }
 </style>

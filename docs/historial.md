@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Los pingüinos del mapa hablan.** Cada isla lleva su nombre sobre el agua y su pingüino cuenta en un globo qué hace la pieza, al pasar el mouse o al tocarla. Cada uno tiene nombre propio. Toca `PorDentro.astro`, `src/ficha/mapa.ts`, `src/content/pinguinos.ts` y `tests/mapa.spec.ts`.
 - **Arquitectura normalizada.** Cada proyecto responde por seis categorías, incluido el despliegue; cada pieza del mapa pertenece a una y se lee al tocar la isla. La skill propone una pieza nueva si ninguna sirve. Toca `docs/arquitectura.md`, la plantilla, las pautas, `src/proyectos/arquitectura.ts`, `PorDentro.astro` y la skill.
 
 ## 2026-12-24

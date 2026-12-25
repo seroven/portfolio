@@ -106,6 +106,8 @@
   --letra-bloque-chico: 21px;
   --letra-numero-paso: 40px;
   --letra-cartel: 14px;
+  --letra-isla: 26px;
+  --letra-isla-chica: 18.5px;
 
   /* Espacios */
   --margen: max(4vw, 18px, calc(50vw - 700px));

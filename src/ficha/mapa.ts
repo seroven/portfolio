@@ -4,8 +4,20 @@ import type { montarMapa } from './escena';
 
 let mapa: ReturnType<typeof montarMapa> = null;
 
-/** Pasa el texto de "Por dentro" a carteles sobre las islas, que se tocan. */
+/** Le pone a cada pingüino uno de sus nombres, distinto de una visita a otra. */
+function nombrarPinguinos() {
+  const azar = Math.random();
+  for (const isla of todos('[data-isla]')) {
+    const nombres = isla.querySelectorAll<HTMLElement>('[data-pinguino]');
+    nombres.forEach((nombre, i) => {
+      nombre.hidden = i !== Math.floor(azar * nombres.length);
+    });
+  }
+}
+
+/** Pasa el texto de "Por dentro" a carteles sobre las islas. */
 export function ponerMapa() {
+  nombrarPinguinos();
   uno('[data-dentro]')?.toggleAttribute('data-con-mapa', true);
   for (const boton of todos('[data-dentro] button')) boton.hidden = false;
 }
@@ -43,26 +55,69 @@ export function conectarMapa(montar: typeof montarMapa | null) {
   }, 1500);
 }
 
-/** Muestra lo que hace una isla y cierra las demás. */
-function abrir(elegida?: Element) {
+/** Para que no se abran todas al cruzar el mapa con el mouse. */
+const ESPERA_MOUSE = 80;
+let espera = 0;
+
+/** El pingüino de una isla cuenta qué hace su pieza, y los demás se callan. */
+function abrir(elegida?: Element | null) {
+  clearTimeout(espera);
   for (const boton of todos('[data-isla] button')) {
-    const abierta =
-      boton === elegida && boton.getAttribute('aria-expanded') !== 'true';
-    boton.setAttribute('aria-expanded', String(abierta));
+    boton.setAttribute('aria-expanded', String(boton === elegida));
   }
 }
 
-export function iniciarMapa() {
-  document.addEventListener('click', ({ target }) => {
-    const boton =
-      target instanceof Element && target.closest('[data-dentro] button');
+const botonDe = (objetivo: EventTarget | null) =>
+  objetivo instanceof Element
+    ? objetivo.closest<HTMLElement>('[data-dentro] button')
+    : null;
+const islaDe = (objetivo: EventTarget | null) => {
+  const boton = botonDe(objetivo);
+  return boton?.matches('[data-isla] *') ? boton : null;
+};
+
+/** Con el mouse basta pasar por la isla; con el dedo se toca. */
+function escucharIslas() {
+  let conMouse = false;
+  document.addEventListener('pointerover', ({ target, pointerType }) => {
+    const boton = pointerType === 'mouse' && islaDe(target);
     if (!boton) return;
-    if (!boton.matches('[data-paso]')) return abrir(boton);
-    const paso = todos('[data-paso]').indexOf(boton as HTMLElement);
-    marcarPaso(paso);
-    mapa?.irAPaso(paso);
+    clearTimeout(espera);
+    espera = window.setTimeout(() => abrir(boton), ESPERA_MOUSE);
+  });
+  document.addEventListener('pointerout', ({ target, pointerType }) => {
+    if (pointerType === 'mouse' && islaDe(target)) abrir();
+  });
+  document.addEventListener('pointerdown', ({ pointerType }) => {
+    conMouse = pointerType === 'mouse';
+  });
+  document.addEventListener('focusin', ({ target }) => {
+    const boton = islaDe(target);
+    if (boton?.matches(':focus-visible')) abrir(boton);
+  });
+  document.addEventListener('focusout', ({ target }) => {
+    if (islaDe(target)) abrir();
+  });
+  document.addEventListener('click', ({ target, detail }) => {
+    const boton = islaDe(target);
+    // Sin puntero (teclado o lector de pantalla), activarla siempre la abre.
+    if (boton && detail === 0) return abrir(boton);
+    if (boton && conMouse) return;
+    const abierta = boton?.getAttribute('aria-expanded') === 'true';
+    abrir(abierta ? null : boton);
   });
   document.addEventListener('keydown', ({ key }) => {
     if (key === 'Escape') abrir();
+  });
+}
+
+export function iniciarMapa() {
+  escucharIslas();
+  document.addEventListener('click', ({ target }) => {
+    const boton = botonDe(target);
+    if (!boton?.matches('[data-paso]')) return;
+    const paso = todos('[data-paso]').indexOf(boton);
+    marcarPaso(paso);
+    mapa?.irAPaso(paso);
   });
 }

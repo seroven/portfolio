@@ -44,8 +44,9 @@ No se fuerza la más parecida: se amplía el catálogo, y Sebastián aprueba la 
 
 1. Su nombre, en su categoría, en `src/proyectos/arquitectura.ts`.
 2. Su dibujo animado en `src/ambientes/mapa/piezas/<nombre>.ts`, y su línea en el `index.ts` de esa carpeta. Mide lo mismo que las demás: unas 4 unidades de ancho y 5 de alto.
-3. Su fila en esta tabla, y su nombre en las opciones de `isla-n-pieza` de [la plantilla](plantillas/proyecto.md) y de [las pautas](plantillas/pautas.md).
-4. `npm run check` y `npm run test:docs` dicen si falta alguno de esos lugares. El dibujo se mira en `/lab/engine`.
+3. Los tres nombres de su pingüino en `src/content/pinguinos.ts`: juegos de palabras con la pieza, en los dos idiomas.
+4. Su fila en esta tabla, y su nombre en las opciones de `isla-n-pieza` de [la plantilla](plantillas/proyecto.md) y de [las pautas](plantillas/pautas.md).
+5. `npm run check` y `npm run test:docs` dicen si falta alguno de esos lugares. El dibujo se mira en `/lab/engine`.
 
 ### Sumar una categoría
 

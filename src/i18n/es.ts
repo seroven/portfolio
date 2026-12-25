@@ -39,7 +39,7 @@ export const es = {
   'ficha.decisiones': 'Lo que decidí',
   'ficha.confirmar': 'Por confirmar',
   'ficha.dentro.mapa':
-    'Cada isla es una pieza del sistema. Sigue a los pingüinos para ver por dónde pasa la información, o toca una isla para saber qué hace.',
+    'Cada isla es una pieza del sistema. Sigue a los pingüinos para ver por dónde pasa la información, o acércate a una isla para que su pingüino te cuente qué hace.',
   'ficha.dentro': 'Por dentro',
   'ficha.dentro.frase':
     'Cada pieza del sistema, con su tecnología y lo que hace. Abajo, el camino que sigue la información.',

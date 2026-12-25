@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { IDS } from './apoyo/proyectos';
 
 test.use({ locale: 'es-PE' });
@@ -35,11 +35,11 @@ const dibujado = (page: Page) =>
     )
     .toBe(255);
 
-test('los carteles no se tapan ni se salen, en ningún ancho', async ({
-  page,
-}) => {
-  test.slow();
-  for (const id of IDS) {
+for (const id of IDS) {
+  test(`los carteles y globos de ${id} caben en todos los anchos`, async ({
+    page,
+  }) => {
+    test.slow();
     await abrirMapa(page, id);
     for (const idioma of ['es', 'en']) {
       await page.evaluate((i) => {
@@ -66,12 +66,22 @@ test('los carteles no se tapan ni se salen, en ningún ancho', async ({
           const pasos = document
             .querySelector('[data-dentro] ol')!
             .getBoundingClientRect();
+          const globos = cajas('[data-isla] .funcion');
+          const inicio = document
+            .querySelector('[data-dentro] .inicio')!
+            .getBoundingClientRect();
           const chocan = (a: DOMRect, b: DOMRect) =>
             a.left < b.right - 1 &&
             b.left < a.right - 1 &&
             a.top < b.bottom - 1 &&
             b.top < a.bottom - 1;
           return carteles.flatMap((a, i) => [
+            ...(globos[i]!.left < 0 || globos[i]!.right > innerWidth
+              ? [`el globo ${i} se sale`]
+              : []),
+            ...(globos[i]!.top < inicio.bottom
+              ? [`el globo ${i} tapa la entrada`]
+              : []),
             ...(a.left < 0 || a.right > innerWidth ? [`${i} se sale`] : []),
             ...(a.bottom > pasos.top ? [`${i} tapa los pasos`] : []),
             ...carteles
@@ -87,8 +97,8 @@ test('los carteles no se tapan ni se salen, en ningún ancho', async ({
         expect(choques, `${id}, ${idioma}, ${width} px`).toEqual([]);
       }
     }
-  }
-});
+  });
+}
 
 test('la historia recorre los pasos en orden y se puede elegir uno', async ({
   page,
@@ -111,24 +121,59 @@ test('la historia recorre los pasos en orden y se puede elegir uno', async ({
   expect(await activas(page)).toEqual(['api', 'app', 'bot', 'ia']);
 });
 
-test('tocar una isla muestra qué hace y cierra la anterior', async ({
+test('el pingüino de la isla cuenta qué hace, al pasar o al tocar', async ({
   page,
+  hasTouch,
 }) => {
   await abrirMapa(page);
   const [app, bot] = [isla(page, 'app'), isla(page, 'bot')];
   await expect(app.locator('.funcion')).toBeHidden();
-  await app.getByRole('button', { name: 'App móvil' }).click();
+  const ir = (nombre: Locator) =>
+    hasTouch
+      ? nombre.getByRole('button').tap()
+      : nombre.getByRole('button').hover();
+  await ir(app);
   await expect(app.locator('.funcion')).toBeVisible();
+  await expect(app.locator('[data-pinguino]:visible')).toHaveCount(1);
   await expect(app.locator('.categoria')).toHaveText('Interfaz', {
     useInnerText: true,
   });
-
-  // También sirve el teclado.
-  await bot.getByRole('button').press('Enter');
+  if (!hasTouch) {
+    await app.getByRole('button').click();
+    await expect(app.locator('.funcion'), 'el clic no la cierra').toBeVisible();
+  }
+  await ir(bot);
   await expect(bot.locator('.funcion')).toBeVisible();
   await expect(app.locator('.funcion')).toBeHidden();
+  if (hasTouch) await ir(bot);
+  else await page.mouse.move(2, 2);
+  await expect(bot.locator('.funcion')).toBeHidden();
+});
+
+test('con el teclado el globo se abre al llegar a la isla', async ({
+  page,
+}) => {
+  await abrirMapa(page);
+  const [app, bot] = [isla(page, 'app'), isla(page, 'bot')];
+  await app.getByRole('button', { name: 'App móvil' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(bot.locator('.funcion')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(bot.locator('.funcion')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(bot.locator('.funcion')).toBeHidden();
+});
+
+test('dos islas iguales no tienen el mismo pingüino', async ({ page }) => {
+  await abrirMapa(page, 'erp');
+  const nombres = ['fon', 'pre'].map((id) =>
+    isla(page, id)
+      .locator('[data-pinguino]:not([hidden]) [lang="es"]')
+      .textContent(),
+  );
+  const [uno, otro] = await Promise.all(nombres);
+  expect(uno).toBeTruthy();
+  expect(uno).not.toBe(otro);
 });
 
 test('la tecnología sin dato dice "Por confirmar"', async ({ page }) => {

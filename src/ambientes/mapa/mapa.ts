@@ -65,6 +65,9 @@ const RAPIDEZ = 5.4;
 /** Los caminos pasan por delante de las islas. */
 const FRENTE = 1.9;
 const AGUA = 0.18;
+/** De la pieza a su pingüino, y hacia qué lado: mira al centro del mapa. */
+const HASTA_PINGUINO = 2.35;
+const ladoDe = (x: number) => (x > 0 ? -1 : 1);
 
 export function trazarMapa(datos: DatosMapa, anchoPagina: number): TrazoMapa {
   const celular = anchoPagina <= ANCHO_CELULAR;
@@ -111,6 +114,9 @@ export function mapaEnCss({ islas }: DatosMapa) {
         `--x: ${x}`,
         `--y: ${ancho(z)}`,
         `--x-celular: ${xc}`,
+        `--lado: ${ladoDe(x)}`,
+        `--lado-celular: ${ladoDe(xc)}`,
+        `--hasta-pinguino: ${HASTA_PINGUINO}`,
         `--y-celular: ${celular(fila)}`,
       ].join('; '),
     ),
@@ -237,8 +243,8 @@ export class Mapa implements Actor {
       PIEZAS[pieza](taller);
       this.talleres.push(taller);
 
-      const lado = x > 0 ? -1 : 1;
-      const px = x + lado * 2.35;
+      const lado = ladoDe(x);
+      const px = x + lado * HASTA_PINGUINO;
       const pz = z + 0.7;
       const suelo = terreno.suelo(px, pz);
       const anfitrion = crearPinguino({ gorro: i % 3 === 0 });
