@@ -19,6 +19,8 @@ export const en: Record<TextKey, string> = {
   'video.phone': 'Videos on the phone',
   'video.previous': 'Previous video',
   'video.next': 'Next video',
+  'video.close': 'Close the video',
+  'video.enlarge': 'Enlarge the video',
   'nav.top': 'Back to top',
   'nav.close': 'Close',
   'nav.contact': 'Contact',

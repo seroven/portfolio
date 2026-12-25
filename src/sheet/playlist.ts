@@ -6,17 +6,21 @@ import {
   showClip,
 } from '../motion/clips';
 import { markCurrent, stepOf } from './pager';
+import { openVideoViewer } from './viewer';
 
 const boxOfList = (list: HTMLElement) =>
   list
-    .closest('figure')!
+    .closest('[data-sheet]')!
     .querySelector<HTMLElement>(`[data-clips="${list.dataset.playlist}"]`)!;
 
-/** Los controles de un grupo de videos. En la landing no hay. */
-const listOf = (box: HTMLElement) =>
-  box
-    .closest('figure')
-    ?.querySelector<HTMLElement>(`[data-playlist="${box.dataset.clips}"]`);
+/** Los controles de un grupo: los de la página y los del visor. */
+const listsOf = (box: HTMLElement) => [
+  // En la landing no hay.
+  ...(box
+    .closest('[data-sheet]')
+    ?.querySelectorAll<HTMLElement>(`[data-playlist="${box.dataset.clips}"]`) ??
+    []),
+];
 
 /** El primero pudo llegar de otra página, donde se repetía. */
 export function preparePlaylists() {
@@ -38,26 +42,37 @@ export function initPlaylists() {
     if (step) showClip(box, currentClip(box) + step);
     else if (picked) showClip(box, Number(picked));
   });
+  // En grande también con las flechas. Sobre el video las usa el navegador.
+  document.addEventListener('keydown', (ev) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    const box = openVideoViewer()?.querySelector<HTMLElement>('[data-clips]');
+    if (!step || !box || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target instanceof HTMLVideoElement) return;
+    ev.preventDefault();
+    showClip(box, currentClip(box) + step);
+  });
   document.addEventListener(CLIP_CHANGE, ({ target }) => {
     const box = target as HTMLElement;
-    const list = listOf(box);
-    if (!list) return;
     const current = currentClip(box);
-    list.style.setProperty('--played', '0');
-    list.querySelectorAll('[data-pick]').forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === current));
-    });
-    markCurrent(list, current);
+    for (const list of listsOf(box)) {
+      list.style.setProperty('--played', '0');
+      list.querySelectorAll('[data-pick]').forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === current));
+      });
+      markCurrent(list, current);
+    }
   });
   document.addEventListener(
     'timeupdate',
     ({ target }) => {
       const box = boxOf(target);
-      const list = box && listOf(box);
-      if (!list) return;
+      if (!box) return;
       const { currentTime, duration } = target as HTMLVideoElement;
       if (!duration) return;
-      list.style.setProperty('--played', (currentTime / duration).toFixed(3));
+      const played = (currentTime / duration).toFixed(3);
+      for (const list of listsOf(box)) {
+        list.style.setProperty('--played', played);
+      }
     },
     { capture: true },
   );

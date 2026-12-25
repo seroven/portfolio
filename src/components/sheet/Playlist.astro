@@ -20,16 +20,18 @@ interface Props {
   shared: boolean;
   /** La pausa es de todos: basta con una. */
   pause: boolean;
+  /** Tiene la pantalla entera: caben más letras. */
+  wide?: boolean;
 }
 
-const { device, clips, titleOf, shared, pause } = Astro.props;
+const { device, clips, titleOf, shared, pause, wide = false } = Astro.props;
 const titles = clips.map(({ index }) => ({
   texts: titleOf(index),
   field: `video-${index + 1}-titulo`,
 }));
 /** Más nombres, o más largos, pasarían a otra fila y empujarían la página. */
 const MAX_NAMES = 4;
-const MAX_LETTERS = 36;
+const MAX_LETTERS = wide ? 60 : 36;
 const fits = (['es', 'en'] as const).every(
   (language) =>
     titles.map(({ texts }) => texts[language] ?? '').join('').length <=

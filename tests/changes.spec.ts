@@ -522,7 +522,9 @@ test('de la lámina a la ficha se sigue en el mismo video', async ({
   await expect(page).toHaveURL('/projects/eva');
   await clean(page);
   await expect.poll(onSheet).toEqual([1]);
-  await expect(page.locator('[data-playlist] [data-current]')).toHaveText('2');
+  await expect(
+    page.locator('figure [data-playlist] [data-current]'),
+  ).toHaveText('2');
   await page.goBack();
   await expect(page).toHaveURL(/\/(#eva)?$/);
   await clean(page);

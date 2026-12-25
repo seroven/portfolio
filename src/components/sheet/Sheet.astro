@@ -11,7 +11,9 @@ import UnderTheHood from './UnderTheHood.astro';
 import Problem from './Problem.astro';
 import Outcome from './Outcome.astro';
 import NextProject from './NextProject.astro';
+import VideoViewer from './VideoViewer.astro';
 import Viewer from './Viewer.astro';
+import { clipsByDevice } from '../../projects/clips';
 
 /**
  * La ficha de un proyecto. La estructura es la misma en todos y está explicada
@@ -44,6 +46,11 @@ const { silhouette, blade } = iceProfile();
   </div>
   <NextProject project={next} />
   <Viewer />
+  {clipsByDevice(project.videos)
+    .filter(({ clips }) => clips[0]!.video)
+    .map((group) => (
+      <VideoViewer {...group} {texts} />
+    ))}
 </div>
 
 <script>

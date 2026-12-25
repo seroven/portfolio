@@ -1,0 +1,154 @@
+---
+import { attribute } from '../../i18n/languages';
+import { texts as uiTexts } from '../../i18n/texts';
+import type { Clip } from '../../projects/clips';
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import Button from '../base/Button.astro';
+import PauseButton from '../base/PauseButton.astro';
+import Playlist from './Playlist.astro';
+
+/**
+ * Los videos de un aparato, en grande y con sus controles. Se mudan aquí desde
+ * su marco y al cerrar vuelven: ver `viewer.ts`. Siempre se ve igual, tenga el
+ * proyecto un aparato o dos.
+ */
+interface Props {
+  device: 'browser' | 'phone';
+  clips: Clip[];
+  texts: Project['texts'];
+}
+
+const { device, clips, texts } = Astro.props;
+const both = inBoth(texts);
+const label = device === 'browser' ? 'video.browser' : 'video.phone';
+---
+
+<dialog
+  class={device}
+  data-video-viewer={device}
+  {...attribute('aria-label', uiTexts(label))}
+>
+  <div class="stage" data-stage></div>
+  <div class="controls" data-controls>
+    {clips.length > 1 ? (
+      <Playlist
+        {device}
+        {clips}
+        titleOf={(index) => both((t) => t.videos[index]!.title)}
+        shared={false}
+        pause
+        wide
+      />
+    ) : (
+      <div class="alone">
+        <PauseButton />
+      </div>
+    )}
+    {/* Sin palabra: un video puede llamarse "Cerrar", como en EVA. */}
+    <Button
+      kind="secondary"
+      size="medium"
+      icon="close"
+      iconOnly
+      {...attribute('aria-label', uiTexts('video.close'))}
+    />
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    --padding: 20px;
+    /* Los controles y lo que los separa. */
+    --below: 64px;
+
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: var(--padding);
+    border: 0;
+    background: var(--abyss);
+    cursor: zoom-out;
+  }
+
+  /* El fondo lo pone el visor, que oscurece poco a poco: ver `viewer.ts`. */
+  dialog::backdrop {
+    background: none;
+  }
+
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .browser {
+    --ratio: 16 / 10;
+  }
+
+  .phone {
+    --ratio: 9 / 19;
+  }
+
+  .stage {
+    flex: none;
+    width: min(
+      100%,
+      (100dvh - var(--padding) * 2 - var(--below)) * (var(--ratio))
+    );
+    aspect-ratio: var(--ratio);
+  }
+
+  .stage :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .controls {
+    --height: var(--touch);
+
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    cursor: default;
+  }
+
+  .alone > :global([data-pause]) {
+    position: static;
+  }
+
+  @media (max-width: 1100px) {
+    .controls {
+      width: min(100%, 560px);
+    }
+
+    .controls > :global(.playlist) {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    dialog {
+      --padding: 12px;
+      --below: 124px;
+    }
+
+    .controls {
+      flex-direction: column;
+    }
+
+    .controls > :global(.playlist) {
+      width: 100%;
+    }
+  }
+</style>

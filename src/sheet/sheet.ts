@@ -5,7 +5,7 @@ import { find } from '../transitions/view';
 import { initGalleries } from './gallery';
 import { connectMap, putMap, removeMap } from './map';
 import { initPlaylists, preparePlaylists } from './playlist';
-import { initViewer } from './viewer';
+import { initViewer, openVideoViewer, VIEWER_CHANGE } from './viewer';
 
 type Engine3D = typeof import('./scene');
 let engine3D: Engine3D | null = null;
@@ -51,8 +51,13 @@ const observer = new IntersectionObserver((entrances) => {
 function play() {
   preparePlaylists();
   observer.disconnect();
-  for (const video of document.querySelectorAll('[data-sheet] video')) {
-    observer.observe(video);
+  const viewer = openVideoViewer();
+  for (const video of document.querySelectorAll<HTMLVideoElement>(
+    '[data-sheet] video',
+  )) {
+    // Con uno en grande, los que quedan detrás esperan.
+    if (viewer && !viewer.contains(video)) video.pause();
+    else observer.observe(video);
   }
 }
 
@@ -89,6 +94,7 @@ export function initSheet() {
   document.addEventListener('astro:after-swap', connect);
   document.addEventListener('astro:page-load', play);
   document.addEventListener(PAUSE_CHANGE, play);
+  document.addEventListener(VIEWER_CHANGE, play);
   initPlaylists();
   initGalleries();
   connect();

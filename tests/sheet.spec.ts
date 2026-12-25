@@ -239,7 +239,7 @@ test('con ancho, pocos videos se eligen por su nombre', async ({ page }) => {
   ] as const) {
     await page.setViewportSize({ width, height: 768 });
     await page.goto(route);
-    const names = page.locator('[data-pick]');
+    const names = page.locator('figure [data-pick]');
     await expect(names.first()).toBeVisible();
     // Todos en la misma fila.
     const rows = await names.evaluateAll(
@@ -253,6 +253,144 @@ test('con ancho, pocos videos se eligen por su nombre', async ({ page }) => {
   await third.click();
   await expect(third).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => playing(page, 'browser')).toBe(2);
+});
+
+const videoViewer = (page: Page) => page.locator('[data-video-viewer][open]');
+const timeOf = (page: Page) =>
+  page
+    .locator('[data-clips="browser"] > :not([hidden]) video')
+    .evaluate((video: HTMLVideoElement) => video.currentTime);
+
+for (const route of ['/projects/epla', '/projects/eva']) {
+  test(`${route}: el video se ve en grande, con sus controles`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const large = videoViewer(page);
+    const film = page.locator('figure [data-film]').first();
+    await expect.poll(() => playing(page, 'browser')).toBe(0);
+    await expect.poll(() => timeOf(page)).toBeGreaterThan(0.5);
+    const small = (await film.boundingBox())!.width;
+    const before = await timeOf(page);
+    await film.click();
+    // Es el mismo video, y sigue donde iba.
+    await expect(large.locator('[data-clips] video').first()).toBeAttached();
+    await expect.poll(() => timeOf(page)).toBeGreaterThan(before);
+    await expect.poll(() => playing(page, 'browser')).toBe(0);
+    await expect
+      .poll(
+        async () => (await large.locator('video').first().boundingBox())!.width,
+      )
+      .toBeGreaterThanOrEqual(small);
+
+    // Los controles no lo cierran, y los de la página siguen el mismo video.
+    const current = page.locator('[data-playlist="browser"] [data-current]');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => playing(page, 'browser')).toBe(1);
+    await expect(current).toHaveText(['2', '2']);
+    const second = large.locator('[data-pick="2"]');
+    if (await second.isVisible()) await second.click();
+    else await large.getByRole('button', { name: 'Video siguiente' }).click();
+    await expect.poll(() => playing(page, 'browser')).toBe(2);
+    await large.getByRole('button', { name: 'Pausar los videos' }).click();
+    await expect.poll(() => playing(page, 'browser')).toBe(-1);
+    await large.locator('[data-pause]').click();
+    await expect.poll(() => playing(page, 'browser')).toBe(2);
+    await finish(page, 'browser');
+    await expect.poll(() => playing(page, 'browser')).toBe(3);
+
+    await large.getByRole('button', { name: 'Cerrar el video' }).click();
+    await expect(large).toHaveCount(0);
+    await expect(film.locator('[data-clips]')).toBeAttached();
+    await expect.poll(() => playing(page, 'browser')).toBe(3);
+  });
+}
+
+test('el video del celular también se amplía, y solo corre ese', async ({
+  page,
+}) => {
+  await page.goto('/projects/epla');
+  const large = videoViewer(page);
+  const phone = page.locator('figure .phone [data-enlarge-video]');
+  await expect.poll(() => playing(page, 'browser')).toBe(0);
+  await phone.click();
+  await expect(large).toHaveAttribute('data-video-viewer', 'phone');
+  await expect.poll(() => playing(page, 'phone')).toBe(0);
+  await expect.poll(() => playing(page, 'browser')).toBe(-1);
+  const stage = (await large.locator('[data-stage]').boundingBox())!;
+  expect(stage.width / stage.height).toBeCloseTo(9 / 19, 1);
+  await page.keyboard.press('Escape');
+  await expect(large).toHaveCount(0);
+  await expect(phone).toBeFocused();
+  await expect.poll(() => playing(page, 'browser')).toBe(0);
+  await expect.poll(() => playing(page, 'phone')).toBe(0);
+  // Un clic en el video lo cierra, y dos Escape seguidos no lo pierden.
+  await phone.click();
+  await large.locator('video').first().click();
+  await expect(large).toHaveCount(0);
+  await phone.click();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(large).toHaveCount(0);
+  await expect(page.locator('figure .phone video')).toHaveCount(3);
+});
+
+test('volver atrás con un video en grande no lo pierde', async ({ page }) => {
+  await page.goto('/projects');
+  await page.goto('/projects/epla');
+  await page.locator('figure [data-enlarge-video]').first().click();
+  await expect(videoViewer(page)).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('/projects');
+  await expect(videoViewer(page)).toHaveCount(0);
+});
+
+test('un solo video se amplía con su pausa', async ({ page }) => {
+  await page.goto('/lab/sheet/phone');
+  await page.locator('[data-enlarge-video]').click();
+  const large = videoViewer(page);
+  await expect(large.locator('video')).toHaveJSProperty('paused', false);
+  await expect(large.locator('[data-pause]')).toBeVisible();
+  await expect(large.locator('[data-playlist]')).toHaveCount(0);
+});
+
+test('el video en grande y sus controles caben en todos los tamaños', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/projects/epla', '/projects/eva']) {
+    await page.goto(route);
+    const buttons = page.locator('figure [data-enlarge-video]');
+    for (let i = 0; i < (await buttons.count()); i++) {
+      await buttons.nth(i).click();
+      for (const [width, height] of [
+        [320, 568],
+        [390, 780],
+        [844, 390],
+        [1024, 700],
+        [1366, 768],
+        [2560, 1300],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        const out = await videoViewer(page).evaluate((dialog) => {
+          const boxes = [
+            ...dialog.querySelectorAll('[data-stage], button'),
+          ].filter((e) => e.checkVisibility());
+          return boxes.flatMap((e) => {
+            const { left, top, right, bottom } = e.getBoundingClientRect();
+            return left < 0 ||
+              top < 0 ||
+              right > innerWidth ||
+              bottom > innerHeight
+              ? [e.outerHTML.slice(0, 60)]
+              : [];
+          });
+        });
+        expect(out, `${route} ${i}, ${width} × ${height}`).toEqual([]);
+      }
+      await page.keyboard.press('Escape');
+    }
+  }
 });
 
 test('con menos movimiento los videos solo se pasan a mano', async ({

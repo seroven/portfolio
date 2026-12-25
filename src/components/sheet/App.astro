@@ -25,6 +25,7 @@ const lists = devices.filter(({ clips }) => clips.length > 1);
       {id}
       {videos}
       descriptions={videos.map((_, i) => both((t) => t.videos[i]!.altText))}
+      enlargeable
     />
     {!lists.length && videos.some(({ video }) => video) && <PauseButton />}
   </div>

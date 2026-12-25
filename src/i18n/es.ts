@@ -16,6 +16,8 @@ export const es = {
   'video.phone': 'Videos en el celular',
   'video.previous': 'Video anterior',
   'video.next': 'Video siguiente',
+  'video.close': 'Cerrar el video',
+  'video.enlarge': 'Ampliar el video',
   'nav.top': 'Volver arriba',
   'nav.close': 'Cerrar',
   'nav.contact': 'Contacto',

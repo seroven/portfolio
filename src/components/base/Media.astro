@@ -2,6 +2,8 @@
 import { attribute, type Language } from '../../i18n/languages';
 import { clipsByDevice, type Clip } from '../../projects/clips';
 import type { Project } from '../../projects/projects';
+import { texts } from '../../i18n/texts';
+import Icon from './Icon.astro';
 import PhoneFrame from './PhoneFrame.astro';
 import BrowserFrame from './BrowserFrame.astro';
 
@@ -17,9 +19,11 @@ interface Props {
   videos: Project['videos'];
   /** Lo que se ve en cada video, para quien no lo ve. */
   descriptions?: Record<Language, string | null>[];
+  /** Un clic los abre en grande. Hace falta un `VideoViewer` por aparato. */
+  enlargeable?: boolean;
 }
 
-const { id, videos, descriptions = [] } = Astro.props;
+const { id, videos, descriptions = [], enlargeable = false } = Astro.props;
 const describe = (i: number) => {
   const { es, en } = descriptions[i] ?? {};
   return es ? attribute('aria-label', { es, en: en ?? es }) : {};
@@ -57,6 +61,18 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
             </div>
           ) : (
             film(clips[0]!)
+          )}
+          {enlargeable && clips[0]!.video && (
+            <button
+              class="enlarge"
+              type="button"
+              data-enlarge-video={device}
+              {...attribute('aria-label', texts('video.enlarge'))}
+            >
+              <span class="clip clip-small">
+                <Icon name="enlarge" />
+              </span>
+            </button>
           )}
         </DeviceFrame>
       );
@@ -118,6 +134,67 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
   .clips,
   .clips > :not([hidden]) {
     height: 100%;
+  }
+
+  .scene :global([data-film]) {
+    position: relative;
+  }
+
+  /* Mientras el video está en grande, su lugar queda oscuro. */
+  .scene :global([data-film]:has(> .enlarge):not(:has(video))) {
+    background: var(--ink);
+  }
+
+  /* Cubre el video entero; lo que se ve es la esquina. */
+  .enlarge {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: start end;
+    width: 100%;
+    padding: 6px;
+    border: 0;
+    color: var(--paper);
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .enlarge span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--ink);
+  }
+
+  .enlarge:focus-visible {
+    outline-color: var(--accent);
+    outline-offset: -6px;
+  }
+
+  /* Con mouse alcanza con el cursor: la esquina sale al acercarse. */
+  @media (hover: hover) {
+    .enlarge:not(:hover, :focus-visible) span {
+      opacity: 0;
+    }
+  }
+
+  /* El video trae sus propios controles: solo se usa la esquina. */
+  @media (prefers-reduced-motion: reduce) {
+    .enlarge {
+      inset: 0 0 auto auto;
+      width: auto;
+    }
+
+    .enlarge span {
+      opacity: 1 !important;
+    }
+  }
+
+  @media (scripting: none) {
+    .enlarge {
+      display: none;
+    }
   }
 
   /* 34 px es la barra de la ventana y 18, el borde del celular. */
