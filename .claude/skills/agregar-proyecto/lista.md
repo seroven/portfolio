@@ -13,7 +13,7 @@
 
 - [ ] Ficha: la aplicación se ve en la primera pantalla y la escena no la tapa.
 - [ ] Ficha: cada video y cada captura se ve con su título, y se llega a todos en el celular.
-- [ ] Ficha: cada captura se amplía y se cierra con suavidad.
+- [ ] Ficha: cada captura y cada video se amplía y se cierra con suavidad, y el video en grande tiene sus controles.
 - [ ] Landing, si es principal: los videos pasan solos en el orden de la ficha, sin controles.
 - [ ] Con datos inventados, la nota "Demostración con datos ficticios" se lee en la landing, el cine y la ficha.
 - [ ] Mapa: los carteles no se pisan y cada paso ilumina lo que dice.

@@ -145,7 +145,7 @@ La composición depende de la forma de la pantalla, no solo del ancho. `src/shap
 - **Foco:** al cambiar de página o de sección pasa al título al que se llegó, salvo que el visitante ya esté haciendo otra cosa (`src/navigation/focus.ts`).
 - **Primer Tab:** ofrece "Saltar al contenido".
 - **Videos:** se repiten solos. El cine y la ficha llevan un botón de pausa, que vale para todo el sitio; la landing va sin controles. Con menos movimiento no arrancan.
-- **Capturas ampliadas:** crecen desde su lugar en la página y vuelven a él. Con menos movimiento aparecen al instante.
+- **Capturas y videos ampliados:** crecen desde su lugar en la página y vuelven a él. Con menos movimiento aparecen al instante.
 - **Sin WebGL:** cada escena es una imagen quieta hecha con el mismo motor, que solo se descarga en ese caso. Se rehacen con `npm run stills` al cambiar el arte o agregar un proyecto.
 - **Contraste:** 4,5 en textos y 3 en títulos, contra lo que tienen detrás. Lo que puede quedar sobre algo claro lleva una sombra de su fondo.
 - `tests/accessibility.spec.ts` pasa axe por todas las páginas y prueba lo anterior.
