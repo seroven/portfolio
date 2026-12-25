@@ -11,11 +11,11 @@ Aquí se explica para qué sirve cada sección. Los campos y sus máximos se def
 5. **Números.** Prueba el impacto con 2 o 3 cifras. Es opcional: sin cifras reales, no aparece.
 6. **El problema.** Explica por qué hizo falta y a quién le dolía.
 7. **Lo que decidí.** Muestra criterio: qué se eligió y por qué. No es una lista de tecnologías.
-8. **Cómo se usa.** Enseña 3 funciones, cada una con sus capturas. Si son varias, se pasan con dos botones o deslizando.
+8. **Cómo se usa.** Enseña 3 funciones, cada una con sus capturas. Si son varias, se pasan con dos botones o deslizando. Al tocar una, crece hasta llenar la pantalla.
 9. **Por dentro.** Explica el sistema con islas (piezas), rutas y pasos. Aquí van las tecnologías. Cómo se elige cada isla está en [`arquitectura.md`](arquitectura.md).
 10. **El resultado.** Cuenta en qué quedó, quién lo usa o qué se aprendió. El título es igual en todos los proyectos.
 11. **Siguiente proyecto.** Invita a seguir. Después del último vuelve al primero.
 
-EPLA, ERP y EVA muestran además la nota "Demostración con datos ficticios".
+Con `datos-ficticios` en "sí" aparece además la nota "Demostración con datos ficticios", también en la lámina de la landing y en el cine cuando hay video.
 
 Una sección opcional vacía se oculta sin dejar hueco. Un dato que falta se marca como pendiente; no se inventa.

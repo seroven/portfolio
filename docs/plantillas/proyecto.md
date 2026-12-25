@@ -65,7 +65,7 @@ Reglas
 - **no-debe-aparecer** (Falta):
   <!-- Ejemplo: enlaces, nombres de personas y documentos internos -->
 - **datos-ficticios** (Falta; opciones: sí, no):
-  <!-- Con "sí", la ficha muestra la nota "Demostración con datos ficticios". Ejemplo: sí -->
+  <!-- Con "sí", la landing, el cine y la ficha muestran la nota "Demostración con datos ficticios". Ejemplo: sí -->
 
 ## 3. Textos de la ficha
 
@@ -176,7 +176,7 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 ### Videos (1 o más)
 
 - **video-n-plataforma** (Falta; opciones: navegador, celular):
-  <!-- Los que hagan falta por plataforma, cada uno con una acción completa. El primero va también en la landing y en el cine: el más fuerte. Ejemplo: celular -->
+  <!-- Los que hagan falta por plataforma, cada uno con una acción completa. En la landing y en la ficha pasan solos en este orden, y en el cine sale el primero: el más fuerte. Ejemplo: celular -->
 - **video-n-pantalla** (Falta):
   <!-- Ejemplo: Inicio -->
 - **video-n-accion** (Falta):

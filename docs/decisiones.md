@@ -57,6 +57,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Buscadores y vistas previas, solo en español.** El idioma no tiene dirección propia.
 - **Solo producción sale en buscadores.** El resto lleva `noindex`. `robots.txt` no bloquea: el buscador tiene que poder leer esa marca.
 - **La imagen de compartir lleva la escena y el nombre, no textos del proyecto.** Así no envejece cuando cambia el contenido.
+- **La landing no lleva controles de video.** Sebastián la prefiere limpia: ahí los videos de cada proyecto pasan solos, en el mismo orden que en la ficha. El costo es que en la landing no se pueden detener con un botón, que es lo que piden las pautas de accesibilidad. Con menos movimiento no arrancan, y si se pausan en el cine o en una ficha siguen en pausa en todo el sitio.
+- **La etiqueta dice solo "Demostración con datos ficticios".** Se descartó sumarle "Sistema privado": quedaba muy larga.
 - **La pausa es para los videos, no para el 3D.** Las escenas se detienen con la preferencia de menos movimiento del equipo.
 - **La composición depende de la forma de la pantalla, no solo del ancho.** Con el corte único de 800 px, un celular echado recibía el diseño de computadora sin alto para mostrarlo, y en una tableta de pie el texto caía sobre el dibujo. El prototipo no resolvía esos tamaños; en computadora y en celular de pie se sigue viendo igual que él.
 - **El límite de "echada" es 560 px de alto.** Cubre los celulares y un monitor de 1920 × 1080 con zoom al 200 %, sin alcanzar a una laptop con las barras del navegador.

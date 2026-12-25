@@ -65,8 +65,8 @@ Muéstrale los textos completos y lo que sigue pendiente. Lo que apruebe pasa a 
 
 ### 6. Videos y capturas
 
-1. Propón qué grabar y decídanlo juntos. No hay tope: cada función lleva al menos una captura, y cada plataforma, los videos que aporten algo distinto. El primero de cada una es el más fuerte, porque sale en la landing y en el cine. Suma sus campos al documento, con título en los dos idiomas.
-2. Pídelos con las medidas, la pantalla y la acción que dice el documento, siempre con datos inventados. Los videos, de 15 segundos como mucho.
+1. Propón qué grabar y decídanlo juntos. No hay tope: cada función lleva al menos una captura, y cada plataforma, los videos que aporten algo distinto. El orden importa: en la landing y en la ficha pasan solos, uno tras otro, y el cine muestra solo el primero. Empieza por el más fuerte. Suma sus campos al documento, con título en los dos idiomas.
+2. Pídelos con las medidas, la pantalla y la acción que dice el documento, siempre con datos inventados. Los videos, de 15 segundos como mucho. Si el proyecto es de una empresa que se nombra en `procedencia`, la pantalla lleva ese mismo nombre, y `datos-ficticios` va en "sí" para que salga la nota.
 3. Ponlos en `src/content/projects/<id>/media/`. Cada video lleva su portada: su primer cuadro, con el mismo nombre y en `.webp`.
 4. `npm run media -- <id>` revisa medidas, duración, sonido y peso.
 5. Míralos tú también, cuadro por cuadro si hace falta: el script no ve un nombre real ni una notificación.
