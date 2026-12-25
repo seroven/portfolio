@@ -41,14 +41,27 @@ export class Escena {
 
   /** Crea el mundo si todavía no existe. Sirve para adelantar el trabajo. */
   crear(): Mundo {
-    if (!this.mundo) {
-      const { vista } = this;
-      const def = this.definir(vista);
-      this.mundo = new Mundo(def);
-      this.creadoPara = this.medidas(def);
+    const mundo = (this.mundo ??= this.empezar());
+    if (mundo.poblar()) {
+      // Después de poblar: ahí el mapa cambia textos, y al revés la página se
+      // corre un par de píxeles.
       this.medir();
     }
-    return this.mundo;
+    return mundo;
+  }
+
+  /** Mientras no se puede dibujar: arma el mundo por partes, una por cuadro. */
+  adelantar() {
+    if (!this.vista.ancho) return;
+    this.tarde = true;
+    if (this.mundo) this.crear();
+    else this.mundo = this.empezar();
+  }
+
+  private empezar(): Mundo {
+    const def = this.definir(this.vista);
+    this.creadoPara = this.medidas(def);
+    return new Mundo(def);
   }
 
   private medidas({ dependeDelAncho }: DefinicionMundo) {

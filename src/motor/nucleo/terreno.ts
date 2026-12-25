@@ -70,6 +70,15 @@ export class Terreno {
 
     for (let j = 0; j < nz; j++) {
       for (let i = 0; i < nx; i++) {
+        // Casi todas las celdas quedan debajo del escalón o tapadas por el
+        // siguiente. Se saltan antes de armar nada: son miles por nivel.
+        const n0 = this.nodo(i, j);
+        const n1 = this.nodo(i + 1, j);
+        const n2 = this.nodo(i, j + 1);
+        const n3 = this.nodo(i + 1, j + 1);
+        if (Math.max(n0, n1, n2, n3) < nivel) continue;
+        if (Math.min(n0, n1, n2, n3) >= nivel + 1) continue;
+
         const mitades: Punto[][] = [
           [
             [i, j],

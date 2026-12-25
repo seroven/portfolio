@@ -96,6 +96,7 @@ export class Motor {
 
   /** Dibuja ahora mismo lo que se ve, sin avanzar el tiempo. */
   pintar() {
+    if (!this.renderizador.listo) return this.adelantar();
     for (const escena of this.visibles()) {
       if (this.quieto.matches) escena.actualizar(0);
       escena.dibujar();
@@ -152,8 +153,7 @@ export class Motor {
   private readonly ciclo = (ahora: number) => {
     this.cuadro = requestAnimationFrame(this.ciclo);
     if (!this.renderizador.listo) {
-      // Mientras tanto se arma lo que se va a ver, sin que avance el tiempo.
-      for (const escena of this.visibles()) escena.dibujar();
+      this.adelantar();
       return;
     }
     const pasaron = this.anterior ? ahora - this.anterior : 0;
@@ -171,6 +171,11 @@ export class Motor {
     }
     this.cuadros++;
   };
+
+  /** Mientras no se puede dibujar, se arma lo que se va a ver. */
+  private adelantar() {
+    for (const escena of this.visibles()) escena.adelantar();
+  }
 
   private cuidarRitmo(visibles: Escena[], pasaron: number) {
     // Si una frena a las demás, el tiempo entre cuadros solo habla de ella.

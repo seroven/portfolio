@@ -101,6 +101,7 @@ export class Mundo {
   private readonly gotas: Gota[] = [];
   private onda = 0;
   private gota = 0;
+  private poblado = false;
 
   constructor(
     readonly def: DefinicionMundo,
@@ -111,9 +112,19 @@ export class Mundo {
     this.terreno = new Terreno(def);
     this.tiempo = this.azar() * 40;
     for (const capa of this.terreno.capas) this.grupo.add(capa);
+  }
+
+  /**
+   * Pone lo que va sobre el terreno. Aparte, para poder repartir el trabajo.
+   * Dice si hizo falta.
+   */
+  poblar() {
+    if (this.poblado) return false;
+    this.poblado = true;
     this.crearTempanos();
     this.crearGotas();
-    def.poblar?.(this);
+    this.def.poblar?.(this);
+    return true;
   }
 
   private crearTempanos() {
