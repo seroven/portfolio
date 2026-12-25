@@ -1,3 +1,4 @@
+import { conGrafica } from '../motor/despertar';
 import { enColumna } from '../formas';
 import { buscar, buscarTodos } from '../transiciones/vista';
 import type { Perforacion } from '../ambientes/perforacion/perforacion';
@@ -38,7 +39,7 @@ type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
 /** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
 export const adelantarPerforacion = () =>
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => void (motor3D ??= modulo),
     () => {},
   );
@@ -75,7 +76,7 @@ function conectar() {
     motor3D.pintar();
     return;
   }
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => {
       motor3D = modulo;
       montar();

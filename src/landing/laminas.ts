@@ -1,3 +1,4 @@
+import { conGrafica } from '../motor/despertar';
 import { CAMBIO_PAUSA, videosEnPausa } from '../animaciones/pausa';
 import { buscar, buscarTodos } from '../transiciones/vista';
 import type { NombreAmbiente } from '../ambientes/base';
@@ -111,7 +112,7 @@ type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
 /** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
 export const adelantarLaminas = () =>
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => void (motor3D ??= modulo),
     () => {},
   );
@@ -165,7 +166,7 @@ function conectar() {
     motor3D.pintar();
     return;
   }
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => {
       motor3D = modulo;
       montar();

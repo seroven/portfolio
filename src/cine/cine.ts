@@ -1,3 +1,4 @@
+import { conGrafica } from '../motor/despertar';
 import PANTALLAS from '../ambientes/fijas/cine.json';
 import { enColumna } from '../formas';
 import type { Sala } from './escena';
@@ -124,7 +125,7 @@ type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
 /** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
 export const adelantarCine = () =>
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => void (motor3D ??= modulo),
     () => {},
   );
@@ -186,7 +187,7 @@ function conectar() {
     (sala as Sala | null)?.pintar();
     return;
   }
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => {
       motor3D = modulo;
       montar();

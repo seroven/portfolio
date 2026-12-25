@@ -1,3 +1,4 @@
+import { conGrafica } from '../motor/despertar';
 import { enColumna } from '../formas';
 import { buscar } from '../transiciones/vista';
 import type { Atajo, Portada } from '../ambientes/portada/portada';
@@ -98,7 +99,7 @@ type Motor3D = typeof import('./escena');
 let motor3D: Motor3D | null = null;
 /** Trae el motor antes de llegar a la página, para no esperarlo al entrar. */
 export const adelantarInmersion = () =>
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => void (motor3D ??= modulo),
     () => {},
   );
@@ -151,7 +152,7 @@ function conectar() {
     return;
   }
   // El texto no espera al 3D: el motor llega aparte.
-  import('./escena').then(
+  conGrafica(import('./escena')).then(
     (modulo) => {
       motor3D = modulo;
       montar();
