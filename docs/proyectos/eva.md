@@ -352,6 +352,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-25: videos y capturas con el nombre de Grupo Flesan, igual que la procedencia
 - 2026-12-25: textos, cifras, mapa, videos y capturas definitivos, en los dos idiomas. El reloj pasa a ser las reglas periódicas, porque el plazo lo calcula la API
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa
