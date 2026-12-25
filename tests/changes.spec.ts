@@ -306,9 +306,18 @@ test('los estilos son los mismos al llegar por un enlace que directo', async ({
   page,
 }) => {
   test.slow();
-  // La pantalla del cine toma su lugar exacto con el primer cuadro.
+  // Los nombres de los pingüinos se sortean en cada visita.
+  await page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  // La pantalla del cine toma su lugar exacto con el primer cuadro, y el mapa
+  // marca sus islas al montarse.
   const drawn = () =>
     page.waitForFunction(() => {
+      const main = document.querySelector('body > main')!;
+      const hasMap = main.querySelector('[data-island]');
+      if (hasMap && !main.querySelector('[data-island][data-active]'))
+        return false;
       const canvas =
         document.querySelector<HTMLCanvasElement>('body > main canvas')!;
       const { data } = canvas.getContext('2d')!.getImageData(9, 9, 1, 1);

@@ -31,6 +31,20 @@ const goToPage = (page: Page, id: string, pass = 0) =>
     [id, pass] as const,
   );
 
+/**
+ * Centra el mapa en un píxel entero de la pantalla. Si no, su lugar depende de cuánto texto
+ * tenga encima, y la captura sale corrida al cambiar un texto.
+ */
+const centerMap = (page: Page) =>
+  page.locator('[data-map]').evaluate((e) => {
+    const map = e as HTMLElement;
+    map.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const { top, height } = map.getBoundingClientRect();
+    const middle = ((innerHeight - height) / 2) * devicePixelRatio;
+    const y = Math.round(middle) / devicePixelRatio;
+    map.style.translate = `0 ${y - top}px`;
+  });
+
 /** Espera a que el lienzo tenga un dibujo: vacío es de un solo color. */
 const isDrawn = (page: Page, zone: string) =>
   expect
@@ -95,9 +109,7 @@ for (const id of IDS) {
   test(`orilla y mapa de ${id}`, async ({ page }) => {
     await page.goto(`/projects/${id}`);
     await compare(page, '[data-shore]', `shore-${id}`);
-    await page.locator('[data-map]').evaluate((map) => {
-      map.scrollIntoView({ block: 'center', behavior: 'instant' });
-    });
+    await centerMap(page);
     await compare(page, '[data-map]', `map-${id}`);
   });
 }
