@@ -43,6 +43,7 @@ npx playwright install chromium firefox webkit
 | `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta        |
 | `npm run fijas`        | Rehace las imágenes de las escenas para quien no tiene 3D |
 | `npm run capturas`     | Rehace las capturas con que se compara cada escena        |
+| `npm run vistas`       | Rehace las imágenes que se ven al compartir un enlace     |
 | `npm run lint`         | Revisa el código con ESLint                               |
 | `npm run format`       | Da formato con Prettier                                   |
 | `npm run format:check` | Comprueba el formato sin cambiar archivos                 |
@@ -58,6 +59,7 @@ npx playwright install chromium firefox webkit
 | `src/components`        | Componentes de `base`, `landing`, `cine` y `ficha`  |
 | `src/motor`             | Núcleo y elementos del motor 3D                     |
 | `src/ambientes`         | Ambientes y escenas, con una carpeta por proyecto   |
+| `src/buscadores`        | Lo que leen los buscadores y las vistas previas     |
 | `src/transiciones`      | Transiciones entre páginas                          |
 | `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
 | `src/proyectos`         | Lee y valida ese contenido                          |

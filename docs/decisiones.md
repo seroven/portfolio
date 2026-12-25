@@ -36,6 +36,9 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
 - **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
 - **Sin WebGL se ve una imagen por escena, no una por parada.** Las habilidades muestran la portada apagada y la experiencia, su superficie. Son 30 imágenes y 350 KB en el repositorio; una por parada las triplicaría para muy pocos visitantes.
+- **Buscadores y vistas previas, solo en español.** El idioma no tiene dirección propia.
+- **Solo producción sale en buscadores.** El resto lleva `noindex`. `robots.txt` no bloquea: el buscador tiene que poder leer esa marca.
+- **La imagen de compartir lleva la escena y el nombre, no textos del proyecto.** Así no envejece cuando cambia el contenido.
 - **La pausa es para los videos, no para el 3D.** Las escenas se detienen con la preferencia de menos movimiento del equipo.
 - **La composición depende de la forma de la pantalla, no solo del ancho.** Con el corte único de 800 px, un celular echado recibía el diseño de computadora sin alto para mostrarlo, y en una tableta de pie el texto caía sobre el dibujo. El prototipo no resolvía esos tamaños; en computadora y en celular de pie se sigue viendo igual que él.
 - **El límite de "echada" es 560 px de alto.** Cubre los celulares y un monitor de 1920 × 1080 con zoom al 200 %, sin alcanzar a una laptop con las barras del navegador.

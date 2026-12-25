@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Buscadores y enlaces compartidos.** Cada página tiene título, descripción e imagen propios, más mapa del sitio, datos estructurados e ícono. Falta el dominio (`SITIO_URL`). Toca `src/buscadores`, `src/components/base/Cabeza.astro` y `scripts/vistas.ts`.
+- **Volver atrás ya no saca del sitio.** Pasaba al arrepentirse en plena transición y entrar otra vez enseguida. Toca `src/transiciones/direccion.ts`.
 - **Pruebas.** Todas las rutas se revisan en busca de errores, archivos que no cargan y desborde. Cada escena se compara con su captura. Las listas de proyectos salen del contenido. Toca `tests/sitio.spec.ts`, `tests/escenas.spec.ts` y `tests/apoyo`.
 - **Accesibilidad.** El foco sigue al visitante al navegar, se puede saltar al contenido, los videos se pausan y, sin WebGL, cada escena es una imagen quieta. Experiencia y contacto ya no quedan en blanco sobre celeste mientras carga el 3D. Toca `src/navegacion/foco.ts`, `src/animaciones/pausa.ts`, `src/ambientes/fijas`, `scripts/fijas.ts` y `tests/accesibilidad.spec.ts`.
 - **Diseño para todos los tamaños.** El celular echado y la tableta de pie tienen su propia composición, nada se corta entre 320 y 2560 px de ancho ni con zoom al 200 %, y al girar se sigue en la misma parte de la página. "Ver proyecto" recupera en celular el tamaño del prototipo. Toca `src/formas.ts`, `src/landing/lugar.ts`, las cámaras de `src/ambientes`, los estilos de la landing, el cine y la barra, y `tests/tamanos.spec.ts`.
