@@ -10,7 +10,7 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Rendimiento
+1. Preparar el despliegue
 2. Probar la skill `agregar-proyecto` completando EPLA
 3. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
@@ -38,7 +38,9 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Con el dominio: probar la vista previa en LinkedIn y WhatsApp, y registrar el sitio en Google Search Console.
 - Recorrer el sitio con un lector de pantalla real (NVDA en Windows, TalkBack en Android). Solo se revisó con axe y con pruebas de teclado y foco.
 - Ver en un Android real el celular echado y el giro: se comprobó con tamaños simulados, sin las barras del navegador de verdad.
-- Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
+- Medir la fluidez en equipos reales. El Galaxy S24 Ultra sirve como equipo bueno; faltan un celular de gama media, un iPhone y una laptop de oficina. En una computadora potente va a 180 cuadros, y con el procesador frenado 4 veces, entre 52 y 180 según la escena. Sin tarjeta gráfica, entre 27 y 45 en tamaño de escritorio.
+- Lighthouse en celular (meta: 85). Con Vulkan, lo más parecido a un Android: portada 88 y ficha 99. En Windows con DirectX, entre 65 y 78: Chrome detiene la página mientras compila los sombreadores. Repetirlo con el sitio publicado.
+- Una noche, midiendo fluidez, Chrome cerró la página en tamaño de celular cuatro veces seguidas. No se repitió al correr lo mismo ni en cinco minutos de uso continuo, con la memoria estable en 9 MB. Queda sin explicar.
 - Crear una escena tarda entre 60 y 210 ms en esa computadora. Ocurre antes de que empiece la transición, no a mitad; falta ver cuánto se nota en un celular.
 - Una vez, en el WebKit de las pruebas, la escena de `/lab/projects/seima` no apareció en 15 segundos. No se repitió en 32 intentos ni pasó en las páginas del sitio; queda sin explicar.
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.

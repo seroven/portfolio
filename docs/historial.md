@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Rendimiento.** La tarjeta gráfica se enciende fuera de la página, los mundos se arman por partes y cada escena lleva su propio ritmo. En los equipos que no sostienen 30 cuadros baja la resolución. Toca `src/motor/despertar.ts`, `src/motor/nucleo/ritmo.ts`, `src/motor/motor.ts` y `src/motor/nucleo`.
 - **Skill `agregar-proyecto`.** Suma un proyecto o completa uno, con la conversación de ambientación incluida. Trae `npm run pautas` y `npm run medios`. Falta probarla con un proyecto real. Toca `.claude/skills` y `scripts`.
 - **Buscadores y enlaces compartidos.** Cada página tiene título, descripción e imagen propios, más mapa del sitio, datos estructurados e ícono. Falta el dominio (`SITIO_URL`). Toca `src/buscadores`, `src/components/base/Cabeza.astro` y `scripts/vistas.ts`.
 - **Volver atrás ya no saca del sitio.** Pasaba al arrepentirse en plena transición y entrar otra vez enseguida. Toca `src/transiciones/direccion.ts`.
