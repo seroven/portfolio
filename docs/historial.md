@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-24
 
+- **Diseño para todos los tamaños.** El celular echado y la tableta de pie tienen su propia composición, nada se corta entre 320 y 2560 px de ancho ni con zoom al 200 %, y al girar se sigue en la misma parte de la página. "Ver proyecto" recupera en celular el tamaño del prototipo. Toca `src/formas.ts`, `src/landing/lugar.ts`, las cámaras de `src/ambientes`, los estilos de la landing, el cine y la barra, y `tests/tamanos.spec.ts`.
 - **El nombre espera a las nubes.** En la primera visita, el nombre y la barra salen al abrirse las nubes, como en el prototipo, y no antes. Toca `src/landing/inmersion.ts`, `Inmersion`, `Portada` y `Barra`.
 - **Transiciones según el contexto.** Las cinco del prototipo, comparadas cuadro a cuadro en computadora y celular: la lámina que se abre, el borde de hielo, la cámara que se acerca a la pantalla del cine, la ficha siguiente y los viajes por la landing. Las dos páginas siguen vivas durante el cambio. Los estilos y el código de la página nueva llegan antes que ella. Toca `src/transiciones`, `src/navegacion`, `src/motor/motor.ts`, las cámaras de la portada y del cine, y `tests/cambios.spec.ts`.
 - **Experiencia y contacto.** El cierre de la landing ya es la perforación: una capa de hielo por puesto, los estudios y la sala de radio, con el botón que copia el correo. Toca `Perforacion`, `Experiencia` y `Contacto` en `src/components/landing`, `src/landing/perforacion.ts`, `src/content/experiencia.ts` y `src/content/contacto.ts`.

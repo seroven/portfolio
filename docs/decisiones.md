@@ -35,6 +35,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Los atributos y el título de la pestaña se cambian con JavaScript.** No pueden llevar los dos idiomas a la vez, como el resto del texto. Sin JavaScript quedan en español, igual que la página.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
 - **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
+- **La composición depende de la forma de la pantalla, no solo del ancho.** Con el corte único de 800 px, un celular echado recibía el diseño de computadora sin alto para mostrarlo, y en una tableta de pie el texto caía sobre el dibujo. El prototipo no resolvía esos tamaños; en computadora y en celular de pie se sigue viendo igual que él.
+- **El límite de "echada" es 560 px de alto.** Cubre los celulares y un monitor de 1920 × 1080 con zoom al 200 %, sin alcanzar a una laptop con las barras del navegador.
 - **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy EPLA y ERP se pasan.
 - **Estilos con CSS propio y variables, sin librería.** El aspecto es a medida: una librería obligaría a deshacer el suyo.
 - **Las tipografías se alojan en el sitio.** Son las versiones oficiales con los caracteres de español e inglés, 33 KB entre las dos, con su licencia al lado. No se pide nada a servidores ajenos.

@@ -105,7 +105,21 @@ Sobre hielo blanco, el secundario pasa a `#c4dee2` con bisel `#5f93ad`, para no 
 - Margen lateral: el mayor entre 4 % del ancho, 18 px y lo necesario para no pasar de 1400 px de contenido.
 - Separación entre botones: 12 px, y de 7 a 10 px en celular.
 - Las esquinas se recortan en escalones de 4 px (botones) o 3 px (barra y tooltip). No se usan esquinas redondeadas en la interfaz; solo en las pantallas de ejemplo.
-- La vista de celular empieza en 800 px o menos.
+
+## Tamaños de pantalla
+
+La composición depende de la forma de la pantalla, no solo del ancho. `src/formas.ts` lo decide para el código y los estilos repiten las mismas condiciones.
+
+| Forma      | Cuándo                                         | Cómo se compone                                                                                          |
+| ---------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Normal     | Más ancha que alta, con más de 560 px de alto  | El texto a un lado y la escena al otro                                                                   |
+| En columna | Celular o tableta de pie                       | En habilidades y experiencia, la escena arriba y el texto debajo                                         |
+| Echada     | Más ancha que alta, con 560 px de alto o menos | El texto a un lado, con letras medidas por el alto. El cine pone la lista y los detalles en dos columnas |
+
+- Hasta 800 px de ancho, y sin estar echada, valen la barra, las láminas y el cine de celular.
+- Un monitor con el zoom al 200 % se ve como una pantalla de la mitad: 1920 × 1080 pasa a ser echada.
+- Al girar el celular se sigue en la misma parte de la landing.
+- `tests/tamanos.spec.ts` recorre 16 tamaños en los dos idiomas y falla si un texto se corta, se encima o queda tapado.
 
 ## Movimiento
 

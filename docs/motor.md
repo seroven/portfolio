@@ -25,7 +25,7 @@ const motor = obtenerMotor(); // null si no hay WebGL
 const escena = motor?.agregar({ seccion, lienzo, definir });
 ```
 
-- `definir(vista)` devuelve el mundo. Se llama al verse por primera vez y otra vez si se pasa a celular.
+- `definir(vista)` devuelve el mundo. Se llama al verse por primera vez y otra vez si cambia la [forma de la pantalla](diseno.md#tamaños-de-pantalla). La vista la trae en `estrecha`, `echada` y `enColumna`.
 - `alDibujar()` avisa después de cada cuadro. Con eso los textos de la portada viajan con la cámara (`src/landing/inmersion.ts`).
 - `escena.crear()` adelanta ese trabajo. `escena.pausada` la detiene.
 - `motor.quitar(escena)` libera su memoria.
