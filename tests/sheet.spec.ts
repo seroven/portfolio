@@ -31,7 +31,9 @@ for (const { id, data } of PROJECTS) {
       ['Plataforma', 'Procedencia', 'Mi rol', 'Estado'],
       { useInnerText: true },
     );
-    await expect(page.locator('[data-sheet] article')).toHaveCount(3);
+    await expect(page.locator('[data-sheet] article')).toHaveCount(
+      Math.max(...data.screenshots.map(({ feature }) => feature)),
+    );
     await expect(
       page.getByText('Demostración con datos ficticios'),
     ).toHaveCount(data.sampleData ? 1 : 0);
@@ -332,7 +334,10 @@ test('el video del celular también se amplía, y solo corre ese', async ({
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await expect(large).toHaveCount(0);
-  await expect(page.locator('figure .phone video')).toHaveCount(3);
+  const { videos } = PROJECTS.find(({ id }) => id === 'epla')!.data;
+  await expect(page.locator('figure .phone video')).toHaveCount(
+    videos.filter(({ device }) => device === 'phone').length,
+  );
 });
 
 test('volver atrás con un video en grande no lo pierde', async ({ page }) => {

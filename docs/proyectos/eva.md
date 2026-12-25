@@ -28,7 +28,7 @@
 
 ## 3. Textos de la ficha
 
-**Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
+**Total de la ficha:** máx. 250 palabras por idioma, o 350 si es principal, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
   - es (Definido): Mesa de ayuda que mide cuánto tarda cada área en resolver.
@@ -63,7 +63,7 @@
   - es (Definido): Se guarda cada evento con su hora. Si cambia un límite, los reportes se recalculan.
   - en (Definido): Every event is saved with its time. If a limit changes, reports are recalculated.
 
-### Cómo se usa (de 3 a 3)
+### Cómo se usa (de 3 a 5; secundario, 3)
 
 - **funcion-1-titulo** (máx. 30)
   - es (Definido): Cada pedido, a la vista
@@ -267,7 +267,7 @@
 
 ### Capturas (3 o más)
 
-- **captura-1-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-1-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-1-pantalla** (Definido): Detalle del ticket
 - **captura-1-accion** (Definido): la conversación, los adjuntos y los datos del pedido
 - **captura-1-medidas** (Definido): 1600 × 1000
@@ -279,7 +279,7 @@
   - es (Definido): Un ticket con su conversación, sus archivos y los datos del pedido al lado.
   - en (Definido): A ticket with its conversation, its files and the request details beside them.
 
-- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-2-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-2-pantalla** (Definido): Tablero
 - **captura-2-accion** (Definido): las cinco columnas con tickets de varias áreas
 - **captura-2-medidas** (Definido): 1600 × 1000
@@ -291,7 +291,7 @@
   - es (Definido): Tablero con cinco columnas: abierto, en proceso, en espera, resuelto y cerrado.
   - en (Definido): Board with five columns: open, in progress, on hold, resolved and closed.
 
-- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-3-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-3-pantalla** (Definido): Reglas de negocio
 - **captura-3-accion** (Definido): cuatro reglas con su cuándo, si y entonces
 - **captura-3-medidas** (Definido): 1600 × 1000
@@ -303,7 +303,7 @@
   - es (Definido): Cuatro reglas que dicen cuándo actúan, con qué condición y qué hacen.
   - en (Definido): Four rules stating when they run, on what condition and what they do.
 
-- **captura-4-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-4-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-4-pantalla** (Definido): Servicios y SLA
 - **captura-4-accion** (Definido): los plazos de Compras por prioridad
 - **captura-4-medidas** (Definido): 1600 × 1000
@@ -315,7 +315,7 @@
   - es (Definido): Tabla con el tiempo de respuesta y de resolución para cada prioridad.
   - en (Definido): Table with the response and resolution time for each priority.
 
-- **captura-5-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-5-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-5-pantalla** (Definido): Reporte: portada
 - **captura-5-accion** (Definido): los cinco indicadores y los dos gráficos
 - **captura-5-medidas** (Definido): 1600 × 1000
@@ -327,7 +327,7 @@
   - es (Definido): Reporte con cinco indicadores, la evolución del cumplimiento y el volumen por servicio.
   - en (Definido): Report with five indicators, on-time performance over time and volume by service.
 
-- **captura-6-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-6-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-6-pantalla** (Definido): Reporte: áreas
 - **captura-6-accion** (Definido): la tabla, la evolución y el ranking por área
 - **captura-6-medidas** (Definido): 1600 × 1000

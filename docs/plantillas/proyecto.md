@@ -69,7 +69,7 @@ Reglas
 
 ## 3. Textos de la ficha
 
-**Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
+**Total de la ficha:** máx. 250 palabras por idioma, o 350 si es principal, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
   - es (Falta):
@@ -95,7 +95,7 @@ Reglas
   - en (Falta):
   <!-- Por qué. Ejemplo: En el mar no hay señal, así que guarda la semana completa. / There is no signal at sea, so it stores the whole week. -->
 
-### Cómo se usa (de 3 a 3)
+### Cómo se usa (de 3 a 5; secundario, 3)
 
 - **funcion-n-titulo** (máx. 30)
   - es (Falta):
@@ -196,8 +196,8 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 
 ### Capturas (3 o más)
 
-- **captura-n-funcion** (Falta; opciones: 1, 2, 3):
-  <!-- A cuál de las 3 funciones acompaña. Cada función lleva al menos una, y todas las que hagan falta. Ejemplo: 1 -->
+- **captura-n-funcion** (Falta; opciones: 1, 2, 3, 4, 5):
+  <!-- A cuál de las funciones acompaña. Cada función lleva al menos una, y todas las que hagan falta. Ejemplo: 1 -->
 - **captura-n-pantalla** (Falta):
   <!-- Ejemplo: Marea del día -->
 - **captura-n-accion** (Falta):

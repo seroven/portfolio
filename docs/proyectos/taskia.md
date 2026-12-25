@@ -31,7 +31,7 @@
 
 ## 3. Textos de la ficha
 
-**Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
+**Total de la ficha:** máx. 250 palabras por idioma, o 350 si es principal, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
   - es (Por afinar): Tutor de estudio con IA para niños, por chat y por voz.
@@ -66,7 +66,7 @@
   - es (Por afinar): Registro el consumo de la API por usuario.
   - en (Falta):
 
-### Cómo se usa (de 3 a 3)
+### Cómo se usa (de 3 a 5; secundario, 3)
 
 - **funcion-1-titulo** (máx. 30)
   - es (Por afinar): Estudiar conversando
@@ -222,7 +222,7 @@
 
 ### Capturas (3 o más)
 
-- **captura-1-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-1-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-1-pantalla** (Por afinar): Chat del tutor
 - **captura-1-accion** (Falta):
 - **captura-1-medidas** (Definido): 1600 × 1000
@@ -234,7 +234,7 @@
   - es (Falta):
   - en (Falta):
 
-- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-2-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-2-pantalla** (Por afinar): Desafío
 - **captura-2-accion** (Falta):
 - **captura-2-medidas** (Definido): 1600 × 1000
@@ -246,7 +246,7 @@
   - es (Falta):
   - en (Falta):
 
-- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-3-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-3-pantalla** (Por afinar): Campamento
 - **captura-3-accion** (Falta):
 - **captura-3-medidas** (Definido): 1600 × 1000

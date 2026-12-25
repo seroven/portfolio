@@ -59,12 +59,13 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Buscadores y vistas previas, solo en español.** El idioma no tiene dirección propia.
 - **Solo producción sale en buscadores.** El resto lleva `noindex`. `robots.txt` no bloquea: el buscador tiene que poder leer esa marca.
 - **La imagen de compartir lleva la escena y el nombre, no textos del proyecto.** Así no envejece cuando cambia el contenido.
+- **Los proyectos principales llegan a 5 funciones y 350 palabras.** Con 3 quedaba fuera parte de lo importante, y alargar los párrafos cansa a quien lee rápido. Los secundarios siguen en 3 y 250.
 - **La landing no lleva controles de video.** Sebastián la prefiere limpia: ahí los videos de cada proyecto pasan solos, en el mismo orden que en la ficha. El costo es que en la landing no se pueden detener con un botón, que es lo que piden las pautas de accesibilidad. Con menos movimiento no arrancan, y si se pausan en el cine o en una ficha siguen en pausa en todo el sitio.
 - **La etiqueta dice solo "Demostración con datos ficticios".** Se descartó sumarle "Sistema privado": quedaba muy larga.
 - **La pausa es para los videos, no para el 3D.** Las escenas se detienen con la preferencia de menos movimiento del equipo.
 - **La composición depende de la forma de la pantalla, no solo del ancho.** Con el corte único de 800 px, un celular echado recibía el diseño de computadora sin alto para mostrarlo, y en una tableta de pie el texto caía sobre el dibujo. El prototipo no resolvía esos tamaños; en computadora y en celular de pie se sigue viendo igual que él.
 - **El límite de "echada" es 560 px de alto.** Cubre los celulares y un monitor de 1920 × 1080 con zoom al 200 %, sin alcanzar a una laptop con las barras del navegador.
-- **Pasarse de 250 palabras no detiene la compilación** mientras los textos estén por afinar. Hoy se pasa el ERP.
+- **Pasarse del total de palabras no detiene la compilación** mientras los textos estén por afinar.
 - **Estilos con CSS propio y variables, sin librería.** El aspecto es a medida: una librería obligaría a deshacer el suyo.
 - **Las tipografías se alojan en el sitio.** Son las versiones oficiales con los caracteres de español e inglés, 33 KB entre las dos, con su licencia al lado. No se pide nada a servidores ajenos.
 - **La página responde aunque la escena tarde.** Los sombreadores se compilan sin bloquear y mientras tanto se ve un fondo con los colores de la escena. En Firefox eso retrasa la escena cerca de un segundo frente a compilar bloqueando: se prefiere poder leer y hacer clic desde el principio.
@@ -82,7 +83,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Un texto "Por afinar" que supera su máximo solo avisa; uno "Definido" falla.** Los textos de referencia se van a rehacer, pero nada aprobado puede pasarse.
 - **La lista de pendientes la escribe el script** a partir de los estados, para que nunca los contradiga.
 - **En los permisos se anota solo si están concedidos.** Quién los dio se queda en Notion, porque el repositorio es público.
-- **Las cantidades por ficha:** de 2 a 3 decisiones, 3 funciones, de 3 a 6 islas (después, hasta 7) y de 3 a 4 pasos. Es lo que ya usan los siete proyectos del prototipo.
+- **Las cantidades por ficha:** de 2 a 3 decisiones, 3 funciones (después, hasta 5 en los principales), de 3 a 6 islas (después, hasta 7) y de 3 a 4 pasos. Es lo que ya usan los siete proyectos del prototipo.
 - **Se navega con `ClientRouter` de Astro, con una dirección real por página.** La prueba técnica de `/lab` funcionó: sin destellos, sin reiniciar la escena y con el video en marcha. No hace falta la alternativa de una sola aplicación con History API.
 - **Un solo renderizador WebGL, fuera del documento.** Cada página trae lienzos 2D y el motor copia la imagen en ellos, como en el prototipo. Cambiar de página no toca el contexto WebGL. El motor dibuja en `astro:after-swap`, antes de que se vea la página nueva; sin eso hay destello.
 - **Las transiciones entre páginas son propias, no las del navegador.** Las del navegador congelan las dos páginas en una foto: el agua se detiene y la cámara del cine no puede acercarse. Aquí la página que se va sigue viva en una caja aparte hasta el final, como en el prototipo, y funciona igual en navegadores sin esa función. El video usa `transition:persist`: es el mismo elemento y no se corta; lo que vuela es una copia cuadro a cuadro.
@@ -92,7 +93,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Los dos idiomas van en el HTML y se muestra uno.** Un script en línea fija `<html lang>` antes de que aparezca el contenido y el CSS oculta el otro idioma. Así no hay destello, el cambio no recarga la página y sin JavaScript se ve en español.
 - **El idioma se cambia con una sola bandera en la barra.** Muestra el idioma activo (España o Estados Unidos), se dibuja por código en pixel art y lleva tooltip. Va a la derecha de Contacto y, en celular, junto a "Menú".
 - **Los máximos de texto se definen solo en [`plantillas/proyecto.md`](plantillas/proyecto.md).** La validación los lee de ahí, para no mantener dos listas.
-- **La ficha mantiene el tope de 250 palabras**, aunque la suma de los máximos por campo permita más. Los textos del prototipo que lo superan se recortan al rehacerlos.
+- **La ficha mantiene el tope de 250 palabras** (después, 350 en los principales), aunque la suma de los máximos por campo permita más. Los textos del prototipo que lo superan se recortan al rehacerlos.
 - **`docs/proyectos/` manda sobre `src/content/proyectos/`.** Un script avisa si difieren.
 - **La prueba técnica de transiciones va antes que los templates.** Es el mayor riesgo y puede cambiar la arquitectura.
 - **Las métricas que ya están en el CV se pueden publicar.** Las capturas y los videos usan información ficticia.

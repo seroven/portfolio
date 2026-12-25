@@ -1,14 +1,18 @@
 ---
 import Sheet from '../../../components/sheet/Sheet.astro';
 import SiteShell from '../../../components/navigation/SiteShell.astro';
-import { MAX_LENGTHS, type ProjectTexts } from '../../../projects/schema';
+import {
+  FEATURES,
+  MAX_LENGTHS,
+  type ProjectTexts,
+} from '../../../projects/schema';
 import { getProjects, type Project } from '../../../projects/projects';
 import phone from '../../../../docs/capturas/ficha-erp-celular.webp';
 import desktop from '../../../../docs/capturas/ficha-erp-computadora.webp';
 
 /**
- * La ficha en sus casos extremos: `full`, con textos del largo máximo, 3
- * enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras;
+ * La ficha en sus casos extremos: `full`, con 5 funciones, textos del largo
+ * máximo, 3 enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras;
  * `media`, con varios videos por aparato y varias capturas por función;
  * `names`, con varios videos solo en el navegador.
  */
@@ -25,6 +29,8 @@ const ONE_EACH = [
   [1, 'browser'],
   [2, 'phone'],
   [3, 'phone'],
+  [4, 'browser'],
+  [5, 'phone'],
 ] as const;
 const fillUp = (t: ProjectTexts): ProjectTexts => ({
   ...t,
@@ -35,7 +41,7 @@ const fillUp = (t: ProjectTexts): ProjectTexts => ({
     title: len(MAX_LENGTHS['decision-n-titulo']),
     text: len(MAX_LENGTHS['decision-n-texto']),
   })),
-  features: t.features.map(() => ({
+  features: Array.from({ length: FEATURES.max }, () => ({
     title: len(MAX_LENGTHS['funcion-n-titulo']),
     text: len(MAX_LENGTHS['funcion-n-texto']),
   })),
@@ -70,6 +76,11 @@ const video = (device: 'browser' | 'phone', name: string) => ({
   cover: null,
 });
 const forPhone = id === 'phone';
+const short = (t: ProjectTexts): ProjectTexts => ({
+  ...t,
+  features: t.features.slice(0, FEATURES.min),
+  stats: [],
+});
 const image = (device: 'browser' | 'phone') =>
   device === 'phone' ? phone : desktop;
 const MANY = {
@@ -95,6 +106,7 @@ const MANY = {
 };
 const manyTexts: ProjectTexts = {
   ...full,
+  features: full.features.slice(0, FEATURES.min),
   videos: MANY.videos.map((_, i) => ({
     title:
       i || id === 'names'
@@ -111,8 +123,8 @@ const project: Project = {
   ...base,
   texts: forPhone
     ? {
-        es: { ...base.texts.es, stats: [] },
-        en: { ...base.texts.en, stats: [] },
+        es: short(base.texts.es),
+        en: short(base.texts.en),
       }
     : { es: full, en: full },
   links: forPhone
@@ -125,11 +137,13 @@ const project: Project = {
   videos: forPhone
     ? [video('phone', 'epla')]
     : [video('browser', 'epla'), video('phone', 'erp')],
-  screenshots: ONE_EACH.map(([feature, device]) => ({
-    feature,
-    device,
-    image: image(device),
-  })),
+  screenshots: ONE_EACH.slice(0, forPhone ? FEATURES.min : undefined).map(
+    ([feature, device]) => ({
+      feature,
+      device,
+      image: image(device),
+    }),
+  ),
   ...(['media', 'names'].includes(id) && {
     ...MANY,
     videos: MANY.videos.slice(0, id === 'names' ? 5 : undefined),

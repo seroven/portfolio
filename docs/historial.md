@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Los proyectos principales llegan a 5 funciones y 350 palabras.** Los secundarios siguen en 3 y 250. Se aplica primero en EPLA, que suma "Reportar sin señal" y "Reportes flash", 3 videos y 8 capturas; los de la app van más despacio. Toca la plantilla, los 7 documentos, `scripts/document.ts`, `src/projects`, `Features` y `/lab/sheet`.
 - **Los videos de la ficha se ven en grande al tocarlos.** Web y celular usan el mismo visor, con pausa, nombres o flechas, y las flechas del teclado. El video se muda al visor y vuelve, así que sigue donde iba. Vale para todos los proyectos. Toca `VideoViewer`, `Media`, `Playlist`, `src/sheet` y `tests/sheet.spec.ts`.
 - **El mapa mueve tantos pingüinos como rutas tenga el paso.** Eran dos fijos y la tercera ruta quedaba apagada. Toca `src/environments/map/map.ts`.
 - **EPLA completa.** Textos en los dos idiomas, cifras, mapa, 7 videos (4 web y 3 de la app) y 8 capturas. El bot de WhatsApp pasa a ser una mención y una isla, como proyecto aparte, y el mapa ya no lleva IA. Las pruebas y `/lab/sheet` dejan de depender de que EPLA esté vacía. Toca `docs/proyectos/epla.md`, `src/content/projects/epla`, `src/pages/lab/sheet` y las pruebas.

@@ -23,8 +23,8 @@ export const MAX_LENGTHS = {
   'captura-n-titulo': 28,
 } as const;
 export const MAX_MAIN = 5;
-/** Las funciones de "Cómo se usa", por su número en el documento. */
-export const FEATURES = [1, 2, 3];
+/** Las funciones de "Cómo se usa". Los secundarios llevan el mínimo. */
+export const FEATURES = { min: 3, max: 5 };
 
 /**
  * Un campo vacío es un pendiente y se ve marcado en el sitio. Un campo que no
@@ -62,7 +62,8 @@ export const textsSchema = z.strictObject({
         text: text('funcion-n-texto'),
       }),
     )
-    .length(FEATURES.length, 'deben ser 3'),
+    .min(FEATURES.min, 'deben ser de 3 a 5')
+    .max(FEATURES.max, 'deben ser de 3 a 5'),
   /** Vacío si no hay cifras reales: la sección no aparece. */
   stats: z
     .array(z.strictObject({ figure: text(), text: text('numero-n-texto') }))
@@ -120,14 +121,9 @@ export const dataSchema = z.strictObject({
     .array(z.strictObject({ device, file }))
     .min(1, 'debe haber al menos 1'),
   /** `feature` es el número de la función a la que acompaña. */
-  screenshots: z
-    .array(z.strictObject({ feature: z.int(), device, file }))
-    .refine(
-      (list) =>
-        FEATURES.every((n) => list.some(({ feature }) => feature === n)) &&
-        list.every(({ feature }) => FEATURES.includes(feature)),
-      'cada función, de la 1 a la 3, lleva al menos una',
-    ),
+  screenshots: z.array(
+    z.strictObject({ feature: z.int().positive(), device, file }),
+  ),
   map: z.strictObject({
     shape: z.int(),
     islands: z

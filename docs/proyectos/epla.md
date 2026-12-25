@@ -28,7 +28,7 @@
 
 ## 3. Textos de la ficha
 
-**Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
+**Total de la ficha:** máx. 250 palabras por idioma, o 350 si es principal, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
   - es (Definido): Avisa de riesgos en obra y los sigue hasta resolverlos.
@@ -63,7 +63,7 @@
   - es (Definido): Una fórmula suma la tarea y lo que puede ocurrir. La tarjeta roja va al máximo.
   - en (Definido): A formula adds up the task and what could happen. A red card gets the top level.
 
-### Cómo se usa (de 3 a 3)
+### Cómo se usa (de 3 a 5; secundario, 3)
 
 - **funcion-1-titulo** (máx. 30)
   - es (Definido): Todos los reportes en un lugar
@@ -311,7 +311,7 @@
 
 ### Capturas (3 o más)
 
-- **captura-1-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-1-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-1-pantalla** (Definido): Reportabilidad
 - **captura-1-accion** (Definido): la lista con el riesgo y el estado de cada reporte
 - **captura-1-medidas** (Definido): 1600 × 1000
@@ -323,7 +323,7 @@
   - es (Definido): Tabla de reportes de varias obras, con su riesgo, su estado y su plazo.
   - en (Definido): Table of reports from several sites, with their risk, status and deadline.
 
-- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-2-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-2-pantalla** (Definido): Reportes, en claro
 - **captura-2-accion** (Definido): las tarjetas con su estado
 - **captura-2-medidas** (Definido): 1080 × 2280
@@ -335,7 +335,7 @@
   - es (Definido): Lista de reportes en el celular, con la obra, el tipo y el estado de cada uno.
   - en (Definido): List of reports on a phone, with the site, type and status of each one.
 
-- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-3-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-3-pantalla** (Definido): Gestión del reporte
 - **captura-3-accion** (Definido): una zanja sin entibado, con su riesgo y su plazo
 - **captura-3-medidas** (Definido): 1600 × 1000
@@ -347,7 +347,7 @@
   - es (Definido): Reporte de una zanja sin entibado, con su foto, su riesgo y su plazo de 48 horas.
   - en (Definido): Report of an unshored trench, with its photo, its risk and its 48-hour deadline.
 
-- **captura-4-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-4-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-4-pantalla** (Definido): Plan de acción: evidencia
 - **captura-4-accion** (Definido): la foto del andamio ya corregido
 - **captura-4-medidas** (Definido): 1600 × 1000
@@ -359,7 +359,7 @@
   - es (Definido): Evidencia de un andamio corregido, con la plataforma completa y las tablas fijas.
   - en (Definido): Evidence of a repaired scaffold, with a full platform and its boards secured.
 
-- **captura-5-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-5-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-5-pantalla** (Definido): Detalle del reporte
 - **captura-5-accion** (Definido): la foto, los datos y las etapas
 - **captura-5-medidas** (Definido): 1080 × 2280
@@ -371,7 +371,7 @@
   - es (Definido): Reporte de un borde de losa sin baranda en el celular, con sus etapas arriba.
   - en (Definido): Report of a slab edge without a guardrail on a phone, with its stages at the top.
 
-- **captura-6-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-6-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-6-pantalla** (Definido): Métricas: operación
 - **captura-6-accion** (Definido): los totales y los reportes por mes
 - **captura-6-medidas** (Definido): 1600 × 1000
@@ -383,7 +383,7 @@
   - es (Definido): Total de reportes, cuántos siguen abiertos y un gráfico por mes y estado.
   - en (Definido): Total reports, how many are still open and a chart by month and status.
 
-- **captura-7-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-7-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-7-pantalla** (Definido): Métricas: tiempos
 - **captura-7-accion** (Definido): los indicadores y la evolución mensual
 - **captura-7-medidas** (Definido): 1600 × 1000
@@ -395,7 +395,7 @@
   - es (Definido): Ocho indicadores de respuesta y resolución, y su evolución mensual.
   - en (Definido): Eight response and resolution indicators, and how they change each month.
 
-- **captura-8-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-8-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-8-pantalla** (Definido): Métricas: tarjeta roja
 - **captura-8-accion** (Definido): los indicadores de los casos críticos
 - **captura-8-medidas** (Definido): 1600 × 1000

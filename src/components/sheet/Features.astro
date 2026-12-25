@@ -1,13 +1,12 @@
 ---
 import type { Project } from '../../projects/projects';
-import { FEATURES } from '../../projects/schema';
 import { inBoth } from '../../projects/texts';
 import ProjectText from '../base/ProjectText.astro';
 import LocalText from '../base/LocalText.astro';
 import Heading from '../base/Heading.astro';
 import Screenshots from './Screenshots.astro';
 
-/** Tres funciones, con sus capturas. */
+/** Las funciones, cada una con sus capturas. */
 interface Props {
   project: Pick<Project, 'screenshots' | 'texts'>;
 }
@@ -20,10 +19,10 @@ const both = inBoth(project.texts);
   <Heading data-appear>
     <LocalText key="sheet.usage" />
   </Heading>
-  {FEATURES.map((feature, i) => (
+  {project.texts.es.features.map((_, i) => (
     <article>
       <div class="photo" data-appear>
-        <Screenshots {project} {feature} />
+        <Screenshots {project} feature={i + 1} />
       </div>
       <div data-appear style="--row: 1">
         <Heading level={3} size="part">

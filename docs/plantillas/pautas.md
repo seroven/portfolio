@@ -44,7 +44,7 @@ Las piezas del mapa son un catálogo cerrado. Se eligen por lo que son, no por s
 - **resultado** (máx. 180): en qué quedó o quién lo usa.
 - **decision-n-titulo** (máx. 35): qué se eligió. De 2 a 3 decisiones que se noten en el código.
 - **decision-n-texto** (máx. 110): por qué se eligió.
-- **funcion-n-titulo** (máx. 30): las 3 funciones que mejor explican el producto.
+- **funcion-n-titulo** (máx. 30): las funciones que mejor explican el producto. De 3 a 5 si el proyecto es principal; 3 si es secundario.
 - **funcion-n-texto** (máx. 90): qué logra la persona con cada una.
 - **numero-n-cifra**: solo si se puede comprobar.
 - **numero-n-texto** (máx. 50): qué mide la cifra.

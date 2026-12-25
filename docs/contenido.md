@@ -61,7 +61,7 @@ El nombre de la carpeta es el id y va en la dirección.
 - **Un campo vacío es un pendiente.** El sitio compila y lo marca a la vista con `ProjectText.astro`.
 - **La compilación falla** si falta un campo o un archivo, si un texto supera su máximo, si dos principales repiten ambiente o si hay más de 5 principales. El mensaje dice qué proyecto y qué corregir.
 - **`npm run check` falla** si `src/content` no coincide con el documento.
-- **El total de 250 palabras** se revisa en el documento: avisa mientras los textos estén por afinar y falla cuando estén definidos.
+- **El total de palabras**, 250 o 350 si es principal, se revisa en el documento: avisa mientras los textos estén por afinar y falla cuando estén definidos.
 
 ## Idiomas
 

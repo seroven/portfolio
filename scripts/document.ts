@@ -52,7 +52,8 @@ export interface Outcome {
 
 const PENDING = '8. Pendientes';
 const HISTORY = '9. Historial del documento';
-const TOTAL = /^\*\*Total de la ficha:\*\* máx\. (\d+) palabras/;
+const TOTAL =
+  /^\*\*Total de la ficha:\*\* máx\. (\d+) palabras por idioma, o (\d+) si es principal/;
 
 const len = (text: string) => [...text].length;
 const countWords = (text: string) => text.split(/\s+/).filter(Boolean).length;
@@ -202,12 +203,14 @@ function checkGroup(
   docTemplate: ProjectDoc,
   r: Outcome,
 ) {
-  const rangeOf = /\((?:de (\d+) a (\d+)(, opcional)?|(\d+) o más)\)$/.exec(
-    name,
-  );
+  const rangeOf =
+    /\((?:de (\d+) a (\d+)(, opcional)?(?:; secundario, (\d+))?|(\d+) o más)\)$/.exec(
+      name,
+    );
   if (!rangeOf) return;
-  const minimum = Number(rangeOf[1] ?? rangeOf[4]);
-  const cap = Number(rangeOf[2] ?? Infinity);
+  const minimum = Number(rangeOf[1] ?? rangeOf[5]);
+  const secondary = valueOf(doc, 'tipo') === 'secundario';
+  const cap = Number((secondary && rangeOf[4]) || (rangeOf[2] ?? Infinity));
   const templates = docTemplate.fields.filter((c) => c.group === name);
   const keys = new Set(doc.fields.map((c) => c.key));
   const stats = new Set<number>();
@@ -292,12 +295,11 @@ function checkLayers(doc: ProjectDoc, r: Outcome) {
 }
 
 function checkTotal(text: string, doc: ProjectDoc, r: Outcome) {
-  const cap = Number(
-    text
-      .split('\n')
-      .map((l) => TOTAL.exec(l)?.[1])
-      .find(Boolean),
-  );
+  const caps = text
+    .split('\n')
+    .map((l) => TOTAL.exec(l))
+    .find(Boolean);
+  const cap = Number(caps?.[valueOf(doc, 'tipo') === 'principal' ? 2 : 1]);
   for (const language of ['es', 'en']) {
     const values = doc.fields
       .filter((c) => /^[345]\./.test(c.section))

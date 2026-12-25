@@ -1,4 +1,9 @@
-import { MAX_MAIN, type ProjectData, type ProjectTexts } from './schema.ts';
+import {
+  FEATURES,
+  MAX_MAIN,
+  type ProjectData,
+  type ProjectTexts,
+} from './schema.ts';
 
 /** Lo que hay en la carpeta de un proyecto. */
 export interface Folder {
@@ -64,6 +69,22 @@ function checkTexts(language: string, texts: ProjectTexts, data: ProjectData) {
     const available = texts[list].length;
     if (available !== count) {
       errors.push(`${list}: hay ${available} y en data.ts hay ${count}`);
+    }
+  }
+  const features = texts.features.map((_, i) => i + 1);
+  if (data.kind === 'secondary' && features.length > FEATURES.min) {
+    errors.push(`features: un proyecto secundario lleva ${FEATURES.min}`);
+  }
+  for (const n of features) {
+    if (!data.screenshots.some(({ feature }) => feature === n)) {
+      errors.push(`la función ${n} no tiene ninguna captura`);
+    }
+  }
+  for (const { feature } of data.screenshots) {
+    if (!features.includes(feature)) {
+      errors.push(
+        `una captura acompaña a la función ${feature}, que no existe`,
+      );
     }
   }
   return errors.map((error) => `${language}.md: ${error}`);

@@ -108,14 +108,33 @@ test('los datos comunes también se revisan', () => {
 
 test('cada función lleva al menos una captura, sin tope', () => {
   const [first, ...rest] = sample.screenshots;
-  const check = (screenshots: ProjectData['screenshots']) =>
-    messages({ ...sample, screenshots }, dataSchema as never).join();
+  const check = (screenshots: ProjectData['screenshots']) => {
+    const altTexts = screenshots.map(() => ({ title: null, altText: null }));
+    const own = { ...texts, screenshots: altTexts };
+    return errors({
+      ...project('uno', { screenshots }),
+      es: own,
+      en: own,
+    }).join();
+  };
   assert.equal(check([...sample.screenshots, first!, first!]), '');
-  assert.match(check(rest), /al menos una/);
+  assert.match(check(rest), /función 1 no tiene ninguna captura/);
   assert.match(
     check([...sample.screenshots, { ...first!, feature: 4 }]),
-    /al menos una/,
+    /función 4, que no existe/,
   );
+});
+
+test('los principales llegan a 5 funciones y los secundarios llevan 3', () => {
+  const features = [1, 2, 3, 4, 5].map(() => pair);
+  assert.deepEqual(messages({ ...texts, features }), []);
+  assert.match(
+    messages({ ...texts, features: [...features, pair] }).join(),
+    /de 3 a 5/,
+  );
+  const es = { ...texts, features };
+  const folder = project('uno', { kind: 'secondary' });
+  assert.match(errors({ ...folder, es }).join(), /secundario lleva 3/);
 });
 
 test('una carpeta completa pasa y una incompleta dice qué falta', () => {

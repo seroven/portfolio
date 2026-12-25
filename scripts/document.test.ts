@@ -15,7 +15,9 @@ function copyDoc() {
   const withoutNotes = docTemplate.replace(/ *<!--[\s\S]*?-->\n/g, '');
   const parts = withoutNotes.split(/(?=^#{2,3} )/m).map((part) => {
     const minimum =
-      /^### .*\((?:de )?(\d+) (?:a \d+|o más)(, opcional)?\)/.exec(part);
+      /^### .*\((?:de )?(\d+) (?:a \d+|o más)(, opcional)?(?:;.*)?\)/.exec(
+        part,
+      );
     if (!minimum) return part;
     const [title, ...rest] = part.split('\n\n');
     const times = minimum[2] ? 0 : Number(minimum[1]);
@@ -159,14 +161,37 @@ test('las rutas solo usan islas que existen', () => {
   fails(lit('app > api'), /no existe la isla "api"/);
 });
 
-test('la ficha completa no pasa de 250 palabras', () => {
-  const text = put(
+const KIND = '**tipo** (Falta; opciones: principal, secundario):';
+const ofKind = (text: string, kind: string) =>
+  put(text, KIND, `${KIND.replace('Falta', 'Definido')} ${kind}`);
+
+test('la ficha no pasa de 250 palabras, o de 350 si es principal', () => {
+  const lit = (kind: string, words: number) =>
+    check(
+      put(
+        ofKind(copyDoc(), kind),
+        PHRASE,
+        PHRASE.replace('Falta):', `Por afinar): ${'a '.repeat(words).trim()}`),
+      ),
+      docTemplate,
+    ).notices.some((a) => a.includes(`${words} palabras`));
+  assert.ok(lit('secundario', 251));
+  assert.ok(!lit('secundario', 250));
+  assert.ok(lit('principal', 351));
+  assert.ok(!lit('principal', 350));
+});
+
+test('un principal puede llevar 5 funciones; un secundario, 3', () => {
+  const block = /- \*\*funcion-3-titulo[\s\S]*?(?=## 4)/.exec(copyDoc())![0];
+  const withFour = put(
     copyDoc(),
-    PHRASE,
-    PHRASE.replace('Falta):', `Por afinar): ${'a '.repeat(251).trim()}`),
+    block,
+    block + block.replaceAll('funcion-3-', 'funcion-4-'),
   );
-  assert.ok(
-    check(text, docTemplate).notices.some((a) => /251 palabras/.test(a)),
+  assert.deepEqual(errors(ofKind(withFour, 'principal')), []);
+  assert.match(
+    errors(ofKind(withFour, 'secundario')).join(),
+    /"Cómo se usa.*": hay 4/,
   );
 });
 

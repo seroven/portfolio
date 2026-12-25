@@ -31,7 +31,7 @@
 
 ## 3. Textos de la ficha
 
-**Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
+**Total de la ficha:** máx. 250 palabras por idioma, o 350 si es principal, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
   - es (Por afinar): Web y app para un negocio de servicios generales, el de mi papá.
@@ -66,7 +66,7 @@
   - es (Por afinar): Lo que sube en la app dispara el despliegue de la web.
   - en (Falta):
 
-### Cómo se usa (de 3 a 3)
+### Cómo se usa (de 3 a 5; secundario, 3)
 
 - **funcion-1-titulo** (máx. 30)
   - es (Por afinar): Catálogo de obras
@@ -230,7 +230,7 @@
 
 ### Capturas (3 o más)
 
-- **captura-1-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-1-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 1
 - **captura-1-pantalla** (Por afinar): Página de proyectos
 - **captura-1-accion** (Falta):
 - **captura-1-medidas** (Definido): 1600 × 1000
@@ -242,7 +242,7 @@
   - es (Falta):
   - en (Falta):
 
-- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-2-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 2
 - **captura-2-pantalla** (Por afinar): Nueva obra
 - **captura-2-accion** (Falta):
 - **captura-2-medidas** (Definido): 1080 × 2280
@@ -254,7 +254,7 @@
   - es (Falta):
   - en (Falta):
 
-- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-3-funcion** (Definido; opciones: 1, 2, 3, 4, 5): 3
 - **captura-3-pantalla** (Por afinar): Cotizador
 - **captura-3-accion** (Falta):
 - **captura-3-medidas** (Definido): 1600 × 1000
