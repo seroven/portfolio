@@ -49,7 +49,11 @@ export function writeBrief(project: string, docTemplate: string): string {
     .filter(
       ({ section, key }) => !/^[2678]\. /.test(section) || LIMITS.includes(key),
     )
-    .map((c) => `- **${c.key}**: ${value(c)!.text}`);
+    .map((c) => {
+      const cap = maximum(c);
+      const rule = cap === undefined ? '' : ` (máx. ${cap})`;
+      return `- **${c.key}**${rule}: ${value(c)!.text}`;
+    });
 
   const ask = (lineOfText: string): string[] => {
     const parts = /^- \*\*([a-z0-9-]+)\*\*( \([^)]*\))?: (.*)$/.exec(
