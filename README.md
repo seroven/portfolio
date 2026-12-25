@@ -42,6 +42,7 @@ npx playwright install chromium firefox webkit
 | `npm run check`        | Revisa los tipos y los documentos de proyecto             |
 | `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta        |
 | `npm run fijas`        | Rehace las imágenes de las escenas para quien no tiene 3D |
+| `npm run capturas`     | Rehace las capturas con que se compara cada escena        |
 | `npm run lint`         | Revisa el código con ESLint                               |
 | `npm run format`       | Da formato con Prettier                                   |
 | `npm run format:check` | Comprueba el formato sin cambiar archivos                 |

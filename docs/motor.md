@@ -56,7 +56,7 @@ Si usa colores nuevos, su paleta va en `src/motor/nucleo/paletas.ts`.
 
 El resto del proyecto está en [contenido.md](contenido.md).
 
-Al terminar, `npm run fijas` hace la imagen que se ve sin WebGL.
+Al terminar, `npm run fijas` hace la imagen que se ve sin WebGL y `npm run capturas`, la que usan las pruebas para notar un cambio en el dibujo. Hay que mirarlas antes de subirlas.
 
 ## Verlo
 
