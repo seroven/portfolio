@@ -240,6 +240,12 @@ test('las capturas de una función se pasan con botones y teclado', async ({
     });
   const says = gallery.locator('[aria-live]');
   await next.scrollIntoViewIfNeeded();
+  // Mientras la sección aparece, el botón se mueve y Playwright baja la página.
+  const section = gallery.locator('xpath=ancestor-or-self::*[@data-appear]');
+  await expect(section).toHaveAttribute('data-visible');
+  await section.evaluate((e) =>
+    Promise.all(e.getAnimations().map(({ finished }) => finished)),
+  );
   await next.click();
   await expect(says).toContainText('Título 2', {
     useInnerText: true,
