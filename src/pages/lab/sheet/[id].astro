@@ -20,6 +20,12 @@ const { id } = Astro.params;
 const [base, next] = (await getProjects()) as [Project, Project];
 const len = (n: number) =>
   'Palabras de largo parecido al real '.repeat(9).slice(0, n).trim();
+/** Una captura por función, sin importar cuántas tenga el proyecto base. */
+const ONE_EACH = [
+  [1, 'browser'],
+  [2, 'phone'],
+  [3, 'phone'],
+] as const;
 const fillUp = (t: ProjectTexts): ProjectTexts => ({
   ...t,
   phrase: len(MAX_LENGTHS.frase),
@@ -52,7 +58,7 @@ const fillUp = (t: ProjectTexts): ProjectTexts => ({
     title: len(MAX_LENGTHS['video-n-titulo']),
     altText,
   })),
-  screenshots: t.screenshots.map((_, i) => ({
+  screenshots: ONE_EACH.map((_, i) => ({
     title: len(MAX_LENGTHS['captura-n-titulo']),
     altText: `Captura ${i + 1}`,
   })),
@@ -119,7 +125,7 @@ const project: Project = {
   videos: forPhone
     ? [video('phone', 'epla')]
     : [video('browser', 'epla'), video('phone', 'erp')],
-  screenshots: base.screenshots.map(({ feature, device }) => ({
+  screenshots: ONE_EACH.map(([feature, device]) => ({
     feature,
     device,
     image: image(device),

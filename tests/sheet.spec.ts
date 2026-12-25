@@ -328,7 +328,7 @@ test('las capturas también se deslizan', async ({ page }) => {
 });
 
 test('las fichas sin varios medios no llevan controles', async ({ page }) => {
-  for (const route of ['/projects/epla', '/lab/sheet/full']) {
+  for (const route of ['/projects/erp', '/lab/sheet/full']) {
     await page.goto(route);
     await expect(page.locator('[data-playlist], [data-gallery]')).toHaveCount(
       0,
@@ -337,6 +337,7 @@ test('las fichas sin varios medios no llevan controles', async ({ page }) => {
 });
 
 for (const currentPage of [
+  '/projects/epla',
   '/projects/eva',
   '/projects/vocalis',
   '/lab/sheet/full',

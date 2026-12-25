@@ -2,71 +2,91 @@
 # No editar: sale de docs/proyectos/epla.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role:
-phrase:
-problem:
-outcome:
+role: "End-to-end development"
+phrase: "Flags hazards on building sites and tracks them until fixed."
+problem: "Health and Safety logged hazards in Excel and an older system full of errors."
+outcome: "EPLA replaced both and keeps the history. Every report shows risk, deadline and people in charge."
 decisions:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
+  - title: "Report with no signal"
+    text: "The app keeps the report and sends it once back online."
+  - title: "No progress without evidence"
+    text: "In the app, the action plan needs proof before moving on."
+  - title: "Calculate the severity"
+    text: "A formula adds up the task and what could happen. A red card gets the top level."
 features:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
+  - title: "Every report in one place"
+    text: "From the web, the app and a WhatsApp bot, with risk and status."
+  - title: "From hazard to fix"
+    text: "Each report holds photos of the problem and of its fix."
+  - title: "Metrics to decide with"
+    text: "Monthly reports, times and red cards."
 stats:
-  - figure:
-    text:
-  - figure:
-    text:
-  - figure:
-    text:
+  - figure: "~3,000"
+    text: "users at its peak"
+  - figure: "~5,000"
+    text: "reports per month at its peak"
+  - figure: "2–3 s"
+    text: "for loads that used to take 2 to 3 minutes"
 islands:
   "app":
-    name:
-    technology:
-    feature:
+    name: "Mobile app"
+    technology: "Flutter · Android and iOS"
+    feature: "Reports from the site, even offline."
   "bot":
-    name:
-    technology:
-    feature:
-  "ia":
-    name:
-    technology:
-    feature:
-  "api":
-    name:
-    technology:
-    feature:
-  "db":
-    name:
-    technology:
-    feature:
+    name: "WhatsApp bot"
+    technology: "Separate project"
+    feature: "Collects reports by chat and sends them."
   "web":
-    name:
-    technology:
-    feature:
+    name: "Web panel"
+    technology: "Vue · TypeScript"
+    feature: "Reports and metrics."
+  "api":
+    name: "EPLA API"
+    technology: "Django REST Framework"
+    feature: "Gathers and sorts the reports."
+  "db":
+    name: "Database"
+    technology: "MySQL"
+    feature: "Stores reports and history."
+  "cor":
+    name: "Alerts"
+    technology: "Email"
+    feature: "Notifies whoever must fix it."
 steps:
-  - null
-  - null
-  - null
-  - null
+  - "Reports come from app, web or bot."
+  - "The API saves it."
+  - "Once assigned, an email goes out."
+  - "The panel shows what is pending."
 videos:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "History"
+    altText: "A closed report opens its history, with every action, its author and its time."
+  - title: "New report"
+    altText: "A report about work at height is filled in with its photo and saved."
+  - title: "Red card"
+    altText: "The list of reports is filtered to show only red cards."
+  - title: "Details"
+    altText: "A report opens from the list with its photo, risk and deadline."
+  - title: "New report"
+    altText: "In the app, a report is filled in step by step, a photo is added and it is saved."
+  - title: "Details"
+    altText: "In the app, a report opens and its photo and details scroll by."
+  - title: "Red card"
+    altText: "In the app, the list is filtered to show only red cards."
 screenshots:
-  - title:
-    altText:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "List of reports"
+    altText: "Table of reports from several sites, with their risk, status and deadline."
+  - title: "Reports in the app"
+    altText: "List of reports on a phone, with the site, type and status of each one."
+  - title: "The hazard"
+    altText: "Report of an unshored trench, with its photo, its risk and its 48-hour deadline."
+  - title: "The fix"
+    altText: "Evidence of a repaired scaffold, with a full platform and its boards secured."
+  - title: "Details in the app"
+    altText: "Report of a slab edge without a guardrail on a phone, with its stages at the top."
+  - title: "Operations"
+    altText: "Total reports, how many are still open and a chart by month and status."
+  - title: "Times"
+    altText: "Eight response and resolution indicators, and how they change each month."
+  - title: "Red cards"
+    altText: "How many red cards there are, how many are still open and a chart by month."
 ---

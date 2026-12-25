@@ -3,70 +3,90 @@
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
 role: "Desarrollo completo"
-phrase: "Gestión de riesgos en obra para una constructora."
-problem: "Seguridad y Salud registraba los riesgos de cada obra en Excel, y las cargas pesadas de información tomaban de 2 a 3 minutos."
-outcome: "La plataforma reemplazó el Excel. La primera versión funcional de la app estuvo lista en un día."
+phrase: "Avisa de riesgos en obra y los sigue hasta resolverlos."
+problem: "Seguridad y Salud registraba los riesgos entre Excel y un sistema con demasiados errores."
+outcome: "EPLA reemplazó a ambos y conserva el historial. Cada reporte muestra riesgo, plazo y responsables."
 decisions:
-  - title: "Reportar donde ocurre el riesgo"
-    text: "Una app en Flutter, publicada en Android e iOS, para registrar desde la obra."
-  - title: "Aceptar un simple mensaje"
-    text: "Un bot de IA en WhatsApp registra y clasifica los reportes automáticamente."
-  - title: "Quitar la espera"
-    text: "Optimicé las cargas pesadas hasta dejarlas en segundos."
+  - title: "Reportar sin señal"
+    text: "La app guarda el reporte y lo envía al volver la conexión."
+  - title: "No avanzar sin evidencia"
+    text: "En la app, el plan de acción pide una prueba antes de seguir."
+  - title: "Calcular la gravedad"
+    text: "Una fórmula suma la tarea y lo que puede ocurrir. La tarjeta roja va al máximo."
 features:
   - title: "Todos los reportes en un lugar"
-    text: "Seguridad y Salud ve cada obra, su riesgo y su estado sin abrir un Excel."
-  - title: "Un reporte en pocos pasos"
-    text: "Obra, tipo de riesgo y foto, desde el celular."
-  - title: "El bot de WhatsApp"
-    text: "Escribes lo que viste y el bot lo convierte en un reporte clasificado."
+    text: "De la web, la app y un bot de WhatsApp, con su riesgo y estado."
+  - title: "Del riesgo a la solución"
+    text: "El reporte guarda la foto del problema y la de su corrección."
+  - title: "Métricas para decidir"
+    text: "Reportes por mes, tiempos y tarjetas rojas."
 stats:
-  - figure: "3.000"
-    text: "usuarios"
+  - figure: "~3.000"
+    text: "usuarios en su mejor momento"
   - figure: "~5.000"
-    text: "reportes al mes"
+    text: "reportes al mes en su mejor momento"
   - figure: "2–3 s"
     text: "en cargas que tomaban de 2 a 3 minutos"
 islands:
   "app":
     name: "App móvil"
     technology: "Flutter · Android e iOS"
-    feature: "Se registra el riesgo con su obra, su tipo y una foto."
+    feature: "Reportes desde la obra, aun sin señal."
   "bot":
     name: "Bot de WhatsApp"
-    technology: "WhatsApp"
-    feature: "Recibe el reporte como un mensaje cualquiera."
-  "ia":
-    name: "Clasificador"
-    technology: "IA"
-    feature: "Entiende el mensaje y le asigna un tipo de riesgo."
-  "api":
-    name: "API de EPLA"
-    technology:
-    feature: "Reúne los reportes que llegan de la app y del bot."
-  "db":
-    name: "Base de datos"
-    technology:
-    feature: "Guarda cada reporte con su obra y su estado."
+    technology: "Proyecto aparte"
+    feature: "Recoge reportes por chat y los envía."
   "web":
     name: "Panel web"
-    technology:
-    feature: "Seguridad y Salud revisa todas las obras en un lugar."
+    technology: "Vue · TypeScript"
+    feature: "Reportes y métricas."
+  "api":
+    name: "API de EPLA"
+    technology: "Django REST Framework"
+    feature: "Reúne y ordena los reportes."
+  "db":
+    name: "Base de datos"
+    technology: "MySQL"
+    feature: "Guarda reportes e historial."
+  "cor":
+    name: "Avisos"
+    technology: "Correo"
+    feature: "Avisa a quien debe resolver."
 steps:
-  - "Se reporta desde la app o con un mensaje."
-  - "La IA entiende el mensaje y lo clasifica."
-  - "El reporte queda guardado."
-  - "Seguridad y Salud lo ve en el panel."
+  - "Se reporta por la app, la web o el bot."
+  - "La API lo guarda."
+  - "Al asignarlo, se avisa por correo."
+  - "El panel muestra lo pendiente."
 videos:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "Historia"
+    altText: "Un reporte cerrado abre su historial, con cada acción, su autor y su hora."
+  - title: "Crear reporte"
+    altText: "Se llena un reporte de trabajo en altura con su foto y se guarda."
+  - title: "Tarjeta roja"
+    altText: "La lista de reportes se filtra y deja solo los de tarjeta roja."
+  - title: "Detalle"
+    altText: "Desde la lista se abre un reporte con su foto, su riesgo y su plazo."
+  - title: "Crear reporte"
+    altText: "En la app se llena un reporte paso a paso, se agrega una foto y se guarda."
+  - title: "Detalle"
+    altText: "En la app se abre un reporte y se recorren su foto y sus datos."
+  - title: "Tarjeta roja"
+    altText: "En la app la lista se filtra y deja solo los reportes de tarjeta roja."
 screenshots:
-  - title: "Panel de reportes"
-    altText:
-  - title: "Nuevo reporte"
-    altText:
-  - title: "Conversación con el bot"
-    altText:
+  - title: "Lista de reportes"
+    altText: "Tabla de reportes de varias obras, con su riesgo, su estado y su plazo."
+  - title: "Reportes en la app"
+    altText: "Lista de reportes en el celular, con la obra, el tipo y el estado de cada uno."
+  - title: "El riesgo"
+    altText: "Reporte de una zanja sin entibado, con su foto, su riesgo y su plazo de 48 horas."
+  - title: "La corrección"
+    altText: "Evidencia de un andamio corregido, con la plataforma completa y las tablas fijas."
+  - title: "Detalle en la app"
+    altText: "Reporte de un borde de losa sin baranda en el celular, con sus etapas arriba."
+  - title: "Operación"
+    altText: "Total de reportes, cuántos siguen abiertos y un gráfico por mes y estado."
+  - title: "Tiempos"
+    altText: "Ocho indicadores de respuesta y resolución, y su evolución mensual."
+  - title: "Tarjetas rojas"
+    altText: "Cuántas tarjetas rojas hay, cuántas siguen abiertas y un gráfico por mes."
 ---

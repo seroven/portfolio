@@ -112,7 +112,7 @@ test('la historia recorre los pasos en orden y se puede elegir uno', async ({
   await expect(steps(page).nth(0)).toHaveAttribute('aria-current', 'step', {
     timeout: 20_000,
   });
-  expect(await activeIslands(page)).toEqual(['api', 'app', 'bot', 'ia']);
+  expect(await activeIslands(page)).toEqual(['api', 'app', 'bot', 'web']);
   await expect(steps(page).nth(1)).toHaveAttribute('aria-current', 'step', {
     timeout: 20_000,
   });
@@ -121,7 +121,7 @@ test('la historia recorre los pasos en orden y se puede elegir uno', async ({
   await steps(page).nth(0).click();
   await expect(steps(page).nth(0)).toHaveAttribute('aria-current', 'step');
   await expect(current).toHaveCount(1);
-  expect(await activeIslands(page)).toEqual(['api', 'app', 'bot', 'ia']);
+  expect(await activeIslands(page)).toEqual(['api', 'app', 'bot', 'web']);
 });
 
 test('el pingüino de la isla cuenta qué hace, al pasar o al tocar', async ({
@@ -180,8 +180,8 @@ test('dos islas iguales no tienen el mismo pingüino', async ({ page }) => {
 });
 
 test('la tecnología sin dato dice "Por confirmar"', async ({ page }) => {
-  await openMap(page);
-  await expect(island(page, 'db').locator('.technology')).toHaveText(
+  await openMap(page, 'seima');
+  await expect(island(page, 'app').locator('.technology')).toHaveText(
     'Por confirmar',
     { useInnerText: true },
   );

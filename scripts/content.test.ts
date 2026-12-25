@@ -25,6 +25,17 @@ const readDoc = (route: string) =>
   );
 const doc = readDoc('proyectos/epla.md');
 
+/** Un proyecto válido y sin archivos, que no cambia si cambia EPLA. */
+const sample: ProjectData = {
+  ...epla,
+  videos: [{ device: 'browser', file: null }],
+  screenshots: [1, 2, 3].map((feature) => ({
+    feature,
+    device: 'browser',
+    file: null,
+  })),
+};
+
 const pair = { title: 'a', text: 'b' };
 const texts: ProjectTexts = {
   provenance: 'Personal',
@@ -42,12 +53,12 @@ const texts: ProjectTexts = {
     ]),
   ),
   steps: epla.map.steps.map(() => 'paso'),
-  videos: epla.videos.map(() => ({ title: null, altText: null })),
-  screenshots: epla.screenshots.map(() => ({ title: null, altText: null })),
+  videos: sample.videos.map(() => ({ title: null, altText: null })),
+  screenshots: sample.screenshots.map(() => ({ title: null, altText: null })),
 };
 const project = (id: string, shifts: Partial<ProjectData> = {}): Folder => ({
   id,
-  data: { ...epla, ...shifts },
+  data: { ...sample, ...shifts },
   es: texts,
   en: texts,
   media: [],
@@ -96,13 +107,13 @@ test('los datos comunes también se revisan', () => {
 });
 
 test('cada función lleva al menos una captura, sin tope', () => {
-  const [first, ...rest] = epla.screenshots;
+  const [first, ...rest] = sample.screenshots;
   const check = (screenshots: ProjectData['screenshots']) =>
-    messages({ ...epla, screenshots }, dataSchema as never).join();
-  assert.equal(check([...epla.screenshots, first!, first!]), '');
+    messages({ ...sample, screenshots }, dataSchema as never).join();
+  assert.equal(check([...sample.screenshots, first!, first!]), '');
   assert.match(check(rest), /al menos una/);
   assert.match(
-    check([...epla.screenshots, { ...first!, feature: 4 }]),
+    check([...sample.screenshots, { ...first!, feature: 4 }]),
     /al menos una/,
   );
 });
@@ -146,9 +157,14 @@ test('el mapa y sus textos nombran las mismas islas', () => {
 
 test('los textos salen del documento, sin que cambie su significado', () => {
   const es = writeTexts(doc, 'epla', 'es');
-  assert.match(es, /^phrase: "Gestión de riesgos/m);
-  assert.match(es, /^ {2}- figure: "3\.000"$/m);
-  const en = writeTexts(doc, 'epla', 'en');
+  assert.match(es, /^phrase: "Avisa de riesgos/m);
+  assert.match(es, /^ {2}- figure: "~3\.000"$/m);
+  // Un texto sin traducir queda vacío, no se inventa.
+  const missing = doc.replace(
+    /(\*\*frase\*\*.*\n.*\n {2}- en) .*/,
+    '$1 (Falta):',
+  );
+  const en = writeTexts(missing, 'epla', 'en');
   assert.match(en, /^phrase:$/m);
 });
 

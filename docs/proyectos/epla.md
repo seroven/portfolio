@@ -8,14 +8,14 @@
 - **orden** (Definido; número): 1
 - **ambiente** (Definido; opciones: día, hielo blanco, ventisca, atardecer, noche): día
 - **plataforma** (Definido; opciones: web, móvil, web y móvil): web y móvil
-- **situacion** (Por afinar; opciones: en producción, en beta, en desarrollo, retirado): en producción
+- **situacion** (Definido; opciones: en producción, en beta, en desarrollo, retirado): en producción
 - **procedencia**
   - es (Definido): Grupo Flesan
   - en (Definido): Grupo Flesan
 - **rol**
-  - es (Por afinar): Desarrollo completo
-  - en (Falta):
-- **tecnologias** (Por afinar; de 1 a 4, separadas por comas): Flutter, WhatsApp
+  - es (Definido): Desarrollo completo
+  - en (Definido): End-to-end development
+- **tecnologias** (Definido; de 1 a 4, separadas por comas): Flutter, Vue, Django, MySQL
 
 ### Enlaces (de 0 a 3)
 
@@ -31,261 +31,381 @@
 **Total de la ficha:** máx. 250 palabras por idioma, sumando las secciones 3, 4 y 5.
 
 - **frase** (máx. 90)
-  - es (Por afinar): Gestión de riesgos en obra para una constructora.
-  - en (Falta):
+  - es (Definido): Avisa de riesgos en obra y los sigue hasta resolverlos.
+  - en (Definido): Flags hazards on building sites and tracks them until fixed.
 - **problema** (máx. 220)
-  - es (Por afinar): Seguridad y Salud registraba los riesgos de cada obra en Excel, y las cargas pesadas de información tomaban de 2 a 3 minutos.
-  - en (Falta):
+  - es (Definido): Seguridad y Salud registraba los riesgos entre Excel y un sistema con demasiados errores.
+  - en (Definido): Health and Safety logged hazards in Excel and an older system full of errors.
 - **resultado** (máx. 180)
-  - es (Por afinar): La plataforma reemplazó el Excel. La primera versión funcional de la app estuvo lista en un día.
-  - en (Falta):
+  - es (Definido): EPLA reemplazó a ambos y conserva el historial. Cada reporte muestra riesgo, plazo y responsables.
+  - en (Definido): EPLA replaced both and keeps the history. Every report shows risk, deadline and people in charge.
 
 ### Lo que decidí (de 2 a 3)
 
 - **decision-1-titulo** (máx. 35)
-  - es (Por afinar): Reportar donde ocurre el riesgo
-  - en (Falta):
+  - es (Definido): Reportar sin señal
+  - en (Definido): Report with no signal
 - **decision-1-texto** (máx. 110)
-  - es (Por afinar): Una app en Flutter, publicada en Android e iOS, para registrar desde la obra.
-  - en (Falta):
+  - es (Definido): La app guarda el reporte y lo envía al volver la conexión.
+  - en (Definido): The app keeps the report and sends it once back online.
 
 - **decision-2-titulo** (máx. 35)
-  - es (Por afinar): Aceptar un simple mensaje
-  - en (Falta):
+  - es (Definido): No avanzar sin evidencia
+  - en (Definido): No progress without evidence
 - **decision-2-texto** (máx. 110)
-  - es (Por afinar): Un bot de IA en WhatsApp registra y clasifica los reportes automáticamente.
-  - en (Falta):
+  - es (Definido): En la app, el plan de acción pide una prueba antes de seguir.
+  - en (Definido): In the app, the action plan needs proof before moving on.
 
 - **decision-3-titulo** (máx. 35)
-  - es (Por afinar): Quitar la espera
-  - en (Falta):
+  - es (Definido): Calcular la gravedad
+  - en (Definido): Calculate the severity
 - **decision-3-texto** (máx. 110)
-  - es (Por afinar): Optimicé las cargas pesadas hasta dejarlas en segundos.
-  - en (Falta):
+  - es (Definido): Una fórmula suma la tarea y lo que puede ocurrir. La tarjeta roja va al máximo.
+  - en (Definido): A formula adds up the task and what could happen. A red card gets the top level.
 
 ### Cómo se usa (de 3 a 3)
 
 - **funcion-1-titulo** (máx. 30)
-  - es (Por afinar): Todos los reportes en un lugar
-  - en (Falta):
+  - es (Definido): Todos los reportes en un lugar
+  - en (Definido): Every report in one place
 - **funcion-1-texto** (máx. 90)
-  - es (Por afinar): Seguridad y Salud ve cada obra, su riesgo y su estado sin abrir un Excel.
-  - en (Falta):
+  - es (Definido): De la web, la app y un bot de WhatsApp, con su riesgo y estado.
+  - en (Definido): From the web, the app and a WhatsApp bot, with risk and status.
 
 - **funcion-2-titulo** (máx. 30)
-  - es (Por afinar): Un reporte en pocos pasos
-  - en (Falta):
+  - es (Definido): Del riesgo a la solución
+  - en (Definido): From hazard to fix
 - **funcion-2-texto** (máx. 90)
-  - es (Por afinar): Obra, tipo de riesgo y foto, desde el celular.
-  - en (Falta):
+  - es (Definido): El reporte guarda la foto del problema y la de su corrección.
+  - en (Definido): Each report holds photos of the problem and of its fix.
 
 - **funcion-3-titulo** (máx. 30)
-  - es (Por afinar): El bot de WhatsApp
-  - en (Falta):
+  - es (Definido): Métricas para decidir
+  - en (Definido): Metrics to decide with
 - **funcion-3-texto** (máx. 90)
-  - es (Por afinar): Escribes lo que viste y el bot lo convierte en un reporte clasificado.
-  - en (Falta):
+  - es (Definido): Reportes por mes, tiempos y tarjetas rojas.
+  - en (Definido): Monthly reports, times and red cards.
 
 ## 4. Números
 
 ### Cifras (de 2 a 3, opcional)
 
 - **numero-1-cifra**
-  - es (Por afinar): 3.000
-  - en (Falta):
+  - es (Definido): ~3.000
+  - en (Definido): ~3,000
 - **numero-1-texto** (máx. 50)
-  - es (Por afinar): usuarios
-  - en (Falta):
-- **numero-1-fuente** (Por afinar): CV
+  - es (Definido): usuarios en su mejor momento
+  - en (Definido): users at its peak
+- **numero-1-fuente** (Definido): estimación de Sebastián del momento de mayor uso, diciembre de 2026; también en el CV
 
 - **numero-2-cifra**
-  - es (Por afinar): ~5.000
-  - en (Falta):
+  - es (Definido): ~5.000
+  - en (Definido): ~5,000
 - **numero-2-texto** (máx. 50)
-  - es (Por afinar): reportes al mes
-  - en (Falta):
-- **numero-2-fuente** (Por afinar): CV
+  - es (Definido): reportes al mes en su mejor momento
+  - en (Definido): reports per month at its peak
+- **numero-2-fuente** (Definido): estimación de Sebastián del momento de mayor uso, diciembre de 2026; también en el CV
 
 - **numero-3-cifra**
-  - es (Por afinar): 2–3 s
-  - en (Falta):
+  - es (Definido): 2–3 s
+  - en (Definido): 2–3 s
 - **numero-3-texto** (máx. 50)
-  - es (Por afinar): en cargas que tomaban de 2 a 3 minutos
-  - en (Falta):
-- **numero-3-fuente** (Por afinar): CV
+  - es (Definido): en cargas que tomaban de 2 a 3 minutos
+  - en (Definido): for loads that used to take 2 to 3 minutes
+- **numero-3-fuente** (Definido): CV; confirmada por Sebastián, diciembre de 2026
 
 ## 5. Mapa del sistema
 
 ### Capas
 
-- **capa-interfaz** (Por afinar): App móvil en Flutter y panel web
-- **capa-logica** (Por afinar): API que reúne los reportes de la app y del bot
-- **capa-datos** (Por afinar): Base de datos con cada reporte
-- **capa-ia** (Por afinar): Clasificador que asigna el tipo de riesgo
-- **capa-externos** (Por afinar): WhatsApp
-- **capa-despliegue** (Falta):
+- **capa-interfaz** (Definido): App móvil en Flutter para Android e iOS, y panel web en Vue y TypeScript
+- **capa-logica** (Definido): API en Django REST Framework
+- **capa-datos** (Definido): MySQL
+- **capa-ia** (Definido): No tiene: la gravedad sale de una fórmula
+- **capa-externos** (Definido): Correo, y un bot de WhatsApp que es un proyecto aparte y envía sus reportes con una integración
+- **capa-despliegue** (Definido): Existe, pero va sin isla: no se muestra infraestructura
 
 ### Islas (de 3 a 7)
 
-- **isla-1-id** (Por afinar): app
-- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mobile
+- **isla-1-id** (Definido): app
+- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mobile
 - **isla-1-nombre** (máx. 20)
-  - es (Por afinar): App móvil
-  - en (Falta):
+  - es (Definido): App móvil
+  - en (Definido): Mobile app
 - **isla-1-tecnologia** (máx. 28)
-  - es (Por afinar): Flutter · Android e iOS
-  - en (Falta):
+  - es (Definido): Flutter · Android e iOS
+  - en (Definido): Flutter · Android and iOS
 - **isla-1-funcion** (máx. 70)
-  - es (Por afinar): Se registra el riesgo con su obra, su tipo y una foto.
-  - en (Falta):
+  - es (Definido): Reportes desde la obra, aun sin señal.
+  - en (Definido): Reports from the site, even offline.
 
-- **isla-2-id** (Por afinar): bot
-- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): chat
+- **isla-2-id** (Definido): bot
+- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): chat
 - **isla-2-nombre** (máx. 20)
-  - es (Por afinar): Bot de WhatsApp
-  - en (Falta):
+  - es (Definido): Bot de WhatsApp
+  - en (Definido): WhatsApp bot
 - **isla-2-tecnologia** (máx. 28)
-  - es (Por afinar): WhatsApp
-  - en (Falta):
+  - es (Definido): Proyecto aparte
+  - en (Definido): Separate project
 - **isla-2-funcion** (máx. 70)
-  - es (Por afinar): Recibe el reporte como un mensaje cualquiera.
-  - en (Falta):
+  - es (Definido): Recoge reportes por chat y los envía.
+  - en (Definido): Collects reports by chat and sends them.
 
-- **isla-3-id** (Por afinar): ia
-- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): ai
+- **isla-3-id** (Definido): web
+- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-3-nombre** (máx. 20)
-  - es (Por afinar): Clasificador
-  - en (Falta):
+  - es (Definido): Panel web
+  - en (Definido): Web panel
 - **isla-3-tecnologia** (máx. 28)
-  - es (Por afinar): IA
-  - en (Falta):
+  - es (Definido): Vue · TypeScript
+  - en (Definido): Vue · TypeScript
 - **isla-3-funcion** (máx. 70)
-  - es (Por afinar): Entiende el mensaje y le asigna un tipo de riesgo.
-  - en (Falta):
+  - es (Definido): Reportes y métricas.
+  - en (Definido): Reports and metrics.
 
-- **isla-4-id** (Por afinar): api
-- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
+- **isla-4-id** (Definido): api
+- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
 - **isla-4-nombre** (máx. 20)
-  - es (Por afinar): API de EPLA
-  - en (Falta):
+  - es (Definido): API de EPLA
+  - en (Definido): EPLA API
 - **isla-4-tecnologia** (máx. 28)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Django REST Framework
+  - en (Definido): Django REST Framework
 - **isla-4-funcion** (máx. 70)
-  - es (Por afinar): Reúne los reportes que llegan de la app y del bot.
-  - en (Falta):
+  - es (Definido): Reúne y ordena los reportes.
+  - en (Definido): Gathers and sorts the reports.
 
-- **isla-5-id** (Por afinar): db
-- **isla-5-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
+- **isla-5-id** (Definido): db
+- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
 - **isla-5-nombre** (máx. 20)
-  - es (Por afinar): Base de datos
-  - en (Falta):
+  - es (Definido): Base de datos
+  - en (Definido): Database
 - **isla-5-tecnologia** (máx. 28)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): MySQL
+  - en (Definido): MySQL
 - **isla-5-funcion** (máx. 70)
-  - es (Por afinar): Guarda cada reporte con su obra y su estado.
-  - en (Falta):
+  - es (Definido): Guarda reportes e historial.
+  - en (Definido): Stores reports and history.
 
-- **isla-6-id** (Por afinar): web
-- **isla-6-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
+- **isla-6-id** (Definido): cor
+- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): email
 - **isla-6-nombre** (máx. 20)
-  - es (Por afinar): Panel web
-  - en (Falta):
+  - es (Definido): Avisos
+  - en (Definido): Alerts
 - **isla-6-tecnologia** (máx. 28)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Correo
+  - en (Definido): Email
 - **isla-6-funcion** (máx. 70)
-  - es (Por afinar): Seguridad y Salud revisa todas las obras en un lugar.
-  - en (Falta):
+  - es (Definido): Avisa a quien debe resolver.
+  - en (Definido): Notifies whoever must fix it.
 
 ### Pasos (de 3 a 4)
 
 - **paso-1-texto** (máx. 50)
-  - es (Por afinar): Se reporta desde la app o con un mensaje.
-  - en (Falta):
-- **paso-1-ruta** (Por afinar; ruta): app > api, bot > ia
+  - es (Definido): Se reporta por la app, la web o el bot.
+  - en (Definido): Reports come from app, web or bot.
+- **paso-1-ruta** (Definido; ruta): app > api, web > api, bot > api
 
 - **paso-2-texto** (máx. 50)
-  - es (Por afinar): La IA entiende el mensaje y lo clasifica.
-  - en (Falta):
-- **paso-2-ruta** (Por afinar; ruta): ia > api
+  - es (Definido): La API lo guarda.
+  - en (Definido): The API saves it.
+- **paso-2-ruta** (Definido; ruta): api > db
 
 - **paso-3-texto** (máx. 50)
-  - es (Por afinar): El reporte queda guardado.
-  - en (Falta):
-- **paso-3-ruta** (Por afinar; ruta): api > db
+  - es (Definido): Al asignarlo, se avisa por correo.
+  - en (Definido): Once assigned, an email goes out.
+- **paso-3-ruta** (Definido; ruta): api > cor
 
 - **paso-4-texto** (máx. 50)
-  - es (Por afinar): Seguridad y Salud lo ve en el panel.
-  - en (Falta):
-- **paso-4-ruta** (Por afinar; ruta): api > web
+  - es (Definido): El panel muestra lo pendiente.
+  - en (Definido): The panel shows what is pending.
+- **paso-4-ruta** (Definido; ruta): db > api > web
 
 ## 6. Medios
 
 ### Videos (1 o más)
 
 - **video-1-plataforma** (Definido; opciones: navegador, celular): navegador
-- **video-1-pantalla** (Falta):
-- **video-1-accion** (Falta):
+- **video-1-pantalla** (Definido): Gestión del reporte, cerrado
+- **video-1-accion** (Definido): abre la auditoría, recorre la línea de tiempo y la cierra
 - **video-1-medidas** (Definido): 1280 × 800
-- **video-1-archivo** (Falta):
+- **video-1-archivo** (Definido): historia.mp4
 - **video-1-titulo** (máx. 22)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Historia
+  - en (Definido): History
 - **video-1-alternativo**
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Un reporte cerrado abre su historial, con cada acción, su autor y su hora.
+  - en (Definido): A closed report opens its history, with every action, its author and its time.
 
-- **video-2-plataforma** (Definido; opciones: navegador, celular): celular
-- **video-2-pantalla** (Falta):
-- **video-2-accion** (Falta):
-- **video-2-medidas** (Definido): 1080 × 2280
-- **video-2-archivo** (Falta):
+- **video-2-plataforma** (Definido; opciones: navegador, celular): navegador
+- **video-2-pantalla** (Definido): Nuevo reporte
+- **video-2-accion** (Definido): llena el formulario, marca tarjeta roja, adjunta la foto y guarda
+- **video-2-medidas** (Definido): 1280 × 800
+- **video-2-archivo** (Definido): crear.mp4
 - **video-2-titulo** (máx. 22)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Crear reporte
+  - en (Definido): New report
 - **video-2-alternativo**
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Se llena un reporte de trabajo en altura con su foto y se guarda.
+  - en (Definido): A report about work at height is filled in with its photo and saved.
+
+- **video-3-plataforma** (Definido; opciones: navegador, celular): navegador
+- **video-3-pantalla** (Definido): Reportabilidad
+- **video-3-accion** (Definido): filtra los reportes con tarjeta roja y vuelve a la lista completa
+- **video-3-medidas** (Definido): 1280 × 800
+- **video-3-archivo** (Definido): tarjeta-roja.mp4
+- **video-3-titulo** (máx. 22)
+  - es (Definido): Tarjeta roja
+  - en (Definido): Red card
+- **video-3-alternativo**
+  - es (Definido): La lista de reportes se filtra y deja solo los de tarjeta roja.
+  - en (Definido): The list of reports is filtered to show only red cards.
+
+- **video-4-plataforma** (Definido; opciones: navegador, celular): navegador
+- **video-4-pantalla** (Definido): Reportabilidad y gestión del reporte
+- **video-4-accion** (Definido): abre el primer reporte y vuelve a la lista
+- **video-4-medidas** (Definido): 1280 × 800
+- **video-4-archivo** (Definido): detalle.mp4
+- **video-4-titulo** (máx. 22)
+  - es (Definido): Detalle
+  - en (Definido): Details
+- **video-4-alternativo**
+  - es (Definido): Desde la lista se abre un reporte con su foto, su riesgo y su plazo.
+  - en (Definido): A report opens from the list with its photo, risk and deadline.
+
+- **video-5-plataforma** (Definido; opciones: navegador, celular): celular
+- **video-5-pantalla** (Definido): Nuevo reporte
+- **video-5-accion** (Definido): llena el formulario, elige la foto y guarda
+- **video-5-medidas** (Definido): 1080 × 2280
+- **video-5-archivo** (Definido): app-crear.mp4
+- **video-5-titulo** (máx. 22)
+  - es (Definido): Crear reporte
+  - en (Definido): New report
+- **video-5-alternativo**
+  - es (Definido): En la app se llena un reporte paso a paso, se agrega una foto y se guarda.
+  - en (Definido): In the app, a report is filled in step by step, a photo is added and it is saved.
+
+- **video-6-plataforma** (Definido; opciones: navegador, celular): celular
+- **video-6-pantalla** (Definido): Reportes y detalle
+- **video-6-accion** (Definido): abre un reporte, lo recorre y vuelve a la lista
+- **video-6-medidas** (Definido): 1080 × 2280
+- **video-6-archivo** (Definido): app-detalle.mp4
+- **video-6-titulo** (máx. 22)
+  - es (Definido): Detalle
+  - en (Definido): Details
+- **video-6-alternativo**
+  - es (Definido): En la app se abre un reporte y se recorren su foto y sus datos.
+  - en (Definido): In the app, a report opens and its photo and details scroll by.
+
+- **video-7-plataforma** (Definido; opciones: navegador, celular): celular
+- **video-7-pantalla** (Definido): Reportes
+- **video-7-accion** (Definido): filtra por tarjeta roja y recorre la lista
+- **video-7-medidas** (Definido): 1080 × 2280
+- **video-7-archivo** (Definido): app-tarjeta-roja.mp4
+- **video-7-titulo** (máx. 22)
+  - es (Definido): Tarjeta roja
+  - en (Definido): Red card
+- **video-7-alternativo**
+  - es (Definido): En la app la lista se filtra y deja solo los reportes de tarjeta roja.
+  - en (Definido): In the app, the list is filtered to show only red cards.
 
 ### Capturas (3 o más)
 
 - **captura-1-funcion** (Definido; opciones: 1, 2, 3): 1
-- **captura-1-pantalla** (Por afinar): Panel de reportes
-- **captura-1-accion** (Falta):
+- **captura-1-pantalla** (Definido): Reportabilidad
+- **captura-1-accion** (Definido): la lista con el riesgo y el estado de cada reporte
 - **captura-1-medidas** (Definido): 1600 × 1000
-- **captura-1-archivo** (Falta):
+- **captura-1-archivo** (Definido): captura-lista.png
 - **captura-1-titulo** (máx. 28)
-  - es (Por afinar): Panel de reportes
-  - en (Falta):
+  - es (Definido): Lista de reportes
+  - en (Definido): List of reports
 - **captura-1-alternativo**
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Tabla de reportes de varias obras, con su riesgo, su estado y su plazo.
+  - en (Definido): Table of reports from several sites, with their risk, status and deadline.
 
-- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 2
-- **captura-2-pantalla** (Por afinar): Nuevo reporte
-- **captura-2-accion** (Falta):
+- **captura-2-funcion** (Definido; opciones: 1, 2, 3): 1
+- **captura-2-pantalla** (Definido): Reportes, en claro
+- **captura-2-accion** (Definido): las tarjetas con su estado
 - **captura-2-medidas** (Definido): 1080 × 2280
-- **captura-2-archivo** (Falta):
+- **captura-2-archivo** (Definido): captura-app-lista.png
 - **captura-2-titulo** (máx. 28)
-  - es (Por afinar): Nuevo reporte
-  - en (Falta):
+  - es (Definido): Reportes en la app
+  - en (Definido): Reports in the app
 - **captura-2-alternativo**
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Lista de reportes en el celular, con la obra, el tipo y el estado de cada uno.
+  - en (Definido): List of reports on a phone, with the site, type and status of each one.
 
-- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 3
-- **captura-3-pantalla** (Por afinar): Conversación con el bot
-- **captura-3-accion** (Falta):
-- **captura-3-medidas** (Definido): 1080 × 2280
-- **captura-3-archivo** (Falta):
+- **captura-3-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-3-pantalla** (Definido): Gestión del reporte
+- **captura-3-accion** (Definido): una zanja sin entibado, con su riesgo y su plazo
+- **captura-3-medidas** (Definido): 1600 × 1000
+- **captura-3-archivo** (Definido): captura-detalle.png
 - **captura-3-titulo** (máx. 28)
-  - es (Por afinar): Conversación con el bot
-  - en (Falta):
+  - es (Definido): El riesgo
+  - en (Definido): The hazard
 - **captura-3-alternativo**
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Reporte de una zanja sin entibado, con su foto, su riesgo y su plazo de 48 horas.
+  - en (Definido): Report of an unshored trench, with its photo, its risk and its 48-hour deadline.
+
+- **captura-4-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-4-pantalla** (Definido): Plan de acción: evidencia
+- **captura-4-accion** (Definido): la foto del andamio ya corregido
+- **captura-4-medidas** (Definido): 1600 × 1000
+- **captura-4-archivo** (Definido): captura-correccion.png
+- **captura-4-titulo** (máx. 28)
+  - es (Definido): La corrección
+  - en (Definido): The fix
+- **captura-4-alternativo**
+  - es (Definido): Evidencia de un andamio corregido, con la plataforma completa y las tablas fijas.
+  - en (Definido): Evidence of a repaired scaffold, with a full platform and its boards secured.
+
+- **captura-5-funcion** (Definido; opciones: 1, 2, 3): 2
+- **captura-5-pantalla** (Definido): Detalle del reporte
+- **captura-5-accion** (Definido): la foto, los datos y las etapas
+- **captura-5-medidas** (Definido): 1080 × 2280
+- **captura-5-archivo** (Definido): captura-app-detalle.png
+- **captura-5-titulo** (máx. 28)
+  - es (Definido): Detalle en la app
+  - en (Definido): Details in the app
+- **captura-5-alternativo**
+  - es (Definido): Reporte de un borde de losa sin baranda en el celular, con sus etapas arriba.
+  - en (Definido): Report of a slab edge without a guardrail on a phone, with its stages at the top.
+
+- **captura-6-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-6-pantalla** (Definido): Métricas: operación
+- **captura-6-accion** (Definido): los totales y los reportes por mes
+- **captura-6-medidas** (Definido): 1600 × 1000
+- **captura-6-archivo** (Definido): captura-operacion.png
+- **captura-6-titulo** (máx. 28)
+  - es (Definido): Operación
+  - en (Definido): Operations
+- **captura-6-alternativo**
+  - es (Definido): Total de reportes, cuántos siguen abiertos y un gráfico por mes y estado.
+  - en (Definido): Total reports, how many are still open and a chart by month and status.
+
+- **captura-7-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-7-pantalla** (Definido): Métricas: tiempos
+- **captura-7-accion** (Definido): los indicadores y la evolución mensual
+- **captura-7-medidas** (Definido): 1600 × 1000
+- **captura-7-archivo** (Definido): captura-tiempos.png
+- **captura-7-titulo** (máx. 28)
+  - es (Definido): Tiempos
+  - en (Definido): Times
+- **captura-7-alternativo**
+  - es (Definido): Ocho indicadores de respuesta y resolución, y su evolución mensual.
+  - en (Definido): Eight response and resolution indicators, and how they change each month.
+
+- **captura-8-funcion** (Definido; opciones: 1, 2, 3): 3
+- **captura-8-pantalla** (Definido): Métricas: tarjeta roja
+- **captura-8-accion** (Definido): los indicadores de los casos críticos
+- **captura-8-medidas** (Definido): 1600 × 1000
+- **captura-8-archivo** (Definido): captura-tarjeta-roja.png
+- **captura-8-titulo** (máx. 28)
+  - es (Definido): Tarjetas rojas
+  - en (Definido): Red cards
+- **captura-8-alternativo**
+  - es (Definido): Cuántas tarjetas rojas hay, cuántas siguen abiertas y un gráfico por mes.
+  - en (Definido): How many red cards there are, how many are still open and a chart by month.
 
 ## 7. Animaciones propias
 
@@ -296,17 +416,11 @@
 
 ## 8. Pendientes
 
-- **Falta, Mapa del sistema:** `capa-despliegue`, `isla-4-tecnologia`, `isla-5-tecnologia`, `isla-6-tecnologia`
-- **Falta, Medios:** `video-1-pantalla`, `video-1-accion`, `video-1-archivo`, `video-1-titulo`, `video-1-alternativo`, `video-2-pantalla`, `video-2-accion`, `video-2-archivo`, `video-2-titulo`, `video-2-alternativo`, `captura-1-accion`, `captura-1-archivo`, `captura-1-alternativo`, `captura-2-accion`, `captura-2-archivo`, `captura-2-alternativo`, `captura-3-accion`, `captura-3-archivo`, `captura-3-alternativo`
-- **Por afinar, Resumen:** `situacion`, `rol`, `tecnologias`
-- **Por afinar, Textos de la ficha:** `frase`, `problema`, `resultado`, `decision-1-titulo`, `decision-1-texto`, `decision-2-titulo`, `decision-2-texto`, `decision-3-titulo`, `decision-3-texto`, `funcion-1-titulo`, `funcion-1-texto`, `funcion-2-titulo`, `funcion-2-texto`, `funcion-3-titulo`, `funcion-3-texto`
-- **Por afinar, Números:** `numero-1-cifra`, `numero-1-texto`, `numero-1-fuente`, `numero-2-cifra`, `numero-2-texto`, `numero-2-fuente`, `numero-3-cifra`, `numero-3-texto`, `numero-3-fuente`
-- **Por afinar, Mapa del sistema:** `capa-interfaz`, `capa-logica`, `capa-datos`, `capa-ia`, `capa-externos`, `isla-1-id`, `isla-1-pieza`, `isla-1-nombre`, `isla-1-tecnologia`, `isla-1-funcion`, `isla-2-id`, `isla-2-pieza`, `isla-2-nombre`, `isla-2-tecnologia`, `isla-2-funcion`, `isla-3-id`, `isla-3-pieza`, `isla-3-nombre`, `isla-3-tecnologia`, `isla-3-funcion`, `isla-4-id`, `isla-4-pieza`, `isla-4-nombre`, `isla-4-funcion`, `isla-5-id`, `isla-5-pieza`, `isla-5-nombre`, `isla-5-funcion`, `isla-6-id`, `isla-6-pieza`, `isla-6-nombre`, `isla-6-funcion`, `paso-1-texto`, `paso-1-ruta`, `paso-2-texto`, `paso-2-ruta`, `paso-3-texto`, `paso-3-ruta`, `paso-4-texto`, `paso-4-ruta`
-- **Por afinar, Medios:** `captura-1-pantalla`, `captura-1-titulo`, `captura-2-pantalla`, `captura-2-titulo`, `captura-3-pantalla`, `captura-3-titulo`
-- **Falta traducir:** 44 textos
+Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-25: textos, cifras, mapa, videos y capturas definitivos, en los dos idiomas. El bot de WhatsApp queda como un proyecto aparte que se integra, y el mapa ya no lleva IA
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa
 - 2026-12-24: se crea el documento con lo decidido y con los textos del prototipo como referencia
