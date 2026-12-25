@@ -14,13 +14,10 @@ decisions:
 features:
   - title: "Editor de sincronía"
     text: "La letra avanza con la canción y se ajusta al momento exacto."
-    altText:
   - title: "Etiquetas por sílaba"
     text: "Cada sílaba puede llevar su propia marca para la práctica."
-    altText:
   - title: "Modo práctica"
     text:
-    altText:
 stats: []
 islands:
   "spo":
@@ -44,5 +41,13 @@ steps:
   - "Sincronizas y etiquetas cada sílaba."
   - "La letra avanza contigo al practicar."
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title: "Editor"
+    altText:
+  - title: "Etiquetas"
+    altText:
+  - title: "Práctica"
+    altText:
 ---

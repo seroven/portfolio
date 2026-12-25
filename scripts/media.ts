@@ -12,7 +12,7 @@ import { read } from './document.ts';
 const MB = 1024 * 1024;
 /** Un video se descarga en el celular de quien visita: pesa poco o no va. */
 const WEIGHT = { video: 3 * MB, screenshot: 2 * MB, cover: 0.25 * MB };
-const SECONDS = { minimum: 6, maximum: 10 };
+const SECONDS = { minimum: 6, maximum: 15 };
 
 export interface Video {
   width: number;

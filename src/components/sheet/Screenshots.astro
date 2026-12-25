@@ -1,0 +1,83 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import Pager from '../base/Pager.astro';
+import Screenshot from './Screenshot.astro';
+
+/**
+ * Las capturas de una función. Si son varias, las pasa quien visita: con los
+ * botones, con las flechas del teclado o deslizando.
+ */
+interface Props {
+  project: Pick<Project, 'screenshots' | 'texts'>;
+  feature: number;
+}
+
+const { project, feature } = Astro.props;
+const both = inBoth(project.texts);
+const own = project.screenshots
+  .map((screenshot, index) => ({ ...screenshot, index }))
+  .filter((screenshot) => screenshot.feature === feature);
+const ready = own.filter(({ image }) => image);
+// Las que faltan no cuentan, salvo que no haya ninguna.
+const shown = ready.length ? ready : own.slice(0, 1);
+const altText = (index: number) => {
+  const { es, en } = both((t) => t.screenshots[index]!.altText);
+  return { es: es ?? '', en: en ?? es ?? '' };
+};
+---
+
+{shown.length === 1 ? (
+  <Screenshot
+    device={shown[0]!.device}
+    image={shown[0]!.image}
+    altText={altText(shown[0]!.index)}
+  />
+) : (
+  <div class="gallery" data-gallery>
+    <div class="reel" data-reel>
+      {shown.map(({ device, image, index }) => (
+        <div class="item">
+          <Screenshot {device} {image} altText={altText(index)} />
+        </div>
+      ))}
+    </div>
+    <Pager
+      previous="sheet.screenshot.previous"
+      next="sheet.screenshot.next"
+      live
+      titles={shown.map(({ index }) => ({
+        texts: both((t) => t.screenshots[index]!.title),
+        field: `captura-${index + 1}-titulo`,
+      }))}
+    />
+  </div>
+)}
+
+<style>
+  .reel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    margin-bottom: 14px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  /* Sin JavaScript la barra es lo único que dice que hay más. */
+  @media (scripting: enabled) {
+    .reel {
+      scrollbar-width: none;
+    }
+
+    .reel::-webkit-scrollbar {
+      display: none;
+    }
+  }
+</style>

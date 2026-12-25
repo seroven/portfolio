@@ -14,7 +14,8 @@ const docTemplate = read('proyecto');
 function copyDoc() {
   const withoutNotes = docTemplate.replace(/ *<!--[\s\S]*?-->\n/g, '');
   const parts = withoutNotes.split(/(?=^#{2,3} )/m).map((part) => {
-    const minimum = /^### .*\(de (\d+) a \d+(, opcional)?\)/.exec(part);
+    const minimum =
+      /^### .*\((?:de )?(\d+) (?:a \d+|o más)(, opcional)?\)/.exec(part);
     if (!minimum) return part;
     const [title, ...rest] = part.split('\n\n');
     const times = minimum[2] ? 0 : Number(minimum[1]);

@@ -16,13 +16,10 @@ decisions:
 features:
   - title:
     text:
-    altText:
   - title:
     text:
-    altText:
   - title:
     text:
-    altText:
 stats:
   - figure:
     text:
@@ -59,5 +56,13 @@ steps:
   - null
   - null
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title:
+    altText:
+  - title:
+    altText:
+  - title:
+    altText:
 ---

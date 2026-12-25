@@ -19,8 +19,12 @@ export const MAX_LENGTHS = {
   'isla-n-tecnologia': 28,
   'isla-n-funcion': 70,
   'paso-n-texto': 50,
+  'video-n-titulo': 22,
+  'captura-n-titulo': 28,
 } as const;
 export const MAX_MAIN = 5;
+/** Las funciones de "Cómo se usa", por su número en el documento. */
+export const FEATURES = [1, 2, 3];
 
 /**
  * Un campo vacío es un pendiente y se ve marcado en el sitio. Un campo que no
@@ -56,11 +60,9 @@ export const textsSchema = z.strictObject({
       z.strictObject({
         title: text('funcion-n-titulo'),
         text: text('funcion-n-texto'),
-        /** Describe la captura de esta función. */
-        altText: text(),
       }),
     )
-    .length(3, 'deben ser 3'),
+    .length(FEATURES.length, 'deben ser 3'),
   /** Vacío si no hay cifras reales: la sección no aparece. */
   stats: z
     .array(z.strictObject({ figure: text(), text: text('numero-n-texto') }))
@@ -76,8 +78,13 @@ export const textsSchema = z.strictObject({
     }),
   ),
   steps: z.array(text('paso-n-texto')),
-  /** Lo que se ve en cada video, en el orden de `data.ts`. */
-  videos: z.array(text()),
+  /** El nombre de cada uno y lo que se ve, en el orden de `data.ts`. */
+  videos: z.array(
+    z.strictObject({ title: text('video-n-titulo'), altText: text() }),
+  ),
+  screenshots: z.array(
+    z.strictObject({ title: text('captura-n-titulo'), altText: text() }),
+  ),
 });
 export type ProjectTexts = z.infer<typeof textsSchema>;
 
@@ -111,12 +118,16 @@ export const dataSchema = z.strictObject({
   /** La portada de cada video es una imagen con su mismo nombre, en `.webp`. */
   videos: z
     .array(z.strictObject({ device, file }))
-    .min(1, 'debe haber 1 o 2')
-    .max(2, 'debe haber 1 o 2'),
-  /** Una por función, en el mismo orden. */
+    .min(1, 'debe haber al menos 1'),
+  /** `feature` es el número de la función a la que acompaña. */
   screenshots: z
-    .array(z.strictObject({ device, file }))
-    .length(3, 'deben ser 3'),
+    .array(z.strictObject({ feature: z.int(), device, file }))
+    .refine(
+      (list) =>
+        FEATURES.every((n) => list.some(({ feature }) => feature === n)) &&
+        list.every(({ feature }) => FEATURES.includes(feature)),
+      'cada función, de la 1 a la 3, lleva al menos una',
+    ),
   map: z.strictObject({
     shape: z.int(),
     islands: z

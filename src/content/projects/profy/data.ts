@@ -12,9 +12,9 @@ export const data: ProjectData = {
   links: [],
   videos: [{ device: 'browser', file: null }],
   screenshots: [
-    { device: 'browser', file: null },
-    { device: 'browser', file: null },
-    { device: 'browser', file: null },
+    { feature: 1, device: 'browser', file: null },
+    { feature: 2, device: 'browser', file: null },
+    { feature: 3, device: 'browser', file: null },
   ],
   map: {
     shape: 6,

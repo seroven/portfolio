@@ -202,9 +202,12 @@ function checkGroup(
   docTemplate: ProjectDoc,
   r: Outcome,
 ) {
-  const rangeOf = /\(de (\d+) a (\d+)(, opcional)?\)$/.exec(name);
+  const rangeOf = /\((?:de (\d+) a (\d+)(, opcional)?|(\d+) o más)\)$/.exec(
+    name,
+  );
   if (!rangeOf) return;
-  const [minimum, cap] = [Number(rangeOf[1]), Number(rangeOf[2])];
+  const minimum = Number(rangeOf[1] ?? rangeOf[4]);
+  const cap = Number(rangeOf[2] ?? Infinity);
   const templates = docTemplate.fields.filter((c) => c.group === name);
   const keys = new Set(doc.fields.map((c) => c.key));
   const stats = new Set<number>();

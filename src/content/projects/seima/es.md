@@ -16,13 +16,10 @@ decisions:
 features:
   - title: "Catálogo de obras"
     text: "Cada trabajo con sus fotos, para personas y para empresas."
-    altText:
   - title: "Publicar una obra"
     text: "Título, categoría y fotos. Nada más."
-    altText:
   - title: "Cotizador guiado"
     text: "El cliente arma su pedido paso a paso en vez de llenar un formulario."
-    altText:
 stats: []
 islands:
   "app":
@@ -55,6 +52,15 @@ steps:
   - "Le avisa a Render que hay algo nuevo."
   - "La web se actualiza sola, sin mi ayuda."
 videos:
-  - null
-  - null
+  - title:
+    altText:
+  - title:
+    altText:
+screenshots:
+  - title: "Página de proyectos"
+    altText:
+  - title: "Nueva obra"
+    altText:
+  - title: "Cotizador"
+    altText:
 ---

@@ -33,7 +33,7 @@ const texts: ProjectTexts = {
   problem: null,
   outcome: null,
   decisions: [pair, pair],
-  features: [1, 2, 3].map(() => ({ ...pair, altText: null })),
+  features: [pair, pair, pair],
   stats: [],
   islands: Object.fromEntries(
     epla.map.islands.map(({ id }) => [
@@ -42,7 +42,8 @@ const texts: ProjectTexts = {
     ]),
   ),
   steps: epla.map.steps.map(() => 'paso'),
-  videos: epla.videos.map(() => null),
+  videos: epla.videos.map(() => ({ title: null, altText: null })),
+  screenshots: epla.screenshots.map(() => ({ title: null, altText: null })),
 };
 const project = (id: string, shifts: Partial<ProjectData> = {}): Folder => ({
   id,
@@ -91,6 +92,18 @@ test('los datos comunes también se revisan', () => {
   assert.match(
     messages({ ...epla, links }, dataSchema as never).join(),
     /https/,
+  );
+});
+
+test('cada función lleva al menos una captura, sin tope', () => {
+  const [first, ...rest] = epla.screenshots;
+  const check = (screenshots: ProjectData['screenshots']) =>
+    messages({ ...epla, screenshots }, dataSchema as never).join();
+  assert.equal(check([...epla.screenshots, first!, first!]), '');
+  assert.match(check(rest), /al menos una/);
+  assert.match(
+    check([...epla.screenshots, { ...first!, feature: 4 }]),
+    /al menos una/,
   );
 });
 

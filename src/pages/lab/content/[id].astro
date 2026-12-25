@@ -52,8 +52,8 @@ const en = (read: (t: ProjectTexts) => string | null) => ({
                   src={video}
                   poster={cover.src}
                   {...attribute('aria-label', {
-                    es: texts.es.videos[i] ?? '',
-                    en: texts.en.videos[i] ?? '',
+                    es: texts.es.videos[i]!.altText ?? '',
+                    en: texts.en.videos[i]!.altText ?? '',
                   })}
                   muted
                   loop
@@ -107,7 +107,7 @@ const en = (read: (t: ProjectTexts) => string | null) => ({
     <section>
       <Heading>Cómo se usa</Heading>
       <div class="media">
-        {screenshots.map(({ device, image }, i) => {
+        {screenshots.map(({ feature, device, image }, i) => {
           const DeviceFrame = DEVICE_FRAMES[device];
           return (
             <div>
@@ -116,17 +116,17 @@ const en = (read: (t: ProjectTexts) => string | null) => ({
                   <Image
                     src={image}
                     {...attribute('alt', {
-                      es: texts.es.features[i]!.altText ?? '',
-                      en: texts.en.features[i]!.altText ?? '',
+                      es: texts.es.screenshots[i]!.altText ?? '',
+                      en: texts.en.screenshots[i]!.altText ?? '',
                     })}
-                    alt={texts.es.features[i]!.altText ?? ''}
+                    alt={texts.es.screenshots[i]!.altText ?? ''}
                   />
                 )}
               </DeviceFrame>
               <p>
                 <ProjectText
-                  texts={en((t) => t.features[i]!.title)}
-                  field={`funcion-${i + 1}-titulo`}
+                  texts={en((t) => t.features[feature - 1]!.title)}
+                  field={`funcion-${feature}-titulo`}
                 />
               </p>
             </div>

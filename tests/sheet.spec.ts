@@ -126,11 +126,160 @@ test('con menos movimiento el video no arranca, pero se puede ver', async ({
   await expect(page.locator('[data-section="stats"]')).toHaveCount(0);
 });
 
+const playing = (page: Page, device: string) =>
+  page
+    .locator(`[data-clips="${device}"] > *`)
+    .evaluateAll((clips) =>
+      clips.findIndex(
+        (clip) =>
+          !(clip as HTMLElement).hidden && !clip.querySelector('video')!.paused,
+      ),
+    );
+/** Lleva al final el video que se ve. */
+const finish = (page: Page, device: string) =>
+  page
+    .locator(`[data-clips="${device}"] > :not([hidden]) video`)
+    .evaluate((video: HTMLVideoElement) => {
+      video.currentTime = video.duration - 0.05;
+    });
+
+test('los videos pasan solos y del último se vuelve al primero', async ({
+  page,
+}) => {
+  await page.goto('/lab/sheet/media');
+  const phone = page.getByRole('group', { name: 'Videos en el celular' });
+  await expect.poll(() => playing(page, 'phone')).toBe(0);
+  await expect(phone).toContainText('Video 5', {
+    useInnerText: true,
+  });
+  await finish(page, 'phone');
+  await expect.poll(() => playing(page, 'phone')).toBe(1);
+  await expect(phone).toContainText('Video 6', {
+    useInnerText: true,
+  });
+  await expect(phone.locator('[data-current]')).toHaveText('2');
+  await finish(page, 'phone');
+  await expect.poll(() => playing(page, 'phone')).toBe(0);
+  // Cada aparato va por su lado.
+  await phone.getByRole('button', { name: 'Video anterior' }).click();
+  await expect.poll(() => playing(page, 'phone')).toBe(1);
+});
+
+test('solo se descarga el video que se ve', async ({ page }) => {
+  await page.goto('/lab/sheet/media');
+  await expect.poll(() => playing(page, 'browser')).toBe(0);
+  const preloads = await page
+    .locator('[data-clips="browser"] video')
+    .evaluateAll((l) => l.map((v) => (v as HTMLVideoElement).preload));
+  expect(preloads.slice(2)).toEqual(['none', 'none']);
+});
+
+test('se elige un video, y en pausa no arranca', async ({ page }) => {
+  await page.goto('/lab/sheet/media');
+  const web = page.getByRole('group', { name: 'Videos en el navegador' });
+  const next = web.getByRole('button', { name: 'Video siguiente' });
+  await expect.poll(() => playing(page, 'browser')).toBe(0);
+  await next.click();
+  await expect.poll(() => playing(page, 'browser')).toBe(1);
+  await page.getByRole('button', { name: 'Pausar los videos' }).click();
+  await next.click();
+  await expect(web.locator('[data-current]')).toHaveText('3');
+  await page.waitForTimeout(400);
+  expect(await playing(page, 'browser')).toBe(-1);
+});
+
+test('con ancho, pocos videos se eligen por su nombre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/lab/sheet/names');
+  const third = page.getByRole('button', { name: 'Video 3' });
+  await expect(third).toHaveAttribute('aria-pressed', 'false');
+  await third.click();
+  await expect(third).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => playing(page, 'browser')).toBe(2);
+});
+
+test('con menos movimiento los videos solo se pasan a mano', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/lab/sheet/media');
+  const web = page.getByRole('group', { name: 'Videos en el navegador' });
+  await web.getByRole('button', { name: 'Video siguiente' }).click();
+  await expect(web.locator('[data-current]')).toHaveText('2');
+  expect(await playing(page, 'browser')).toBe(-1);
+});
+
+test('las capturas de una función se pasan con botones y teclado', async ({
+  page,
+}) => {
+  await page.goto('/lab/sheet/media');
+  // La función 3 tiene una sola: no lleva controles.
+  await expect(page.locator('[data-gallery]')).toHaveCount(2);
+  const gallery = page.locator('[data-gallery]').first();
+  const next = gallery.getByRole('button', { name: 'Captura siguiente' });
+  const isSeen = (n: number) =>
+    expect(gallery.getByRole('link', { name: `Captura ${n}` })).toBeInViewport({
+      ratio: 0.5,
+    });
+  const says = gallery.locator('[aria-live]');
+  await next.scrollIntoViewIfNeeded();
+  await next.click();
+  await expect(says).toContainText('Título 2', {
+    useInnerText: true,
+  });
+  await isSeen(2);
+  await next.press('ArrowRight');
+  await expect(says).toContainText('Título 3', {
+    useInnerText: true,
+  });
+  await isSeen(3);
+  await next.click();
+  await expect(says).toContainText('Título 1', {
+    useInnerText: true,
+  });
+  await isSeen(1);
+  // Dos clics seguidos pasan dos, sin esperar a que termine de moverse.
+  await next.evaluate((button: HTMLElement) => {
+    button.click();
+    button.click();
+  });
+  await isSeen(3);
+  await next.click();
+  await isSeen(1);
+  await gallery.getByRole('button', { name: 'Captura anterior' }).click();
+  await expect(says).toContainText('Título 3', {
+    useInnerText: true,
+  });
+  // La que se ve es la que se amplía.
+  await gallery.getByRole('link', { name: 'Captura 3' }).click();
+  await expect(viewer(page).locator('img')).toHaveAttribute('alt', 'Captura 3');
+});
+
+test('las capturas también se deslizan', async ({ page }) => {
+  await page.goto('/lab/sheet/media');
+  const gallery = page.locator('[data-gallery]').first();
+  await gallery.locator('[data-reel]').evaluate((reel) => {
+    reel.scrollTo({ left: reel.clientWidth, behavior: 'instant' });
+  });
+  await expect(gallery.locator('[data-current]')).toHaveText('2');
+});
+
+test('las fichas sin varios medios no llevan controles', async ({ page }) => {
+  for (const route of ['/projects/epla', '/lab/sheet/full']) {
+    await page.goto(route);
+    await expect(page.locator('[data-playlist], [data-gallery]')).toHaveCount(
+      0,
+    );
+  }
+});
+
 for (const currentPage of [
   '/projects/eva',
   '/projects/vocalis',
   '/lab/sheet/full',
   '/lab/sheet/phone',
+  '/lab/sheet/media',
+  '/lab/sheet/names',
 ]) {
   test(`${currentPage} cabe en todos los tamaños`, async ({ page }) => {
     test.setTimeout(60_000);
@@ -152,7 +301,9 @@ for (const currentPage of [
         const all = [...document.querySelectorAll('[data-sheet] *')].filter(
           (e) =>
             e.checkVisibility() &&
-            !e.closest('[data-shore], [data-map] canvas'),
+            !e.closest('[data-shore], [data-map] canvas') &&
+            // Las capturas que esperan su turno están fuera a propósito.
+            !e.closest('[data-reel] > :not(:first-child)'),
         );
         const box = (s: string) =>
           document.querySelector(s)!.getBoundingClientRect();

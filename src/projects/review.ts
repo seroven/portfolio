@@ -59,6 +59,7 @@ function checkTexts(language: string, texts: ProjectTexts, data: ProjectData) {
   for (const [list, count] of [
     ['steps', data.map.steps.length],
     ['videos', data.videos.length],
+    ['screenshots', data.screenshots.length],
   ] as const) {
     const available = texts[list].length;
     if (available !== count) {

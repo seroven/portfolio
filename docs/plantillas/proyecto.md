@@ -173,33 +173,43 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 
 ## 6. Medios
 
-### Videos (de 1 a 2)
+### Videos (1 o más)
 
 - **video-n-plataforma** (Falta; opciones: navegador, celular):
-  <!-- Un video por plataforma. Ejemplo: celular -->
+  <!-- Los que hagan falta por plataforma, cada uno con una acción completa. El primero va también en la landing y en el cine: el más fuerte. Ejemplo: celular -->
 - **video-n-pantalla** (Falta):
   <!-- Ejemplo: Inicio -->
 - **video-n-accion** (Falta):
   <!-- Qué ocurre, de principio a fin. Ejemplo: abre la app, elige una playa y activa el aviso -->
 - **video-n-medidas** (Falta):
-  <!-- Navegador: 1280 × 800. Celular: 1080 × 2280. De 6 a 10 segundos, sin sonido y en bucle. Ejemplo: 1080 × 2280 -->
+  <!-- Navegador: 1280 × 800. Celular: 1080 × 2280. De 6 a 15 segundos, sin sonido y que termine como empieza. Ejemplo: 1080 × 2280 -->
 - **video-n-archivo** (Falta):
   <!-- Ejemplo: video-celular.mp4 -->
+- **video-n-titulo** (máx. 22)
+  - es (Falta):
+  - en (Falta):
+  <!-- Cómo se llama en los controles, si hay más de uno. Ejemplo: Activar un aviso / Turn on an alert -->
 - **video-n-alternativo**
   - es (Falta):
   - en (Falta):
   <!-- Lo que se ve, para quien no puede verlo. Ejemplo: Se elige una playa y se activa su aviso. / A beach is chosen and its alert turned on. -->
 
-### Capturas (de 3 a 3)
+### Capturas (3 o más)
 
+- **captura-n-funcion** (Falta; opciones: 1, 2, 3):
+  <!-- A cuál de las 3 funciones acompaña. Cada función lleva al menos una, y todas las que hagan falta. Ejemplo: 1 -->
 - **captura-n-pantalla** (Falta):
-  <!-- La captura 1 acompaña a la función 1, y así. Ejemplo: Marea del día -->
+  <!-- Ejemplo: Marea del día -->
 - **captura-n-accion** (Falta):
   <!-- Qué debe verse en pantalla. Ejemplo: la curva del día con la hora actual marcada -->
 - **captura-n-medidas** (Falta):
   <!-- Navegador: 1600 × 1000. Celular: 1080 × 2280. Ejemplo: 1080 × 2280 -->
 - **captura-n-archivo** (Falta):
   <!-- Ejemplo: captura-1.png -->
+- **captura-n-titulo** (máx. 28)
+  - es (Falta):
+  - en (Falta):
+  <!-- Se lee bajo la captura, si la función tiene más de una. Ejemplo: Marea del día / Today's tide -->
 - **captura-n-alternativo**
   - es (Falta):
   - en (Falta):

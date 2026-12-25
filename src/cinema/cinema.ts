@@ -11,6 +11,8 @@ const calmly = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function play() {
   const still = calmly() || pausedVideos() || document.hidden;
   for (const video of all('[data-cinema] video') as HTMLVideoElement[]) {
+    // En una ficha con varios videos no se repetía.
+    video.loop = true;
     if (still || video.closest('[hidden]')) video.pause();
     else if (video.paused) video.play().catch(() => {});
   }

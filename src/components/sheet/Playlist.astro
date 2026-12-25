@@ -1,0 +1,160 @@
+---
+import { attribute, type Language } from '../../i18n/languages';
+import { texts } from '../../i18n/texts';
+import type { Clip } from '../../projects/clips';
+import Button from '../base/Button.astro';
+import Icon from '../base/Icon.astro';
+import Pager from '../base/Pager.astro';
+import PauseButton from '../base/PauseButton.astro';
+import ProjectText from '../base/ProjectText.astro';
+
+/**
+ * Los videos de un aparato, que pasan solos. Si son pocos, hay ancho y no hay
+ * otra lista al lado, se ven sus nombres; si no, cuál es y dos botones.
+ */
+interface Props {
+  device: 'browser' | 'phone';
+  clips: Clip[];
+  titleOf: (index: number) => Record<Language, string | null>;
+  /** Hay otra lista: cada una lleva su ícono. */
+  shared: boolean;
+  /** La pausa es de todos: basta con una. */
+  pause: boolean;
+}
+
+const { device, clips, titleOf, shared, pause } = Astro.props;
+/** Más nombres pasarían a otra fila y achicarían el video. */
+const MAX_NAMES = 4;
+const withNames = !shared && clips.length <= MAX_NAMES;
+const titles = clips.map(({ index }) => ({
+  texts: titleOf(index),
+  field: `video-${index + 1}-titulo`,
+}));
+const label = device === 'browser' ? 'video.browser' : 'video.phone';
+---
+
+<div
+  class:list={['playlist', { 'with-names': withNames }]}
+  data-playlist={device}
+  role="group"
+  {...attribute('aria-label', texts(label))}
+>
+  {pause && <PauseButton />}
+  {withNames && (
+    <div class="names">
+      {titles.map((title, i) => (
+        <Button
+          kind="dark"
+          size="medium"
+          data-pick={i}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <ProjectText {...title} />
+          <i class="bar"></i>
+        </Button>
+      ))}
+    </div>
+  )}
+  <div class="compact clip clip-small">
+    {shared && <Icon name={device === 'browser' ? 'web' : 'phone'} />}
+    <Pager kind="dark" previous="video.previous" next="video.next" {titles} />
+    <i class="bar"></i>
+  </div>
+</div>
+
+<style>
+  .playlist {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Aquí va en la fila, no sobre el video. */
+  .playlist > :global([data-pause]) {
+    position: static;
+    flex: none;
+  }
+
+  .names {
+    --height: var(--touch);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .names :global(.button) {
+    position: relative;
+    padding-inline: 14px;
+  }
+
+  /* La placa: detrás puede haber agua o nieve. */
+  .compact {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 4px 9px 14px;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .compact > :global(.pager) {
+    --accent: var(--honey);
+
+    flex: 1;
+  }
+
+  .with-names .compact {
+    display: none;
+  }
+
+  /* Cuánto va del video. La escribe `playlist.ts`. */
+  .bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(var(--orange) 0 0) no-repeat 0 0 /
+      calc(var(--played, 0) * 100%) 100%;
+  }
+
+  .compact > .bar {
+    background-color: var(--dark);
+  }
+
+  .names :global([aria-pressed='false']) .bar {
+    display: none;
+  }
+
+  /* Sobre la nieve, el botón claro del elegido se perdería. */
+  :global([data-environment='ice']) .names :global([aria-pressed='true']) {
+    --face: var(--main);
+    --face-hover: var(--main-hover);
+    --light: var(--main-light);
+    --shadow: var(--main-shadow);
+    --letters: var(--paper);
+  }
+
+  :global([data-environment='ice']) .names .bar {
+    background-image: linear-gradient(var(--honey) 0 0);
+  }
+
+  @media (max-width: 1100px) {
+    .names {
+      display: none;
+    }
+
+    .with-names .compact {
+      display: flex;
+    }
+  }
+
+  @media (scripting: none) {
+    .playlist {
+      display: none;
+    }
+  }
+</style>

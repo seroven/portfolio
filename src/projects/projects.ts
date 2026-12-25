@@ -32,6 +32,7 @@ export interface Project extends Omit<ProjectData, 'videos' | 'screenshots'> {
     cover: ImageMetadata | null;
   }[];
   screenshots: {
+    feature: number;
     device: 'browser' | 'phone';
     image: ImageMetadata | null;
   }[];
@@ -104,7 +105,8 @@ async function read(): Promise<Project[]> {
       video: file && videos[route(id, file)]!,
       cover: image(id, file && posterOf(file)),
     })),
-    screenshots: data.screenshots.map(({ device, file }) => ({
+    screenshots: data.screenshots.map(({ feature, device, file }) => ({
+      feature,
       device,
       image: image(id, file),
     })),

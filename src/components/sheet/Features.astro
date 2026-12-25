@@ -1,52 +1,46 @@
 ---
 import type { Project } from '../../projects/projects';
+import { FEATURES } from '../../projects/schema';
 import { inBoth } from '../../projects/texts';
 import ProjectText from '../base/ProjectText.astro';
 import LocalText from '../base/LocalText.astro';
 import Heading from '../base/Heading.astro';
-import Screenshot from './Screenshot.astro';
+import Screenshots from './Screenshots.astro';
 
-/** Tres funciones, con una captura cada una. */
+/** Tres funciones, con sus capturas. */
 interface Props {
   project: Pick<Project, 'screenshots' | 'texts'>;
 }
 
-const { screenshots, texts } = Astro.props.project;
-const both = inBoth(texts);
+const { project } = Astro.props;
+const both = inBoth(project.texts);
 ---
 
 <section>
   <Heading data-appear>
     <LocalText key="sheet.usage" />
   </Heading>
-  {screenshots.map(({ device, image }, i) => {
-    const { es, en } = both((t) => t.features[i]!.altText);
-    return (
-      <article>
-        <div class="photo" data-appear>
-          <Screenshot
-            {device}
-            {image}
-            altText={{ es: es ?? '', en: en ?? es ?? '' }}
+  {FEATURES.map((feature, i) => (
+    <article>
+      <div class="photo" data-appear>
+        <Screenshots {project} {feature} />
+      </div>
+      <div data-appear style="--row: 1">
+        <Heading level={3} size="part">
+          <ProjectText
+            texts={both((t) => t.features[i]!.title)}
+            field={`funcion-${i + 1}-titulo`}
           />
-        </div>
-        <div data-appear style="--row: 1">
-          <Heading level={3} size="part">
-            <ProjectText
-              texts={both((t) => t.features[i]!.title)}
-              field={`funcion-${i + 1}-titulo`}
-            />
-          </Heading>
-          <p>
-            <ProjectText
-              texts={both((t) => t.features[i]!.text)}
-              field={`funcion-${i + 1}-texto`}
-            />
-          </p>
-        </div>
-      </article>
-    );
-  })}
+        </Heading>
+        <p>
+          <ProjectText
+            texts={both((t) => t.features[i]!.text)}
+            field={`funcion-${i + 1}-texto`}
+          />
+        </p>
+      </div>
+    </article>
+  ))}
 </section>
 
 <style>

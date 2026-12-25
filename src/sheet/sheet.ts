@@ -2,7 +2,9 @@ import { withGpu } from '../engine/wake';
 import type { EnvironmentName } from '../environments/base';
 import { PAUSE_CHANGE, pausedVideos } from '../motion/pause';
 import { find } from '../transitions/view';
+import { initGalleries } from './gallery';
 import { connectMap, putMap, removeMap } from './map';
+import { initPlaylists, preparePlaylists } from './playlist';
 
 type Engine3D = typeof import('./scene');
 let engine3D: Engine3D | null = null;
@@ -46,6 +48,7 @@ const observer = new IntersectionObserver((entrances) => {
 
 /** Mover un video de una página a otra puede pausarlo: se mira otra vez. */
 function play() {
+  preparePlaylists();
   observer.disconnect();
   for (const video of document.querySelectorAll('[data-sheet] video')) {
     observer.observe(video);
@@ -103,5 +106,7 @@ export function initSheet() {
   document.addEventListener('astro:after-swap', connect);
   document.addEventListener('astro:page-load', play);
   document.addEventListener(PAUSE_CHANGE, play);
+  initPlaylists();
+  initGalleries();
   connect();
 }

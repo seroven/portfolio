@@ -16,13 +16,10 @@ decisions:
 features:
   - title: "Una entrada para todo"
     text: "Las aplicaciones del ERP se abren desde un mismo inicio."
-    altText:
   - title: "Solicitud de fondos"
     text: "Aprobaciones que tomaban de 4 a 5 días, ahora en menos de uno."
-    altText:
   - title: "Préstamos entre empresas"
     text: "El ciclo completo del préstamo, con tipo de cambio automático en UF."
-    altText:
 stats:
   - figure: "3–4 semanas"
     text: "en proyectos complejos que tomaban de 3 a 4 meses"
@@ -59,5 +56,13 @@ steps:
   - "Se publica solo la aplicación que cambió."
   - "Las demás siguen funcionando igual."
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title: "Inicio del ERP"
+    altText:
+  - title: "Solicitud de fondos"
+    altText:
+  - title: "Préstamos"
+    altText:
 ---

@@ -15,9 +15,9 @@ export const data: ProjectData = {
     { device: 'phone', file: null },
   ],
   screenshots: [
-    { device: 'browser', file: null },
-    { device: 'phone', file: null },
-    { device: 'browser', file: null },
+    { feature: 1, device: 'browser', file: null },
+    { feature: 2, device: 'phone', file: null },
+    { feature: 3, device: 'browser', file: null },
   ],
   map: {
     shape: 3,

@@ -42,9 +42,10 @@ test('lee medidas, duración y sonido', () => {
 test('solo acepta lo que pide la plantilla', () => {
   const okay = { width: 1280, height: 800, seconds: 8, sound: false };
   assert.deepEqual(checkVideo(okay, '1280 × 800'), []);
+  assert.deepEqual(checkVideo({ ...okay, seconds: 15 }, '1280 × 800'), []);
   assert.equal(
     checkVideo(
-      { width: 1920, height: 1080, seconds: 14, sound: true },
+      { width: 1920, height: 1080, seconds: 19, sound: true },
       '1280 × 800',
     ).length,
     3,

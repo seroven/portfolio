@@ -16,13 +16,10 @@ decisions:
 features:
   - title: "Estudiar conversando"
     text: "El niño escribe, habla o manda la foto de su cuaderno."
-    altText:
   - title: "Desafíos"
     text: "Exámenes generados por IA para practicar un tema."
-    altText:
   - title: "Las tareas de hoy"
     text: "El Campamento reúne lo que hay que entregar."
-    altText:
 stats:
   - figure: "US$ 0,0022"
     text: "por mensaje del tutor"
@@ -55,5 +52,13 @@ steps:
   - "Responde con una pista, no con la solución."
   - "El avance y el consumo quedan guardados."
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title: "Chat del tutor"
+    altText:
+  - title: "Desafío"
+    altText:
+  - title: "Campamento"
+    altText:
 ---

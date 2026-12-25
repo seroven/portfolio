@@ -1,8 +1,10 @@
 ---
 import type { Project } from '../../projects/projects';
+import { clipsByDevice } from '../../projects/clips';
 import { inBoth } from '../../projects/texts';
 import Media from '../base/Media.astro';
 import PauseButton from '../base/PauseButton.astro';
+import Playlist from './Playlist.astro';
 import LocalText from '../base/LocalText.astro';
 
 /** El producto funcionando, en la primera pantalla. */
@@ -13,17 +15,33 @@ interface Props {
 const { id, videos, texts, sampleData } = Astro.props.project;
 const both = inBoth(texts);
 const phoneOnly = videos.every(({ device }) => device === 'phone');
+const devices = clipsByDevice(videos);
+const lists = devices.filter(({ clips }) => clips.length > 1);
 ---
 
-<figure>
+<figure style={lists.length ? '--controls: 66px' : undefined}>
   <div class:list={['media', { tall: phoneOnly }]}>
     <Media
       {id}
       {videos}
-      descriptions={videos.map((_, i) => both((t) => t.videos[i] ?? null))}
+      descriptions={videos.map((_, i) => both((t) => t.videos[i]!.altText))}
+      all
     />
-    {videos.some(({ video }) => video) && <PauseButton />}
+    {!lists.length && videos.some(({ video }) => video) && <PauseButton />}
   </div>
+  {lists.length > 0 && (
+    <div class:list={['controls', { lowered: devices.length > 1 }]}>
+      {lists.map(({ device, clips }, i) => (
+        <Playlist
+          {device}
+          {clips}
+          titleOf={(index) => both((t) => t.videos[index]!.title)}
+          shared={lists.length > 1}
+          pause={i === 0}
+        />
+      ))}
+    </div>
+  )}
   {sampleData && (
     <figcaption class="clip clip-small">
       <LocalText key="sheet.sample" />
@@ -43,8 +61,27 @@ const phoneOnly = videos.every(({ device }) => device === 'phone');
 
   .media {
     position: relative;
-    height: min(100svh - 334px, var(--width) * 0.37 + 34px);
+    /* Los controles le quitan su alto. */
+    height: min(
+      100svh - 334px - var(--controls, 0px),
+      var(--width) * 0.37 + 34px
+    );
     min-height: 300px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .controls > :global(*) {
+    flex: 1;
+  }
+
+  /* El celular baja más que la ventana. */
+  .lowered {
+    margin-top: calc(var(--lowered-phone) + 10px);
   }
 
   /* No ocupa lugar: con o sin nota, la aplicación mide lo mismo. */
@@ -70,6 +107,10 @@ const phoneOnly = videos.every(({ device }) => device === 'phone');
     .media {
       height: calc(var(--width) * 0.625 + 34px);
       min-height: 0;
+    }
+
+    .controls {
+      flex-direction: column;
     }
 
     .tall {

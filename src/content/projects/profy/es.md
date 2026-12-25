@@ -14,13 +14,10 @@ decisions:
 features:
   - title: "Constructor de formularios"
     text: "Se eligen los campos que pide cada tipo de proforma."
-    altText:
   - title: "Llenado"
     text: "Un formulario claro para quien cotiza."
-    altText:
   - title: "Proforma lista"
     text: "El documento final, con los datos ya ordenados."
-    altText:
 stats: []
 islands:
   "con":
@@ -40,5 +37,13 @@ steps:
   - "Quien cotiza llena solo lo necesario."
   - "La proforma sale lista para enviar."
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title: "Constructor"
+    altText:
+  - title: "Formulario"
+    altText:
+  - title: "Proforma"
+    altText:
 ---

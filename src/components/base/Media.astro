@@ -1,5 +1,6 @@
 ---
 import { attribute, type Language } from '../../i18n/languages';
+import { clipsByDevice, type Clip } from '../../projects/clips';
 import type { Project } from '../../projects/projects';
 import PhoneFrame from './PhoneFrame.astro';
 import BrowserFrame from './BrowserFrame.astro';
@@ -7,41 +8,54 @@ import BrowserFrame from './BrowserFrame.astro';
 /**
  * Los videos de un proyecto en sus marcos: una ventana, un celular o ambos.
  * Ocupa lo que quepa en la caja donde se pone, que debe tener alto propio. El
- * espacio es el mismo con o sin video.
+ * espacio es el mismo con o sin video. Con `all` van todos, y se ve uno por vez:
+ * hacen falta sus controles, `Playlist`.
  */
 interface Props {
   id: string;
   videos: Project['videos'];
   /** Lo que se ve en cada video, para quien no lo ve. */
   descriptions?: Record<Language, string | null>[];
+  all?: boolean;
 }
 
-const { id, videos, descriptions = [] } = Astro.props;
+const { id, videos, descriptions = [], all = false } = Astro.props;
 const describe = (i: number) => {
   const { es, en } = descriptions[i] ?? {};
   return es ? attribute('aria-label', { es, en: en ?? es }) : {};
 };
 const DEVICE_FRAMES = { browser: BrowserFrame, phone: PhoneFrame };
-const shape = videos.length > 1 ? 'both' : videos[0]!.device;
+const devices = clipsByDevice(videos);
+const shape = devices.length > 1 ? 'both' : devices[0]!.device;
 ---
 
 <div class="box">
   <div class:list={['scene', shape]}>
-    {videos.map(({ device, video, cover }, i) => {
+    {devices.map(({ device, clips }) => {
       const DeviceFrame = DEVICE_FRAMES[device];
+      const film = ({ video, cover, index }: Clip) =>
+        video && (
+          <video
+            transition:persist={`video-${id}-${index}`}
+            src={video}
+            poster={cover?.src}
+            muted
+            loop
+            playsinline
+            preload="none"
+            {...describe(index)}
+          />
+        );
       return (
         <DeviceFrame class={`device-${device}`}>
-          {video && (
-            <video
-              transition:persist={`video-${id}-${i}`}
-              src={video}
-              poster={cover?.src}
-              muted
-              loop
-              playsinline
-              preload="none"
-              {...describe(i)}
-            />
+          {all && clips.length > 1 ? (
+            <div class="clips" data-clips={device}>
+              {clips.map((clip, i) => (
+                <div hidden={i > 0}>{film(clip)}</div>
+              ))}
+            </div>
+          ) : (
+            film(clips[0]!)
           )}
         </DeviceFrame>
       );
@@ -59,6 +73,11 @@ const shape = videos.length > 1 ? 'both' : videos[0]!.device;
 
   .scene {
     position: relative;
+  }
+
+  .clips,
+  .clips > :not([hidden]) {
+    height: 100%;
   }
 
   /* 34 px es la barra de la ventana y 18, el borde del celular. */

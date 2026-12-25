@@ -72,12 +72,13 @@ Las piezas del mapa son un catálogo cerrado. Se eligen por lo que son, no por s
 
 ## 5. Lo que hay que grabar
 
-Los videos son cortos, sin sonido y terminan como empiezan, para repetirse en bucle. Oculta marcadores, extensiones y notificaciones.
+Los videos duran de 6 a 15 segundos, van sin sonido y terminan como empiezan, para repetirse en bucle. Oculta marcadores, extensiones y notificaciones.
 
 - **video-n-pantalla**: [pantalla]
 - **video-n-accion**: [qué ocurre, de principio a fin]
 - **video-n-medidas**: [medidas]
 - **video-n-archivo**: [nombre del archivo]
+- **captura-n-funcion**: [número de la función a la que acompaña]
 - **captura-n-pantalla**: [pantalla]
 - **captura-n-accion**: [qué debe verse]
 - **captura-n-medidas**: [medidas]

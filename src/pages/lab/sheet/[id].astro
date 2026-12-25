@@ -8,10 +8,12 @@ import desktop from '../../../../docs/capturas/ficha-erp-computadora.webp';
 
 /**
  * La ficha en sus casos extremos: `full`, con textos del largo máximo, 3
- * enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras.
+ * enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras;
+ * `media`, con varios videos por aparato y varias capturas por función;
+ * `names`, con varios videos solo en el navegador.
  */
 export function getStaticPaths() {
-  return ['full', 'phone'].map((id) => ({ params: { id } }));
+  return ['full', 'phone', 'media', 'names'].map((id) => ({ params: { id } }));
 }
 
 const { id } = Astro.params;
@@ -27,10 +29,9 @@ const fillUp = (t: ProjectTexts): ProjectTexts => ({
     title: len(MAX_LENGTHS['decision-n-titulo']),
     text: len(MAX_LENGTHS['decision-n-texto']),
   })),
-  features: t.features.map((_, i) => ({
+  features: t.features.map(() => ({
     title: len(MAX_LENGTHS['funcion-n-titulo']),
     text: len(MAX_LENGTHS['funcion-n-texto']),
-    altText: `Captura ${i + 1}`,
   })),
   stats: t.stats.map(() => ({
     figure: '3–4 semanas',
@@ -47,7 +48,14 @@ const fillUp = (t: ProjectTexts): ProjectTexts => ({
     ]),
   ),
   steps: t.steps.map(() => len(MAX_LENGTHS['paso-n-texto'])),
-  videos: ['Panel de prueba', 'App de prueba'],
+  videos: ['Panel de prueba', 'App de prueba'].map((altText) => ({
+    title: len(MAX_LENGTHS['video-n-titulo']),
+    altText,
+  })),
+  screenshots: t.screenshots.map((_, i) => ({
+    title: len(MAX_LENGTHS['captura-n-titulo']),
+    altText: `Captura ${i + 1}`,
+  })),
 });
 const full = fillUp(base.texts.es);
 const video = (device: 'browser' | 'phone', name: string) => ({
@@ -56,6 +64,40 @@ const video = (device: 'browser' | 'phone', name: string) => ({
   cover: null,
 });
 const forPhone = id === 'phone';
+const image = (device: 'browser' | 'phone') =>
+  device === 'phone' ? phone : desktop;
+const MANY = {
+  videos: [
+    video('browser', 'epla'),
+    video('browser', 'erp'),
+    video('browser', 'seima'),
+    video('browser', 'erp'),
+    video('phone', 'erp'),
+    video('phone', 'epla'),
+  ],
+  // La primera función mezcla ventana y celular; la última tiene una sola.
+  screenshots: (
+    [
+      [1, 'browser'],
+      [1, 'phone'],
+      [1, 'browser'],
+      [2, 'phone'],
+      [2, 'phone'],
+      [3, 'browser'],
+    ] as const
+  ).map(([feature, device]) => ({ feature, device, image: image(device) })),
+};
+const manyTexts: ProjectTexts = {
+  ...full,
+  videos: MANY.videos.map((_, i) => ({
+    title: i ? `Video ${i + 1}` : len(MAX_LENGTHS['video-n-titulo']),
+    altText: `Video de prueba ${i + 1}`,
+  })),
+  screenshots: MANY.screenshots.map((_, i) => ({
+    title: `Título ${i + 1}`,
+    altText: `Captura ${i + 1}`,
+  })),
+};
 const project: Project = {
   ...base,
   texts: forPhone
@@ -74,10 +116,16 @@ const project: Project = {
   videos: forPhone
     ? [video('phone', 'epla')]
     : [video('browser', 'epla'), video('phone', 'erp')],
-  screenshots: base.screenshots.map(({ device }) => ({
+  screenshots: base.screenshots.map(({ feature, device }) => ({
+    feature,
     device,
-    image: device === 'phone' ? phone : desktop,
+    image: image(device),
   })),
+  ...(['media', 'names'].includes(id) && {
+    ...MANY,
+    videos: MANY.videos.slice(0, id === 'names' ? 5 : undefined),
+    texts: { es: manyTexts, en: manyTexts },
+  }),
 };
 ---
 

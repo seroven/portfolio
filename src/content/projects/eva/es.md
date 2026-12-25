@@ -16,13 +16,10 @@ decisions:
 features:
   - title: "Tablero por estado"
     text: "Los tickets avanzan de abierto a cerrado y se ve quién los tiene."
-    altText:
   - title: "Formulario configurable"
     text: "Cada área define los campos que necesita."
-    altText:
   - title: "Cumplimiento de plazos"
     text: "Un panel muestra qué se resolvió a tiempo."
-    altText:
 stats: []
 islands:
   "web":
@@ -55,5 +52,13 @@ steps:
   - "El reloj cuenta solo las horas hábiles."
   - "El portal muestra quién cumple su plazo."
 videos:
-  - null
+  - title:
+    altText:
+screenshots:
+  - title: "Tablero"
+    altText:
+  - title: "Nuevo ticket"
+    altText:
+  - title: "Panel de plazos"
+    altText:
 ---

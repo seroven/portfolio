@@ -16,13 +16,10 @@ decisions:
 features:
   - title: "Todos los reportes en un lugar"
     text: "Seguridad y Salud ve cada obra, su riesgo y su estado sin abrir un Excel."
-    altText:
   - title: "Un reporte en pocos pasos"
     text: "Obra, tipo de riesgo y foto, desde el celular."
-    altText:
   - title: "El bot de WhatsApp"
     text: "Escribes lo que viste y el bot lo convierte en un reporte clasificado."
-    altText:
 stats:
   - figure: "3.000"
     text: "usuarios"
@@ -61,6 +58,15 @@ steps:
   - "El reporte queda guardado."
   - "Seguridad y Salud lo ve en el panel."
 videos:
-  - null
-  - null
+  - title:
+    altText:
+  - title:
+    altText:
+screenshots:
+  - title: "Panel de reportes"
+    altText:
+  - title: "Nuevo reporte"
+    altText:
+  - title: "Conversación con el bot"
+    altText:
 ---

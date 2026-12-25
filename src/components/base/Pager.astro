@@ -1,0 +1,93 @@
+---
+import { attribute, type Language } from '../../i18n/languages';
+import type { TextKey } from '../../i18n/es';
+import { texts } from '../../i18n/texts';
+import Button from './Button.astro';
+import LocalText from './LocalText.astro';
+import ProjectText from './ProjectText.astro';
+
+/** Cuál se ve, de cuántos, y dos botones para pasar. */
+interface Props {
+  titles: { texts: Record<Language, string | null>; field: string }[];
+  kind?: 'secondary' | 'dark';
+  /** Cómo se leen los botones. */
+  previous: TextKey;
+  next: TextKey;
+  /** Avisa del cambio a quien no lo ve. No si cambia solo. */
+  live?: boolean;
+}
+
+const {
+  titles,
+  kind = 'secondary',
+  previous,
+  next,
+  live = false,
+} = Astro.props;
+---
+
+<div class="pager">
+  <p aria-live={live ? 'polite' : undefined} aria-atomic={live && 'true'}>
+    <span class="count">
+      <span data-current translate="no">
+        1
+      </span>{' '}
+      <LocalText key="cinema.of" /> <span translate="no">{titles.length}</span>
+    </span>
+    {titles.map((title, i) => (
+      <span data-title hidden={i > 0}>
+        <ProjectText {...title} />
+      </span>
+    ))}
+  </p>
+  <Button
+    {kind}
+    size="medium"
+    icon="previous"
+    iconOnly
+    data-step-by="-1"
+    {...attribute('aria-label', texts(previous))}
+  />
+  <Button
+    {kind}
+    size="medium"
+    icon="next"
+    iconOnly
+    data-step-by="1"
+    {...attribute('aria-label', texts(next))}
+  />
+</div>
+
+<style>
+  .pager {
+    --height: var(--touch);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  p {
+    flex: 1;
+    font: 400 var(--text-button-medium) / 1.05 var(--font-title);
+    text-wrap: balance;
+  }
+
+  .count {
+    margin-right: 0.3em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .pager :global(.button) {
+    flex: none;
+    width: var(--touch);
+  }
+
+  /* Sin JavaScript no pasan nada. */
+  @media (scripting: none) {
+    .pager {
+      display: none;
+    }
+  }
+</style>

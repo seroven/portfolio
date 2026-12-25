@@ -45,6 +45,17 @@ export function writeTexts(text: string, id: string, language: Language) {
       }),
     );
 
+  const media = (name: string, group: string) =>
+    section(
+      name,
+      list(`${group}-n-titulo`, (n) =>
+        item([
+          field('title', `${group}-${n}-titulo`),
+          field('altText', `${group}-${n}-alternativo`),
+        ]),
+      ),
+    );
+
   return [
     '---',
     NOTICE(id),
@@ -68,7 +79,6 @@ export function writeTexts(text: string, id: string, language: Language) {
         item([
           field('title', `funcion-${n}-titulo`),
           field('text', `funcion-${n}-texto`),
-          field('altText', `captura-${n}-alternativo`),
         ]),
       ),
     ),
@@ -91,7 +101,8 @@ export function writeTexts(text: string, id: string, language: Language) {
       ].join('\n    '),
     ),
     ...strays('steps', 'paso-n-texto'),
-    ...strays('videos', 'video-n-alternativo'),
+    ...media('videos', 'video'),
+    ...media('screenshots', 'captura'),
     '---',
     '',
   ].join('\n');
@@ -145,6 +156,7 @@ export function compareData(text: string, data: ProjectData): string[] {
       file: file(`video-${n}-archivo`),
     })),
     screenshots: list('captura-n-medidas', (n) => ({
+      feature: Number(value(`captura-${n}-funcion`)),
       device: value(`captura-${n}-medidas`).startsWith('1080')
         ? 'phone'
         : 'browser',

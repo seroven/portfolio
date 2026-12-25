@@ -101,6 +101,8 @@ function followScroll() {
     section.toggleAttribute('data-second', top < -height * 0.5);
     const isSeen = onScreen(section) && !document.hidden && !still;
     for (const video of section.querySelectorAll('video')) {
+      // En una ficha con varios videos no se repetía.
+      video.loop = true;
       if (!isSeen) video.pause();
       else if (video.paused) video.play().catch(() => {});
     }
