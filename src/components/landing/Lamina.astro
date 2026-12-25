@@ -252,17 +252,13 @@ const ambos = enAmbos(textos);
     }
 
     .acciones {
-      --alto: 50px;
-
-      --letra-boton: var(--letra-boton-portada);
-
       flex-wrap: nowrap;
       gap: 8px;
       margin-top: 14px;
     }
 
-    .acciones :global(.boton) {
-      padding-inline: 14px;
+    .acciones :global(.boton:not(:only-child)) {
+      padding-inline: 12px;
     }
 
     .medio {
@@ -285,8 +281,23 @@ const ambos = enAmbos(textos);
 
     .acciones {
       --alto: 46px;
+      --letra-boton: var(--letra-boton-portada);
 
       margin-top: 10px;
+    }
+
+    .acciones :global(.boton) {
+      padding-inline: 14px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .acciones {
+      --letra-boton: 18px;
+    }
+
+    .acciones :global(.boton:not(:only-child)) {
+      padding-inline: 9px;
     }
   }
 
