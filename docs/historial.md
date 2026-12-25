@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **EPLA aprobada.** Queda confirmado que el bot de WhatsApp usa IA y que es un proyecto aparte: por eso Experiencia lo menciona y el mapa de EPLA no tiene isla de IA. Toca `docs/proyectos/epla.md` y `docs/estado.md`.
 - **El video en grande ya no saca una segunda barra de desplazamiento.** Los controles con flechas medían 5 px más de lo reservado. Toca `VideoViewer.astro` y `tests/sheet.spec.ts`.
 - **Los proyectos principales llegan a 5 funciones y 350 palabras.** Los secundarios siguen en 3 y 250. Se aplica primero en EPLA, que suma "Reportar sin señal" y "Reportes flash", 3 videos y 8 capturas; los de la app van más despacio. Toca la plantilla, los 7 documentos, `scripts/document.ts`, `src/projects`, `Features` y `/lab/sheet`.
 - **Los videos de la ficha se ven en grande al tocarlos.** Web y celular usan el mismo visor, con pausa, nombres o flechas, y las flechas del teclado. El video se muda al visor y vuelve, así que sigue donde iba. Vale para todos los proyectos. Toca `VideoViewer`, `Media`, `Playlist`, `src/sheet` y `tests/sheet.spec.ts`.

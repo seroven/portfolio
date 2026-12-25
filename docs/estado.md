@@ -20,7 +20,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 
 | Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés              |
 | ----- | ------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
-| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | El visto bueno de Sebastián                                 |
+| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
 | 2     | [ERP](proyectos/erp.md)         | Permiso, ambientación, textos, cifras y mapa          | Confirmar las tecnologías. **Es el que sigue**              |
 | 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | El visto bueno de Sebastián                                 |
 | 4     | [SEIMA](proyectos/seima.md)     | Ambientación, enlace, textos y mapa                   | Tecnología de la app y confirmar el permiso                 |

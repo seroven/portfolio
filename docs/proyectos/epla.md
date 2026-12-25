@@ -136,7 +136,7 @@
 - **capa-logica** (Definido): API en Django REST Framework
 - **capa-datos** (Definido): MySQL
 - **capa-ia** (Definido): No tiene: la gravedad sale de una fórmula
-- **capa-externos** (Definido): Correo, y un bot de WhatsApp que es un proyecto aparte y envía sus reportes con una integración
+- **capa-externos** (Definido): Correo, y un bot de WhatsApp con IA, que es un proyecto aparte y envía sus reportes con una integración
 - **capa-despliegue** (Definido): Existe, pero va sin isla: no se muestra infraestructura
 
 ### Islas (de 3 a 7)
@@ -566,6 +566,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-25: aprobado por Sebastián. La IA es del bot, no de EPLA
 - 2026-12-25: 5 funciones, con el trabajo sin señal y los reportes flash; 3 videos y 8 capturas más, y los de la app regrabados a un ritmo más lento
 - 2026-12-25: textos, cifras, mapa, videos y capturas definitivos, en los dos idiomas. El bot de WhatsApp queda como un proyecto aparte que se integra, y el mapa ya no lleva IA
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
