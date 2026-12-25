@@ -272,6 +272,7 @@
 
 ## 9. Historial del documento
 
+- 2026-12-25: se decide, por ahora, que el mapa muestre el sistema en uso y una isla de despliegue; el trabajo con agentes pasa a las decisiones. Se rehace con los datos del código
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa
 - 2026-12-24: el prototipo une además `ci` con `ini` y `pre` sin que nadie camine por ahí; el template todavía no tiene dónde guardarlo
 - 2026-12-24: se crea el documento con lo decidido y con los textos del prototipo como referencia

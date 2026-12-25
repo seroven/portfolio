@@ -28,6 +28,8 @@ Responde con este mismo formato. Los máximos cuentan caracteres, con espacios. 
 
 Escribe solo en español; la traducción se hace después. Usa frases simples, sin adornos ni palabras de venta.
 
+Las islas y los pasos muestran el sistema funcionando: qué pasa desde que alguien lo usa hasta que obtiene su resultado. Cómo se programa no va ahí; si es una decisión importante, va en las decisiones.
+
 - **frase** (máx. 90): qué es, en una frase.
 - **problema** (máx. 220): por qué hizo falta y a quién le dolía.
 - **resultado** (máx. 180): en qué quedó o quién lo usa.
@@ -49,7 +51,7 @@ Escribe solo en español; la traducción se hace después. Usa frases simples, s
 - **isla-n-nombre** (máx. 20): cómo se llama la pieza.
 - **isla-n-tecnologia** (máx. 28): con qué está hecha.
 - **isla-n-funcion** (máx. 70): qué hace.
-- **paso-n-texto** (máx. 50): el recorrido de la información, en 3 o 4 pasos.
+- **paso-n-texto** (máx. 50): el recorrido de la información cuando alguien usa el sistema, en 3 o 4 pasos.
 - **paso-n-ruta**: las piezas que recorre, así: `app > api, api > db`.
 
 ## 4. Cómo preparar la demostración

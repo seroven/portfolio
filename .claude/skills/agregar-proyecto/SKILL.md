@@ -57,7 +57,7 @@ Sigue `docs/arquitectura.md`: ahí están las categorías, las piezas y cuándo 
 1. Responde las seis capas del documento. "No tiene" lleva su motivo; lo que no se sabe queda en "Falta" y se pregunta. El despliegue también se responde siempre.
 2. Asigna una pieza a **cada** cosa de esas capas, por lo que es y no por su tecnología.
 3. Si alguna no tiene pieza que la represente, no uses la más parecida. Propón a Sebastián una pieza nueva, con su categoría, qué se vería, cómo se movería y a qué otro proyecto le serviría. Si tampoco cabe en una categoría, propón la categoría. **Nada de eso se dibuja sin su aprobación.**
-4. Elige las islas, de 3 a 7, y los pasos. Muestra el mapa como una lista: categoría, pieza, nombre, tecnología y función. Di qué quedó sin isla y por qué.
+4. Elige las islas, de 3 a 7, y los pasos. Cuentan qué pasa cuando alguien usa el sistema, no cómo se programa. Cada camino dibujado debe recorrerse en algún paso: si no, nunca se enciende. Muestra el mapa como una lista: categoría, pieza, nombre, tecnología y función. Di qué quedó sin isla y por qué.
 
 ### 5. Aprobación del contenido
 
@@ -82,7 +82,7 @@ Sigue [ambientacion.md](ambientacion.md).
 
 ### 8. Construir
 
-1. Si se aprobó una pieza o una categoría, súmala primero, en su propio commit. Los lugares están en `docs/arquitectura.md`.
+1. Si se aprobó una pieza o una categoría, súmala primero, en su propio commit y con los tres nombres de su pingüino en los dos idiomas. Los lugares están en `docs/arquitectura.md`.
 2. Copia un `datos.ts` parecido y ajústalo al documento. El lugar de cada isla del mapa se ve en la ficha, en computadora y en celular.
 3. Escribe `src/ambientes/<id>/escena.ts` con la opción aprobada. La base y las piezas disponibles están en [escena.md](escena.md).
 4. `npm run proyectos -- --actualizar` y `npm run check`.
