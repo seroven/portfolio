@@ -49,7 +49,10 @@ test('las pautas piden lo pendiente y no lo definido', () => {
   assert.doesNotMatch(requested, /\*\*problema\*\*|decision-1-titulo/);
   // Un grupo que aún no existe se pide completo.
   assert.match(requested, /\*\*isla-n-nombre\*\*/);
-  assert.match(brief, /- \*\*problema\*\*: Salían sin saber la marea\./);
+  assert.match(
+    brief,
+    /- \*\*problema\*\* \(máx\. 220\): Salían sin saber la marea\./,
+  );
   assert.match(brief, /^# Pautas: Faro$/m);
   assert.doesNotMatch(brief, /<!--|\[proyecto\]/);
 });
