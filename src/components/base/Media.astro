@@ -8,18 +8,17 @@ import BrowserFrame from './BrowserFrame.astro';
 /**
  * Los videos de un proyecto en sus marcos: una ventana, un celular o ambos.
  * Ocupa lo que quepa en la caja donde se pone, que debe tener alto propio. El
- * espacio es el mismo con o sin video. Con `all` van todos, y se ve uno por vez:
- * hacen falta sus controles, `Playlist`.
+ * espacio es el mismo con o sin video. Si un aparato tiene varios se ve uno por
+ * vez, y pasan solos: ver `clips.ts`. Lo que se ponga dentro va sobre la ventana.
  */
 interface Props {
   id: string;
   videos: Project['videos'];
   /** Lo que se ve en cada video, para quien no lo ve. */
   descriptions?: Record<Language, string | null>[];
-  all?: boolean;
 }
 
-const { id, videos, descriptions = [], all = false } = Astro.props;
+const { id, videos, descriptions = [] } = Astro.props;
 const describe = (i: number) => {
   const { es, en } = descriptions[i] ?? {};
   return es ? attribute('aria-label', { es, en: en ?? es }) : {};
@@ -48,8 +47,8 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
         );
       return (
         <DeviceFrame class={`device-${device}`}>
-          {all && clips.length > 1 ? (
-            <div class="clips" data-clips={device}>
+          {clips.length > 1 ? (
+            <div class="clips" data-clips={device} data-project={id}>
               {clips.map((clip, i) => (
                 <div hidden={i > 0}>{film(clip)}</div>
               ))}
@@ -60,6 +59,7 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
         </DeviceFrame>
       );
     })}
+    <slot />
   </div>
 </div>
 

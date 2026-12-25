@@ -91,6 +91,24 @@ for (const amount of [4, 5]) {
   });
 }
 
+test('la nota de datos ficticios sale donde corresponde', async ({ page }) => {
+  const note = '[data-sample]';
+  await page.goto('/lab/panels/5');
+  for (const [id, amount] of [
+    ['epla', 1],
+    ['erp', 1],
+    ['eva', 1],
+    ['seima', 0],
+    ['taskia', 0],
+  ] as const) {
+    await expect(panel(page, id).locator(note), id).toHaveCount(amount);
+  }
+  await page.goto('/lab/cinema/7');
+  await expect(page.locator(`${note}:visible`)).toHaveCount(1);
+  await page.locator('[data-row="seima"]').focus();
+  await expect(page.locator(`${note}:visible`)).toHaveCount(0);
+});
+
 test('solo se reproduce el video de la lámina que se ve', async ({ page }) => {
   await page.goto('/lab/panels/5');
   const running = () =>

@@ -1,5 +1,6 @@
 import { withGpu } from '../engine/wake';
 import { PAUSE_CHANGE, pausedVideos } from '../motion/pause';
+import { setLoop } from '../motion/clips';
 import { find, findAll } from '../transitions/view';
 import type { EnvironmentName } from '../environments/base';
 import type { SceneView } from '../engine/core/scene';
@@ -101,9 +102,8 @@ function followScroll() {
     section.toggleAttribute('data-second', top < -height * 0.5);
     const isSeen = onScreen(section) && !document.hidden && !still;
     for (const video of section.querySelectorAll('video')) {
-      // En una ficha con varios videos no se repetía.
-      video.loop = true;
-      if (!isSeen) video.pause();
+      setLoop(video);
+      if (!isSeen || video.closest('[hidden]')) video.pause();
       else if (video.paused) video.play().catch(() => {});
     }
   }

@@ -1,3 +1,4 @@
+import { visibleVideo } from '../motion/clips';
 import { lerp, ease } from '../engine/core/math';
 import type { Room } from '../cinema/scene';
 import { move, soft } from './move';
@@ -78,10 +79,7 @@ export function fly({ leaves, enters, release }: Change, panel: HTMLElement) {
   const onPanel = find('[data-film]');
   const onOther = counterpart.film()!;
   const fading = [find('.middle'), find('.texts'), find('.actions')];
-  const video =
-    enters.film()?.querySelector('video') ??
-    leaves.film()?.querySelector('video') ??
-    null;
+  const video = visibleVideo(enters.film()) ?? visibleVideo(leaves.film());
   const film = createFilm(video);
   const panelName = find('[data-name]');
   const title = opens
@@ -213,9 +211,7 @@ export function moveCloser(
   const screen = cinema.film()!;
   const win = sheet.film()!;
   const film = createFilm(
-    enters.film()?.querySelector('video') ??
-      leaves.film()?.querySelector('video') ??
-      null,
+    visibleVideo(enters.film()) ?? visibleVideo(leaves.film()),
   );
   // Al entrar, los textos llegan al terminar: ver `cleanUp`.
   if (opens) waitTexts(sheet);

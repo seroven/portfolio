@@ -1,5 +1,6 @@
 import { prepareCinema, initCinema } from '../cinema/cinema';
 import { prepareSheet, initSheet } from '../sheet/sheet';
+import { initClips } from '../motion/clips';
 import { initMap } from '../sheet/map';
 import { prepareDive, initDive } from '../landing/dive';
 import { preparePanels, initPanels } from '../landing/panels';
@@ -19,6 +20,7 @@ export function initPages() {
   started = true;
   // Primero: lo demás se coloca según dónde quedó la página.
   initPlace();
+  initClips();
   initDive();
   initPanels();
   initDrill();

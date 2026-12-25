@@ -6,8 +6,8 @@ import Button from '../base/Button.astro';
 import ProjectText from '../base/ProjectText.astro';
 import Fact from '../base/Fact.astro';
 import Tags from '../base/Tags.astro';
-import PauseButton from '../base/PauseButton.astro';
 import Media from '../base/Media.astro';
+import SampleNote from '../base/SampleNote.astro';
 import LocalText from '../base/LocalText.astro';
 import Heading from '../base/Heading.astro';
 import Edge from './Edge.astro';
@@ -19,14 +19,22 @@ import Edge from './Edge.astro';
 interface Props {
   project: Pick<
     Project,
-    'id' | 'name' | 'environment' | 'technologies' | 'texts' | 'videos'
+    | 'id'
+    | 'name'
+    | 'environment'
+    | 'technologies'
+    | 'texts'
+    | 'videos'
+    | 'sampleData'
   >;
   /** La última ofrece además ver todos los proyectos. */
   isLast?: boolean;
 }
 
 const { project, isLast = false } = Astro.props;
-const { id, name, environment, technologies, texts, videos } = project;
+const { id, name, environment, technologies, texts, videos, sampleData } =
+  project;
+const hasSample = sampleData && videos.some(({ video }) => video);
 const sheet = `/projects/${id}`;
 // Dos cifras largas no entran en la columna: queda la primera.
 const [firstStat, secondStat] = texts.es.stats;
@@ -112,9 +120,14 @@ const both = inBoth(texts);
       </div>
       <div class="middle">
         <a href={sheet} tabindex="-1" aria-hidden="true">
-          <Media {id} {videos} />
+          <Media {id} {videos}>
+            {hasSample && (
+              <div class="sample-place">
+                <SampleNote />
+              </div>
+            )}
+          </Media>
         </a>
-        {videos.some(({ video }) => video) && <PauseButton />}
       </div>
     </div>
     <Edge />
@@ -219,6 +232,14 @@ const both = inBoth(texts);
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 24px;
+  }
+
+  /* Sobre el borde de la ventana: debajo no siempre hay lugar. */
+  .sample-place {
+    position: absolute;
+    bottom: -14px;
+    left: 14px;
+    max-width: calc(100% - 28px);
   }
 
   .middle > a {

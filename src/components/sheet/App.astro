@@ -5,7 +5,7 @@ import { inBoth } from '../../projects/texts';
 import Media from '../base/Media.astro';
 import PauseButton from '../base/PauseButton.astro';
 import Playlist from './Playlist.astro';
-import LocalText from '../base/LocalText.astro';
+import SampleNote from '../base/SampleNote.astro';
 
 /** El producto funcionando, en la primera pantalla. */
 interface Props {
@@ -25,7 +25,6 @@ const lists = devices.filter(({ clips }) => clips.length > 1);
       {id}
       {videos}
       descriptions={videos.map((_, i) => both((t) => t.videos[i]!.altText))}
-      all
     />
     {!lists.length && videos.some(({ video }) => video) && <PauseButton />}
   </div>
@@ -43,8 +42,8 @@ const lists = devices.filter(({ clips }) => clips.length > 1);
     </div>
   )}
   {sampleData && (
-    <figcaption class="clip clip-small">
-      <LocalText key="sheet.sample" />
+    <figcaption>
+      <SampleNote />
     </figcaption>
   )}
 </figure>
@@ -89,11 +88,6 @@ const lists = devices.filter(({ clips }) => clips.length > 1);
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
-    padding: 5px 12px 6px;
-    color: var(--paper);
-    background: var(--ink);
-    font-size: var(--text-small);
-    font-weight: 600;
   }
 
   @media (max-width: 800px) {

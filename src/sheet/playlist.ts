@@ -1,89 +1,63 @@
+import {
+  boxOf,
+  CLIP_CHANGE,
+  currentClip,
+  setLoop,
+  showClip,
+} from '../motion/clips';
 import { markCurrent, stepOf } from './pager';
 
-/** Segundos antes del final en que se pide el siguiente. */
-const AHEAD = 5;
-
-const clipsOf = (list: HTMLElement) => [
-  ...list
+const boxOfList = (list: HTMLElement) =>
+  list
     .closest('figure')!
-    .querySelectorAll<HTMLElement>(
-      `[data-clips="${list.dataset.playlist}"] > *`,
-    ),
-];
-const videoOf = (clip?: HTMLElement) => clip?.querySelector('video');
-const currentOf = (clips: HTMLElement[]) =>
-  clips.findIndex((clip) => !clip.hidden);
+    .querySelector<HTMLElement>(`[data-clips="${list.dataset.playlist}"]`)!;
 
-/** Los controles del video, si es de una lista. */
-function listOf(target: EventTarget | null) {
-  if (!(target instanceof HTMLVideoElement)) return null;
-  const device = target.closest<HTMLElement>('[data-clips]')?.dataset.clips;
-  return device
-    ? target
-        .closest('figure')!
-        .querySelector<HTMLElement>(`[data-playlist="${device}"]`)
-    : null;
-}
+/** Los controles de un grupo de videos. En la landing no hay. */
+const listOf = (box: HTMLElement) =>
+  box
+    .closest('figure')
+    ?.querySelector<HTMLElement>(`[data-playlist="${box.dataset.clips}"]`);
 
-/** Muestra un video desde el principio. `sheet.ts` lo pone a correr al verse. */
-function show(list: HTMLElement, wanted: number) {
-  const clips = clipsOf(list);
-  const current = (wanted + clips.length) % clips.length;
-  clips.forEach((clip, i) => {
-    clip.hidden = i !== current;
-  });
-  videoOf(clips[current])!.currentTime = 0;
-  list.style.setProperty('--played', '0');
-  list.querySelectorAll('[data-pick]').forEach((button, i) => {
-    button.setAttribute('aria-pressed', String(i === current));
-  });
-  markCurrent(list, current);
-}
-
-/** Los de una lista no se repiten. El primero pudo llegar de otra página. */
+/** El primero pudo llegar de otra página, donde se repetía. */
 export function preparePlaylists() {
-  for (const video of document.querySelectorAll<HTMLVideoElement>(
-    '[data-sheet] video',
-  )) {
-    video.loop = !video.closest('[data-clips]');
-  }
+  document
+    .querySelectorAll<HTMLVideoElement>('[data-sheet] video')
+    .forEach(setLoop);
 }
 
-/** Los videos de una ficha pasan solos y vuelven al primero. */
+/** Los controles de los videos de una ficha. Pasarlos es de `clips.ts`. */
 export function initPlaylists() {
   document.addEventListener('click', ({ target }) => {
     if (!(target instanceof Element)) return;
     const list = target.closest<HTMLElement>('[data-playlist]');
     if (!list) return;
+    const box = boxOfList(list);
     const step = stepOf(target);
     const picked = target.closest<HTMLElement>('[data-pick]')?.dataset.pick;
-    if (step) show(list, currentOf(clipsOf(list)) + step);
-    else if (picked) show(list, Number(picked));
+    // `sheet.ts` lo pone a correr al verse.
+    if (step) showClip(box, currentClip(box) + step);
+    else if (picked) showClip(box, Number(picked));
   });
-  // Los eventos de un video no suben: se escuchan al bajar.
-  document.addEventListener(
-    'ended',
-    ({ target }) => {
-      const list = listOf(target);
-      // Con menos movimiento cada uno se elige a mano.
-      if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches)
-        return;
-      show(list, currentOf(clipsOf(list)) + 1);
-    },
-    { capture: true },
-  );
+  document.addEventListener(CLIP_CHANGE, ({ target }) => {
+    const box = target as HTMLElement;
+    const list = listOf(box);
+    if (!list) return;
+    const current = currentClip(box);
+    list.style.setProperty('--played', '0');
+    list.querySelectorAll('[data-pick]').forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === current));
+    });
+    markCurrent(list, current);
+  });
   document.addEventListener(
     'timeupdate',
     ({ target }) => {
-      const list = listOf(target);
+      const box = boxOf(target);
+      const list = box && listOf(box);
       if (!list) return;
       const { currentTime, duration } = target as HTMLVideoElement;
       if (!duration) return;
       list.style.setProperty('--played', (currentTime / duration).toFixed(3));
-      if (duration - currentTime > AHEAD) return;
-      const clips = clipsOf(list);
-      const next = videoOf(clips[(currentOf(clips) + 1) % clips.length]);
-      if (next) next.preload = 'auto';
     },
     { capture: true },
   );

@@ -492,6 +492,43 @@ test('el video no se corta del cine a la ficha ni al volver', async ({
   await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
+test('de la lámina a la ficha se sigue en el mismo video', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Hace falta un iPhone real.');
+  const panel = page.locator('body > main [data-panel="eva"]');
+  const playing = (root: string) => () =>
+    page
+      .locator(`body > main ${root} [data-clips] > *`)
+      .evaluateAll((clips) =>
+        clips.flatMap((clip, i) =>
+          clip.querySelector('video')!.paused ? [] : [i],
+        ),
+      );
+  const onPanel = playing('[data-panel="eva"]');
+  const onSheet = playing('[data-sheet]');
+  await page.goto('/#eva');
+  await expect.poll(onPanel).toEqual([0]);
+  await expect(panel.getByRole('button')).toHaveCount(0);
+  // Al terminar uno sigue el próximo, sin controles.
+  await panel
+    .locator('[data-clips] > :not([hidden]) video')
+    .evaluate((v: HTMLVideoElement) => {
+      v.currentTime = v.duration - 0.05;
+    });
+  await expect.poll(onPanel).toEqual([1]);
+  await panel.locator('.actions a').first().click();
+  await expect(page).toHaveURL('/projects/eva');
+  await clean(page);
+  await expect.poll(onSheet).toEqual([1]);
+  await expect(page.locator('[data-playlist] [data-current]')).toHaveText('2');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/(#eva)?$/);
+  await clean(page);
+  await expect.poll(onPanel).toEqual([1]);
+});
+
 test('el video llena su marco, venga de donde venga', async ({ page }) => {
   // Lo que sobra o falta del video respecto de su marco.
   const excess = () =>

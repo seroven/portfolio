@@ -1,0 +1,23 @@
+---
+import LocalText from './LocalText.astro';
+
+/** Avisa que lo que se ve no son datos reales. Quien lo usa le da su lugar. */
+---
+
+<span class="sample clip clip-small" data-sample>
+  <LocalText key="sheet.sample" />
+</span>
+
+<style>
+  .sample {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    padding: 5px 12px 6px;
+    color: var(--paper);
+    background: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+</style>
