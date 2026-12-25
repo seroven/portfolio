@@ -381,6 +381,10 @@ test('el video en grande y sus controles caben en todos los tamaños', async ({
           const boxes = [
             ...dialog.querySelectorAll('[data-stage], button'),
           ].filter((e) => e.checkVisibility());
+          // Si algo sobra, aunque sea un píxel, sale otra barra de desplazamiento.
+          const { scrollHeight, clientHeight } = dialog;
+          const extra = scrollHeight - clientHeight;
+          if (extra > 0) return [`sobran ${extra} px de alto`];
           return boxes.flatMap((e) => {
             const { left, top, right, bottom } = e.getBoundingClientRect();
             return left < 0 ||
