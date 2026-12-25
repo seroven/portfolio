@@ -8,6 +8,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   testDir: 'tests',
+  snapshotPathTemplate: 'tests/capturas/{projectName}/{arg}{ext}',
   forbidOnly: !!process.env.CI,
   use: { baseURL: url },
   projects: [
