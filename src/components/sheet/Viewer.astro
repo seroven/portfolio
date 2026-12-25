@@ -1,0 +1,44 @@
+---
+import { attribute } from '../../i18n/languages';
+import { texts } from '../../i18n/texts';
+import Button from '../base/Button.astro';
+import LocalText from '../base/LocalText.astro';
+
+/** Una captura en grande. Se cierra con un clic en cualquier parte o Escape. */
+---
+
+<dialog data-viewer {...attribute('aria-label', texts('sheet.screenshot'))}>
+  <img alt="" />
+  <Button kind="secondary" size="medium">
+    <LocalText key="nav.close" />
+  </Button>
+</dialog>
+
+<style>
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 20px;
+    border: 0;
+    background: var(--abyss);
+    cursor: zoom-out;
+  }
+
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  img {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: calc(100% - 62px);
+    object-fit: contain;
+  }
+</style>

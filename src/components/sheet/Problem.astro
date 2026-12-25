@@ -1,0 +1,20 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import ProjectText from '../base/ProjectText.astro';
+import Section from './Section.astro';
+
+/** Por qué hizo falta y a quién le dolía. */
+interface Props {
+  texts: Project['texts'];
+}
+---
+
+<Section title="sheet.problem">
+  <p data-appear>
+    <ProjectText
+      texts={inBoth(Astro.props.texts)((t) => t.problem)}
+      field="problema"
+    />
+  </p>
+</Section>

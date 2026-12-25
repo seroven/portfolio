@@ -1,0 +1,124 @@
+---
+import { stillImage } from '../../environments/stills';
+import { drillWait } from '../../environments/wait';
+import { STAGES, STRETCH } from '../../landing/stops';
+import Edge from './Edge.astro';
+import Contact from './Contact.astro';
+import Experience from './Experience.astro';
+
+/**
+ * Experiencia y contacto: un taladro baja por el hielo hasta la sala de radio.
+ * Los textos son HTML y se leen aunque el 3D no llegue.
+ */
+const travelled = STAGES * STRETCH * 100;
+---
+
+<section
+  id="experience"
+  data-environment="night"
+  data-drill
+  style={`--wait: ${drillWait()}; ${stillImage('drill')}; --travelled: ${travelled}svh`}
+>
+  <div class="fixed" data-fixed>
+    <canvas aria-hidden="true"></canvas>
+    <Experience />
+    <Contact />
+    <Edge />
+  </div>
+  <i id="contact"></i>
+</section>
+
+<script>
+  import { initPages } from '../../navigation/pages';
+
+  initPages();
+</script>
+
+<style>
+  section {
+    --edge: var(--ice-edge);
+
+    position: relative;
+  }
+
+  .fixed {
+    color: var(--paper);
+    background: var(--deep);
+  }
+
+  canvas {
+    display: none;
+  }
+
+  /* Sin JavaScript todo queda en fila, sobre un fondo liso. */
+  @media (scripting: enabled) {
+    section {
+      height: calc(100svh + var(--travelled) + 10svh);
+    }
+
+    .fixed {
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      height: 100svh;
+      min-height: 560px;
+      background: var(--wait);
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      will-change: transform;
+    }
+
+    #contact {
+      position: absolute;
+      top: calc(var(--travelled) + 10svh);
+      width: 1px;
+      height: 1px;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: portrait),
+    (scripting: enabled) and (max-width: 800px) and (min-height: 561px) {
+    .fixed::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: 72%;
+      background: linear-gradient(transparent, var(--deep) 38%);
+      pointer-events: none;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .fixed {
+      min-height: 0;
+    }
+
+    /* El texto ocupa más de la mitad: se separa de lo que haya detrás. */
+    .fixed::after {
+      content: '';
+      position: absolute;
+      inset: 0 25% 0 0;
+      z-index: 1;
+      background: linear-gradient(90deg, var(--deep) 55%, transparent);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+  }
+
+  /* Sin 3D, la misma imagen queda detrás de todos los textos. */
+  :global(:root[data-no3d]) .fixed::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--deep) 45%, transparent 85%);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+</style>

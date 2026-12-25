@@ -1,129 +1,129 @@
 ---
-import { AMBIENTES } from '../../ambientes/base';
-import Boton from '../../components/base/Boton.astro';
-import Celular from '../../components/base/Celular.astro';
-import Dato from '../../components/base/Dato.astro';
-import Enlace from '../../components/base/Enlace.astro';
-import Etiquetas from '../../components/base/Etiquetas.astro';
-import Pagina from '../../components/base/Pagina.astro';
-import Titulo from '../../components/base/Titulo.astro';
-import Ventana from '../../components/base/Ventana.astro';
+import { ENVIRONMENTS } from '../../environments/base';
+import Button from '../../components/base/Button.astro';
+import PhoneFrame from '../../components/base/PhoneFrame.astro';
+import Fact from '../../components/base/Fact.astro';
+import Link from '../../components/base/Link.astro';
+import Tags from '../../components/base/Tags.astro';
+import PageShell from '../../components/base/PageShell.astro';
+import Heading from '../../components/base/Heading.astro';
+import BrowserFrame from '../../components/base/BrowserFrame.astro';
 
-const tipos = ['principal', 'secundario', 'oscuro'] as const;
-const tamanos = ['normal', 'mediano', 'chico'] as const;
-const titulos = ['portada', 'ficha', 'seccion', 'parte', 'menor'] as const;
-const nombres = ['Astro', 'TypeScript', 'Three.js', 'Flutter'];
+const kinds = ['main', 'secondary', 'dark'] as const;
+const sizes = ['normal', 'medium', 'small'] as const;
+const titles = ['cover', 'sheet', 'section', 'part', 'smaller'] as const;
+const names = ['Astro', 'TypeScript', 'Three.js', 'Flutter'];
 ---
 
-<Pagina titulo="Laboratorio de componentes">
+<PageShell title="Laboratorio de componentes">
   <main>
-    {Object.keys(AMBIENTES).map((ambiente, i) => (
-      <section data-ambiente={ambiente}>
-        <Titulo nivel={i ? 2 : 1} tamano="gigante">
-          {ambiente}
-        </Titulo>
+    {Object.keys(ENVIRONMENTS).map((environment, i) => (
+      <section data-environment={environment}>
+        <Heading level={i ? 2 : 1} size="giant">
+          {environment}
+        </Heading>
         <p>
-          Texto de corrido con <Enlace href="#">un enlace</Enlace> dentro. ¿Se
-          leen bien la ñ, la ü y los números como 1&nbsp;234?
+          Texto de corrido con <Link href="#">un enlace</Link> dentro. ¿Se leen
+          bien la ñ, la ü y los números como 1&nbsp;234?
         </p>
-        <p class="suave">Texto suave, para lo que acompaña.</p>
-        <Enlace href="#" suelto>
+        <p class="soft">Texto suave, para lo que acompaña.</p>
+        <Link href="#" loose>
           Enlace suelto
-        </Enlace>
+        </Link>
 
-        {tipos.map((tipo) => (
-          <div class="fila">
-            {tamanos.map((tamano) => (
-              <Boton {tipo} {tamano}>
-                Ver {tamano}
-              </Boton>
+        {kinds.map((kind) => (
+          <div class="row">
+            {sizes.map((size) => (
+              <Button {kind} {size}>
+                Ver {size}
+              </Button>
             ))}
-            <Boton {tipo} icono="descargar">
+            <Button {kind} icon="downloadCv">
               Con ícono
-            </Boton>
-            <Boton {tipo} icono="siguiente" soloIcono aria-label="Siguiente" />
-            <Boton {tipo} deshabilitado>
+            </Button>
+            <Button {kind} icon="next" iconOnly aria-label="Siguiente" />
+            <Button {kind} disabled>
               Deshabilitado
-            </Boton>
+            </Button>
           </div>
         ))}
-        <div class="fila">
-          <Boton tipo="oscuro" tamano="mediano" aria-pressed="true">
+        <div class="row">
+          <Button kind="dark" size="medium" aria-pressed="true">
             Elegido
-          </Boton>
-          <Boton tipo="oscuro" tamano="mediano" aria-pressed="false">
+          </Button>
+          <Button kind="dark" size="medium" aria-pressed="false">
             Sin elegir
-          </Boton>
+          </Button>
         </div>
 
-        <div class="columnas" data-aparece>
+        <div class="columns" data-appear>
           <div>
-            {titulos.map((tamano) => (
-              <Titulo nivel={3} {tamano}>
-                Título {tamano}
-              </Titulo>
+            {titles.map((size) => (
+              <Heading level={3} {size}>
+                Título {size}
+              </Heading>
             ))}
           </div>
           <div>
-            <Dato valor="+40 %">de algo que se midió de verdad</Dato>
-            <Dato valor="12 h" tamano="chico">
+            <Fact value="+40 %">de algo que se midió de verdad</Fact>
+            <Fact value="12 h" size="small">
               a la semana
-            </Dato>
+            </Fact>
           </div>
         </div>
 
-        <div class="columnas" data-aparece="lado">
-          <Etiquetas {nombres} />
-          <Etiquetas {nombres} forma="bloque" />
-          <Etiquetas nombres={[...nombres, 'Node', 'SQL']} forma="bloque" />
+        <div class="columns" data-appear="side">
+          <Tags {names} />
+          <Tags {names} shape="block" />
+          <Tags names={[...names, 'Node', 'SQL']} shape="block" />
         </div>
 
-        <div class="marcos" data-aparece>
-          <Ventana>
+        <div class="devices" data-appear>
+          <BrowserFrame>
             <video src="/lab/epla.webm" muted preload="auto" />
-          </Ventana>
-          <Celular />
+          </BrowserFrame>
+          <PhoneFrame />
         </div>
       </section>
     ))}
   </main>
-</Pagina>
+</PageShell>
 
 <style>
   section {
     display: grid;
-    gap: var(--espacio-4);
+    gap: var(--space-4);
     justify-items: start;
-    padding: var(--espacio-seccion) var(--margen);
-    background: var(--fondo);
+    padding: var(--space-section) var(--margin);
+    background: var(--backdrop);
   }
 
-  .suave {
-    color: var(--texto-suave);
+  .soft {
+    color: var(--body-color-soft);
   }
 
-  .fila {
+  .row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--espacio-2);
+    gap: var(--space-2);
   }
 
-  .columnas,
-  .marcos {
+  .columns,
+  .devices {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: var(--espacio-5);
+    gap: var(--space-5);
     width: 100%;
   }
 
-  .columnas > div {
+  .columns > div {
     display: grid;
     align-content: start;
-    gap: var(--espacio-4);
+    gap: var(--space-4);
   }
 
-  .marcos {
+  .devices {
     grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
     align-items: end;
     max-width: 900px;

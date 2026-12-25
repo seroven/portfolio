@@ -1,0 +1,586 @@
+---
+import { screenInCss } from '../../environments/cinema';
+import { stillImage } from '../../environments/stills';
+import { cinemaWait } from '../../environments/wait';
+import { PER_PAGE } from '../../cinema/pages';
+import { attribute } from '../../i18n/languages';
+import { texts } from '../../i18n/texts';
+import type { Project } from '../../projects/projects';
+import Button from '../base/Button.astro';
+import ProjectText from '../base/ProjectText.astro';
+import PauseButton from '../base/PauseButton.astro';
+import PlatformLabel from '../base/PlatformLabel.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+
+/**
+ * Todos los proyectos en un solo autocine. La lista son enlaces de verdad: los
+ * de otras páginas no se ven, pero se leen y se alcanzan con el teclado.
+ */
+interface Props {
+  projects: Pick<Project, 'id' | 'name' | 'platform' | 'texts' | 'videos'>[];
+}
+
+const { projects } = Astro.props;
+const pages = Math.ceil(projects.length / PER_PAGE);
+const css = screenInCss();
+const variables = [
+  `--wait: ${cinemaWait()}`,
+  stillImage('cinema'),
+  `--unit: ${css.unit}`,
+  `--top: ${css.above}`,
+  `--top-phone: ${css.abovePhone}`,
+  `--unit-portrait: ${css.portraitUnit}`,
+  `--unit-landscape: ${css.landscapeUnit}`,
+  `--top-landscape: ${css.aboveLandscape}`,
+  `--screen-width: ${css.width}`,
+  `--screen-height: ${css.height}`,
+].join('; ');
+---
+
+<div class="cinema" data-cinema style={variables}>
+  <canvas aria-hidden="true"></canvas>
+
+  <div class="screen" data-screen>
+    {projects.map(({ id, videos: [first] }, i) => (
+      <a
+        class:list={['film', first!.device]}
+        href={`/projects/${id}`}
+        data-only={id}
+        hidden={i !== 0}
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        {first!.video && (
+          <video
+            transition:persist={`video-${id}-0`}
+            src={first!.video}
+            poster={first!.cover?.src}
+            muted
+            loop
+            playsinline
+            preload="none"
+          />
+        )}
+      </a>
+    ))}
+    {projects.some(({ videos }) => videos[0]!.video) && <PauseButton />}
+  </div>
+
+  <div class="side">
+    <Heading level={1} size="smaller" class="title-cinema">
+      <LocalText key="nav.projects" />
+    </Heading>
+    <ul data-list role="list">
+      {projects.map(({ id, name }, i) => (
+        <li>
+          <a
+            class="row"
+            href={`/projects/${id}`}
+            data-row={id}
+            data-outside={i >= PER_PAGE ? '' : undefined}
+            aria-current={i === 0 ? 'true' : undefined}
+          >
+            <h2 id={`name-${id}`} translate="no">
+              {name}
+            </h2>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {pages > 1 && (
+      <div
+        class="pages"
+        role="group"
+        {...attribute('aria-label', texts('cinema.pages'))}
+      >
+        <Button
+          kind="secondary"
+          size="medium"
+          icon="previous"
+          iconOnly
+          disabled
+          data-turn-page="-1"
+          {...attribute('aria-label', texts('cinema.previous'))}
+        />
+        <p aria-live="polite" aria-atomic="true">
+          <span data-page translate="no">
+            1
+          </span>{' '}
+          <LocalText key="cinema.of" /> <span translate="no">{pages}</span>
+        </p>
+        <Button
+          kind="secondary"
+          size="medium"
+          icon="next"
+          iconOnly
+          data-turn-page="1"
+          {...attribute('aria-label', texts('cinema.more'))}
+        />
+      </div>
+    )}
+    <div class="details">
+      {projects.map(({ id, platform, texts: { es, en } }, i) => (
+        <div data-only={id} hidden={i !== 0}>
+          <p>
+            <ProjectText
+              texts={{ es: es.phrase, en: en.phrase }}
+              field="frase"
+            />
+          </p>
+          <div class="actions">
+            <Button
+              href={`/projects/${id}`}
+              id={`view-${id}`}
+              aria-labelledby={`view-${id} name-${id}`}
+            >
+              <LocalText key="panel.view" />
+            </Button>
+            <PlatformLabel kind={platform} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initPages } from '../../navigation/pages';
+
+  initPages();
+</script>
+
+<style>
+  .cinema {
+    --u: var(--unit);
+
+    position: relative;
+    /* No `hidden`: al enfocar algo se desplazaría unos píxeles por dentro. */
+    overflow: clip;
+    height: 100svh;
+    min-height: 620px;
+    color: var(--paper);
+    background: var(--wait);
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  /* Aclara la lista sobre el agua y la nieve. */
+  .cinema::after {
+    content: '';
+    position: absolute;
+    inset: 0 62% 0 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--abyss), transparent);
+    opacity: calc(0.9 * var(--ready, 1));
+    pointer-events: none;
+  }
+
+  /* `cinema.ts` le pone el lugar exacto cuando ya hay escena. */
+  .screen {
+    position: absolute;
+    top: var(--top);
+    left: calc(68.5% - var(--screen-width) / 2 * var(--u));
+    z-index: var(--layer-content);
+    width: calc(var(--screen-width) * var(--u));
+    height: calc(var(--screen-height) * var(--u));
+    background: var(--cinema-projector);
+  }
+
+  .film {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: repeating-conic-gradient(
+        var(--sea-light) 0 25%,
+        var(--sea-medium) 0 50%
+      )
+      0 0 / 16px 16px;
+    animation: project 0.5s ease-out;
+  }
+
+  .film[hidden] {
+    display: none;
+  }
+
+  .film video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .phone video {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Las líneas de una proyección. */
+  .film::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      transparent 0 3px,
+      var(--abyss) 3px 4px
+    );
+    opacity: 0.07;
+  }
+
+  @keyframes project {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .side {
+    position: absolute;
+    top: 0;
+    left: var(--margin);
+    z-index: var(--layer-content);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(30vw, 440px);
+    height: 100%;
+    padding-top: 60px;
+  }
+
+  .side :global(.title-cinema) {
+    margin-bottom: var(--space-3);
+    color: var(--ice);
+  }
+
+  ul {
+    position: relative;
+    min-height: calc(var(--title-cinema) * 4.9);
+    padding: 0;
+    list-style: none;
+    touch-action: pan-y;
+  }
+
+  .row {
+    display: block;
+    color: var(--cinema-off);
+    text-decoration: none;
+  }
+
+  .row h2 {
+    width: max-content;
+    font-size: var(--title-cinema);
+    line-height: 0.98;
+    transition:
+      color 0.2s,
+      transform 0.25s;
+  }
+
+  .row[aria-current] {
+    color: var(--paper);
+  }
+
+  .row[aria-current] h2 {
+    transform: translateX(18px);
+  }
+
+  .row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .row:hover {
+      color: var(--ice);
+    }
+
+    .row[aria-current]:hover {
+      color: var(--honey);
+    }
+  }
+
+  @media (scripting: enabled) {
+    .row[data-outside] {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (scripting: none) {
+    .pages,
+    .details {
+      display: none;
+    }
+  }
+
+  [data-enters='right'] .row:not([data-outside]) {
+    animation: from-the-right 0.32s var(--curve);
+  }
+
+  [data-enters='left'] .row:not([data-outside]) {
+    animation: from-the-left 0.32s var(--curve);
+  }
+
+  @keyframes from-the-right {
+    from {
+      opacity: 0;
+      translate: 46px 0;
+    }
+  }
+
+  @keyframes from-the-left {
+    from {
+      opacity: 0;
+      translate: -46px 0;
+    }
+  }
+
+  .pages {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: var(--space-3);
+  }
+
+  .pages p {
+    min-width: 3.4em;
+    color: var(--ice);
+    font: 400 var(--text-button) / 1 var(--font-title);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Todos ocupan lugar: la lista no salta si un texto es más largo. */
+  .details {
+    display: grid;
+    min-height: 158px;
+    margin-top: 22px;
+  }
+
+  .details > div {
+    grid-area: 1 / 1;
+  }
+
+  .details > [hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  .details p {
+    max-width: 25em;
+    margin-bottom: 16px;
+    font-size: var(--text-lead);
+    line-height: 1.42;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 800px) and (orientation: portrait),
+    (max-width: 800px) and (min-height: 561px) {
+    .cinema {
+      --u: 100vw / 15.8;
+
+      min-height: 640px;
+    }
+
+    .cinema::after {
+      inset: auto 0 0;
+      height: 45%;
+      background: linear-gradient(transparent, var(--abyss) 26%);
+      opacity: var(--ready, 1);
+    }
+
+    .screen {
+      top: var(--top-phone);
+      left: calc(50% - var(--screen-width) / 2 * var(--u));
+    }
+
+    .side {
+      right: 18px;
+      justify-content: flex-end;
+      top: auto;
+      bottom: 0;
+      width: auto;
+      height: auto;
+      padding: 0 0 26px;
+    }
+
+    /* No hay sitio, y la barra ya dice dónde se está. */
+    .side :global(.title-cinema) {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      clip-path: inset(50%);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+      gap: 0 10px;
+      min-height: 132px;
+    }
+
+    li:has([data-outside]) {
+      position: absolute;
+    }
+
+    .row {
+      min-height: 44px;
+    }
+
+    .row[aria-current] h2 {
+      transform: none;
+    }
+
+    /* Ocupa el hueco del sexto nombre. */
+    .pages {
+      justify-content: space-between;
+      gap: var(--space-1);
+      margin: -45px 0 0 calc(50% + 5px);
+    }
+
+    .pages :global(.button) {
+      width: min(46px, 12.5vw);
+    }
+
+    .pages p {
+      min-width: 0;
+      font-size: var(--text-button-medium);
+    }
+
+    .details {
+      min-height: 126px;
+      margin-top: var(--space-2);
+    }
+
+    .details p {
+      margin-bottom: var(--space-2);
+      font-size: var(--text-panel);
+    }
+
+    .actions {
+      --height: 46px;
+      --text-button: var(--text-button-cover);
+    }
+
+    .actions :global(.button) {
+      padding-inline: 15px;
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 800px) and (orientation: portrait),
+    (min-width: 481px) and (max-width: 800px) and (min-height: 561px) {
+    .cinema {
+      --u: var(--unit-portrait);
+    }
+  }
+
+  /* Con la ventana baja, la lista entera cabe si no lleva título. */
+  @media (orientation: landscape) and (min-width: 801px) and (max-height: 620px) {
+    .side :global(.title-cinema) {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .cinema {
+      --u: var(--unit-landscape);
+
+      min-height: 0;
+    }
+
+    .cinema::after {
+      inset-inline-end: 50%;
+    }
+
+    .screen {
+      top: var(--top-landscape);
+      left: calc(74% - var(--screen-width) / 2 * var(--u));
+    }
+
+    /* La lista a la izquierda y, a su lado, lo del proyecto elegido. */
+    .side {
+      display: grid;
+      grid-template: auto auto / auto 1fr;
+      align-content: center;
+      column-gap: 22px;
+      width: calc(49vw - var(--margin));
+      padding: 58px 0 8px;
+    }
+
+    .side :global(.title-cinema) {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      clip-path: inset(50%);
+    }
+
+    .row[aria-current] h2 {
+      transform: translateX(8px);
+    }
+
+    .pages {
+      grid-column: 1 / 3;
+      justify-content: flex-start;
+      gap: var(--space-1);
+      margin-top: 8px;
+    }
+
+    .pages :global(.button) {
+      --height: 38px;
+
+      width: 40px;
+    }
+
+    .pages p {
+      min-width: 0;
+      font-size: var(--text-button-medium);
+    }
+
+    .details {
+      grid-area: 1 / 2;
+      align-content: center;
+      min-height: 0;
+      margin: 0;
+    }
+
+    .details p {
+      margin-bottom: 10px;
+      font-size: var(--text-panel);
+      line-height: 1.35;
+    }
+
+    .actions {
+      --height: 44px;
+      --text-button: var(--text-button-medium);
+
+      gap: var(--space-1);
+    }
+
+    .actions :global(.button) {
+      padding-inline: 13px;
+    }
+  }
+</style>

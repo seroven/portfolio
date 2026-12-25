@@ -1,0 +1,63 @@
+---
+/** Una parada de la perforación. La cámara le da su lugar: `drill.ts`. */
+interface Props {
+  how: 'div' | 'article' | 'footer';
+}
+
+const { how: SceneItem } = Astro.props;
+---
+
+<SceneItem class="stage" data-stage>
+  <slot />
+</SceneItem>
+
+<style>
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--space-5) var(--margin);
+  }
+
+  @media (scripting: enabled) {
+    .stage {
+      position: absolute;
+      top: 0;
+      left: var(--margin);
+      z-index: var(--layer-content);
+      width: min(42vw, 600px);
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: portrait),
+    (scripting: enabled) and (max-width: 800px) and (min-height: 561px) {
+    .stage {
+      right: 18px;
+      left: 18px;
+      justify-content: flex-end;
+      width: auto;
+      padding-bottom: 30px;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .stage {
+      width: min(58vw, 540px);
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: portrait) and (min-width: 801px) {
+    .stage {
+      right: var(--margin);
+      left: var(--margin);
+      justify-content: flex-start;
+      padding-top: 50svh;
+    }
+  }
+</style>

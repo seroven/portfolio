@@ -1,0 +1,40 @@
+---
+import type { TextKey } from '../../i18n/es';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+
+/** Una sección de la ficha: el título a un lado y su contenido al otro. */
+interface Props {
+  title: TextKey;
+}
+---
+
+<section>
+  <Heading data-appear>
+    <LocalText key={Astro.props.title} />
+  </Heading>
+  <slot />
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4) clamp(28px, 6vw, 96px);
+    padding: var(--space-section) var(--margin) 0;
+  }
+
+  section > :global(p) {
+    max-width: 27em;
+    color: var(--body-color-soft);
+    font-size: var(--text-featured);
+    font-weight: 500;
+    line-height: 1.36;
+  }
+
+  @media (max-width: 800px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

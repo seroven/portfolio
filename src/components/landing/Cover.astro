@@ -1,0 +1,153 @@
+---
+import { CONTACT } from '../../navigation/sections';
+import Button from '../base/Button.astro';
+import CvButton from '../base/CvButton.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+
+interface Props {
+  /** Adónde lleva "Ver proyectos". */
+  projects: string;
+}
+---
+
+<div class="intro" data-cover>
+  <Heading level={1} size="cover">
+    <span class="word" translate="no">
+      <span>Sebastián</span>
+    </span>{' '}
+    <span class="word" translate="no">
+      <span>Rodríguez</span>
+    </span>
+  </Heading>
+  <p>
+    <strong>
+      <LocalText key="cover.jobTitle" />
+    </strong>
+    <LocalText key="cover.phrase" />
+  </p>
+  <div class="actions">
+    <Button href={Astro.props.projects}>
+      <LocalText key="cover.projects" />
+    </Button>
+    <Button kind="secondary" class="contact-me" href={CONTACT.href}>
+      <LocalText key="cover.contact" />
+    </Button>
+    <CvButton />
+  </div>
+</div>
+
+<style>
+  .intro {
+    padding: 112px var(--margin) var(--space-section);
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .intro :global(h1) {
+    line-height: 1;
+  }
+
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    margin: -0.04em -0.05em -0.12em;
+    padding: 0.04em 0.05em 0.12em;
+    vertical-align: top;
+  }
+
+  .word > span {
+    display: inline-block;
+    animation: rise 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .word:nth-child(2) > span {
+    animation-delay: 0.14s;
+  }
+
+  p {
+    max-width: var(--text-width);
+    margin: 18px auto 0;
+    color: var(--ink-soft);
+    font-size: var(--text-cover);
+    text-wrap: balance;
+    animation: arrive 0.8s 0.55s both;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: var(--text-job);
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: 24px;
+    animation: arrive 0.8s 0.7s both;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .intro :global(h1) {
+      line-height: 0.84;
+    }
+
+    p {
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    strong {
+      font-size: var(--text-job);
+    }
+
+    .actions {
+      --height: 50px;
+      --text-button: var(--text-button-cover);
+
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions :global(.button) {
+      gap: 7px;
+      padding-inline: 11px;
+    }
+
+    /* El menú ya lo tiene, y tres botones no entran. */
+    .actions :global(.contact-me) {
+      display: none;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    p {
+      margin-top: 10px;
+    }
+
+    .actions {
+      --height: 44px;
+      --text-button: var(--text-button-medium);
+
+      margin-top: 12px;
+    }
+  }
+</style>

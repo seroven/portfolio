@@ -1,0 +1,182 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+/** Un enlace si lleva `href`; si no, un botón. */
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  kind?: 'main' | 'secondary' | 'dark';
+  size?: 'normal' | 'medium' | 'small';
+  icon?: IconName;
+  /** Solo se ve el ícono: hace falta `aria-label`. */
+  iconOnly?: boolean;
+  disabled?: boolean;
+}
+
+const {
+  kind = 'main',
+  size = 'normal',
+  icon,
+  iconOnly = false,
+  disabled = false,
+  href,
+  class: className,
+  ...rest
+} = Astro.props;
+const isLink = href !== undefined && !disabled;
+// Para los tipos es siempre un enlace: Astro no admite que pueda ser dos cosas.
+const Tag = (isLink ? 'a' : 'button') as 'a';
+const button = { type: 'button', disabled: disabled };
+const ownAttributes: HTMLAttributes<'a'> = isLink ? { href } : { ...button };
+---
+
+<Tag
+  class:list={[
+    'button clip',
+    kind,
+    size,
+    { square: iconOnly, 'clip-small': size === 'small' },
+    className,
+  ]}
+  data-icon={icon}
+  {...ownAttributes}
+  {...rest}
+>
+  {icon && <Icon name={icon} />}
+  <slot />
+</Tag>
+
+<style>
+  .button {
+    --bevel: 4px;
+    --sunken: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--height, 54px);
+    padding: 0 var(--space-4) 4px;
+    border: 0;
+    color: var(--letters);
+    background: var(--face);
+    box-shadow:
+      inset 0 var(--bevel) var(--light),
+      inset 0 calc(var(--sunken) * -1) var(--shadow);
+    font: 400 var(--text-button) / 1 var(--font-title);
+    font-synthesis: none;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform var(--instant),
+      background var(--instant);
+  }
+
+  .main {
+    --face: var(--main);
+    --face-hover: var(--main-hover);
+    --light: var(--main-light);
+    --shadow: var(--main-shadow);
+    --letters: var(--paper);
+  }
+
+  .secondary {
+    --face: var(--secondary);
+    --face-hover: var(--secondary-hover);
+    --light: var(--secondary-light);
+    --shadow: var(--secondary-shadow);
+    --letters: var(--ink);
+  }
+
+  .dark {
+    --face: var(--dark);
+    --face-hover: var(--dark-hover);
+    --light: var(--dark-light);
+    --shadow: var(--dark-shadow);
+    --letters: var(--paper);
+  }
+
+  /* Los que se quedan elegidos, como los filtros. */
+  .dark[aria-pressed='true'] {
+    --face: var(--paper);
+    --face-hover: var(--paper);
+    --light: var(--paper);
+    --shadow: var(--ice-medium);
+    --letters: var(--ink);
+  }
+
+  .medium {
+    --sunken: 5px;
+
+    min-height: var(--height, 46px);
+    padding-inline: 17px;
+    font-size: var(--text-button-medium);
+  }
+
+  /* Solo dentro de la barra: en celular se le da más alto. */
+  .small {
+    --bevel: 2px;
+    --sunken: 4px;
+
+    min-height: var(--height, 36px);
+    padding: 0 15px 2px;
+    font-size: var(--text-button-small);
+  }
+
+  .square {
+    width: 52px;
+    padding-inline: 0;
+  }
+
+  .button:not(:disabled):hover {
+    background: var(--face-hover);
+    transform: translateY(-2px);
+  }
+
+  .button:not(:disabled):active {
+    --sunken: 3px;
+
+    transform: translateY(3px);
+  }
+
+  /* El recorte taparía un contorno por fuera: va por dentro. */
+  .button:focus-visible {
+    outline-color: var(--letters);
+    outline-offset: -10px;
+  }
+
+  .small:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .button:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  .button :global(svg) {
+    transition: transform var(--instant) steps(3);
+  }
+
+  .secondary :global(svg) {
+    color: var(--orange-dark);
+  }
+
+  .button:not(:disabled):is(:hover, :focus-visible) {
+    &[data-icon='raise'] :global(svg) {
+      transform: translateY(-3px);
+    }
+
+    &[data-icon='downloadCv'] :global(svg) {
+      transform: translateY(3px);
+    }
+
+    &[data-icon='previous'] :global(svg) {
+      transform: translateX(-4px);
+    }
+
+    &[data-icon='next'] :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+</style>

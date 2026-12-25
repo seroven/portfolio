@@ -1,9 +1,9 @@
 @import './variables.css';
 @import './base.css';
-@import './transiciones.css';
+@import './transitions.css';
 
 /* La página lleva los dos idiomas y solo se ve el de <html lang>. */
-:root[lang='en'] [data-idioma='es'],
-:root:not([lang='en']) [data-idioma='en'] {
+:root[lang='en'] [data-language='es'],
+:root:not([lang='en']) [data-language='en'] {
   display: none !important;
 }

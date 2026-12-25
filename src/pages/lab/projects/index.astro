@@ -1,32 +1,32 @@
 ---
 import Lab from '../../../lab/Lab.astro';
-import { proyectos } from '../../../lab/proyectos';
+import { projects } from '../../../lab/projects';
 ---
 
-<Lab titulo="Prueba: cine" escena="cine">
+<Lab title="Prueba: cine" scene="cinema">
   <h1>Cine</h1>
   <a href="/lab">Inicio</a>
-  <div class="cine">
+  <div class="cinema">
     <div>
-      {proyectos.map(({ id, nombre }, i) => (
+      {projects.map(({ id, name }, i) => (
         <button
           type="button"
-          data-elige={id}
+          data-choose={id}
           aria-pressed={i === 0 ? 'true' : 'false'}
-          style={`--viaja: nombre-${id}`}
+          style={`--travels: name-${id}`}
         >
-          <span class="nombre">{nombre}</span>
+          <span class="name">{name}</span>
         </button>
       ))}
     </div>
-    {proyectos.map(({ id, nombre }, i) => (
+    {projects.map(({ id, name }, i) => (
       <a
-        class="ventana"
+        class="window"
         href={`/lab/projects/${id}`}
-        data-ventana={id}
-        aria-label={`Ver ${nombre}`}
+        data-window={id}
+        aria-label={`Ver ${name}`}
         hidden={i !== 0}
-        style={`view-transition-name: ventana-${id}`}
+        style={`view-transition-name: window-${id}`}
       >
         <video
           transition:persist={`video-${id}`}
@@ -42,7 +42,7 @@ import { proyectos } from '../../../lab/proyectos';
 </Lab>
 
 <style>
-  .cine {
+  .cinema {
     display: flex;
     flex-wrap: wrap;
     gap: 32px;
@@ -54,16 +54,16 @@ import { proyectos } from '../../../lab/proyectos';
     margin-bottom: 8px;
   }
 
-  .nombre {
+  .name {
     display: block;
   }
 
-  [aria-pressed='true'] .nombre {
+  [aria-pressed='true'] .name {
     color: #cf4315;
-    view-transition-name: var(--viaja);
+    view-transition-name: var(--travels);
   }
 
-  .ventana {
+  .window {
     padding: 0;
   }
 </style>

@@ -1,0 +1,71 @@
+---
+import type { ComponentProps } from 'astro/types';
+import LocalText from '../base/LocalText.astro';
+import PageShell from '../base/PageShell.astro';
+import NavBar from './NavBar.astro';
+import Rim from './Rim.astro';
+import Menu from './Menu.astro';
+import BackToTop from './BackToTop.astro';
+
+/** Una página del sitio, con su navegación. Las de prueba usan `PageShell`. */
+type Props = ComponentProps<typeof PageShell>;
+---
+
+<PageShell {...Astro.props}>
+  <a class="skip" href="#contents" data-jump>
+    <LocalText key="nav.skip" />
+  </a>
+  {/* Es la misma en todas las páginas: el pingüino no vuelve a empezar. */}
+  <div transition:persist="navigation">
+    <NavBar />
+    <Menu />
+  </div>
+  <slot />
+  <div transition:persist="back">
+    <BackToTop />
+  </div>
+  <Rim />
+</PageShell>
+
+<style>
+  .skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: calc(var(--layer-bar) + 1);
+    padding: 12px 18px;
+    color: var(--paper);
+    background: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Solo lo ve quien llega a él con el teclado. */
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+</style>
+
+<script>
+  import { rememberChosen } from '../../cinema/list';
+  import { initTransitions } from '../../transitions/transitions';
+  import { initPause } from '../../motion/pause';
+  import { initFocus } from '../../navigation/focus';
+  import { initNavigation } from '../../navigation/navigation';
+  import { initPages } from '../../navigation/pages';
+  import { initStroll } from '../../navigation/stroll';
+
+  // La entrada de nubes es para quien abre la landing: quien ya entró al sitio,
+  // por la página que sea, no la ve después.
+  try {
+    sessionStorage.setItem('entrance', 'view');
+  } catch {
+    // Almacenamiento bloqueado: tampoco se muestra.
+  }
+  initNavigation();
+  initPages();
+  initStroll();
+  initFocus();
+  initPause();
+  rememberChosen();
+  initTransitions();
+</script>

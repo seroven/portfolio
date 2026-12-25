@@ -10,20 +10,20 @@ export default defineConfig({
   testDir: 'tests',
   // Sin esto, las pruebas de un archivo largo van en fila y las demás esperan.
   fullyParallel: true,
-  snapshotPathTemplate: 'tests/capturas/{projectName}/{arg}{ext}',
+  snapshotPathTemplate: 'tests/snapshots/{projectName}/{arg}{ext}',
   forbidOnly: !!process.env.CI,
   use: { baseURL: url },
   projects: [
-    { name: 'computadora', use: { ...devices['Desktop Chrome'] } },
-    { name: 'celular', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', use: { ...devices['Pixel 7'] } },
     {
       name: 'firefox',
-      testMatch: /(cambios|transiciones|cambio-idioma|navegacion)\.spec\.ts/,
+      testMatch: /(changes|transitions|language-change|navigation)\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'iphone',
-      testMatch: /(cambios|transiciones|cambio-idioma|navegacion)\.spec\.ts/,
+      testMatch: /(changes|transitions|language-change|navigation)\.spec\.ts/,
       use: { ...devices['iPhone 15'] },
     },
   ],
@@ -31,7 +31,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4321',
     url,
-    env: { CORREO_CONTACTO: 'hola@example.com' },
+    env: { CONTACT_EMAIL: 'hola@example.com' },
     reuseExistingServer: false,
   },
 });

@@ -1,0 +1,548 @@
+---
+import { mapInCss } from '../../environments/map/map';
+import { categoryOf } from '../../projects/architecture';
+import { PENGUINS } from '../../content/penguins';
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import { attribute } from '../../i18n/languages';
+import { texts as ui } from '../../i18n/texts';
+import ProjectText from '../base/ProjectText.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Ice from './Ice.astro';
+
+/**
+ * Las piezas del sistema, su tecnología y los pasos que da la información. Con
+ * 3D son carteles sobre un mapa (`src/sheet/map.ts`); sin él, una lista.
+ */
+interface Props {
+  project: Pick<Project, 'id' | 'map' | 'texts'>;
+}
+
+const { id: project, map, texts } = Astro.props.project;
+const both = inBoth(texts);
+const css = mapInCss(map);
+
+/** Los nombres posibles de cada pingüino. Dos piezas iguales no coinciden. */
+const names = map.islands.map(({ piece }, i) => {
+  const list = PENGUINS[piece];
+  const before = map.islands
+    .slice(0, i)
+    .filter((o) => o.piece === piece).length;
+  return list.map((_, k) => list[(k + before) % list.length]!);
+});
+---
+
+<section data-environment="night" data-inside>
+  <Ice />
+  <div class="start">
+    <Heading data-appear>
+      <LocalText key="sheet.inside" />
+    </Heading>
+    <p data-appear>
+      <span class="without-map">
+        <LocalText key="sheet.inside.phrase" />
+      </span>
+      <span class="with-map">
+        <LocalText key="sheet.inside.map" />
+      </span>
+    </p>
+  </div>
+  <div class="system">
+    <div class="map" style={css.map}>
+      <div class="scene" data-map={project}>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <ul role="list" {...attribute('aria-label', ui('sheet.pieces'))}>
+        {map.islands.map(({ id, piece }, i) => {
+          const technology = both((t) => t.islands[id]!.technology);
+          return (
+            <li data-island={id} data-piece={piece} style={css.islands[i]}>
+              <div class="label clip clip-small">
+                <Heading level={3} class="piece" id={`island-${id}`}>
+                  <ProjectText
+                    texts={both((t) => t.islands[id]!.name)}
+                    field={`isla-${i + 1}-nombre`}
+                  />
+                </Heading>
+                <p class:list={['technology', { missing: !technology.es }]}>
+                  {technology.es ? (
+                    <ProjectText
+                      texts={technology}
+                      field={`isla-${i + 1}-tecnologia`}
+                    />
+                  ) : (
+                    <LocalText key="sheet.confirm" />
+                  )}
+                </p>
+                <div class="feature clip clip-small" id={`feature-${id}`}>
+                  {names[i]!.map((name, k) => (
+                    <p class="penguin" data-penguin hidden={k > 0}>
+                      <ProjectText texts={name} field="penguins.ts" />
+                    </p>
+                  ))}
+                  <p class="category">
+                    <LocalText key={`sheet.category.${categoryOf(piece)!}`} />
+                  </p>
+                  <p>
+                    <ProjectText
+                      texts={both((t) => t.islands[id]!.feature)}
+                      field={`isla-${i + 1}-funcion`}
+                    />
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                hidden
+                aria-expanded="false"
+                aria-controls={`feature-${id}`}
+                aria-labelledby={`island-${id}`}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+  <ol role="list" {...attribute('aria-label', ui('sheet.steps'))}>
+    {map.steps.map((routes, i) => (
+      <li data-appear style={`--row: ${i}`}>
+        <span class="number" translate="no">
+          {i + 1}
+        </span>
+        <p id={`step-${i}`}>
+          <ProjectText
+            texts={both((t) => t.steps[i]!)}
+            field={`paso-${i + 1}-texto`}
+          />
+        </p>
+        <button
+          type="button"
+          hidden
+          data-step={[...new Set(routes.flat())].join(' ')}
+          aria-labelledby={`step-${i}`}
+        />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  section {
+    position: relative;
+    margin-top: var(--space-section);
+    padding: clamp(56px, 7vw, 100px) var(--margin) clamp(64px, 8vw, 120px);
+    background: var(--backdrop-sheet);
+  }
+
+  .start {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4) clamp(28px, 6vw, 96px);
+  }
+
+  .start p {
+    max-width: var(--text-width);
+    color: var(--body-color-soft);
+    font-size: var(--text-lead);
+    line-height: 1.42;
+  }
+
+  .system {
+    container-type: inline-size;
+    margin-top: var(--space-5);
+  }
+
+  .scene,
+  .with-map {
+    display: none;
+  }
+
+  ul,
+  ol {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-3);
+  }
+
+  ul li {
+    display: grid;
+  }
+
+  .label {
+    padding: 16px 18px 22px;
+    color: var(--body-color-soft);
+    background: var(--dark);
+    box-shadow:
+      inset 0 3px var(--dark-light),
+      inset 0 -5px var(--dark-shadow);
+    font-size: var(--text);
+    line-height: 1.4;
+  }
+
+  .label :global(.piece) {
+    color: var(--paper);
+    font-size: var(--text-block);
+    line-height: 1;
+  }
+
+  .technology {
+    margin: 6px 0 10px;
+    font-weight: 600;
+  }
+
+  .missing {
+    color: var(--honey);
+  }
+
+  .category {
+    font-weight: 700;
+  }
+
+  /* En la lista no hay globo que recortar. */
+  section:not([data-with-map]) .feature {
+    clip-path: none;
+  }
+
+  /* Solo se presenta donde se le ve. */
+  .penguin {
+    display: none;
+  }
+
+  ol {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px 22px;
+    margin-top: var(--space-5);
+  }
+
+  ol li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 4px solid var(--edge);
+    color: var(--body-color-soft);
+    font-size: var(--text-medium);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .number {
+    color: var(--accent);
+    font: 400 var(--text-step-number) / 0.8 var(--font-title);
+  }
+
+  @media (max-width: 800px) {
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    ul {
+      gap: var(--space-2);
+    }
+  }
+
+  /* Los botones cubren su isla o su paso: el texto sigue siendo texto. */
+  button {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  [data-with-map] {
+    & .without-map {
+      display: none;
+    }
+
+    & .with-map {
+      display: inline;
+    }
+
+    /* El mapa va de lado a lado. */
+    & .system {
+      /* Arriba queda lugar para el globo de la primera fila. */
+      margin: 56px calc(var(--margin) * -1) 0;
+    }
+
+    & .map {
+      --u: var(--unit);
+      /* Las islas vecinas están a 9 unidades o más: así los carteles no se tapan. */
+      --label-width: min(224px, 8.8 * var(--u));
+
+      position: relative;
+      height: var(--height);
+    }
+
+    & .scene {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        transparent,
+        black 90px calc(100% - 90px),
+        transparent
+      );
+    }
+
+    & canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    /* Deja pasar los toques al agua y a los pingüinos. */
+    & ul {
+      display: block;
+      pointer-events: none;
+    }
+
+    & ul li {
+      --half: calc(var(--label-width) / 2 + 8px);
+      --center: clamp(
+        var(--half),
+        50cqw + var(--x) * var(--u),
+        100cqw - var(--half)
+      );
+      /* Dónde está el pingüino, que es quien habla. */
+      --penguin: calc(
+        50cqw + (var(--x) + var(--side) * var(--to-penguin)) * var(--u)
+      );
+      --balloon-side: var(--side);
+      --above-penguin: calc(100% + 3.9 * var(--u));
+
+      position: absolute;
+      top: var(--y);
+      left: var(--center);
+      z-index: var(--layer);
+      width: max-content;
+      min-width: 112px;
+      max-width: var(--label-width);
+      transform: translateX(-50%);
+      pointer-events: auto;
+    }
+
+    /* También se toca la pieza que está sobre la isla. */
+    & ul button {
+      top: calc(var(--u) * -5);
+      min-width: calc(var(--u) * 5);
+    }
+
+    & ul li:has([aria-expanded='true']) {
+      z-index: 20;
+    }
+
+    /* El nombre va suelto sobre el agua, con un borde de píxeles. */
+    & .label {
+      padding: 4px 6px 6px;
+      clip-path: none;
+      background: none;
+      box-shadow: none;
+      font-size: var(--text-label);
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    & .label :global(.piece) {
+      font-size: var(--text-island);
+    }
+
+    & .label :global(.piece),
+    & .technology {
+      text-shadow:
+        2px 0 var(--abyss),
+        -2px 0 var(--abyss),
+        0 2px var(--abyss),
+        0 -2px var(--abyss),
+        2px 2px var(--abyss),
+        -2px 2px var(--abyss),
+        2px -2px var(--abyss),
+        -2px -2px var(--abyss),
+        0 4px var(--abyss),
+        2px 4px var(--abyss),
+        -2px 4px var(--abyss);
+    }
+
+    & .technology {
+      margin: 3px 0 0;
+    }
+
+    & [data-active] .label :global(.piece) {
+      color: var(--honey);
+    }
+
+    & [data-active] .technology:not(.missing) {
+      color: var(--cinema-projector);
+    }
+
+    /* El globo se abre hacia el lado del pingüino, para no tapar la pieza. */
+    & .feature {
+      --balloon: 224px;
+
+      position: absolute;
+      bottom: var(--above-penguin);
+      left: calc(
+        50% - var(--center) +
+          clamp(
+            var(--balloon) / 2 + 8px,
+            var(--penguin) + var(--balloon-side) * (var(--balloon) / 2 - 22px),
+            100cqw - var(--balloon) / 2 - 8px
+          )
+      );
+      display: block;
+      visibility: hidden;
+      width: var(--balloon);
+      margin-left: calc(var(--balloon) / -2);
+      padding: 11px 14px 14px;
+      color: var(--ink-soft);
+      background: var(--paper);
+      box-shadow: inset 0 -4px var(--ice);
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+      pointer-events: none;
+      transform-origin: bottom;
+    }
+
+    & .penguin:not([hidden]) {
+      display: block;
+      color: var(--ink);
+      font: 400 var(--text-block-small) / 1 var(--font-title);
+    }
+
+    & .category {
+      margin: 1px 0 3px;
+      color: var(--orange-dark);
+    }
+
+    /* La punta del globo, en escalones. */
+    & ul li::after {
+      position: absolute;
+      bottom: calc(var(--above-penguin) - 11px);
+      left: calc(50% - var(--center) + var(--penguin) - 7px);
+      width: 15px;
+      height: 12px;
+      visibility: hidden;
+      background: var(--paper);
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 33%,
+        80% 33%,
+        80% 66%,
+        60% 66%,
+        60% 100%,
+        40% 100%,
+        40% 66%,
+        20% 66%,
+        20% 33%,
+        0 33%
+      );
+      content: '';
+      pointer-events: none;
+    }
+
+    & li:has([aria-expanded='true']) .feature {
+      visibility: visible;
+      animation: open 0.2s steps(5);
+    }
+
+    & li:has([aria-expanded='true'])::after {
+      visibility: visible;
+    }
+
+    & button:focus-visible {
+      outline: none;
+    }
+
+    & li:has(button:focus-visible) :is(.label, .number) {
+      outline: var(--focus-width) solid var(--focus);
+      outline-offset: -5px;
+    }
+
+    & ol li:has(button:focus-visible) {
+      outline: var(--focus-width) solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    & ol li:has(button:focus-visible) .number {
+      outline: none;
+    }
+
+    & .number {
+      color: var(--ice-dark);
+    }
+
+    & ol li:is(:hover, :has([aria-current])) {
+      color: var(--paper);
+    }
+
+    & ol li:has([aria-current]) {
+      border-color: var(--accent);
+    }
+
+    & ol li:has([aria-current]) .number {
+      color: var(--accent);
+    }
+
+    /* El motor mira el ancho de la sección, no el de la ventana. */
+    @container (max-width: 800px) {
+      & .map {
+        --u: var(--unit-phone);
+        --label-width: min(156px, 50cqw - 12px);
+
+        height: var(--phone-height);
+      }
+
+      & ul li {
+        top: var(--y-phone);
+        --center: clamp(
+          var(--half),
+          50cqw + var(--x-phone) * var(--u),
+          100cqw - var(--half)
+        );
+        --penguin: calc(
+          50cqw + (var(--x-phone) + var(--side-phone) * var(--to-penguin)) *
+            var(--u)
+        );
+        --balloon-side: var(--side-phone);
+        min-width: 96px;
+      }
+
+      /* Sin llegar al cartel de la fila de arriba. */
+      & ul button {
+        top: max(var(--u) * -5, -96px);
+      }
+
+      & .label {
+        padding-inline: 0;
+      }
+
+      & .feature {
+        --balloon: 186px;
+      }
+
+      & .label :global(.piece) {
+        font-size: var(--text-island-small);
+      }
+    }
+  }
+
+  @keyframes open {
+    from {
+      transform: scaleY(0.08);
+    }
+  }
+</style>

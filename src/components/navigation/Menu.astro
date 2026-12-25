@@ -1,0 +1,99 @@
+---
+import { CONTACT, SECTIONS } from '../../navigation/sections';
+import Button from '../base/Button.astro';
+import CvButton from '../base/CvButton.astro';
+import LocalText from '../base/LocalText.astro';
+
+/** El menú de celular. Queda debajo de la barra, que tiene el botón de cerrar. */
+---
+
+<div id="menu" data-menu="closed">
+  <a href="/">
+    <LocalText key="nav.home" />
+  </a>
+  {SECTIONS.map(({ id, key, href }) => (
+    <a {href} data-section-link={id}>
+      <LocalText {key} />
+    </a>
+  ))}
+  <div class="actions">
+    <Button href={CONTACT.href} data-section-link={CONTACT.id}>
+      <LocalText key={CONTACT.key} />
+    </Button>
+    <CvButton />
+  </div>
+</div>
+
+<style>
+  #menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 96px var(--margin) 32px;
+    color: var(--paper);
+    background: var(--ink);
+    transition:
+      opacity var(--brief),
+      transform var(--brief),
+      visibility var(--brief);
+  }
+
+  #menu[data-menu='closed'] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  #menu > a {
+    flex: none;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--menu-line);
+    color: inherit;
+    font: 400 var(--text-menu) / 1.5 var(--font-title);
+    font-synthesis: none;
+    text-decoration: none;
+  }
+
+  #menu > a[aria-current] {
+    color: var(--orange-light);
+  }
+
+  .actions {
+    display: grid;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+
+  /* Con el menú abierto, lo de atrás no se desplaza. */
+  :global(:root:has([data-menu='isOpen'])) {
+    overflow: hidden;
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    #menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+      gap: 4px 28px;
+      padding-block: 68px 14px;
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      grid-auto-flow: column;
+      padding-top: var(--space-3);
+    }
+  }
+
+  @media (min-width: 801px) {
+    #menu {
+      display: none;
+    }
+  }
+</style>

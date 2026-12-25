@@ -1,0 +1,17 @@
+---
+import { en } from '../../i18n/en';
+import { es, type TextKey } from '../../i18n/es';
+
+interface Props {
+  key: TextKey;
+}
+
+const { key } = Astro.props;
+---
+
+<span data-language="es" lang="es">
+  {es[key]}
+</span>
+<span data-language="en" lang="en">
+  {en[key]}
+</span>

@@ -1,8 +1,8 @@
 ---
-import Pagina from '../../components/base/Pagina.astro';
+import PageShell from '../../components/base/PageShell.astro';
 ---
 
-<Pagina titulo="Laboratorio del motor">
+<PageShell title="Laboratorio del motor">
   <main>
     <form>
       <label>
@@ -17,39 +17,39 @@ import Pagina from '../../components/base/Pagina.astro';
           <option value="element">Elemento suelto</option>
         </select>
       </label>
-      <label data-para="shore cinema map">
+      <label data-for="shore cinema map">
         Proyecto <select id="project"></select>
       </label>
-      <label data-para="ambient shore element">
+      <label data-for="ambient shore element">
         Ambiente <select id="ambient"></select>
       </label>
-      <label data-para="element">
+      <label data-for="element">
         Elemento <select id="element"></select>
       </label>
-      <label data-para="home drill">
-        Parada <input id="paso" type="range" min="0" max="6" step="0.05" />
+      <label data-for="home drill">
+        Parada <input id="step" type="range" min="0" max="6" step="0.05" />
       </label>
-      <button id="entrar" type="button" data-para="home">
+      <button id="enter" type="button" data-for="home">
         Ver entrada
       </button>
-      <button id="siguiente" type="button" data-para="map">
+      <button id="next" type="button" data-for="map">
         Siguiente paso
       </button>
-      <button id="pausar" type="button" aria-pressed="false">
+      <button id="pauseAll" type="button" aria-pressed="false">
         Pausar
       </button>
-      <output id="estado"></output>
+      <output id="state"></output>
     </form>
     <div data-lab>
       <canvas aria-hidden="true"></canvas>
     </div>
   </main>
-</Pagina>
+</PageShell>
 
 <script>
-  import { iniciarLaboratorio } from '../../lab/laboratorio';
+  import { initLab } from '../../lab/laboratory';
 
-  iniciarLaboratorio();
+  initLab();
 </script>
 
 <style>

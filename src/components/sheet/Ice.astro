@@ -1,0 +1,38 @@
+---
+/**
+ * El borde de hielo con el que una sección pisa a la anterior. Toma el fondo
+ * de la suya, que debe tener `position: relative`. El perfil lo pone `Sheet`.
+ */
+---
+
+<div class="ice" aria-hidden="true"></div>
+
+<style>
+  .ice {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    z-index: 1;
+    height: 48px;
+    pointer-events: none;
+  }
+
+  .ice::before,
+  .ice::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--backdrop-sheet);
+    mask: var(--silhouette) 0 100% / 1920px 48px repeat-x;
+  }
+
+  .ice::after {
+    background: var(--paper);
+    mask-image: var(--blade);
+  }
+
+  :global([data-environment='night']) > .ice::after {
+    background: var(--ice-dark);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import type { ComponentProps } from 'astro/types';
+import type { Localized } from '../../i18n/languages';
+import ProjectText from './ProjectText.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  /** Un texto solo es un nombre propio, que no se traduce. */
+  names: (string | Localized)[];
+  shape?: ComponentProps<typeof Tag>['shape'];
+}
+
+const { names, shape } = Astro.props;
+---
+
+<ul class:list={[shape, { compact: names.length > 5 }]}>
+  {names.map((name, i) => (
+    <li style={`--order: ${i % 6}`}>
+      <Tag {shape} order={i % 6}>
+        {typeof name === 'string' ? (
+          <span translate="no">{name}</span>
+        ) : (
+          <ProjectText texts={name} field="tecnologia" />
+        )}
+      </Tag>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    align-items: flex-end;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .block {
+    gap: var(--space-2);
+  }
+
+  li {
+    display: flex;
+  }
+
+  /* Uno de cada dos bloques es más alto y claro: parecen trozos distintos. */
+  .block li:nth-child(even) {
+    --block-padding: 15px 18px 19px;
+  }
+
+  .block li:nth-child(even) :global(.tag) {
+    background-color: var(--ice-light);
+  }
+
+  .block li:nth-child(3n) :global(.tag) {
+    animation-duration: 4.3s;
+  }
+
+  /* Las listas largas usan bloques más chicos. */
+  .compact {
+    --text-block: var(--text-block-small);
+  }
+
+  .block.compact {
+    --block-padding: 9px 13px 12px;
+
+    gap: 9px;
+  }
+
+  .block.compact li:nth-child(even) {
+    --block-padding: 11px 13px 14px;
+  }
+
+  @media (min-width: 801px) and (max-width: 1100px),
+    (min-width: 801px) and (max-height: 700px) {
+    .block.compact {
+      --text-block: var(--text-bar);
+      --block-padding: 7px 11px 10px;
+
+      gap: 7px;
+    }
+
+    .block.compact li:nth-child(even) {
+      --block-padding: 8px 11px 11px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .block {
+      --block-padding: 9px 13px 12px;
+
+      gap: 8px;
+    }
+
+    .block li:nth-child(even) {
+      --block-padding: 10px 13px 14px;
+    }
+
+    .block.compact {
+      --block-padding: 8px 11px 10px;
+
+      gap: 7px;
+    }
+
+    .block.compact li:nth-child(even) {
+      --block-padding: 9px 11px 11px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .block,
+    .block.compact {
+      --text-block: 16px;
+      --block-padding: 5px 8px 8px;
+
+      gap: 5px;
+    }
+
+    .block li:nth-child(even),
+    .block.compact li:nth-child(even) {
+      --block-padding: 6px 8px 9px;
+    }
+  }
+</style>

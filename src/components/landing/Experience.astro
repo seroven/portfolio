@@ -1,0 +1,243 @@
+---
+import { EDUCATION, EXPERIENCE, MANAGEMENT } from '../../content/experience';
+import ProjectText from '../base/ProjectText.astro';
+import Tags from '../base/Tags.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Stage from './Stage.astro';
+
+/** La superficie y una capa de hielo por puesto. */
+const last = EXPERIENCE.length - 1;
+---
+
+<Stage how="div">
+  <div class="surface">
+    <Heading class="title-experience">
+      <LocalText key="nav.experience" />
+    </Heading>
+    <p>
+      <LocalText key="experience.phrase" />
+    </p>
+    <Tags names={MANAGEMENT} shape="block" />
+  </div>
+</Stage>
+{EXPERIENCE.map(({ dates, jobTitle, company, achievements }, i) => (
+  <Stage how="article">
+    <span class="dates clip">
+      <ProjectText texts={dates} field="fechas" />
+    </span>
+    <Heading level={3} class="title-job">
+      <ProjectText texts={jobTitle} field="cargo" />
+    </Heading>
+    <p class="company">
+      {typeof company === 'string' ? (
+        <span translate="no">{company}</span>
+      ) : (
+        <ProjectText texts={company} field="empresa" />
+      )}
+    </p>
+    <ul role="list">
+      {achievements.map(({ title, text }) => (
+        <li>
+          <strong>
+            <ProjectText texts={title} field="titulo" />:
+          </strong>{' '}
+          <ProjectText texts={text} field="texto" />
+        </li>
+      ))}
+    </ul>
+    {i === last && (
+      <div class="education">
+        <Heading level={4} size="smaller">
+          <LocalText key="experience.education" />
+        </Heading>
+        <ul role="list">
+          {EDUCATION.map(({ dates, study, place }) => (
+            <li>
+              <strong>
+                <ProjectText texts={study} field="estudio" />
+              </strong>
+              <br />
+              <span translate="no">{place}</span>,{' '}
+              <ProjectText texts={dates} field="fechas" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </Stage>
+))}
+
+<style>
+  .surface :global(.title-experience) {
+    font-size: var(--title-experience);
+    line-height: 0.82;
+  }
+
+  .surface p {
+    max-width: 24em;
+    margin-top: 20px;
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .surface :global(ul) {
+    --text-block: var(--text-block-small);
+    --block-padding: 9px 13px 12px;
+
+    margin-top: 26px;
+  }
+
+  .dates {
+    margin-bottom: 16px;
+    padding: 8px 14px 11px;
+    color: var(--ink);
+    background: var(--ice);
+    box-shadow:
+      inset 0 4px var(--paper),
+      inset 0 -5px var(--ice-dark);
+    font: 400 var(--text-date) / 1 var(--font-title);
+  }
+
+  :global([data-stage] .title.title-job) {
+    font-size: var(--title-job);
+  }
+
+  .company {
+    margin-top: 12px;
+    color: var(--honey);
+    font-size: var(--text-lead);
+    font-weight: 700;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--achievements-gap);
+    max-width: 27em;
+    margin-top: calc(var(--achievements-gap) * 1.7);
+    padding: 0;
+    font-size: var(--text-achievement);
+    line-height: 1.4;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.38em;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--orange-light);
+    box-shadow: inset -4px -4px var(--orange-dark);
+  }
+
+  .education {
+    margin-top: var(--space-4);
+  }
+
+  .education ul {
+    margin-top: var(--space-2);
+  }
+
+  /* La nieve queda más abajo que el centro. */
+  @media (scripting: enabled) and (min-width: 801px) and (orientation: landscape) {
+    .surface {
+      padding-bottom: 13svh;
+    }
+  }
+
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
+    .surface p,
+    .company {
+      margin-top: var(--space-1);
+    }
+
+    .surface :global(ul) {
+      margin-top: 14px;
+    }
+
+    .dates {
+      margin-bottom: var(--space-2);
+    }
+
+    li {
+      padding-left: 22px;
+    }
+
+    .education {
+      margin-top: var(--space-2);
+    }
+
+    /* Deja libre la esquina de "Volver arriba". */
+    li:last-child {
+      padding-right: 58px;
+    }
+
+    .surface :global(ul)::after {
+      content: '';
+      width: 54px;
+      height: 40px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .surface {
+      padding-bottom: 6svh;
+    }
+
+    .surface p {
+      margin-top: 10px;
+    }
+
+    .surface :global(ul) {
+      margin-top: 12px;
+    }
+
+    .dates {
+      margin-bottom: 8px;
+      padding: 5px 10px 8px;
+    }
+
+    .company {
+      margin-top: 4px;
+    }
+
+    ul {
+      max-width: none;
+      line-height: 1.32;
+    }
+
+    li {
+      padding-left: 20px;
+    }
+
+    .education,
+    .education ul {
+      margin-top: 8px;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 801px) {
+    ul {
+      max-width: 32em;
+    }
+
+    .surface p,
+    .company {
+      margin-top: var(--space-3);
+    }
+
+    .surface :global(ul) {
+      --text-block: 25px;
+
+      margin-top: var(--space-4);
+    }
+  }
+</style>

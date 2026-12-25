@@ -1,24 +1,24 @@
 ---
-import { AUTOR, DESCRIPCIONES } from '../../buscadores/fichas';
-import Cine from '../../components/cine/Cine.astro';
-import Sitio from '../../components/navegacion/Sitio.astro';
-import { textos } from '../../i18n/textos';
-import { obtenerProyectos } from '../../proyectos/proyectos';
+import { AUTHOR, DESCRIPTIONS } from '../../seo/sheets';
+import Cinema from '../../components/cinema/Cinema.astro';
+import SiteShell from '../../components/navigation/SiteShell.astro';
+import { texts } from '../../i18n/texts';
+import { getProjects } from '../../projects/projects';
 
-const titulo = textos('nav.proyectos');
+const title = texts('nav.projects');
 // Primero los principales, que llenan la primera página.
-const secundario = ({ tipo }: { tipo: string }) => Number(tipo !== 'principal');
-const proyectos = (await obtenerProyectos()).toSorted(
-  (a, b) => secundario(a) - secundario(b) || a.orden - b.orden,
+const secondary = ({ kind }: { kind: string }) => Number(kind !== 'main');
+const projects = (await getProjects()).toSorted(
+  (a, b) => secondary(a) - secondary(b) || a.order - b.order,
 );
 ---
 
-<Sitio
-  titulo={{ es: `${titulo.es} | ${AUTOR}`, en: `${titulo.en} | ${AUTOR}` }}
-  descripcion={DESCRIPCIONES.proyectos}
-  vista="proyectos"
+<SiteShell
+  title={{ es: `${title.es} | ${AUTHOR}`, en: `${title.en} | ${AUTHOR}` }}
+  description={DESCRIPTIONS.projects}
+  view="projects"
 >
-  <main id="contenido" data-ambiente="noche">
-    <Cine {proyectos} />
+  <main id="contents" data-environment="night">
+    <Cinema {projects} />
   </main>
-</Sitio>
+</SiteShell>

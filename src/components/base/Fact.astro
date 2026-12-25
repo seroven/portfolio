@@ -1,0 +1,54 @@
+---
+import type { Language } from '../../i18n/languages';
+import ProjectText from './ProjectText.astro';
+
+interface Props {
+  /** Con palabras, como "3–4 semanas", va en los dos idiomas. */
+  value: string | Record<Language, string | null>;
+  size?: 'big' | 'small';
+}
+
+const { value, size = 'big' } = Astro.props;
+---
+
+<p class={size}>
+  <strong>
+    {typeof value === 'string' ? (
+      value
+    ) : (
+      <ProjectText texts={value} field="cifra" />
+    )}
+  </strong>
+  <span>
+    <slot />
+  </span>
+</p>
+
+<style>
+  strong,
+  p > span {
+    display: block;
+  }
+
+  strong {
+    color: var(--fact);
+    font: 400 var(--figure) / 0.86 var(--font-title);
+    font-synthesis: none;
+  }
+
+  p > span {
+    max-width: 17em;
+    margin-top: var(--space-2);
+    font-size: var(--text-medium);
+    line-height: 1.35;
+  }
+
+  .small strong {
+    font-size: var(--figure-small);
+  }
+
+  .small > span {
+    margin-top: var(--space-1);
+    font-size: var(--text-small);
+  }
+</style>

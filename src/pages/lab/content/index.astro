@@ -1,39 +1,39 @@
 ---
-import Contenido from '../../../components/base/Contenido.astro';
-import Pagina from '../../../components/base/Pagina.astro';
-import Titulo from '../../../components/base/Titulo.astro';
-import { obtenerProyectos } from '../../../proyectos/proyectos';
+import ProjectText from '../../../components/base/ProjectText.astro';
+import PageShell from '../../../components/base/PageShell.astro';
+import Heading from '../../../components/base/Heading.astro';
+import { getProjects } from '../../../projects/projects';
 
-const proyectos = await obtenerProyectos();
+const projects = await getProjects();
 ---
 
-<Pagina titulo="Laboratorio de contenido">
+<PageShell title="Laboratorio de contenido">
   <main>
-    <Titulo nivel={1}>Todos los proyectos</Titulo>
+    <Heading level={1}>Todos los proyectos</Heading>
     <ol>
-      {proyectos.map(({ id, nombre, tipo, textos }) => (
-        <li data-tipo={tipo}>
+      {projects.map(({ id, name, kind, texts }) => (
+        <li data-kind={kind}>
           <a href={`/lab/content/${id}`}>
-            <Titulo tamano="parte">{nombre}</Titulo>
+            <Heading size="part">{name}</Heading>
           </a>
           <p>
-            <Contenido
-              textos={{ es: textos.es.frase, en: textos.en.frase }}
-              campo="frase"
+            <ProjectText
+              texts={{ es: texts.es.phrase, en: texts.en.phrase }}
+              field="frase"
             />
           </p>
         </li>
       ))}
     </ol>
   </main>
-</Pagina>
+</PageShell>
 
 <style>
   main {
-    padding: var(--espacio-seccion) var(--margen);
+    padding: var(--space-section) var(--margin);
   }
 
   li {
-    margin-top: var(--espacio-4);
+    margin-top: var(--space-4);
   }
 </style>

@@ -1,0 +1,20 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import ProjectText from '../base/ProjectText.astro';
+import Section from './Section.astro';
+
+/** En qué quedó. El título es igual en todos los proyectos. */
+interface Props {
+  texts: Project['texts'];
+}
+---
+
+<Section title="sheet.outcome">
+  <p data-appear>
+    <ProjectText
+      texts={inBoth(Astro.props.texts)((t) => t.outcome)}
+      field="resultado"
+    />
+  </p>
+</Section>

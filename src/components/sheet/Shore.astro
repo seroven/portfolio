@@ -1,0 +1,64 @@
+---
+import type { EnvironmentName } from '../../environments/base';
+import { stillImage } from '../../environments/stills';
+import { shoreWait } from '../../environments/wait';
+
+/** El paisaje de la ficha, detrás de la aplicación: ver `src/sheet`. */
+interface Props {
+  id: string;
+  environment: EnvironmentName;
+}
+
+const { id, environment } = Astro.props;
+---
+
+<div
+  class="shore"
+  data-shore={id}
+  data-environment={environment}
+  style={`--wait: ${shoreWait(environment)}; ${stillImage(`shore-${id}`)}`}
+>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .shore {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--wait);
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  /* Aclara lo que hay detrás del texto y deja ver la orilla debajo. */
+  .shore::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--backdrop-sheet) 12%,
+      transparent 50%
+    );
+    opacity: 0.86;
+    mask-image: linear-gradient(
+      transparent 12%,
+      black 26% 62%,
+      transparent 76%
+    );
+  }
+
+  @media (max-width: 800px) {
+    .shore::after {
+      background: var(--backdrop-sheet);
+      opacity: 0.7;
+      mask-image: linear-gradient(black 60%, transparent 78%);
+    }
+  }
+</style>

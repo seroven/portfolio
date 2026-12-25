@@ -1,0 +1,49 @@
+---
+import type { Language } from '../../i18n/languages';
+import Pixels from './Pixels.astro';
+
+const COLORS = {
+  R: 'flag-red',
+  r: 'flag-red-dark',
+  O: 'flag-gold',
+  o: 'flag-gold-dark',
+  A: 'flag-blue',
+  B: 'flag-white',
+};
+
+const DRAWINGS: Record<Language, string[]> = {
+  es: [
+    'RRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRR',
+    'rrrrrrrrrrrrrrrr',
+    'OOOOoOOOOOOOOOOO',
+    'OOORBROOOOOOOOOO',
+    'OOOBRBOOOOOOOOOO',
+    'OOORBROOOOOOOOOO',
+    'ooooRooooooooooo',
+    'RRRRRRRRRRRRRRRR',
+    'RRRRRRRRRRRRRRRR',
+    'rrrrrrrrrrrrrrrr',
+  ],
+  en: [
+    'AAAAAAARRRRRRRRR',
+    'ABABABABBBBBBBBB',
+    'AAAAAAARRRRRRRRR',
+    'ABABABABBBBBBBBB',
+    'AAAAAAARRRRRRRRR',
+    'AAAAAAABBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+    'BBBBBBBBBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+    'BBBBBBBBBBBBBBBB',
+    'RRRRRRRRRRRRRRRR',
+  ],
+};
+
+/** España para el español y Estados Unidos para el inglés. */
+interface Props {
+  language: Language;
+}
+---
+
+<Pixels rows={DRAWINGS[Astro.props.language]} colors={COLORS} />

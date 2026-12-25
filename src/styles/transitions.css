@@ -1,0 +1,112 @@
+/*
+ * Cambios de página: ver src/transitions. Mientras dura uno hay dos páginas,
+ * la nueva en su sitio y la que se va en `[data-outgoing]`. Las dos siguen
+ * vivas y nada ajeno a ellas tapa la pantalla.
+ */
+[data-outgoing] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-below);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-on-top] body > main {
+  position: relative;
+  z-index: var(--layer-below);
+  will-change: transform, opacity;
+}
+
+[data-on-top='new'] body > main,
+[data-on-top='old'] [data-outgoing] {
+  z-index: var(--layer-transition);
+}
+
+/* Mientras el cuerpo sube, por el hueco no se ve lo de atrás. */
+[data-on-top] [data-sheet] {
+  background: var(--snow);
+}
+
+/* Lo que llega al final. Los valores los pone cada transición. */
+[data-on-top] [data-sheet] header figure {
+  opacity: var(--media, 1);
+}
+
+[data-sheet] header .text {
+  transition:
+    opacity 0.45s,
+    transform 0.55s var(--curve);
+}
+
+[data-no-texts] [data-sheet] header .text {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: none;
+}
+
+[data-on-top] [data-sheet] .body {
+  transform: translateY(calc((1 - var(--body, 1)) * 110px));
+}
+
+[data-on-top] .cinema .side {
+  opacity: var(--ready, 1);
+  transform: translateX(calc((1 - var(--ready, 1)) * -40px));
+}
+
+.traveling-film {
+  position: fixed;
+  z-index: var(--layer-traveling);
+  overflow: hidden;
+  background: repeating-conic-gradient(
+      var(--sea-light) 0 25%,
+      var(--sea-medium) 0 50%
+    )
+    0 0 / 16px 16px;
+  pointer-events: none;
+}
+
+.traveling-title {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-title);
+  font-family: var(--font-title);
+  font-synthesis: none;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transition: color var(--instant);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* La cámara va de una sección a otra: las de en medio se quitan del camino. */
+[data-was-skipped] {
+  display: none !important;
+}
+
+:root[data-texts='hidden']
+  :is(
+    [data-panel] :is(.column, .middle),
+    [data-cover],
+    [data-level],
+    [data-bridge],
+    [data-stage]
+  ) {
+  opacity: 0 !important;
+  transition: opacity 0.22s !important;
+}
+
+:root[data-texts='hidden'] [data-panel]:not([data-origin]) .middle {
+  transform: translateY(60%) rotate(3deg);
+}
+
+:root[data-texts='arriving']
+  :is([data-panel] .column, [data-cover], [data-level], [data-stage]) {
+  transition: opacity 0.55s ease-out;
+}
+
+:root[data-texts='hidden'] [data-back] {
+  visibility: hidden;
+  opacity: 0;
+}

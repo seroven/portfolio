@@ -1,29 +1,29 @@
 ---
-import { AUTOR, DESCRIPCIONES, fichaProyecto } from '../../buscadores/fichas';
-import Ficha from '../../components/ficha/Ficha.astro';
-import Sitio from '../../components/navegacion/Sitio.astro';
-import { obtenerProyectos } from '../../proyectos/proyectos';
+import { AUTHOR, DESCRIPTIONS, projectCard } from '../../seo/sheets';
+import Sheet from '../../components/sheet/Sheet.astro';
+import SiteShell from '../../components/navigation/SiteShell.astro';
+import { getProjects } from '../../projects/projects';
 
 export async function getStaticPaths() {
-  const proyectos = await obtenerProyectos();
-  return proyectos.map((proyecto, i) => ({
-    params: { id: proyecto.id },
-    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length]! },
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(i + 1) % projects.length]! },
   }));
 }
 
-const { proyecto, siguiente } = Astro.props;
+const { project, next } = Astro.props;
 ---
 
-<Sitio
-  titulo={`${proyecto.nombre} | ${AUTOR}`}
-  descripcion={[proyecto.textos.es.frase, DESCRIPCIONES.proyecto]
+<SiteShell
+  title={`${project.name} | ${AUTHOR}`}
+  description={[project.texts.es.phrase, DESCRIPTIONS.project]
     .filter(Boolean)
     .join(' ')}
-  vista={proyecto.id}
-  ficha={fichaProyecto(proyecto)}
+  view={project.id}
+  sheet={projectCard(project)}
 >
-  <main id="contenido">
-    <Ficha {proyecto} {siguiente} />
+  <main id="contents">
+    <Sheet {project} {next} />
   </main>
-</Sitio>
+</SiteShell>

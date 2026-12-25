@@ -1,0 +1,88 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import ProjectText from '../base/ProjectText.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Screenshot from './Screenshot.astro';
+
+/** Tres funciones, con una captura cada una. */
+interface Props {
+  project: Pick<Project, 'screenshots' | 'texts'>;
+}
+
+const { screenshots, texts } = Astro.props.project;
+const both = inBoth(texts);
+---
+
+<section>
+  <Heading data-appear>
+    <LocalText key="sheet.usage" />
+  </Heading>
+  {screenshots.map(({ device, image }, i) => {
+    const { es, en } = both((t) => t.features[i]!.altText);
+    return (
+      <article>
+        <div class="photo" data-appear>
+          <Screenshot
+            {device}
+            {image}
+            altText={{ es: es ?? '', en: en ?? es ?? '' }}
+          />
+        </div>
+        <div data-appear style="--row: 1">
+          <Heading level={3} size="part">
+            <ProjectText
+              texts={both((t) => t.features[i]!.title)}
+              field={`funcion-${i + 1}-titulo`}
+            />
+          </Heading>
+          <p>
+            <ProjectText
+              texts={both((t) => t.features[i]!.text)}
+              field={`funcion-${i + 1}-texto`}
+            />
+          </p>
+        </div>
+      </article>
+    );
+  })}
+</section>
+
+<style>
+  section {
+    padding: var(--space-section) var(--margin) 0;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 26px clamp(28px, 5vw, 80px);
+    margin-top: clamp(40px, 5.4vw, 76px);
+  }
+
+  p {
+    max-width: 30em;
+    margin-top: 14px;
+    color: var(--body-color-soft);
+    font-size: var(--text-medium);
+  }
+
+  /* La captura cambia de lado en cada función. */
+  @media (min-width: 801px) {
+    article:nth-of-type(odd) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    article:nth-of-type(odd) .photo {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 800px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

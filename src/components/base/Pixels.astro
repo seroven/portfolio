@@ -1,0 +1,43 @@
+---
+/** Un dibujo por filas: cada letra es un píxel y el punto, un hueco. */
+interface Props {
+  rows: string[];
+  /** Variable de color de cada letra, sin los guiones. */
+  colors: Record<string, string>;
+  /** Tamaño de cada píxel del dibujo. */
+  scale?: number;
+}
+
+const { rows, colors, scale = 2 } = Astro.props;
+const [width, height] = [rows[0]!.length, rows.length];
+const strokes = Object.entries(colors).flatMap(([letter, color]) => {
+  const stroke = rows
+    .flatMap((row, y) =>
+      [...row.matchAll(new RegExp(`${letter}+`, 'g'))].map(
+        ({ 0: stretch, index }) =>
+          `M${index} ${y}h${stretch.length}v1h-${stretch.length}z`,
+      ),
+    )
+    .join('');
+  return stroke ? [{ color, stroke }] : [];
+});
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  width={width * scale}
+  height={height * scale}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  {strokes.map(({ color, stroke }) => (
+    <path style={`fill: var(--${color})`} d={stroke} />
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+  }
+</style>

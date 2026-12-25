@@ -1,39 +1,39 @@
 ---
-import Pagina from '../../../components/base/Pagina.astro';
-import Laminas from '../../../components/landing/Laminas.astro';
-import { obtenerProyectos } from '../../../proyectos/proyectos';
+import PageShell from '../../../components/base/PageShell.astro';
+import Panels from '../../../components/landing/Panels.astro';
+import { getProjects } from '../../../projects/projects';
 
 /** El recorrido con 4 y con 5 láminas, con videos de prueba. */
 export function getStaticPaths() {
-  return [4, 5].map((cantidad) => ({
-    params: { amount: String(cantidad) },
-    props: { cantidad },
+  return [4, 5].map((amount) => ({
+    params: { amount: String(amount) },
+    props: { amount },
   }));
 }
 
-const DE_PRUEBA = ['epla', 'erp', 'seima'];
-const proyectos = (await obtenerProyectos())
-  .slice(0, Astro.props.cantidad)
-  .map((proyecto) => ({
-    ...proyecto,
-    videos: proyecto.videos.map((v, i) => ({
+const SAMPLE = ['epla', 'erp', 'seima'];
+const projects = (await getProjects())
+  .slice(0, Astro.props.amount)
+  .map((project) => ({
+    ...project,
+    videos: project.videos.map((v, i) => ({
       ...v,
-      video: `/lab/${DE_PRUEBA[(proyecto.orden + i) % 3]}.webm`,
+      video: `/lab/${SAMPLE[(project.order + i) % 3]}.webm`,
     })),
   }));
 ---
 
-<Pagina titulo={`Prueba: ${proyectos.length} láminas`}>
+<PageShell title={`Prueba: ${projects.length} láminas`}>
   <main>
-    <Laminas {proyectos} />
+    <Panels {projects} />
     <section></section>
   </main>
-</Pagina>
+</PageShell>
 
 <style>
   section {
     position: relative;
     height: 100svh;
-    background: var(--fondo);
+    background: var(--backdrop);
   }
 </style>

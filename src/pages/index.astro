@@ -1,27 +1,25 @@
 ---
-import { AUTOR, DESCRIPCIONES, fichaPersona } from '../buscadores/fichas';
-import Inmersion from '../components/landing/Inmersion.astro';
-import Laminas from '../components/landing/Laminas.astro';
-import Perforacion from '../components/landing/Perforacion.astro';
-import Sitio from '../components/navegacion/Sitio.astro';
-import { obtenerProyectos } from '../proyectos/proyectos';
+import { AUTHOR, DESCRIPTIONS, personData } from '../seo/sheets';
+import Dive from '../components/landing/Dive.astro';
+import Panels from '../components/landing/Panels.astro';
+import Drill from '../components/landing/Drill.astro';
+import SiteShell from '../components/navigation/SiteShell.astro';
+import { getProjects } from '../projects/projects';
 
-const principales = (await obtenerProyectos()).filter(
-  ({ tipo }) => tipo === 'principal',
-);
+const mains = (await getProjects()).filter(({ kind }) => kind === 'main');
 ---
 
-<Sitio
-  titulo={{
-    es: `${AUTOR}, desarrollador full-stack`,
-    en: `${AUTOR}, full-stack developer`,
+<SiteShell
+  title={{
+    es: `${AUTHOR}, desarrollador full-stack`,
+    en: `${AUTHOR}, full-stack developer`,
   }}
-  descripcion={DESCRIPCIONES.inicio}
-  ficha={fichaPersona()}
+  description={DESCRIPTIONS.home}
+  sheet={personData()}
 >
-  <main id="contenido">
-    <Inmersion proyectos={`/#${principales[0]!.id}`} />
-    <Laminas proyectos={principales} />
-    <Perforacion />
+  <main id="contents">
+    <Dive projects={`/#${mains[0]!.id}`} />
+    <Panels projects={mains} />
+    <Drill />
   </main>
-</Sitio>
+</SiteShell>

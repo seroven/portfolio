@@ -1,0 +1,19 @@
+---
+import type { ProjectData } from '../../projects/schema';
+import Tag from './Tag.astro';
+import Icon from './Icon.astro';
+import LocalText from './LocalText.astro';
+
+/** Dónde funciona un proyecto: web, móvil o ambas. */
+interface Props {
+  kind: ProjectData['platform'];
+}
+
+const { kind } = Astro.props;
+---
+
+<Tag>
+  {kind !== 'mobile' && <Icon name="web" />}
+  {kind !== 'web' && <Icon name="phone" />}
+  <LocalText key={`platform.${kind}`} />
+</Tag>

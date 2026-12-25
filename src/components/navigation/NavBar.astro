@@ -1,0 +1,387 @@
+---
+import { attribute } from '../../i18n/languages';
+import { texts } from '../../i18n/texts';
+import { CONTACT, SECTIONS } from '../../navigation/sections';
+import Button from '../base/Button.astro';
+import LanguageButton from '../base/LanguageButton.astro';
+import Pixels from '../base/Pixels.astro';
+import LocalText from '../base/LocalText.astro';
+
+const PENGUIN = [
+  '.............',
+  '....NNNNN....',
+  '...NNNNNNN...',
+  '...BBBBBBB...',
+  '...PPPPPPP...',
+  '...PBPPPBP...',
+  '...PPCCCPP...',
+  '..PPBBBBBPP..',
+  '.PPBBBBBBBPP.',
+  '.P.BBBBBBB.P.',
+  '..PBBBBBBBP..',
+  '..PBBBBBBBP..',
+  '...PBBBBBP...',
+  '...CCC.CCC...',
+];
+const COLORS = {
+  N: 'orange',
+  B: 'paper',
+  P: 'penguin',
+  C: 'orange-light',
+};
+
+const onLanding = Astro.url.pathname === '/';
+const home = texts('nav.home');
+---
+
+<header data-bar data-light={onLanding}>
+  <span class="penguin" data-penguin aria-hidden="true">
+    <Pixels rows={PENGUIN} colors={COLORS} />
+  </span>
+  <div class="bar">
+    <span class="plate clip clip-small"></span>
+    <a
+      class="brand"
+      href="/"
+      data-home
+      {...attribute('aria-label', {
+        es: `Sebastián Rodríguez, ${home.es.toLowerCase()}`,
+        en: `Sebastián Rodríguez, ${home.en.toLowerCase()}`,
+      })}
+    >
+      <svg viewBox="0 0 15 15" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="glow" d="M6 0h2v1h1v2h2v2h1v1H3V5h1V3h1V1h1z"></path>
+        <path class="shadow" d="M8 1h1v2h2v2h1v1H9V4H8z"></path>
+        <path class="line" d="M0 7h15v1H0z"></path>
+        <path class="deep" d="M2 9h11v2h-1v1h-2v2H8v1H6v-1H5v-2H3v-1H2z"></path>
+      </svg>
+      <span class="name" translate="no">
+        Sebastián Rodríguez
+      </span>
+    </a>
+    <nav {...attribute('aria-label', texts('nav.main'))}>
+      {SECTIONS.map(({ id, key, href }) => (
+        <a class="section clip clip-small" {href} data-section-link={id}>
+          <LocalText {key} />
+        </a>
+      ))}
+      <Button
+        size="small"
+        class="contact"
+        href={CONTACT.href}
+        data-section-link={CONTACT.id}
+      >
+        <LocalText key={CONTACT.key} />
+      </Button>
+    </nav>
+    <LanguageButton />
+    <Button
+      kind="secondary"
+      size="small"
+      class="open"
+      data-open-menu
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <span class="menu">
+        <LocalText key="nav.menu" />
+      </span>
+      <span class="close">
+        <LocalText key="nav.close" />
+      </span>
+    </Button>
+  </div>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    inset: 27px 0 auto;
+    z-index: var(--layer-bar);
+    width: min(940px, var(--width));
+    margin-inline: auto;
+    transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.3, 1);
+    pointer-events: none;
+  }
+
+  /* Sale junto con el nombre, cuando se abren las nubes de la portada. */
+  :global(html:has([data-entrance])) header {
+    visibility: hidden;
+  }
+
+  /* Con el teclado se llega a la barra aunque esté escondida. */
+  header[data-concealed]:not(:has(:focus-visible)) {
+    transform: translateY(-140px);
+  }
+
+  .bar {
+    --face: var(--dark);
+    --light: var(--dark-light);
+    --shadow: var(--dark-shadow);
+    --chosen: var(--dark-hover);
+    --balloon-gap: 12px;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding: 1px 6px 4px 14px;
+    color: var(--paper);
+    transition: color var(--brief);
+    pointer-events: auto;
+  }
+
+  header[data-light] .bar {
+    --face: var(--paper);
+    --light: var(--white);
+    --shadow: var(--ice-medium);
+    --chosen: var(--ice);
+
+    color: var(--ink);
+  }
+
+  /* El recorte va en una placa aparte: si no, cortaría el globo del idioma. */
+  .plate {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--face);
+    box-shadow:
+      inset 0 2px var(--light),
+      inset 0 -3px var(--shadow);
+    transition:
+      background var(--brief),
+      box-shadow var(--brief);
+  }
+
+  .brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--touch);
+    color: inherit;
+    font: 400 var(--text-button-medium) / 1 var(--font-title);
+    font-synthesis: none;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+
+  .glow {
+    fill: var(--paper);
+  }
+
+  .shadow {
+    fill: var(--ice-medium);
+  }
+
+  .line {
+    fill: var(--orange);
+  }
+
+  .deep {
+    fill: var(--iceberg-deep);
+  }
+
+  header[data-light] .glow {
+    fill: var(--ice);
+  }
+
+  header[data-light] .shadow {
+    fill: var(--ice-dark);
+  }
+
+  .name {
+    transition:
+      opacity var(--brief),
+      transform var(--brief);
+  }
+
+  nav {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  .section {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    padding: 0 13px 1px;
+    color: inherit;
+    font: 400 var(--text-bar) / 1 var(--font-title);
+    font-synthesis: none;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background var(--instant);
+  }
+
+  .section:is(:hover, [aria-current]) {
+    background: var(--chosen);
+  }
+
+  .section:focus-visible,
+  .brand:focus-visible {
+    outline-offset: -5px;
+  }
+
+  nav :global(.contact) {
+    margin-left: 8px;
+  }
+
+  .bar :global(.open) {
+    display: none;
+  }
+
+  :global(.open[aria-expanded='false']) .close,
+  :global(.open[aria-expanded='true']) .menu {
+    display: none;
+  }
+
+  .penguin {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    translate: 30px;
+  }
+
+  .penguin :global(svg) {
+    transform-origin: 50% 100%;
+  }
+
+  .penguin[data-gesture='walks'] :global(svg) {
+    animation: walk 0.36s steps(1) infinite;
+  }
+
+  .penguin[data-gesture='hops'] :global(svg) {
+    animation: hop 0.42s steps(4);
+  }
+
+  @keyframes walk {
+    0% {
+      transform: rotate(calc(var(--side, 1) * 8deg));
+    }
+
+    50% {
+      transform: rotate(calc(var(--side, 1) * -3deg)) translateY(-2px);
+    }
+  }
+
+  @keyframes hop {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 960px) {
+    .bar {
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: var(--text);
+    }
+
+    .section {
+      padding-inline: 9px;
+      font-size: var(--text-medium);
+    }
+
+    nav :global(.contact) {
+      margin-left: 4px;
+    }
+  }
+
+  /* Aquí está el iPad de pie: el español entra justo. */
+  @media (min-width: 801px) and (max-width: 860px) {
+    .section {
+      padding-inline: 7px;
+    }
+
+    nav :global(.contact) {
+      padding-inline: 12px;
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 819px) {
+    .brand svg {
+      display: none;
+    }
+  }
+
+  @media (max-width: 800px) {
+    header {
+      top: 10px;
+      width: calc(100% - 20px);
+    }
+
+    .bar {
+      --balloon-gap: 8px;
+
+      gap: 0;
+      min-height: 50px;
+      padding: 1px 5px 4px 11px;
+    }
+
+    header[data-light] .plate {
+      background: none;
+      box-shadow: none;
+    }
+
+    /* En la portada el nombre ya se ve en grande. */
+    header[data-light] .name {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .brand {
+      gap: 8px;
+      margin-right: auto;
+      font-size: var(--text-brand-phone);
+    }
+
+    nav,
+    .penguin {
+      display: none;
+    }
+
+    .bar :global(.open) {
+      --height: var(--touch);
+      --face: var(--ice);
+      --face-hover: var(--snow);
+      --light: var(--snow);
+      --shadow: var(--ice-dark);
+
+      display: inline-flex;
+      margin-left: 6px;
+      padding-inline: 11px;
+    }
+  }
+
+  /* En un celular acostado cada píxel de alto cuenta. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    header {
+      top: 6px;
+    }
+
+    .penguin {
+      display: none;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .brand svg {
+      display: none;
+    }
+  }
+</style>

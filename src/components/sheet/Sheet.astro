@@ -1,0 +1,65 @@
+---
+import { iceProfile } from '../../sheet/ice';
+import type { Project } from '../../projects/projects';
+import ProjectData from './ProjectData.astro';
+import Decisions from './Decisions.astro';
+import Header from './Header.astro';
+import Features from './Features.astro';
+import Ice from './Ice.astro';
+import Stats from './Stats.astro';
+import UnderTheHood from './UnderTheHood.astro';
+import Problem from './Problem.astro';
+import Outcome from './Outcome.astro';
+import NextProject from './NextProject.astro';
+import Viewer from './Viewer.astro';
+
+/**
+ * La ficha de un proyecto. La estructura es la misma en todos y está explicada
+ * en docs/estructura-proyecto.md.
+ */
+interface Props {
+  project: Project;
+  next: Pick<Project, 'id' | 'name'>;
+}
+
+const { project, next } = Astro.props;
+const { texts } = project;
+const { silhouette, blade } = iceProfile();
+---
+
+<div data-sheet style={`--silhouette: ${silhouette}; --blade: ${blade}`}>
+  <Header {project} />
+  <div class="body" data-environment="ice">
+    <Ice />
+    <ProjectData {project} />
+    <Stats {texts} />
+    <Problem {texts} />
+    <Decisions {texts} />
+    <Features {project} />
+    <UnderTheHood {project} />
+    <div class="end">
+      <Ice />
+      <Outcome {texts} />
+    </div>
+  </div>
+  <NextProject project={next} />
+  <Viewer />
+</div>
+
+<script>
+  import { initPages } from '../../navigation/pages';
+
+  initPages();
+</script>
+
+<style>
+  .body,
+  .end {
+    position: relative;
+    background: var(--backdrop-sheet);
+  }
+
+  .end {
+    padding-bottom: clamp(76px, 9vw, 130px);
+  }
+</style>

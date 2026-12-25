@@ -1,65 +1,65 @@
 ---
-import BotonIdioma from '../../components/base/BotonIdioma.astro';
-import Contenido from '../../components/base/Contenido.astro';
-import Pagina from '../../components/base/Pagina.astro';
-import Titulo from '../../components/base/Titulo.astro';
-import { atributo } from '../../i18n/idiomas';
+import LanguageButton from '../../components/base/LanguageButton.astro';
+import ProjectText from '../../components/base/ProjectText.astro';
+import PageShell from '../../components/base/PageShell.astro';
+import Heading from '../../components/base/Heading.astro';
+import { attribute } from '../../i18n/languages';
 
-const corto = { es: 'Un texto corto.', en: 'A short text.' };
+const short = { es: 'Un texto corto.', en: 'A short text.' };
 /** Mide muy distinto en cada idioma: mueve todo lo que tiene debajo. */
-const largo = {
+const len = {
   es: 'Este texto ocupa varias líneas en español. '.repeat(12),
   en: 'Much shorter in English.',
 };
 ---
 
-<Pagina titulo={{ es: 'Laboratorio de idiomas', en: 'Language lab' }}>
+<PageShell title={{ es: 'Laboratorio de idiomas', en: 'Language lab' }}>
   <header>
-    <BotonIdioma />
+    <LanguageButton />
   </header>
   <main>
-    <Titulo nivel={1}>
-      <Contenido textos={{ es: 'Idiomas', en: 'Languages' }} campo="titulo" />
-    </Titulo>
+    <Heading level={1}>
+      <ProjectText texts={{ es: 'Idiomas', en: 'Languages' }} field="titulo" />
+    </Heading>
     {Array.from({ length: 12 }, (_, i) => (
       <section>
-        <Titulo tamano="parte">
-          <Contenido
-            textos={{ es: `Parte ${i + 1}`, en: `Part ${i + 1}` }}
-            campo="parte"
+        <Heading size="part">
+          <ProjectText
+            texts={{ es: `Parte ${i + 1}`, en: `Part ${i + 1}` }}
+            field="parte"
           />
-        </Titulo>
+        </Heading>
         <p>
-          <Contenido textos={i % 2 ? corto : largo} campo="texto" />
+          <ProjectText texts={i % 2 ? short : len} field="texto" />
         </p>
       </section>
     ))}
     <div
       role="img"
-      {...atributo('aria-label', { es: 'Un cuadro', en: 'A square' })}
+      {...attribute('aria-label', { es: 'Un cuadro', en: 'A square' })}
     />
     <a href="/lab/content">
-      <Contenido textos={{ es: 'Otra página', en: 'Other page' }} campo="a" />
+      <ProjectText texts={{ es: 'Otra página', en: 'Other page' }} field="a" />
     </a>
   </main>
-</Pagina>
+</PageShell>
 
 <style>
   header {
     position: fixed;
     top: 14px;
-    right: var(--margen);
-    z-index: var(--capa-barra);
+    right: var(--margin);
+    z-index: var(--layer-bar);
   }
 
   main {
     display: grid;
-    gap: var(--espacio-5);
-    padding: var(--espacio-seccion) var(--margen);
+    gap: var(--space-5);
+    padding: var(--space-section) var(--margin);
   }
 
   p {
-    max-width: var(--ancho-texto);
+    max-width: var(--text-width);
   }
 
   a {

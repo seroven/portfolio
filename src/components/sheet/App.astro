@@ -1,0 +1,84 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import Media from '../base/Media.astro';
+import PauseButton from '../base/PauseButton.astro';
+import LocalText from '../base/LocalText.astro';
+
+/** El producto funcionando, en la primera pantalla. */
+interface Props {
+  project: Pick<Project, 'id' | 'videos' | 'texts' | 'sampleData'>;
+}
+
+const { id, videos, texts, sampleData } = Astro.props.project;
+const both = inBoth(texts);
+const phoneOnly = videos.every(({ device }) => device === 'phone');
+---
+
+<figure>
+  <div class:list={['media', { tall: phoneOnly }]}>
+    <Media
+      {id}
+      {videos}
+      descriptions={videos.map((_, i) => both((t) => t.videos[i] ?? null))}
+    />
+    {videos.some(({ video }) => video) && <PauseButton />}
+  </div>
+  {sampleData && (
+    <figcaption class="clip clip-small">
+      <LocalText key="sheet.sample" />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  figure {
+    --window-width: 93%;
+    --phone-width: 21%;
+    --lowered-phone: 34px;
+
+    position: relative;
+    margin: 0;
+  }
+
+  .media {
+    position: relative;
+    height: min(100svh - 334px, var(--width) * 0.37 + 34px);
+    min-height: 300px;
+  }
+
+  /* No ocupa lugar: con o sin nota, la aplicación mide lo mismo. */
+  figcaption {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    padding: 5px 12px 6px;
+    color: var(--paper);
+    background: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  @media (max-width: 800px) {
+    figure {
+      --phone-width: 23%;
+      --lowered-phone: 26px;
+
+      margin-top: 24px;
+    }
+
+    .media {
+      height: calc(var(--width) * 0.625 + 34px);
+      min-height: 0;
+    }
+
+    .tall {
+      height: 58svh;
+    }
+
+    figcaption {
+      top: calc(100% + 6px);
+      max-width: 74%;
+    }
+  }
+</style>

@@ -4,5 +4,5 @@ referencia/
 test-results/
 playwright-report/
 package-lock.json
-# Lo escribe `npm run proyectos -- --actualizar`
-src/content/proyectos/*/*.md
+# Lo escribe `npm run projects -- --update`
+src/content/projects/*/*.md

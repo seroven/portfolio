@@ -1,0 +1,37 @@
+---
+import { iceProfile } from '../../sheet/ice';
+import Ice from '../sheet/Ice.astro';
+
+/** El borde de hielo y la sombra de los cambios de página: ver `changes.ts`. */
+const { silhouette, blade } = iceProfile();
+---
+
+<div class="shadow" data-view-shadow hidden></div>
+<div
+  class="rim"
+  data-rim
+  data-environment="ice"
+  style={`--silhouette: ${silhouette}; --blade: ${blade}`}
+  hidden
+>
+  <Ice />
+</div>
+
+<style>
+  .shadow {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-view-shadow);
+    background: var(--view-shadow);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rim {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--layer-traveling);
+    height: 0;
+    pointer-events: none;
+  }
+</style>

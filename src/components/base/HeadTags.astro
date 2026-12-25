@@ -1,0 +1,54 @@
+---
+import { whole, DOMAIN, AUDIENCE } from '../../seo/addresses';
+import { AUTHOR } from '../../seo/sheets';
+
+/** Lo que ven los buscadores y quien recibe el enlace. */
+export interface Props {
+  title: string;
+  /** Sin ella la página no sale en buscadores: las de prueba y el 404. */
+  description?: string;
+  /** El archivo de `src/seo/previews`, sin extensión. */
+  view?: string;
+  sheet?: object;
+}
+
+const { title, description, view = 'home', sheet } = Astro.props;
+const views = import.meta.glob<string>('../../seo/previews/*.png', {
+  eager: true,
+  query: '?url&no-inline',
+  import: 'default',
+});
+const image = views[`../../seo/previews/${view}.png`];
+if (!image) {
+  throw new Error(`Falta la vista previa de ${view}: npm run previews`);
+}
+const address = whole(Astro.url.pathname);
+---
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0f1c2e" />
+{(!AUDIENCE || !description) && <meta name="robots" content="noindex" />}
+{description && (
+  <Fragment>
+    <meta name="description" content={description} />
+    {DOMAIN && <link rel="canonical" href={address} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={AUTHOR} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={whole(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+)}
+{sheet && (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(sheet).replaceAll('<', '\\u003c')}
+  />
+)}

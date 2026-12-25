@@ -1,0 +1,71 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import figtree from '../../fonts/figtree.woff2?url';
+import jersey from '../../fonts/jersey-10.woff2?url';
+import type { Localized } from '../../i18n/languages';
+import '../../styles/global.css';
+import HeadTags, { type Props as HeaderMap } from './HeadTags.astro';
+
+interface Props extends Omit<HeaderMap, 'title'> {
+  /** Un solo texto si no se traduce, como un nombre. */
+  title: string | Localized;
+}
+
+const { title, ...headerMap } = Astro.props;
+const { es, en } = typeof title === 'string' ? { es: title, en: title } : title;
+---
+
+<!doctype html>
+<html lang="es" data-route={Astro.url.pathname}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Va en línea y antes del contenido para que no se vea el otro idioma.
+      // Manda lo que eligió el visitante; si no eligió, el navegador.
+      (() => {
+        let language = null;
+        try {
+          language = localStorage.getItem('language');
+        } catch {
+          // Almacenamiento bloqueado: se usa el idioma del navegador.
+        }
+        if (language !== 'es' && language !== 'en') {
+          language = /^es\b/i.test(navigator.language) ? 'es' : 'en';
+        }
+        document.documentElement.lang = language;
+
+        // Al navegar, Astro copia los atributos de la página nueva, que siempre
+        // llega en español. Se le pone antes el idioma que se está viendo.
+        document.addEventListener('astro:before-swap', (ev) => {
+          ev.newDocument.documentElement.lang = document.documentElement.lang;
+        });
+      })();
+    </script>
+    {[jersey, figtree].map((source) => (
+      <link
+        rel="preload"
+        href={source}
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
+    ))}
+    <ClientRouter />
+    <title data-translate="text" data-es={es} data-en={en}>{es}</title>
+    <HeadTags title={es} {...headerMap} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { initAppear } from '../../motion/appear';
+  import { initLanguage } from '../../i18n/change';
+  import { guardAddress } from '../../transitions/address';
+
+  initLanguage();
+  guardAddress();
+  initAppear();
+</script>

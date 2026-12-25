@@ -1,0 +1,94 @@
+---
+import { attribute, type Language } from '../../i18n/languages';
+import type { Project } from '../../projects/projects';
+import PhoneFrame from './PhoneFrame.astro';
+import BrowserFrame from './BrowserFrame.astro';
+
+/**
+ * Los videos de un proyecto en sus marcos: una ventana, un celular o ambos.
+ * Ocupa lo que quepa en la caja donde se pone, que debe tener alto propio. El
+ * espacio es el mismo con o sin video.
+ */
+interface Props {
+  id: string;
+  videos: Project['videos'];
+  /** Lo que se ve en cada video, para quien no lo ve. */
+  descriptions?: Record<Language, string | null>[];
+}
+
+const { id, videos, descriptions = [] } = Astro.props;
+const describe = (i: number) => {
+  const { es, en } = descriptions[i] ?? {};
+  return es ? attribute('aria-label', { es, en: en ?? es }) : {};
+};
+const DEVICE_FRAMES = { browser: BrowserFrame, phone: PhoneFrame };
+const shape = videos.length > 1 ? 'both' : videos[0]!.device;
+---
+
+<div class="box">
+  <div class:list={['scene', shape]}>
+    {videos.map(({ device, video, cover }, i) => {
+      const DeviceFrame = DEVICE_FRAMES[device];
+      return (
+        <DeviceFrame class={`device-${device}`}>
+          {video && (
+            <video
+              transition:persist={`video-${id}-${i}`}
+              src={video}
+              poster={cover?.src}
+              muted
+              loop
+              playsinline
+              preload="none"
+              {...describe(i)}
+            />
+          )}
+        </DeviceFrame>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .box {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    container-type: size;
+  }
+
+  .scene {
+    position: relative;
+  }
+
+  /* 34 px es la barra de la ventana y 18, el borde del celular. */
+  .browser {
+    width: min(100cqw, (100cqh - 34px) * 1.6);
+  }
+
+  .phone {
+    width: min(100cqw, (100cqh - 18px) * 9 / 19);
+  }
+
+  .both {
+    width: min(100cqw, 100cqh * 1.6);
+    aspect-ratio: 16 / 10;
+  }
+
+  .both :global(.device-browser) {
+    width: var(--window-width, 84%);
+  }
+
+  .both :global(.device-phone) {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--lowered-phone, 0px) * -1);
+    width: var(--phone-width, 25%);
+  }
+
+  @media (max-width: 800px) {
+    .scene {
+      --device: 5px;
+    }
+  }
+</style>

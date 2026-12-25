@@ -1,0 +1,35 @@
+---
+import { LANGUAGES, type Language } from '../../i18n/languages';
+import Button from './Button.astro';
+import LocalText from './LocalText.astro';
+
+/**
+ * Descarga el CV del idioma que se ve. Los archivos son `src/cv/es.pdf` y
+ * `src/cv/en.pdf`; mientras falte uno, en ese idioma no hay botón.
+ */
+const files = import.meta.glob<string>('../../cv/*.pdf', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const NAMES: Record<Language, string> = {
+  es: 'CV_Sebastian_Rodriguez.pdf',
+  en: 'Sebastian_Rodriguez_Resume.pdf',
+};
+const links = LANGUAGES.flatMap((language) => {
+  const href = files[`../../cv/${language}.pdf`];
+  return href ? [{ language, href, download: NAMES[language] }] : [];
+});
+---
+
+{links.map(({ language, href, download }) => (
+  <Button
+    kind="secondary"
+    icon="downloadCv"
+    data-language={language}
+    {href}
+    {download}
+  >
+    <LocalText key="cv.download" />
+  </Button>
+))}

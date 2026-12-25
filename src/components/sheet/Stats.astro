@@ -1,0 +1,38 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import ProjectText from '../base/ProjectText.astro';
+import Fact from '../base/Fact.astro';
+
+/** Las cifras del proyecto. Sin cifras, la sección no existe. */
+interface Props {
+  texts: Project['texts'];
+}
+
+const { texts } = Astro.props;
+const both = inBoth(texts);
+---
+
+{texts.es.stats.length > 0 && (
+  <section data-section="stats">
+    {texts.es.stats.map((_, i) => (
+      <div data-appear style={`--row: ${i}`}>
+        <Fact value={both((t) => t.stats[i]!.figure)}>
+          <ProjectText
+            texts={both((t) => t.stats[i]!.text)}
+            field={`numero-${i + 1}-texto`}
+          />
+        </Fact>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px 40px;
+    padding: var(--space-section) var(--margin) 0;
+  }
+</style>

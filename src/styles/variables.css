@@ -4,288 +4,288 @@
  */
 :root {
   /* Colores base */
-  --papel: #fffdf4;
-  --nieve: #e9f1ec;
-  --hielo-claro: #d6e8e8;
-  --hielo: #c4dee2;
-  --hielo-medio: #8fbfce;
-  --hielo-oscuro: #5f93ad;
-  --tinta: #0f1c2e;
-  --tinta-suave: #23384c;
-  --mar: #102740;
-  --mar-medio: #143049;
-  --mar-claro: #1b4059;
-  --hielo-borde: #a5d2d8;
-  --hondo: #0f2340;
-  --abismo: #0a1626;
-  --sombra-vista: #0a1422;
-  --naranja: #f05a22;
-  --naranja-claro: #ff8a3c;
-  --naranja-oscuro: #cf4315;
-  --miel: #ffc27a;
+  --paper: #fffdf4;
+  --snow: #e9f1ec;
+  --ice-light: #d6e8e8;
+  --ice: #c4dee2;
+  --ice-medium: #8fbfce;
+  --ice-dark: #5f93ad;
+  --ink: #0f1c2e;
+  --ink-soft: #23384c;
+  --sea: #102740;
+  --sea-medium: #143049;
+  --sea-light: #1b4059;
+  --ice-edge: #a5d2d8;
+  --deep: #0f2340;
+  --abyss: #0a1626;
+  --view-shadow: #0a1422;
+  --orange: #f05a22;
+  --orange-light: #ff8a3c;
+  --orange-dark: #cf4315;
+  --honey: #ffc27a;
 
   /* Botones y placas: fondo, bisel claro, bisel oscuro y texto */
-  --principal: var(--naranja-oscuro);
-  --principal-encima: #dd4f1d;
-  --principal-luz: var(--naranja-claro);
-  --principal-sombra: #7d2310;
-  --secundario: var(--nieve);
-  --secundario-encima: var(--papel);
-  --secundario-luz: var(--papel);
-  --secundario-sombra: var(--hielo-medio);
-  --oscuro: #1b3a54;
-  --oscuro-encima: #2f6484;
-  --oscuro-luz: #3f7896;
-  --oscuro-sombra: var(--abismo);
+  --main: var(--orange-dark);
+  --main-hover: #dd4f1d;
+  --main-light: var(--orange-light);
+  --main-shadow: #7d2310;
+  --secondary: var(--snow);
+  --secondary-hover: var(--paper);
+  --secondary-light: var(--paper);
+  --secondary-shadow: var(--ice-medium);
+  --dark: #1b3a54;
+  --dark-hover: #2f6484;
+  --dark-light: #3f7896;
+  --dark-shadow: var(--abyss);
 
   /* Barra y sus dibujos */
-  --blanco: #fff;
-  --iceberg-hondo: #3a7391;
-  --pinguino: #23405c;
-  --menu-linea: #31506a;
+  --white: #fff;
+  --iceberg-deep: #3a7391;
+  --penguin: #23405c;
+  --menu-line: #31506a;
 
   /* Botón de idioma */
-  --placa-bandera: #0c2036;
-  --fondo-globo: #12253a;
-  --bandera-rojo: #c93a22;
-  --bandera-rojo-oscuro: #9c2a1c;
-  --bandera-oro: #f5b83d;
-  --bandera-oro-oscuro: #d98f22;
-  --bandera-azul: #23487a;
-  --bandera-blanco: #f4f1e4;
+  --flag-plate: #0c2036;
+  --backdrop-balloon: #12253a;
+  --flag-red: #c93a22;
+  --flag-red-dark: #9c2a1c;
+  --flag-gold: #f5b83d;
+  --flag-gold-dark: #d98f22;
+  --flag-blue: #23487a;
+  --flag-white: #f4f1e4;
 
   /* Nombres sin elegir en el cine */
-  --cine-apagado: #7fb0c4;
-  --cine-proyector: #fff0c8;
+  --cinema-off: #7fb0c4;
+  --cinema-projector: #fff0c8;
 
   /* Lo que todavía no está escrito */
-  --pendiente: #ffe9d2;
-  --pendiente-texto: #8f2a12;
+  --pending: #ffe9d2;
+  --pending-text: #8f2a12;
 
   /* Letra */
-  --fuente-titulo: Jersey, Figtree, sans-serif;
-  --fuente-texto: Figtree, system-ui, sans-serif;
+  --font-title: Jersey, Figtree, sans-serif;
+  --font-text: Figtree, system-ui, sans-serif;
 
-  --titulo-gigante: clamp(62px, 11.5vw, 200px);
-  --titulo-portada: clamp(54px, 7.6vw, 128px);
-  --titulo-ficha: clamp(60px, 7.4vw, 124px);
-  --titulo-seccion: clamp(38px, 4vw, 62px);
-  --titulo-parte: clamp(30px, 2.9vw, 44px);
-  --titulo-menor: 28px;
-  --cifra: clamp(50px, 5.8vw, 92px);
-  --cifra-chica: 42px;
+  --title-giant: clamp(62px, 11.5vw, 200px);
+  --title-cover: clamp(54px, 7.6vw, 128px);
+  --title-sheet: clamp(60px, 7.4vw, 124px);
+  --title-section: clamp(38px, 4vw, 62px);
+  --title-part: clamp(30px, 2.9vw, 44px);
+  --title-smaller: 28px;
+  --figure: clamp(50px, 5.8vw, 92px);
+  --figure-small: 42px;
 
-  --titulo-cine: clamp(44px, min(5.4vw, 8.2svh), 88px);
-  --titulo-nivel: clamp(58px, 6.2vw, 104px);
-  --titulo-experiencia: clamp(58px, 6.6vw, 112px);
-  --titulo-puesto: clamp(40px, 3.9vw, 64px);
-  --titulo-contacto: clamp(46px, 5.1vw, 92px);
-  --letra-fecha: 22px;
-  --letra-logro: clamp(17px, 1.35vw, 20px);
-  --letra-correo: 18px;
-  --hueco-logros: 14px;
-  --letra-nivel: clamp(19px, 1.65vw, 25px);
-  --letra-portada: clamp(17px, 1.4vw, 20px);
-  --letra-cargo: 1.22em;
-  --letra-boton-portada: var(--letra-boton);
-  --letra-lamina: 19px;
-  --letra-destacada: clamp(21px, 2vw, 31px);
-  --letra-entrada: clamp(18px, 1.5vw, 22px);
-  --letra-media: 18px;
-  --letra: 17px;
-  --letra-chica: 15px;
+  --title-cinema: clamp(44px, min(5.4vw, 8.2svh), 88px);
+  --title-level: clamp(58px, 6.2vw, 104px);
+  --title-experience: clamp(58px, 6.6vw, 112px);
+  --title-job: clamp(40px, 3.9vw, 64px);
+  --title-contact: clamp(46px, 5.1vw, 92px);
+  --text-date: 22px;
+  --text-achievement: clamp(17px, 1.35vw, 20px);
+  --text-email: 18px;
+  --achievements-gap: 14px;
+  --text-level: clamp(19px, 1.65vw, 25px);
+  --text-cover: clamp(17px, 1.4vw, 20px);
+  --text-job: 1.22em;
+  --text-button-cover: var(--text-button);
+  --text-panel: 19px;
+  --text-featured: clamp(21px, 2vw, 31px);
+  --text-lead: clamp(18px, 1.5vw, 22px);
+  --text-medium: 18px;
+  --text: 17px;
+  --text-small: 15px;
 
-  --letra-boton: 23px;
-  --letra-boton-mediano: 20px;
-  --letra-boton-chico: 19px;
-  --letra-placa: 18px;
-  --letra-barra: 19px;
-  --letra-marca-celular: min(20px, 4.55vw);
-  --letra-menu: 38px;
-  --letra-bloque: 25px;
-  --letra-bloque-chico: 21px;
-  --letra-numero-paso: 40px;
-  --letra-cartel: 14px;
-  --letra-isla: 26px;
-  --letra-isla-chica: 18.5px;
+  --text-button: 23px;
+  --text-button-medium: 20px;
+  --text-button-small: 19px;
+  --text-plate: 18px;
+  --text-bar: 19px;
+  --text-brand-phone: min(20px, 4.55vw);
+  --text-menu: 38px;
+  --text-block: 25px;
+  --text-block-small: 21px;
+  --text-step-number: 40px;
+  --text-label: 14px;
+  --text-island: 26px;
+  --text-island-small: 18.5px;
 
   /* Espacios */
-  --margen: max(4vw, 18px, calc(50vw - 700px));
-  --ancho: calc(100vw - 2 * var(--margen));
-  --ancho-texto: 34em;
-  --espacio-1: 8px;
-  --espacio-2: 12px;
-  --espacio-3: 18px;
-  --espacio-4: 24px;
-  --espacio-5: 40px;
-  --espacio-seccion: clamp(56px, 8vw, 112px);
-  --toque: 44px;
+  --margin: max(4vw, 18px, calc(50vw - 700px));
+  --width: calc(100vw - 2 * var(--margin));
+  --text-width: 34em;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-section: clamp(56px, 8vw, 112px);
+  --touch: 44px;
 
-  /* Esquinas en escalones: ver .recorte en base.css */
-  --escalon: 4px;
-  --escalon-chico: 3px;
-  --foco-grosor: 3px;
+  /* Esquinas en escalones: ver .clip en base.css */
+  --step-size: 4px;
+  --step-size-small: 3px;
+  --focus-width: 3px;
 
   /* Capas, de atrás hacia delante */
-  --capa-debajo: 0;
-  --capa-contenido: 2;
-  --capa-borde: 4;
-  --capa-sombra: 5;
-  --capa-sombra-vista: 4;
-  --capa-transicion: 5;
-  --capa-viajera: 6;
-  --capa-volver: 24;
-  --capa-titulo: 27;
-  --capa-menu: 29;
-  --capa-barra: 30;
+  --layer-below: 0;
+  --layer-content: 2;
+  --layer-edge: 4;
+  --layer-shadow: 5;
+  --layer-view-shadow: 4;
+  --layer-transition: 5;
+  --layer-traveling: 6;
+  --layer-back: 24;
+  --layer-title: 27;
+  --layer-menu: 29;
+  --layer-bar: 30;
 
   /* Movimiento */
-  --instante: 0.12s;
-  --breve: 0.25s;
+  --instant: 0.12s;
+  --brief: 0.25s;
   --normal: 0.6s;
-  --viaje: 1s;
-  --curva: cubic-bezier(0.2, 0.8, 0.25, 1);
+  --trip: 1s;
+  --curve: cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 @media (max-width: 800px) {
   :root {
-    --titulo-gigante: clamp(46px, 16vw, 128px);
-    --titulo-portada: clamp(48px, 15.4vw, 76px);
-    --titulo-ficha: clamp(54px, 17vw, 124px);
-    --cifra-chica: 32px;
-    --titulo-cine: min(10vw, 40px);
-    --titulo-nivel: clamp(46px, 14.6vw, 72px);
-    --titulo-experiencia: clamp(46px, 14vw, 66px);
-    --titulo-puesto: 38px;
-    --titulo-contacto: clamp(40px, 12.2vw, 60px);
-    --letra-fecha: 19px;
-    --letra-logro: 16px;
-    --letra-correo: clamp(12.5px, 3.85vw, 16px);
-    --hueco-logros: 9px;
-    --letra-nivel: 18px;
-    --letra-portada: 16.5px;
-    --letra-cargo: min(1.08em, 4.7vw);
-    --letra-boton-portada: min(20px, 5.2vw);
-    --letra-lamina: 16.5px;
-    --letra-destacada: 21px;
-    --letra-bloque: 20px;
-    --letra-bloque-chico: 18px;
+    --title-giant: clamp(46px, 16vw, 128px);
+    --title-cover: clamp(48px, 15.4vw, 76px);
+    --title-sheet: clamp(54px, 17vw, 124px);
+    --figure-small: 32px;
+    --title-cinema: min(10vw, 40px);
+    --title-level: clamp(46px, 14.6vw, 72px);
+    --title-experience: clamp(46px, 14vw, 66px);
+    --title-job: 38px;
+    --title-contact: clamp(40px, 12.2vw, 60px);
+    --text-date: 19px;
+    --text-achievement: 16px;
+    --text-email: clamp(12.5px, 3.85vw, 16px);
+    --achievements-gap: 9px;
+    --text-level: 18px;
+    --text-cover: 16.5px;
+    --text-job: min(1.08em, 4.7vw);
+    --text-button-cover: min(20px, 5.2vw);
+    --text-panel: 16.5px;
+    --text-featured: 21px;
+    --text-block: 20px;
+    --text-block-small: 18px;
   }
 }
 
 /* Celulares bajos: los logros deben caber en la mitad de abajo. */
 @media (max-width: 800px) and (max-height: 700px) {
   :root {
-    --titulo-puesto: 32px;
-    --letra-fecha: 17px;
-    --letra-logro: 15px;
-    --hueco-logros: 6px;
+    --title-job: 32px;
+    --text-date: 17px;
+    --text-achievement: 15px;
+    --achievements-gap: 6px;
   }
 }
 
 /* Tableta de pie: el texto tiene media pantalla para él. */
 @media (orientation: portrait) and (min-width: 801px) {
   :root {
-    --titulo-nivel: min(11vw, 128px);
-    --titulo-experiencia: min(11vw, 128px);
-    --titulo-puesto: min(5.6vw, 72px);
-    --titulo-contacto: min(9vw, 112px);
-    --letra-fecha: 26px;
-    --letra-logro: 21px;
-    --letra-nivel: 27px;
-    --letra-entrada: 24px;
-    --letra-correo: 21px;
+    --title-level: min(11vw, 128px);
+    --title-experience: min(11vw, 128px);
+    --title-job: min(5.6vw, 72px);
+    --title-contact: min(9vw, 112px);
+    --text-date: 26px;
+    --text-achievement: 21px;
+    --text-level: 27px;
+    --text-lead: 24px;
+    --text-email: 21px;
   }
 }
 
 /* Celular acostado: hay ancho, pero hasta el último título compite por alto. */
 @media (orientation: landscape) and (max-height: 560px) {
   :root {
-    --titulo-gigante: min(24svh, 11vw);
-    --titulo-portada: min(17svh, 9vw);
-    --titulo-cine: min(9.6svh, 36px);
-    --titulo-nivel: min(15svh, 52px);
-    --titulo-experiencia: min(17svh, 60px);
-    --titulo-puesto: min(8.6svh, 28px);
-    --titulo-contacto: min(13svh, 46px);
-    --letra-fecha: 16px;
-    --letra-logro: 14px;
-    --letra-correo: 15px;
-    --hueco-logros: 4px;
-    --letra-nivel: 16px;
-    --letra-portada: 16px;
-    --letra-lamina: 14px;
-    --letra-destacada: 19px;
-    --letra-entrada: 15.5px;
-    --letra-menu: 26px;
-    --letra-placa: 15.5px;
-    --titulo-menor: 20px;
-    --titulo-ficha: min(20svh, 72px);
+    --title-giant: min(24svh, 11vw);
+    --title-cover: min(17svh, 9vw);
+    --title-cinema: min(9.6svh, 36px);
+    --title-level: min(15svh, 52px);
+    --title-experience: min(17svh, 60px);
+    --title-job: min(8.6svh, 28px);
+    --title-contact: min(13svh, 46px);
+    --text-date: 16px;
+    --text-achievement: 14px;
+    --text-email: 15px;
+    --achievements-gap: 4px;
+    --text-level: 16px;
+    --text-cover: 16px;
+    --text-panel: 14px;
+    --text-featured: 19px;
+    --text-lead: 15.5px;
+    --text-menu: 26px;
+    --text-plate: 15.5px;
+    --title-smaller: 20px;
+    --title-sheet: min(20svh, 72px);
   }
 }
 
 /*
- * Ambientes. Se eligen con data-ambiente en cualquier elemento, y todo lo de
+ * Ambientes. Se eligen con data-environment en cualquier elemento, y todo lo de
  * dentro toma sus colores.
  */
 :root,
-[data-ambiente='noche'] {
-  --fondo: #081227;
-  --fondo-ficha: #0a1626;
-  --texto: var(--papel);
-  --texto-suave: #dcebec;
-  --borde: #3a6b94;
-  --acento: var(--naranja-claro);
-  --dato: var(--papel);
-  --foco: var(--naranja);
+[data-environment='night'] {
+  --backdrop: #081227;
+  --backdrop-sheet: #0a1626;
+  --body-color: var(--paper);
+  --body-color-soft: #dcebec;
+  --edge: #3a6b94;
+  --accent: var(--orange-light);
+  --fact: var(--paper);
+  --focus: var(--orange);
 }
 
-[data-ambiente='dia'] {
-  --fondo: var(--mar);
-  --fondo-ficha: var(--mar);
-  --texto: var(--papel);
-  --texto-suave: #dcebec;
-  --borde: var(--hielo-medio);
-  --acento: var(--naranja-claro);
-  --dato: var(--papel);
-  --foco: var(--naranja);
+[data-environment='day'] {
+  --backdrop: var(--sea);
+  --backdrop-sheet: var(--sea);
+  --body-color: var(--paper);
+  --body-color-soft: #dcebec;
+  --edge: var(--ice-medium);
+  --accent: var(--orange-light);
+  --fact: var(--paper);
+  --focus: var(--orange);
 }
 
 /* También es el fondo claro de la ficha, sea cual sea el proyecto. */
-[data-ambiente='hielo'] {
-  --fondo: var(--nieve);
-  --fondo-ficha: var(--nieve);
-  --texto: var(--tinta);
-  --texto-suave: var(--tinta-suave);
-  --borde: var(--hielo-medio);
-  --acento: var(--naranja-oscuro);
-  --dato: var(--naranja-oscuro);
-  --foco: var(--naranja-oscuro);
+[data-environment='ice'] {
+  --backdrop: var(--snow);
+  --backdrop-sheet: var(--snow);
+  --body-color: var(--ink);
+  --body-color-soft: var(--ink-soft);
+  --edge: var(--ice-medium);
+  --accent: var(--orange-dark);
+  --fact: var(--orange-dark);
+  --focus: var(--orange-dark);
 
   /* El botón claro se perdería sobre la nieve. */
-  --secundario: var(--hielo);
-  --secundario-encima: var(--hielo-claro);
-  --secundario-sombra: var(--hielo-oscuro);
+  --secondary: var(--ice);
+  --secondary-hover: var(--ice-light);
+  --secondary-shadow: var(--ice-dark);
 }
 
-[data-ambiente='ventisca'] {
-  --fondo: #363b5a;
-  --fondo-ficha: #2b2f4a;
-  --texto: #f7f5f2;
-  --texto-suave: #dfe1ea;
-  --borde: #9a9fba;
-  --acento: var(--miel);
-  --dato: #f7f5f2;
-  --foco: var(--naranja-claro);
+[data-environment='blizzard'] {
+  --backdrop: #363b5a;
+  --backdrop-sheet: #2b2f4a;
+  --body-color: #f7f5f2;
+  --body-color-soft: #dfe1ea;
+  --edge: #9a9fba;
+  --accent: var(--honey);
+  --fact: #f7f5f2;
+  --focus: var(--orange-light);
 }
 
-[data-ambiente='atardecer'] {
-  --fondo: #5a2a33;
-  --fondo-ficha: #4a2432;
-  --texto: #fff3dc;
-  --texto-suave: #fbdcb4;
-  --borde: #f0bd92;
-  --acento: var(--miel);
-  --dato: #fff3dc;
-  --foco: var(--naranja-claro);
+[data-environment='sunset'] {
+  --backdrop: #5a2a33;
+  --backdrop-sheet: #4a2432;
+  --body-color: #fff3dc;
+  --body-color-soft: #fbdcb4;
+  --edge: #f0bd92;
+  --accent: var(--honey);
+  --fact: #fff3dc;
+  --focus: var(--orange-light);
 }

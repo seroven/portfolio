@@ -1,0 +1,17 @@
+---
+/** Borde de hielo de lo que sube a tapar lo anterior: ver `panels.ts`. */
+---
+
+<div data-edge></div>
+
+<style>
+  div {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: var(--layer-edge);
+    display: none;
+    height: 90px;
+    background: var(--edge);
+    pointer-events: none;
+  }
+</style>

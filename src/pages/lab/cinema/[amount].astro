@@ -1,35 +1,35 @@
 ---
-import Cine from '../../../components/cine/Cine.astro';
-import Sitio from '../../../components/navegacion/Sitio.astro';
-import { obtenerProyectos } from '../../../proyectos/proyectos';
+import Cinema from '../../../components/cinema/Cinema.astro';
+import SiteShell from '../../../components/navigation/SiteShell.astro';
+import { getProjects } from '../../../projects/projects';
 
 /** El paginado con distintas cantidades, con videos de prueba. */
 export function getStaticPaths() {
-  return [5, 6, 7, 12].map((cantidad) => ({
-    params: { amount: String(cantidad) },
-    props: { cantidad },
+  return [5, 6, 7, 12].map((amount) => ({
+    params: { amount: String(amount) },
+    props: { amount },
   }));
 }
 
-const DE_PRUEBA = ['epla', 'erp', 'seima'];
-const reales = await obtenerProyectos();
-const proyectos = Array.from({ length: Astro.props.cantidad }, (_, i) => {
-  const proyecto = reales[i % reales.length]!;
-  const copia = i >= reales.length ? 'b' : '';
+const SAMPLE = ['epla', 'erp', 'seima'];
+const realProjects = await getProjects();
+const projects = Array.from({ length: Astro.props.amount }, (_, i) => {
+  const project = realProjects[i % realProjects.length]!;
+  const suffix = i >= realProjects.length ? 'b' : '';
   return {
-    ...proyecto,
-    id: proyecto.id + copia,
-    nombre: proyecto.nombre + copia,
-    videos: proyecto.videos.map((v) => ({
+    ...project,
+    id: project.id + suffix,
+    name: project.name + suffix,
+    videos: project.videos.map((v) => ({
       ...v,
-      video: `/lab/${DE_PRUEBA[i % 3]}.webm`,
+      video: `/lab/${SAMPLE[i % 3]}.webm`,
     })),
   };
 });
 ---
 
-<Sitio titulo={`Prueba: cine con ${proyectos.length}`}>
-  <main data-ambiente="noche">
-    <Cine {proyectos} />
+<SiteShell title={`Prueba: cine con ${projects.length}`}>
+  <main data-environment="night">
+    <Cinema {projects} />
   </main>
-</Sitio>
+</SiteShell>

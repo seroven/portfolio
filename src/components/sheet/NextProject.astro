@@ -1,0 +1,71 @@
+---
+import type { Project } from '../../projects/projects';
+import Button from '../base/Button.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Ice from './Ice.astro';
+
+/** Invita a seguir. Después del último vuelve al primero. */
+interface Props {
+  project: Pick<Project, 'id' | 'name'>;
+}
+
+const { id, name } = Astro.props.project;
+const sheet = `/projects/${id}`;
+---
+
+<nav data-environment="night" aria-labelledby="next">
+  <Ice />
+  <div data-appear>
+    <p id="next">
+      <LocalText key="sheet.next" />
+    </p>
+    <Heading size="sheet" id={`name-${id}`}>
+      {/* Con teclado basta el botón, que lleva al mismo lugar. */}
+      <a href={sheet} tabindex="-1" translate="no" data-next={id}>
+        {name}
+      </a>
+    </Heading>
+  </div>
+  <div class="actions">
+    <Button
+      href={sheet}
+      id={`view-${id}`}
+      aria-labelledby={`view-${id} name-${id}`}
+    >
+      <LocalText key="panel.view" />
+    </Button>
+    <Button kind="secondary" icon="previous" href="/projects">
+      <LocalText key="sheet.all" />
+    </Button>
+  </div>
+</nav>
+
+<style>
+  nav {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: clamp(44px, 6vw, 80px) var(--margin) clamp(40px, 5vw, 64px);
+    background: var(--backdrop-sheet);
+  }
+
+  p {
+    margin-bottom: 14px;
+    font-size: var(--text-lead);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

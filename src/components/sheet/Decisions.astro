@@ -1,0 +1,61 @@
+---
+import type { Project } from '../../projects/projects';
+import { inBoth } from '../../projects/texts';
+import ProjectText from '../base/ProjectText.astro';
+import Heading from '../base/Heading.astro';
+import Section from './Section.astro';
+
+/** Qué se eligió y por qué. */
+interface Props {
+  texts: Project['texts'];
+}
+
+const { texts } = Astro.props;
+const both = inBoth(texts);
+---
+
+<Section title="sheet.decisions">
+  <ol role="list">
+    {texts.es.decisions.map((_, i) => (
+      <li data-appear style={`--row: ${i}`}>
+        <Heading level={3} size="smaller">
+          <ProjectText
+            texts={both((t) => t.decisions[i]!.title)}
+            field={`decision-${i + 1}-titulo`}
+          />
+        </Heading>
+        <p>
+          <ProjectText
+            texts={both((t) => t.decisions[i]!.text)}
+            field={`decision-${i + 1}-texto`}
+          />
+        </p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 22px 0;
+    border-top: 3px solid var(--ice);
+  }
+
+  li:first-child {
+    padding-top: 0;
+    border: 0;
+  }
+
+  p {
+    max-width: var(--text-width);
+    margin-top: 9px;
+    color: var(--body-color-soft);
+    font-size: var(--text-medium);
+    line-height: 1.48;
+  }
+</style>

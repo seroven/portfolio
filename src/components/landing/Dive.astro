@@ -1,0 +1,245 @@
+---
+import { stillImage } from '../../environments/stills';
+import { coverWait } from '../../environments/wait';
+import { SKILLS } from '../../content/skills';
+import { BACKDROP, STOP } from '../../landing/stops';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Level from './Level.astro';
+import Cover from './Cover.astro';
+
+/**
+ * Portada y habilidades: una sola escena fija que se recorre al bajar. Los
+ * textos son HTML y se leen aunque el 3D no llegue.
+ */
+interface Props {
+  /** Adónde lleva "Ver proyectos". */
+  projects: string;
+}
+---
+
+<section
+  data-dive
+  style={`--wait: ${coverWait()}; ${stillImage('cover')}; --stop: ${STOP * 100}svh`}
+>
+  <script is:inline>
+    // La entrada de nubes sale una vez por sesión y solo al abrir la landing.
+    (() => {
+      let view = true;
+      try {
+        view = !!sessionStorage.getItem('entrance');
+      } catch {
+        // Almacenamiento bloqueado: mejor ninguna entrada que una repetida.
+      }
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!view && !still && !location.hash) {
+        const { dataset } = document.currentScript.parentElement;
+        dataset.entrance = '';
+        // Si el 3D no llega, el nombre no se queda esperando.
+        setTimeout(() => delete dataset.entrance, 9000);
+      }
+    })();
+  </script>
+  <div class="fixed" data-fixed>
+    <canvas aria-hidden="true"></canvas>
+    <Cover projects={Astro.props.projects} />
+    <h2 class="hidden">
+      <LocalText key="nav.skills" />
+    </h2>
+    {SKILLS.map((level, i) => (
+      <Level {level}>
+        {i === 0 && (
+          <strong class="mine">
+            <LocalText key="skills.mine" />
+          </strong>
+        )}
+      </Level>
+    ))}
+    <div class="bridge" data-bridge>
+      <Heading size="giant">
+        <LocalText key="nav.projects" />
+      </Heading>
+      <p>
+        <LocalText key="bridge.phrase" />
+      </p>
+    </div>
+    <div class="shadow" data-shadow></div>
+  </div>
+  <i class="anchor" id="skills" style="--n: 1"></i>
+  <i class="anchor" id="projects" style={`--n: ${BACKDROP}`}></i>
+</section>
+
+<script>
+  import { initPages } from '../../navigation/pages';
+
+  initPages();
+</script>
+
+<style>
+  section {
+    position: relative;
+  }
+
+  .fixed {
+    color: var(--paper);
+    background: linear-gradient(var(--snow) 420px, var(--sea) 420px);
+  }
+
+  canvas {
+    display: none;
+  }
+
+  .hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .mine {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-button-medium);
+  }
+
+  .bridge {
+    padding: var(--space-section) 18px;
+    text-align: center;
+  }
+
+  .bridge p {
+    margin-top: clamp(18px, 2.4vw, 34px);
+    font-size: var(--text-featured);
+    font-weight: 600;
+  }
+
+  .anchor {
+    position: absolute;
+    top: calc(var(--n) * var(--stop));
+    width: 1px;
+    height: 1px;
+  }
+
+  /* Sin JavaScript todo queda en fila, sobre fondos lisos. */
+  @media (scripting: enabled) {
+    /* El último tramo queda debajo de la lámina que sube a taparlo. */
+    section {
+      height: 720svh;
+      margin-bottom: -100svh;
+    }
+
+    .fixed {
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      height: 100svh;
+      min-height: 560px;
+      background: var(--wait);
+    }
+
+    /* Lo que va a verse primero son nubes, no el paisaje. */
+    [data-entrance] .fixed {
+      background: var(--ice);
+    }
+
+    /* El nombre espera a que se abran las nubes, y la barra con él. */
+    [data-entrance] :global([data-cover]) {
+      visibility: hidden !important;
+    }
+
+    [data-entrance] :global([data-cover] *) {
+      animation: none;
+    }
+
+    /* Al pasar por la línea del agua, el título queda en parte sobre la nieve. */
+    .fixed > :global([data-level]:not(:nth-of-type(1)) .title-level) {
+      text-shadow: 0 0 6px var(--sea);
+    }
+
+    .fixed[data-deep] {
+      background: var(--sea);
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      will-change: transform;
+    }
+
+    .fixed :global([data-cover]) {
+      position: absolute;
+      inset: clamp(108px, 15.6svh, 170px) 0 auto;
+      z-index: 2;
+      padding: 0 18px;
+      will-change: transform, opacity;
+    }
+
+    .bridge {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-block: 0 6svh;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* El primer nivel cae sobre el cielo, que es claro. */
+  @media (scripting: enabled) and (orientation: landscape) and (min-width: 801px),
+    (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .fixed:not([data-deep]) > :global([data-level]:nth-of-type(1)) {
+      justify-content: flex-start;
+      padding-top: 15svh;
+      color: var(--ink);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .fixed :global([data-cover]) {
+      inset-block-start: clamp(86px, 12.6svh, 112px);
+    }
+  }
+
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
+    .fixed::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: 68%;
+      background: linear-gradient(transparent, var(--sea) 40%);
+      opacity: var(--veil, 0);
+      pointer-events: none;
+    }
+  }
+
+  @media (scripting: enabled) and (orientation: landscape) and (max-height: 560px) {
+    .fixed {
+      min-height: 0;
+    }
+
+    .fixed :global([data-cover]) {
+      inset-block-start: max(60px, 19svh);
+    }
+
+    .fixed:not([data-deep]) > :global([data-level]:nth-of-type(1)) {
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .bridge {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Sin 3D no hay cámara que baje: la portada se apaga detrás de los textos. */
+  :global(:root[data-no3d]) .fixed[data-deep] canvas {
+    opacity: 0.16;
+  }
+</style>

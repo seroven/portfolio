@@ -1,6 +1,6 @@
 @font-face {
   font-family: Figtree;
-  src: url('../fuentes/figtree.woff2') format('woff2');
+  src: url('../fonts/figtree.woff2') format('woff2');
   font-weight: 300 900;
   font-display: swap;
 }
@@ -8,7 +8,7 @@
 /* Jersey es chica para su tamaño: se agranda para que mida como Figtree. */
 @font-face {
   font-family: Jersey;
-  src: url('../fuentes/jersey-10.woff2') format('woff2');
+  src: url('../fonts/jersey-10.woff2') format('woff2');
   font-display: block;
   size-adjust: 142%;
 }
@@ -22,7 +22,7 @@
 
 /* El fondo va solo aquí: en body taparía las escenas, que van detrás. */
 html {
-  background: var(--fondo);
+  background: var(--backdrop);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -30,12 +30,12 @@ html {
 body {
   overflow-x: clip;
   margin: 0;
-  color: var(--texto);
-  font: var(--letra) / 1.5 var(--fuente-texto);
+  color: var(--body-color);
+  font: var(--text) / 1.5 var(--font-text);
 }
 
-[data-ambiente] {
-  color: var(--texto);
+[data-environment] {
+  color: var(--body-color);
 }
 
 h1,
@@ -52,7 +52,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--fuente-titulo);
+  font-family: var(--font-title);
   font-weight: 400;
   font-synthesis: none;
   text-wrap: balance;
@@ -62,8 +62,8 @@ h4 {
  * Esquinas en escalones de píxel. Es una clase y no una variable porque el
  * escalón cambia según la pieza.
  */
-.recorte {
-  --e: var(--escalon);
+.clip {
+  --e: var(--step-size);
 
   clip-path: polygon(
     0 calc(2 * var(--e)),
@@ -89,29 +89,29 @@ h4 {
   );
 }
 
-.recorte-chico {
-  --e: var(--escalon-chico);
+.clip-small {
+  --e: var(--step-size-small);
 }
 
 canvas {
   image-rendering: pixelated;
 }
 
-/* Sin WebGL, cada escena es una imagen quieta: ver `ambientes/fijas.ts`. */
-:root[data-sin3d] canvas {
+/* Sin WebGL, cada escena es una imagen quieta: ver `environments/stills.ts`. */
+:root[data-no3d] canvas {
   width: 100%;
   height: 100%;
-  background: var(--fija-ancha) center / cover no-repeat;
+  background: var(--still-wide) center / cover no-repeat;
 }
 
 @media (orientation: portrait) {
-  :root[data-sin3d] canvas {
-    background-image: var(--fija-alta);
+  :root[data-no3d] canvas {
+    background-image: var(--still-tall);
   }
 }
 
 :focus-visible {
-  outline: var(--foco-grosor) solid var(--foco);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -124,28 +124,28 @@ canvas {
 }
 
 /*
- * Aparición al bajar: basta con poner data-aparece. Sin JavaScript o con menos
+ * Aparición al bajar: basta con poner data-appear. Sin JavaScript o con menos
  * movimiento, el contenido se ve desde el principio.
  */
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-aparece] {
+  [data-appear] {
     opacity: 0;
     transform: translateY(34px);
   }
 
-  [data-aparece='lado'] {
+  [data-appear='side'] {
     transform: translateX(-26px);
   }
 
-  [data-aparece][data-visible] {
+  [data-appear][data-visible] {
     opacity: 1;
     transform: none;
     transition:
       opacity var(--normal) ease-out,
-      transform var(--normal) var(--curva);
+      transform var(--normal) var(--curve);
 
     /* Lo que llega junto entra en fila: cada pieza dice su lugar. */
-    transition-delay: calc(var(--fila, 0) * 55ms);
+    transition-delay: calc(var(--row, 0) * 55ms);
   }
 }
 
@@ -159,11 +159,11 @@ canvas {
 }
 
 /* Oscurece una lámina mientras la siguiente la tapa. */
-[data-sombra] {
+[data-shadow] {
   position: absolute;
   inset: 0;
-  z-index: var(--capa-sombra);
-  background: var(--abismo);
+  z-index: var(--layer-shadow);
+  background: var(--abyss);
   opacity: 0;
   pointer-events: none;
 }

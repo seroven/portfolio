@@ -1,48 +1,48 @@
 ---
-import Boton from '../components/base/Boton.astro';
-import Texto from '../components/base/Texto.astro';
-import Titulo from '../components/base/Titulo.astro';
-import Sitio from '../components/navegacion/Sitio.astro';
-import { textos } from '../i18n/textos';
+import Button from '../components/base/Button.astro';
+import LocalText from '../components/base/LocalText.astro';
+import Heading from '../components/base/Heading.astro';
+import SiteShell from '../components/navigation/SiteShell.astro';
+import { texts } from '../i18n/texts';
 ---
 
-<Sitio titulo={textos('perdida.titulo')}>
-  <main id="contenido" data-ambiente="noche">
-    <Titulo nivel={1} tamano="portada">
-      <Texto clave="perdida.titulo" />
-    </Titulo>
+<SiteShell title={texts('lost.title')}>
+  <main id="contents" data-environment="night">
+    <Heading level={1} size="cover">
+      <LocalText key="lost.title" />
+    </Heading>
     <p>
-      <Texto clave="perdida.frase" />
+      <LocalText key="lost.phrase" />
     </p>
-    <div class="acciones">
-      <Boton href="/projects">
-        <Texto clave="portada.proyectos" />
-      </Boton>
-      <Boton tipo="secundario" href="/">
-        <Texto clave="nav.inicio" />
-      </Boton>
+    <div class="actions">
+      <Button href="/projects">
+        <LocalText key="cover.projects" />
+      </Button>
+      <Button kind="secondary" href="/">
+        <LocalText key="nav.home" />
+      </Button>
     </div>
   </main>
-</Sitio>
+</SiteShell>
 
 <style>
   main {
     display: grid;
     align-content: center;
-    gap: var(--espacio-4);
+    gap: var(--space-4);
     min-height: 100svh;
-    padding: 112px var(--margen) var(--espacio-5);
-    background: var(--fondo);
+    padding: 112px var(--margin) var(--space-5);
+    background: var(--backdrop);
   }
 
   p {
     max-width: 25em;
-    font-size: var(--letra-entrada);
+    font-size: var(--text-lead);
   }
 
-  .acciones {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espacio-2);
+    gap: var(--space-2);
   }
 </style>

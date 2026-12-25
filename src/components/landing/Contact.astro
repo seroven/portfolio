@@ -1,0 +1,157 @@
+---
+import { EMAIL, NETWORKS } from '../../content/contact';
+import Button from '../base/Button.astro';
+import CvButton from '../base/CvButton.astro';
+import ProjectText from '../base/ProjectText.astro';
+import Link from '../base/Link.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Stage from './Stage.astro';
+
+/** La sala de radio, al fondo de la perforación. */
+---
+
+<Stage how="footer">
+  <Heading class="title-contact">
+    <LocalText key="contact.title" />
+  </Heading>
+  <p>
+    <LocalText key="contact.phrase" />
+  </p>
+  <div class="actions">
+    {EMAIL && (
+      <Button data-copy-email>
+        <span aria-live="polite">
+          <span data-says="copy">
+            <LocalText key="contact.copy" />
+          </span>
+          <span data-says="copied" hidden>
+            <LocalText key="contact.copied" />
+          </span>
+          <span data-says="failed" hidden>
+            <LocalText key="contact.failed" />
+          </span>
+        </span>
+      </Button>
+    )}
+    {NETWORKS.map(({ name, url }) => (
+      <Button
+        kind="secondary"
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        translate="no"
+      >
+        {name}
+      </Button>
+    ))}
+    <CvButton />
+  </div>
+  <div class="email">
+    {EMAIL ? (
+      <Link loose href={`mailto:${EMAIL}`} translate="no" data-email>
+        {EMAIL}
+      </Link>
+    ) : (
+      <ProjectText texts={{ es: null, en: null }} field="CONTACT_EMAIL" />
+    )}
+  </div>
+</Stage>
+
+<style>
+  :global([data-stage] .title.title-contact) {
+    font-size: var(--title-contact);
+    line-height: 0.82;
+  }
+
+  p {
+    max-width: 24em;
+    margin-top: 20px;
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .email {
+    margin-top: 20px;
+    font-size: var(--text-email);
+  }
+
+  /* Sin JavaScript no puede copiar: queda el enlace de abajo. */
+  @media (scripting: none) {
+    .actions :global([data-copy-email]) {
+      display: none;
+    }
+  }
+
+  @media (orientation: portrait), (max-width: 800px) and (min-height: 561px) {
+    p {
+      margin-top: var(--space-2);
+    }
+
+    .actions {
+      --height: 50px;
+      --text-button: 21px;
+
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .actions :global(.button) {
+      padding-inline: 13px;
+    }
+
+    /* Deja libre la esquina de "Volver arriba". */
+    .email {
+      max-width: calc(100% - 58px);
+      margin-top: var(--space-1);
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    p {
+      margin-top: 10px;
+    }
+
+    .actions {
+      --height: 44px;
+      --text-button: var(--text-button-medium);
+
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .actions :global(.button) {
+      padding-inline: 13px;
+    }
+
+    .email {
+      margin-top: 6px;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 801px) {
+    p {
+      margin-top: var(--space-4);
+    }
+
+    .actions {
+      --height: 58px;
+      --text-button: 25px;
+
+      gap: var(--space-2);
+      margin-top: 30px;
+    }
+
+    .email {
+      margin-top: var(--space-3);
+    }
+  }
+</style>

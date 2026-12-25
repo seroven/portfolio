@@ -1,0 +1,59 @@
+---
+import { attribute } from '../../i18n/languages';
+import { texts } from '../../i18n/texts';
+import Button from '../base/Button.astro';
+---
+
+<Button
+  kind="secondary"
+  size="medium"
+  icon="raise"
+  iconOnly
+  class="back"
+  data-back
+  {...attribute('aria-label', texts('nav.top'))}
+/>
+
+<style>
+  :global(.back) {
+    position: fixed;
+    right: max(18px, 2vw);
+    bottom: 84px;
+    z-index: var(--layer-back);
+  }
+
+  :global(.back.back) {
+    --height: 50px;
+
+    transition:
+      opacity var(--brief),
+      transform var(--brief) var(--curve),
+      visibility var(--brief);
+  }
+
+  :global(.back.back:not([data-visible])) {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  @media (max-width: 800px) {
+    :global(.back.back) {
+      --height: 46px;
+
+      right: 14px;
+      bottom: 16px;
+      width: 48px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    :global(.back.back) {
+      --height: 44px;
+
+      right: 10px;
+      bottom: 10px;
+      width: 46px;
+    }
+  }
+</style>

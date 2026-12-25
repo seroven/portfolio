@@ -1,0 +1,36 @@
+---
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
+import { LANGUAGES, type Language } from '../../i18n/languages';
+
+/** Un texto de proyecto en los dos idiomas. Si falta, deja una marca visible. */
+interface Props {
+  texts: Record<Language, string | null>;
+  /** Cómo se llama en el documento, para saber qué falta. */
+  field: string;
+}
+
+const { texts, field } = Astro.props;
+const ui = { es, en };
+---
+
+{LANGUAGES.map((language) => (
+  <span data-language={language} lang={language}>
+    {texts[language] ?? (
+      <mark>
+        {ui[language].pending}: {field}
+      </mark>
+    )}
+  </span>
+))}
+
+<style>
+  mark {
+    padding: 0 0.4em;
+    outline: 2px dashed var(--orange-dark);
+    outline-offset: -2px;
+    color: var(--pending-text);
+    background: var(--pending);
+    font: 600 var(--text-small) / 1.6 var(--font-text);
+  }
+</style>

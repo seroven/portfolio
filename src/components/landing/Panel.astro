@@ -1,0 +1,459 @@
+---
+import { stillImage } from '../../environments/stills';
+import { inBoth } from '../../projects/texts';
+import type { Project } from '../../projects/projects';
+import Button from '../base/Button.astro';
+import ProjectText from '../base/ProjectText.astro';
+import Fact from '../base/Fact.astro';
+import Tags from '../base/Tags.astro';
+import PauseButton from '../base/PauseButton.astro';
+import Media from '../base/Media.astro';
+import LocalText from '../base/LocalText.astro';
+import Heading from '../base/Heading.astro';
+import Edge from './Edge.astro';
+
+/**
+ * Un proyecto principal en la landing. Se queda fija mientras se baja, cambia
+ * de texto a mitad de camino y la siguiente la tapa: ver `panels.ts`.
+ */
+interface Props {
+  project: Pick<
+    Project,
+    'id' | 'name' | 'environment' | 'technologies' | 'texts' | 'videos'
+  >;
+  /** La última ofrece además ver todos los proyectos. */
+  isLast?: boolean;
+}
+
+const { project, isLast = false } = Astro.props;
+const { id, name, environment, technologies, texts, videos } = project;
+const sheet = `/projects/${id}`;
+// Dos cifras largas no entran en la columna: queda la primera.
+const [firstStat, secondStat] = texts.es.stats;
+const len = `${firstStat?.figure}${secondStat?.figure}`.length;
+const stats = texts.es.stats.slice(0, len > 14 ? 1 : 2);
+const both = inBoth(texts);
+---
+
+<article
+  {id}
+  data-panel={id}
+  data-environment={environment}
+  style={`--letters: ${Math.max(3.4, name.length * 0.95)}; ${stillImage(`panel-${environment}`)}`}
+>
+  <div class="fixed" data-fixed>
+    <canvas aria-hidden="true"></canvas>
+    <div class="contents">
+      <div class="column">
+        <Heading level={3} class="name" id={`name-${id}`}>
+          {/* Con teclado basta el botón, que lleva al mismo lugar. */}
+          <a href={sheet} tabindex="-1" translate="no" data-name>
+            {name}
+          </a>
+        </Heading>
+        <div class="texts">
+          <div class="first">
+            <p>
+              <ProjectText texts={both((t) => t.phrase)} field="frase" />
+            </p>
+            <p class="role">
+              <strong>
+                <LocalText key="panel.role" />:
+              </strong>{' '}
+              <ProjectText texts={both((t) => t.role)} field="rol" />
+            </p>
+            {technologies.length ? (
+              <Tags names={technologies} />
+            ) : (
+              <ProjectText texts={{ es: null, en: null }} field="tecnologias" />
+            )}
+          </div>
+          <div class="second">
+            <Heading level={4} size="smaller">
+              <ProjectText
+                texts={both((t) => t.decisions[0]!.title)}
+                field="decision-1-titulo"
+              />
+            </Heading>
+            <p>
+              <ProjectText
+                texts={both((t) => t.decisions[0]!.text)}
+                field="decision-1-texto"
+              />
+            </p>
+            {stats.length > 0 && (
+              <div class="stats">
+                {stats.map((_, i) => (
+                  <Fact value={both((t) => t.stats[i]!.figure)} size="small">
+                    <ProjectText
+                      texts={both((t) => t.stats[i]!.text)}
+                      field={`numero-${i + 1}-texto`}
+                    />
+                  </Fact>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div class="actions">
+          <Button
+            href={sheet}
+            id={`view-${id}`}
+            aria-labelledby={`view-${id} name-${id}`}
+          >
+            <LocalText key="panel.view" />
+          </Button>
+          {isLast && (
+            <Button kind="secondary" href="/projects">
+              <LocalText key="panel.all" />
+            </Button>
+          )}
+        </div>
+      </div>
+      <div class="middle">
+        <a href={sheet} tabindex="-1" aria-hidden="true">
+          <Media {id} {videos} />
+        </a>
+        {videos.some(({ video }) => video) && <PauseButton />}
+      </div>
+    </div>
+    <Edge />
+    <div data-shadow></div>
+  </div>
+</article>
+
+<style>
+  article {
+    --column: calc(var(--width) * 0.35);
+    --name: min(var(--column) / (var(--letters) * 0.64), 25svh, 230px);
+
+    position: relative;
+  }
+
+  .fixed {
+    position: relative;
+    overflow: hidden;
+    color: var(--body-color);
+    background: var(--backdrop);
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+  }
+
+  .contents {
+    position: relative;
+    z-index: var(--layer-content);
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+    padding: 104px var(--margin) 40px;
+  }
+
+  .column {
+    width: var(--column);
+    max-width: 500px;
+    padding-top: clamp(0px, 14svh - 104px, 46px);
+  }
+
+  .column :global(.name) {
+    width: max-content;
+    font-size: var(--name);
+    line-height: 0.8;
+  }
+
+  .name a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* El nombre puede quedar sobre una aurora o un témpano. */
+  article :global(.name) {
+    text-shadow: 0 0 6px var(--backdrop);
+  }
+
+  .texts {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: 30px;
+    font-size: var(--text-panel);
+    line-height: 1.45;
+
+    /* Se lee aunque pase un témpano por detrás. */
+    text-shadow:
+      0 0 2px var(--backdrop),
+      0 0 5px var(--backdrop),
+      0 0 5px var(--backdrop),
+      0 0 10px var(--backdrop),
+      0 0 18px var(--backdrop);
+  }
+
+  .role {
+    margin-block: var(--space-2);
+  }
+
+  .stats :global(strong) {
+    white-space: nowrap;
+  }
+
+  .texts :global(:is(.tag, mark)) {
+    text-shadow: none;
+  }
+
+  .second p {
+    margin-top: var(--space-1);
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .middle > a {
+    display: block;
+    height: 100%;
+  }
+
+  .middle {
+    position: relative;
+    width: calc(var(--width) * 0.61);
+    min-height: 50vw;
+  }
+
+  @media (max-width: 800px) and (orientation: portrait),
+    (max-width: 800px) and (min-height: 561px) {
+    article {
+      --column: var(--width);
+      --name: min(26vw, 14svh);
+    }
+
+    .contents {
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: 82px var(--margin) 34px;
+    }
+
+    .column {
+      flex: none;
+      max-width: none;
+      padding-top: 0;
+    }
+
+    .texts {
+      margin-top: 18px;
+      line-height: 1.4;
+    }
+
+    .role {
+      margin-block: 6px var(--space-1);
+    }
+
+    .stats {
+      margin-top: var(--space-2);
+    }
+
+    .actions {
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .actions :global(.button:not(:only-child)) {
+      padding-inline: 12px;
+    }
+
+    .middle {
+      flex: 1;
+      width: auto;
+      min-height: 60vw;
+    }
+  }
+
+  /* En un celular chico manda la imagen. */
+  @media (max-width: 800px) and (orientation: portrait) and (max-height: 700px),
+    (max-width: 800px) and (min-height: 561px) and (max-height: 700px) {
+    article {
+      --name: min(22vw, 11svh);
+    }
+
+    .contents {
+      gap: var(--space-2);
+      padding-block: 74px 20px;
+    }
+
+    .actions {
+      --height: 46px;
+      --text-button: var(--text-button-cover);
+
+      margin-top: 10px;
+    }
+
+    .actions :global(.button) {
+      padding-inline: 14px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .actions {
+      --text-button: 18px;
+    }
+
+    .actions :global(.button:not(:only-child)) {
+      padding-inline: 9px;
+    }
+  }
+
+  /* Sin JavaScript las láminas van en fila y con todos sus textos. */
+  @media (scripting: enabled) {
+    /* El último tramo queda debajo de la siguiente, que sube a taparlo. */
+    article {
+      height: 300svh;
+      margin-bottom: -100svh;
+      pointer-events: none;
+    }
+
+    .fixed {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 560px;
+      pointer-events: auto;
+      will-change: transform;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    /* Los dos textos comparten lugar: el botón no se mueve al cambiar. */
+    .first,
+    .second {
+      grid-area: 1 / 1;
+      transition:
+        opacity 0.35s,
+        transform 0.45s;
+    }
+
+    .second,
+    [data-second] .first {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .second {
+      transform: translateY(24px);
+    }
+
+    [data-second] .first {
+      transform: translateY(-24px);
+    }
+
+    [data-second] .second {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .middle {
+      min-height: 0;
+      opacity: 0;
+      transform: translateY(60%) rotate(3deg);
+      transition:
+        transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1),
+        opacity 0.4s;
+    }
+
+    [data-here] .middle {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Al volver de una ficha todo debe estar ya en su sitio. */
+    [data-at-once] * {
+      transition: none !important;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    article {
+      --column: calc(var(--width) * 0.45);
+      --name: min(15svh, 60px);
+    }
+
+    .contents {
+      padding: 58px var(--margin) 10px;
+    }
+
+    .fixed {
+      min-height: 0;
+    }
+
+    .column {
+      max-width: none;
+      padding-top: 0;
+    }
+
+    .texts {
+      gap: var(--space-1);
+      margin-top: 10px;
+      line-height: 1.32;
+    }
+
+    .role {
+      margin-block: 3px 6px;
+    }
+
+    .stats {
+      margin-top: var(--space-1);
+    }
+
+    .actions {
+      --height: 40px;
+      --text-button: var(--text-button-medium);
+
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .actions :global(.button) {
+      padding-inline: 10px;
+    }
+
+    .middle {
+      width: calc(var(--width) * 0.52);
+    }
+  }
+
+  /* Los celulares más chicos, con la barra del navegador a la vista. */
+  @media (orientation: landscape) and (max-height: 330px) {
+    article {
+      --text-panel: 13px;
+      --name: 12svh;
+    }
+
+    .contents {
+      padding-top: 54px;
+    }
+
+    .texts,
+    .actions {
+      margin-top: 6px;
+    }
+
+    .actions {
+      --height: 36px;
+    }
+  }
+</style>

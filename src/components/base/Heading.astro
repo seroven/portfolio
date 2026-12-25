@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'h2'> {
+  /** Orden en la página. No cambia el aspecto. */
+  level?: 1 | 2 | 3 | 4;
+  size?: 'giant' | 'cover' | 'sheet' | 'section' | 'part' | 'smaller';
+}
+
+const { level = 2, size = 'section', class: className, ...rest } = Astro.props;
+const Tag = `h${level}` as const;
+---
+
+<Tag class:list={['title', size, className]} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .title {
+    line-height: 0.88;
+  }
+
+  .giant {
+    font-size: var(--title-giant);
+    line-height: 0.8;
+  }
+
+  .cover {
+    font-size: var(--title-cover);
+    line-height: 0.92;
+  }
+
+  .sheet {
+    font-size: var(--title-sheet);
+    line-height: 0.8;
+  }
+
+  .section {
+    font-size: var(--title-section);
+  }
+
+  .part {
+    font-size: var(--title-part);
+  }
+
+  .smaller {
+    font-size: var(--title-smaller);
+  }
+</style>
