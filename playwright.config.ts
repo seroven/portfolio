@@ -8,6 +8,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   testDir: 'tests',
+  // Sin esto, las pruebas de un archivo largo van en fila y las demás esperan.
+  fullyParallel: true,
   snapshotPathTemplate: 'tests/capturas/{projectName}/{arg}{ext}',
   forbidOnly: !!process.env.CI,
   use: { baseURL: url },
