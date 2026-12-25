@@ -492,6 +492,35 @@ test('el video no se corta del cine a la ficha ni al volver', async ({
   await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
+test('el video llena su marco, venga de donde venga', async ({ page }) => {
+  // Lo que sobra o falta del video respecto de su marco.
+  const excess = () =>
+    page
+      .locator('body > main video:visible')
+      .first()
+      .evaluate((v) => {
+        const [own, frame] = [v, v.parentElement!].map((e) =>
+          e.getBoundingClientRect(),
+        );
+        return Math.max(
+          Math.abs(own!.width - frame!.width),
+          Math.abs(own!.height - frame!.height),
+        );
+      });
+  const fills = () => expect.poll(excess).toBeLessThan(2);
+  await page.goto('/projects/eva');
+  await fills();
+  await tap(page, 'main a[href="/projects"]');
+  await expect(page).toHaveURL('/projects');
+  await clean(page);
+  await page.locator('[data-row="eva"]').focus();
+  await fills();
+  await page.goBack();
+  await expect(page).toHaveURL('/projects/eva');
+  await clean(page);
+  await fills();
+});
+
 test('no hay destellos en ningún cuadro', async ({
   page,
   context,

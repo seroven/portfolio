@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **El video del cine salía ampliado al llegar desde una ficha.** El video viaja vivo entre páginas y los estilos del cine solo reconocían a los suyos. Toca `Cinema.astro` y `tests/changes.spec.ts`.
 - **EVA completa.** Es el primer proyecto con su contenido definitivo: textos en los dos idiomas, cifras, mapa, 4 videos y 6 capturas. En el mapa, el reloj pasa a ser las reglas periódicas. Los nombres de los videos se ven solo si caben en una fila. Toca `docs/proyectos/eva.md`, `src/content/projects/eva` y `Playlist`.
 - **Varios videos y capturas por proyecto, sin tope.** En la ficha, los videos de cada aparato pasan solos y las capturas de cada función se pasan con botones, teclado o deslizando. Los videos llegan a 15 segundos. Cada uno tiene su título, y cada captura dice a qué función acompaña. Toca `Playlist`, `Screenshots`, `Pager`, `Media`, `src/sheet`, `src/projects`, `scripts`, la plantilla y los 7 documentos.
 - **Pautas más claras y una revisión que no rechaza respuestas buenas.** Ahora llevan lo que no puede aparecer y qué es cada pieza del mapa. La revisión fallaba con `isla-1-nombre` y no dejaba sumar ni quitar islas. Toca `scripts/brief.ts` y `docs/plantillas/pautas.md`.

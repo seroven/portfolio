@@ -209,7 +209,8 @@ const variables = [
     display: none;
   }
 
-  .film video {
+  /* El video puede llegar vivo de una ficha, sin la marca de este componente. */
+  .film :global(video) {
     display: block;
     width: 100%;
     height: 100%;
@@ -217,7 +218,7 @@ const variables = [
     object-position: top;
   }
 
-  .phone video {
+  .phone :global(video) {
     object-fit: contain;
     object-position: center;
   }
