@@ -6,13 +6,13 @@ El ambiente base pone la paleta, el terreno, el clima y la luz. Los objetos, los
 
 | N.º | Ambiente     | Nombre en el código | Lo usa en la landing |
 | --- | ------------ | ------------------- | -------------------- |
-| 1   | Día          | `dia`               | EPLA                 |
-| 2   | Hielo blanco | `hielo`             | ERP                  |
-| 3   | Ventisca     | `ventisca`          | EVA                  |
-| 4   | Atardecer    | `atardecer`         | SEIMA                |
-| 5   | Noche        | `noche`             | Taskia               |
+| 1   | Día          | `day`               | EPLA                 |
+| 2   | Hielo blanco | `ice`               | ERP                  |
+| 3   | Ventisca     | `blizzard`          | EVA                  |
+| 4   | Atardecer    | `sunset`            | SEIMA                |
+| 5   | Noche        | `night`             | Taskia               |
 
-- **Secundario:** muestra las 5 capturas (`tests/capturas/computadora/lamina-*.png`), recomienda una según el tema y que Sebastián elija del 1 al 5. Se puede repetir; avisa si el vecino en el cine ya usa el mismo.
+- **Secundario:** muestra las 5 capturas (`tests/snapshots/desktop/panel-*.png`), recomienda una según el tema y que Sebastián elija del 1 al 5. Se puede repetir; avisa si el vecino en el cine ya usa el mismo.
 - **Principal que reemplaza a otro:** toma el ambiente libre. No se elige.
 - **De principal a secundario:** conserva el suyo.
 
@@ -40,7 +40,7 @@ Recomienda una. Avisa si se parece demasiado a una que ya existe: están en la s
 
 ## 4. Prueba y aprobación
 
-1. Construye la elegida y muéstrala en `/lab/engine`, sin sumarla todavía al documento: `?scene=shore&project=<id>&ambient=<ambiente>` para la orilla y `?scene=cinema&project=<id>` para el cine. En computadora y en celular.
+1. Construye la elegida y muéstrala en `/lab/engine`, sin sumarla todavía al documento: `?scene=shore&project=<id>&ambient=<environment>` para la orilla y `?scene=cinema&project=<id>` para el cine. En computadora y en celular.
 2. Ajusta hasta que Sebastián la apruebe **de forma expresa**. "Se ve bien, pero…" no es aprobar.
 3. Anota lo elegido en la sección 7 del documento, y el motivo en su historial. En `docs/decisiones.md` solo va si cambia algo para todos los proyectos.
 

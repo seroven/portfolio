@@ -1,6 +1,6 @@
 # Escribir la escena
 
-Un archivo, `src/ambientes/<id>/escena.ts`, y una línea en `src/ambientes/escenas.ts`. Cumple `EscenaProyecto`, de `src/ambientes/tipos.ts`, que explica cada parte.
+Un archivo, `src/environments/<id>/scene.ts`, y una línea en `src/environments/scenes.ts`. Cumple `ProjectScene`, de `src/environments/types.ts`, que explica cada parte.
 
 ```ts
 import { caja, cilindro, malla } from '../../motor/nucleo/formas';
@@ -37,9 +37,9 @@ export const faro: EscenaProyecto = {
 
 ## Reglas
 
-- **`con` recibe luz y sombra; `liso`, no.** `liso` es para detalles y cosas que brillan. Los colores están en `src/motor/nucleo/paletas.ts`.
+- **`lit` recibe luz y sombra; `flat`, no.** `flat` es para detalles y cosas que brillan. Los colores están en `src/engine/core/palettes.ts`.
 - **Todo movimiento depende de `t`.** Nada de `Date.now()`, `Math.random()` ni acumular en cada cuadro: con `t` quieto la escena debe quedar igual, porque así se dibuja con menos movimiento y en las capturas.
 - **En `t = 0` la escena debe entenderse.** Lo importante no puede estar escondido ni a medio camino.
 - **No crees materiales ni sombreadores nuevos.** Se compilan al cargar; uno suelto congela la página.
 - **Lo que se repite se hace con pocas piezas.** Compara con las demás escenas antes de sumar más.
-- **El público del cine está al centro:** usa `borde` para quedar a los lados.
+- **El público del cine está al centro:** usa `edge` para quedar a los lados.

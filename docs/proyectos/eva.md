@@ -104,7 +104,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): web
-- **isla-1-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
+- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): Portal
   - en (Falta):
@@ -116,7 +116,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): ext
-- **isla-2-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): antena
+- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): antenna
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): Otros sistemas
   - en (Falta):
@@ -128,7 +128,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): api
-- **isla-3-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): api
+- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): API de EVA
   - en (Falta):
@@ -140,7 +140,7 @@
   - en (Falta):
 
 - **isla-4-id** (Por afinar): rel
-- **isla-4-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): reloj
+- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): clock
 - **isla-4-nombre** (máx. 20)
   - es (Por afinar): Reloj de plazos
   - en (Falta):
@@ -152,7 +152,7 @@
   - en (Falta):
 
 - **isla-5-id** (Por afinar): cor
-- **isla-5-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): correo
+- **isla-5-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): email
 - **isla-5-nombre** (máx. 20)
   - es (Por afinar): Avisos
   - en (Falta):
@@ -164,7 +164,7 @@
   - en (Falta):
 
 - **isla-6-id** (Por afinar): db
-- **isla-6-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): db
+- **isla-6-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
 - **isla-6-nombre** (máx. 20)
   - es (Por afinar): Base de datos
   - en (Falta):

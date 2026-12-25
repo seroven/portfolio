@@ -4,7 +4,7 @@
 Cómo se usa
 1. Copiar este archivo a docs/proyectos/<id>.md y cambiar el título.
 2. Escribir el valor después de los dos puntos y poner el estado de cada campo.
-3. Ejecutar `npm run proyectos -- --actualizar`, que revisa el documento y escribe la sección 8.
+3. Ejecutar `npm run projects -- --update`, que revisa el documento y escribe la sección 8.
 
 Estados
 - Definido: aprobado por Sebastián. No se cambia sin preguntarle.
@@ -147,7 +147,7 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 
 - **isla-n-id** (Falta):
   <!-- Corto y único, para nombrarla en las rutas. Ejemplo: app -->
-- **isla-n-pieza** (Falta; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua):
+- **isla-n-pieza** (Falta; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane):
   <!-- El dibujo que lleva encima; de él sale su categoría. Si ninguno sirve, se propone uno nuevo: docs/arquitectura.md. Ejemplo: movil -->
 - **isla-n-nombre** (máx. 20)
   - es (Falta):
@@ -218,7 +218,7 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 
 ## 8. Pendientes
 
-<!-- La escribe `npm run proyectos -- --actualizar` a partir de los estados. No se edita a mano. -->
+<!-- La escribe `npm run projects -- --update` a partir de los estados. No se edita a mano. -->
 
 ## 9. Historial del documento
 

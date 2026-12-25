@@ -40,12 +40,12 @@ npx playwright install chromium firefox webkit
 | `npm run build`        | Compila el sitio en `dist/`                                           |
 | `npm run preview`      | Muestra el sitio ya compilado                                         |
 | `npm run check`        | Revisa los tipos y los documentos de proyecto                         |
-| `npm run proyectos`    | Revisa los documentos de proyecto y dice qué falta                    |
-| `npm run pautas`       | Escribe lo que hay que pedirle al agente con el código de un proyecto |
-| `npm run medios`       | Revisa medidas, duración y peso de videos y capturas                  |
-| `npm run fijas`        | Rehace las imágenes de las escenas para quien no tiene 3D             |
-| `npm run capturas`     | Rehace las capturas con que se compara cada escena                    |
-| `npm run vistas`       | Rehace las imágenes que se ven al compartir un enlace                 |
+| `npm run projects`     | Revisa los documentos de proyecto y dice qué falta                    |
+| `npm run brief`        | Escribe lo que hay que pedirle al agente con el código de un proyecto |
+| `npm run media`        | Revisa medidas, duración y peso de videos y capturas                  |
+| `npm run stills`       | Rehace las imágenes de las escenas para quien no tiene 3D             |
+| `npm run snapshots`    | Rehace las capturas con que se compara cada escena                    |
+| `npm run previews`     | Rehace las imágenes que se ven al compartir un enlace                 |
 | `npm run lint`         | Revisa el código con ESLint                                           |
 | `npm run format`       | Da formato con Prettier                                               |
 | `npm run format:check` | Comprueba el formato sin cambiar archivos                             |
@@ -55,38 +55,38 @@ npx playwright install chromium firefox webkit
 
 ## Estructura
 
-| Carpeta                 | Contenido                                           |
-| ----------------------- | --------------------------------------------------- |
-| `src/pages`             | Páginas y rutas                                     |
-| `src/components`        | Componentes de `base`, `landing`, `cine` y `ficha`  |
-| `src/motor`             | Núcleo y elementos del motor 3D                     |
-| `src/ambientes`         | Ambientes y escenas, con una carpeta por proyecto   |
-| `src/buscadores`        | Lo que leen los buscadores y las vistas previas     |
-| `src/transiciones`      | Transiciones entre páginas                          |
-| `src/content/proyectos` | Contenido, con una carpeta por proyecto             |
-| `src/proyectos`         | Lee y valida ese contenido                          |
-| `src/navegacion`        | Barra, menú y volver arriba                         |
-| `src/landing`           | Lo que mueve la landing al bajar, y sus láminas     |
-| `src/cine`              | La lista, la pantalla y la sala del cine            |
-| `src/ficha`             | La orilla, los videos y las capturas de la ficha    |
-| `src/cv`                | El CV en cada idioma                                |
-| `src/i18n`              | Textos de la interfaz por idioma                    |
-| `src/styles`            | Estilos globales                                    |
-| `src/fuentes`           | Tipografías y sus licencias                         |
-| `src/animaciones`       | La aparición al bajar                               |
-| `public`                | Archivos que se publican sin procesar               |
-| `docs/proyectos`        | Documento de cada proyecto                          |
-| `docs/pautas`           | Lo que se pide al agente de cada código             |
-| `docs/plantillas`       | Templates del documento de proyecto y de las pautas |
-| `scripts`               | Revisión de los documentos                          |
-| `tests`                 | Pruebas de Playwright                               |
+| Carpeta                | Contenido                                            |
+| ---------------------- | ---------------------------------------------------- |
+| `src/pages`            | Páginas y rutas                                      |
+| `src/components`       | Componentes de `base`, `landing`, `cinema` y `sheet` |
+| `src/engine`           | Núcleo y elementos del motor 3D                      |
+| `src/environments`     | Ambientes y escenas, con una carpeta por proyecto    |
+| `src/seo`              | Lo que leen los buscadores y las vistas previas      |
+| `src/transitions`      | Transiciones entre páginas                           |
+| `src/content/projects` | Contenido, con una carpeta por proyecto              |
+| `src/projects`         | Lee y valida ese contenido                           |
+| `src/navigation`       | Barra, menú y volver arriba                          |
+| `src/landing`          | Lo que mueve la landing al bajar, y sus láminas      |
+| `src/cinema`           | La lista, la pantalla y la sala del cine             |
+| `src/sheet`            | La orilla, los videos y las capturas de la ficha     |
+| `src/cv`               | El CV en cada idioma                                 |
+| `src/i18n`             | Textos de la interfaz por idioma                     |
+| `src/styles`           | Estilos globales                                     |
+| `src/fonts`            | Tipografías y sus licencias                          |
+| `src/motion`           | La aparición al bajar                                |
+| `public`               | Archivos que se publican sin procesar                |
+| `docs/proyectos`       | Documento de cada proyecto                           |
+| `docs/pautas`          | Lo que se pide al agente de cada código              |
+| `docs/plantillas`      | Templates del documento de proyecto y de las pautas  |
+| `scripts`              | Revisión de los documentos                           |
+| `tests`                | Pruebas de Playwright                                |
 
 ## Cómo agregar un proyecto
 
-Cada proyecto tiene un documento en `docs/proyectos/`, una carpeta en `src/content/proyectos/` y otra en `src/ambientes/`. El documento se copia de [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md), que explica cada campo, y se revisa así:
+Cada proyecto tiene un documento en `docs/proyectos/`, una carpeta en `src/content/projects/` y otra en `src/environments/`. El documento se copia de [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md), que explica cada campo, y se revisa así:
 
 ```sh
-npm run proyectos -- --actualizar
+npm run projects -- --update
 ```
 
 Llevarlo a la web todavía no está listo: falta el modelo de contenido.

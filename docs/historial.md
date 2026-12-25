@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **El código pasó a inglés.** Carpetas, archivos, componentes, variables, estilos, sombreadores, comandos y variables de entorno, sin cambiar cómo se ve ni cómo funciona. Las rutas de las entradas anteriores son las de su momento: `src/motor` es `src/engine`, `src/ambientes` es `src/environments`, `src/ficha` es `src/sheet`, `src/cine` es `src/cinema` y `src/proyectos` es `src/projects`. `CORREO_CONTACTO`, `SITIO_URL` y `DESPLIEGUE` son `CONTACT_EMAIL`, `SITE_URL` y `DEPLOYMENT`. Toca todo el código.
+- **Dos pruebas fallaban según el texto o el azar.** Las capturas del mapa salían corridas un píxel al cambiar los textos de arriba, y la prueba de estilos comparaba nombres de pingüino sorteados. Ahora el mapa se captura siempre en el mismo lugar y el sorteo queda fijo. El dibujo es el mismo. Toca `tests/scenes.spec.ts`, `tests/changes.spec.ts` y las capturas del mapa.
 - **Los pingüinos del mapa hablan.** Cada isla lleva su nombre sobre el agua y su pingüino cuenta en un globo qué hace la pieza, al pasar el mouse o al tocarla. Cada uno tiene nombre propio. Toca `PorDentro.astro`, `src/ficha/mapa.ts`, `src/content/pinguinos.ts` y `tests/mapa.spec.ts`.
 - **Arquitectura normalizada.** Cada proyecto responde por seis categorías, incluido el despliegue; cada pieza del mapa pertenece a una y se lee al tocar la isla. La skill propone una pieza nueva si ninguna sirve. Toca `docs/arquitectura.md`, la plantilla, las pautas, `src/proyectos/arquitectura.ts`, `PorDentro.astro` y la skill.
 

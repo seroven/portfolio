@@ -120,7 +120,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): reg
-- **isla-1-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): reglas
+- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): rules
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): Reglas y contexto
   - en (Falta):
@@ -132,7 +132,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): ag
-- **isla-2-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): ia
+- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): ai
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): Agente de código
   - en (Falta):
@@ -144,7 +144,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): ci
-- **isla-3-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): grua
+- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): crane
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): CI/CD
   - en (Falta):
@@ -156,7 +156,7 @@
   - en (Falta):
 
 - **isla-4-id** (Por afinar): ini
-- **isla-4-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): faro
+- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): lighthouse
 - **isla-4-nombre** (máx. 20)
   - es (Por afinar): Inicio del ERP
   - en (Falta):
@@ -168,7 +168,7 @@
   - en (Falta):
 
 - **isla-5-id** (Por afinar): fon
-- **isla-5-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
+- **isla-5-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-5-nombre** (máx. 20)
   - es (Por afinar): Solicitud de fondos
   - en (Falta):
@@ -180,7 +180,7 @@
   - en (Falta):
 
 - **isla-6-id** (Por afinar): pre
-- **isla-6-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
+- **isla-6-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-6-nombre** (máx. 20)
   - es (Por afinar): Préstamos
   - en (Falta):

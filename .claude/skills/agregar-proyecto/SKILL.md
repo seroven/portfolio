@@ -21,7 +21,7 @@ El documento `docs/proyectos/<id>.md` manda: la web se construye desde él. Prim
 ## Elegir el modo
 
 - **El documento no existe:** proyecto nuevo. Sigue todos los pasos.
-- **El documento existe:** completar. Ejecuta `npm run proyectos -- <id>` para ver lo pendiente y trabaja solo sobre eso. No se toca la ambientación de la landing; se proponen, si hace falta, los detalles de los pingüinos en el cine y en la ficha.
+- **El documento existe:** completar. Ejecuta `npm run projects -- <id>` para ver lo pendiente y trabaja solo sobre eso. No se toca la ambientación de la landing; se proponen, si hace falta, los detalles de los pingüinos en el cine y en la ficha.
 
 ## Pasos
 
@@ -39,13 +39,13 @@ Si ya hay 5 principales, muestra la lista y que Sebastián elija cuál pasa a se
 1. Copia `docs/plantillas/proyecto.md` a `docs/proyectos/<id>.md`. La plantilla explica cada campo.
 2. Llena lo que ya se sepa por Sebastián o por Notion, con su estado.
 3. Si es de una empresa o un cliente, confirma el permiso, qué se puede mostrar y qué no debe aparecer.
-4. `npm run proyectos -- --actualizar`.
+4. `npm run projects -- --update`.
 
 ### 3. Pautas para el agente que tiene el código
 
-1. `npm run pautas -- <id>` escribe `docs/pautas/<id>.md` solo con lo pendiente. Completa a mano lo que quede entre corchetes.
+1. `npm run brief -- <id>` escribe `docs/pautas/<id>.md` solo con lo pendiente. Completa a mano lo que quede entre corchetes.
 2. Sebastián se lo entrega al otro agente y te trae la respuesta. Guárdala en `respuestas/`, que Git ignora: puede traer algo que no deba publicarse.
-3. `npm run pautas -- <id> --respuesta respuestas/<id>.md`. Un texto largo se reescribe; no se corta.
+3. `npm run brief -- <id> --answer respuestas/<id>.md`. Un texto largo se reescribe; no se corta.
 4. Pasa la respuesta al documento como "Por afinar". Si contradice a Sebastián, pregúntale antes de elegir.
 
 Sin acceso al código, haz las mismas preguntas a Sebastián.
@@ -66,8 +66,8 @@ Muéstrale los textos completos y lo que sigue pendiente. Lo que apruebe pasa a 
 ### 6. Videos y capturas
 
 1. Pídelos con las medidas, la pantalla y la acción que dice el documento, siempre con datos inventados.
-2. Ponlos en `src/content/proyectos/<id>/medios/`. Cada video lleva su portada: su primer cuadro, con el mismo nombre y en `.webp`.
-3. `npm run medios -- <id>` revisa medidas, duración, sonido y peso.
+2. Ponlos en `src/content/projects/<id>/media/`. Cada video lleva su portada: su primer cuadro, con el mismo nombre y en `.webp`.
+3. `npm run media -- <id>` revisa medidas, duración, sonido y peso.
 4. Míralos tú también, cuadro por cuadro si hace falta: el script no ve un nombre real ni una notificación.
 
 Si un video pesa de más y `ffmpeg` está instalado:
@@ -83,10 +83,10 @@ Sigue [ambientacion.md](ambientacion.md).
 ### 8. Construir
 
 1. Si se aprobó una pieza o una categoría, súmala primero, en su propio commit y con los tres nombres de su pingüino en los dos idiomas. Los lugares están en `docs/arquitectura.md`.
-2. Copia un `datos.ts` parecido y ajústalo al documento. El lugar de cada isla del mapa se ve en la ficha, en computadora y en celular.
-3. Escribe `src/ambientes/<id>/escena.ts` con la opción aprobada. La base y las piezas disponibles están en [escena.md](escena.md).
-4. `npm run proyectos -- --actualizar` y `npm run check`.
-5. Con el sitio compilado y servido, ejecuta `npm run fijas` y `npm run vistas`, cada uno con la dirección, y `npm run capturas`. Mira las imágenes antes de subirlas.
+2. Copia un `data.ts` parecido y ajústalo al documento. El lugar de cada isla del mapa se ve en la ficha, en computadora y en celular.
+3. Escribe `src/environments/<id>/scene.ts` con la opción aprobada. La base y las piezas disponibles están en [escena.md](escena.md).
+4. `npm run projects -- --update` y `npm run check`.
+5. Con el sitio compilado y servido, ejecuta `npm run stills` y `npm run previews`, cada uno con la dirección, y `npm run snapshots`. Mira las imágenes antes de subirlas.
 
 ### 9. Entregar
 

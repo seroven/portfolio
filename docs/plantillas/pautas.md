@@ -7,7 +7,7 @@ Cómo se usa
 3. Completar lo que está entre corchetes y entregar el archivo al agente que tiene acceso al código.
 
 Los campos se llaman igual que en docs/plantillas/proyecto.md, para pasar la respuesta sin reinterpretarla.
-`npm run proyectos` avisa si un nombre o un máximo deja de coincidir.
+`npm run projects` avisa si un nombre o un máximo deja de coincidir.
 -->
 
 ## 1. Para qué es esto
@@ -47,7 +47,7 @@ Las islas y los pasos muestran el sistema funcionando: qué pasa desde que algui
 - **capa-externos**: servicios de terceros de los que depende.
 - **capa-despliegue**: cómo se publica y dónde corre cada parte. Solo el servicio, sin direcciones ni nombres internos.
 - **isla-n-id**: nombre corto de cada pieza del sistema. De 3 a 7: las que hacen falta para entenderlo, no todas.
-- **isla-n-pieza**: qué es: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua. Si ninguna la representa, no la fuerces: escribe "ninguna:" y explica qué es.
+- **isla-n-pieza**: qué es: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane. Si ninguna la representa, no la fuerces: escribe "ninguna:" y explica qué es.
 - **isla-n-nombre** (máx. 20): cómo se llama la pieza.
 - **isla-n-tecnologia** (máx. 28): con qué está hecha.
 - **isla-n-funcion** (máx. 70): qué hace.

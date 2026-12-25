@@ -2,12 +2,12 @@
 
 Un proyecto secundario, así que no tiene lámina en la landing. Le faltan datos y medios a propósito: así se ve uno a medio completar.
 
-| Parte                        | Dónde                                  |
-| ---------------------------- | -------------------------------------- |
-| Lo decidido, con sus estados | `docs/proyectos/profy.md`              |
-| Datos sin idioma y mapa      | `src/content/proyectos/profy/datos.ts` |
-| Escena                       | `src/ambientes/profy/escena.ts`        |
-| Cómo se ve                   | `/projects/profy` y `/projects`        |
+| Parte                        | Dónde                                |
+| ---------------------------- | ------------------------------------ |
+| Lo decidido, con sus estados | `docs/proyectos/profy.md`            |
+| Datos sin idioma y mapa      | `src/content/projects/profy/data.ts` |
+| Escena                       | `src/environments/profy/scene.ts`    |
+| Cómo se ve                   | `/projects/profy` y `/projects`      |
 
 ## Cómo se llegó a su ambientación
 
@@ -27,7 +27,7 @@ Un proyecto secundario, así que no tiene lámina en la landing. Le faltan datos
 ## Lo que falta
 
 ```sh
-npm run proyectos -- profy   # qué campos están en "Falta" o "Por afinar"
-npm run pautas -- profy      # el pedido para el agente que tiene su código
-npm run medios -- profy      # qué videos y capturas faltan
+npm run projects -- profy   # qué campos están en "Falta" o "Por afinar"
+npm run brief -- profy      # el pedido para el agente que tiene su código
+npm run media -- profy      # qué videos y capturas faltan
 ```

@@ -19,13 +19,13 @@ Según la tarea:
 - [docs/contenido.md](docs/contenido.md): antes de corregir un texto o agregar un proyecto. Los textos se cambian en su documento, no en `src/content`.
 - [docs/arquitectura.md](docs/arquitectura.md): antes de tocar el mapa de "Por dentro" o describir la arquitectura de un proyecto.
 - [docs/estructura-proyecto.md](docs/estructura-proyecto.md): antes de tocar una ficha.
-- [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md): antes de llenar un documento de proyecto. Si la ficha cambia, primero cambia la plantilla. `npm run proyectos -- <id>` dice qué le falta a cada uno.
+- [docs/plantillas/proyecto.md](docs/plantillas/proyecto.md): antes de llenar un documento de proyecto. Si la ficha cambia, primero cambia la plantilla. `npm run projects -- <id>` dice qué le falta a cada uno.
 
 ## Reglas de código
 
 - TypeScript estricto, sin `any`.
 - Un componente por sección. Ningún archivo reúne varios proyectos: cada uno tiene su carpeta de contenido y su carpeta de ambiente.
-- Carpetas, componentes y variables propias en español. Las direcciones del sitio, en inglés.
+- Todo nombre del código va en inglés: carpetas, archivos, componentes, variables, clases y direcciones. En español van los comentarios, los mensajes, los nombres de las pruebas y `docs/`, con los campos de sus documentos.
 - Todo texto visible va en `src/i18n` o en el contenido del proyecto, siempre en los dos idiomas.
 - El arte se dibuja por código. No se agregan imágenes, íconos ni emojis de terceros.
 - Three.js se queda en su versión fija. Solo se sube después de comparar el resultado visual.

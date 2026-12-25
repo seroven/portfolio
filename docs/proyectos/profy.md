@@ -100,7 +100,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): con
-- **isla-1-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): form
+- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): form
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): Constructor
   - en (Falta):
@@ -112,7 +112,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): for
-- **isla-2-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
+- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): Formulario
   - en (Falta):
@@ -124,7 +124,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): doc
-- **isla-3-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): doc
+- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): doc
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): Proforma
   - en (Falta):

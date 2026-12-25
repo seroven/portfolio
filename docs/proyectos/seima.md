@@ -107,7 +107,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): app
-- **isla-1-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): movil
+- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mobile
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): App de mi papá
   - en (Falta):
@@ -119,7 +119,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): api
-- **isla-2-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): api
+- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): API
   - en (Falta):
@@ -131,7 +131,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): db
-- **isla-3-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): db
+- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): Base de datos
   - en (Falta):
@@ -143,7 +143,7 @@
   - en (Falta):
 
 - **isla-4-id** (Por afinar): fot
-- **isla-4-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): fotos
+- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): photos
 - **isla-4-nombre** (máx. 20)
   - es (Por afinar): Fotos
   - en (Falta):
@@ -155,7 +155,7 @@
   - en (Falta):
 
 - **isla-5-id** (Por afinar): ren
-- **isla-5-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): grua
+- **isla-5-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): crane
 - **isla-5-nombre** (máx. 20)
   - es (Por afinar): Publicación
   - en (Falta):
@@ -167,7 +167,7 @@
   - en (Falta):
 
 - **isla-6-id** (Por afinar): web
-- **isla-6-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
+- **isla-6-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
 - **isla-6-nombre** (máx. 20)
   - es (Por afinar): Web pública
   - en (Falta):

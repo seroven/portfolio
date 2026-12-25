@@ -10,13 +10,13 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Preparar el despliegue
-2. Probar la skill `agregar-proyecto` completando EPLA
-3. Lo que falta de Idiomas, junto con los textos de cada proyecto
+1. Probar la skill `agregar-proyecto` completando EPLA, y seguir con los demás proyectos
+2. Lo que falta de Idiomas, junto con los textos de cada proyecto
+3. Preparar el despliegue
 
 ## Proyectos
 
-Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los textos son de referencia y se rehacen, proyecto por proyecto, en la fase de contenido. El detalle de cada uno sale con `npm run proyectos -- <id>`.
+Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los textos son de referencia y se rehacen, proyecto por proyecto, en la fase de contenido. El detalle de cada uno sale con `npm run projects -- <id>`.
 
 | Orden | Proyecto                        | Qué tiene                                           | Qué falta, además de videos, capturas e inglés                |
 | ----- | ------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
@@ -31,7 +31,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 ## Pendiente de otras tareas
 
 - Los textos en inglés de la portada y las habilidades ya están, pero falta que alguien con buen nivel los revise.
-- Poner el correo en `CORREO_CONTACTO` para compilar: en local con un `.env` y, al preparar el despliegue, en su configuración.
+- Poner el correo en `CONTACT_EMAIL` para compilar: en local con un `.env` y, al preparar el despliegue, en su configuración.
 - El CV: poner `es.pdf` y `en.pdf` en `src/cv` y el botón aparece solo. Puede llevar el teléfono; faltan los archivos finales.
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
@@ -46,14 +46,14 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Una vez, en el WebKit de las pruebas, la escena de `/lab/projects/seima` no apareció en 15 segundos. No se repitió en 32 intentos ni pasó en las páginas del sitio; queda sin explicar.
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
-- Al preparar el despliegue, poner `DESPLIEGUE=produccion` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 9). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
+- Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 9). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
 - EPLA (272 palabras) y ERP (253) superan las 250 de la ficha. Se corrige al rehacer sus textos.
-- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `medios/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
+- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - Las capas de arquitectura de los 7 proyectos salen de lo que ya decía el mapa: falta comprobarlas en su código. El despliegue falta en EPLA, EVA, Vocalis y Profy; Taskia lo tiene, pero sin isla.
 - El mapa del ERP cuenta cómo se desarrolla con agentes y no el sistema funcionando. Al completarlo se cambia por el sistema en uso, más una isla de despliegue con GitHub Actions; lo de los agentes pasa a las decisiones. Puede ajustarse con los datos reales.
-- El mapa del ERP une dos islas sin que nadie camine entre ellas. Están en su `datos.ts` (`uniones`), pero no en su documento; falta decidir si el template las guarda.
+- El mapa del ERP une dos islas sin que nadie camine entre ellas. Están en su `data.ts` (`connections`), pero no en su documento; falta decidir si el template las guarda.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 
 ## Bloqueado

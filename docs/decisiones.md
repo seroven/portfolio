@@ -4,6 +4,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-25
 
+- **Todo nombre del código va en inglés.** Lo pidió Sebastián: el repositorio es público y apunta a trabajos en el extranjero. Se hizo antes del contenido y del despliegue, cuando costaba menos. Reemplaza la regla de nombrar en español.
+- **La documentación, los comentarios y los campos de los documentos de proyecto siguen en español.** `scripts/content.ts` y `scripts/document.ts` traducen entre el documento y el código. Las piezas del mapa sí van en inglés también en el documento, porque son nombres del catálogo.
 - **En el mapa habla el pingüino.** El nombre de la isla va suelto sobre el agua y la descripción sale en un globo. Cambia el prototipo a pedido de Sebastián: el cartel era pesado y al abrirse saltaba. Se comparó con otras dos opciones, sin caja y placa fina.
 - **La isla se abre al pasar el mouse, y con un toque en pantallas táctiles.** El clic con mouse no hace nada. Con teclado se abre al enfocarla.
 - **Cada pingüino tiene tres nombres, y le toca uno por visita.** Se sortea por separado para cada tipo de isla. Cambiarlo cada vez que se abre parecería un error. Sin 3D no salen, porque no se ve al pingüino.
@@ -14,10 +16,10 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-24
 
-- **El correo de contacto se pone al compilar, no en el repositorio**, que es público. Va en `CORREO_CONTACTO`; sin él se ve la marca de pendiente y producción no compila.
+- **El correo de contacto se pone al compilar, no en el repositorio**, que es público. Va en `CONTACT_EMAIL`; sin él se ve la marca de pendiente y producción no compila.
 - **Los estudios van en la capa más honda**, con el puesto más antiguo, que es donde caen por fecha. El prototipo no los mostraba.
 - **La experiencia va en un archivo con los dos idiomas juntos**, como las habilidades, y no en uno por idioma: así no se desfasan.
-- **Producción no se publica con tecnologías "Por confirmar".** Lo pide el plan. Se revisa al compilar con `DESPLIEGUE=produccion`; `staging` sigue compilando para poder ver el avance.
+- **Producción no se publica con tecnologías "Por confirmar".** Lo pide el plan. Se revisa al compilar con `DEPLOYMENT=production`; `staging` sigue compilando para poder ver el avance.
 - **Con menos movimiento, el mapa muestra el paso ya recorrido.** No camina nadie, pero elegir un paso sigue marcando su camino.
 - **"Por dentro" es primero texto y después mapa.** Las piezas, sus tecnologías y los pasos están en el HTML. El mapa 3D se monta encima, y sin WebGL queda el texto.
 - **Cada captura es un enlace a su imagen.** Con JavaScript abre el visor; sin él, la imagen.
@@ -46,7 +48,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **El documento del proyecto manda sobre el contenido del sitio.** Los textos se generan desde él y los datos se comparan, para que no haya dos versiones que se contradigan. Cambia lo que decía el plan, que era editar el archivo del sitio.
 - **El ambiente y el mapa de cada proyecto van en su `datos.ts`**, no con la escena: son datos, y así un proyecto nuevo no toca el motor.
 - **Sin WebGL se ve una imagen por escena, no una por parada.** Las habilidades muestran la portada apagada y la experiencia, su superficie. Son 30 imágenes y 350 KB en el repositorio; una por parada las triplicaría para muy pocos visitantes.
-- **Límites de los medios:** 3 MB por video, 2 MB por captura y 250 KB por portada. Los videos van en MP4, que es lo que todos los navegadores leen. Los revisa `npm run medios`.
+- **Límites de los medios:** 3 MB por video, 2 MB por captura y 250 KB por portada. Los videos van en MP4, que es lo que todos los navegadores leen. Los revisa `npm run media`.
 - **El motivo de una ambientación va en el documento de su proyecto**, no aquí, para que un agente pueda rehacer la ficha leyendo un solo archivo.
 - **Buscadores y vistas previas, solo en español.** El idioma no tiene dirección propia.
 - **Solo producción sale en buscadores.** El resto lleva `noindex`. `robots.txt` no bloquea: el buscador tiene que poder leer esa marca.
@@ -58,7 +60,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Estilos con CSS propio y variables, sin librería.** El aspecto es a medida: una librería obligaría a deshacer el suyo.
 - **Las tipografías se alojan en el sitio.** Son las versiones oficiales con los caracteres de español e inglés, 33 KB entre las dos, con su licencia al lado. No se pide nada a servidores ajenos.
 - **La página responde aunque la escena tarde.** Los sombreadores se compilan sin bloquear y mientras tanto se ve un fondo con los colores de la escena. En Firefox eso retrasa la escena cerca de un segundo frente a compilar bloqueando: se prefiere poder leer y hacer clic desde el principio.
-- **Al terminar cada navegación, la dirección se ajusta a la página que se ve.** Si se vuelve atrás justo mientras entra otra, el router de Astro puede dejar la dirección de una con el contenido de la otra. Lo corrige `src/transiciones/direccion.ts`.
+- **Al terminar cada navegación, la dirección se ajusta a la página que se ve.** Si se vuelve atrás justo mientras entra otra, el router de Astro puede dejar la dirección de una con el contenido de la otra. Lo corrige `src/transitions/address.ts`.
 - **El motor se comprobó contra el prototipo píxel por píxel.** Se compararon 74 vistas, en computadora y celular, con la misma semilla y el mismo instante: todas salieron idénticas. Esa comparación no queda en las pruebas, porque el prototipo solo existe en local.
 - **Las nubes de la portada usan una imagen, `nubes.webp`.** Guarda la silueta y la luz de cada nube, y los colores los pone el sombreador. Viene del prototipo y es la única excepción al arte dibujado por código; no es de terceros.
 - **Un ambiente nunca sabe qué proyecto lleva encima**, ni al revés. Así cualquier escena funciona sobre cualquier ambiente.

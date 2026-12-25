@@ -6,13 +6,13 @@ Los valores salen del prototipo aprobado y viven en `src/styles/variables.css`; 
 
 ## Colores base
 
-| Nombre    | Valor     | Uso                                      |
-| --------- | --------- | ---------------------------------------- |
-| `papel`   | `#fffdf4` | Texto sobre fondos oscuros y superficies |
-| `nieve`   | `#e9f1ec` | Hielo, botón secundario                  |
-| `tinta`   | `#0f1c2e` | Texto sobre fondos claros                |
-| `mar`     | `#102740` | Fondo oscuro general                     |
-| `naranja` | `#f05a22` | Acento: foco, detalles y gorros          |
+| Nombre   | Valor     | Uso                                      |
+| -------- | --------- | ---------------------------------------- |
+| `papel`  | `#fffdf4` | Texto sobre fondos oscuros y superficies |
+| `snow`   | `#e9f1ec` | Hielo, botón secundario                  |
+| `tinta`  | `#0f1c2e` | Texto sobre fondos claros                |
+| `sea`    | `#102740` | Fondo oscuro general                     |
+| `orange` | `#f05a22` | Acento: foco, detalles y gorros          |
 
 El naranja es el único acento. Marca lo que se puede hacer o lo que está activo, no decora.
 
@@ -50,25 +50,25 @@ Los tamaños son fluidos. Por ejemplo, el nombre en la portada va de 54 a 128 px
 
 ## Componentes
 
-Están en `src/components/base`. Las páginas del sitio usan `Sitio`, en `src/components/navegacion`, que trae la barra, el menú y "Volver arriba". Toman los colores del ambiente en que se ponen: basta con `data-ambiente` en la sección.
+Están en `src/components/base`. Las páginas del sitio usan `SiteShell`, en `src/components/navigation`, que trae la barra, el menú y "Volver arriba". Toman los colores del ambiente en que se ponen: basta con `data-environment` en la sección.
 
-| Componente              | Para qué                                                                     |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| `Titulo`                | Títulos. El nivel y el tamaño se eligen por separado                         |
-| `Boton`                 | Acciones. Es un enlace si lleva `href`                                       |
-| `Enlace`                | Enlaces de texto; `suelto` agranda la zona que se toca                       |
-| `Etiqueta`, `Etiquetas` | Tecnologías: `placa` en listas compactas, `bloque` de hielo que flota        |
-| `Dato`                  | Una cifra con su explicación                                                 |
-| `Ventana`, `Celular`    | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
-| `Medios`                | Los videos de un proyecto: ventana, celular o ambos, en el espacio que haya  |
-| `Plataforma`            | Web, móvil o ambas, con su ícono                                             |
-| `BotonIdioma`           | La bandera de la barra, con su globo                                         |
-| `Texto`, `Contenido`    | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
-| `Pixeles`               | Un dibujo escrito por filas, donde cada letra es un píxel                    |
-| `BotonCv`               | Descarga el CV del idioma que se ve                                          |
-| `Icono`                 | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
+| Componente                   | Para qué                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `Heading`                    | Títulos. El nivel y el tamaño se eligen por separado                         |
+| `Button`                     | Acciones. Es un enlace si lleva `href`                                       |
+| `Link`                       | Enlaces de texto; `loose` agranda la zona que se toca                        |
+| `Tag`, `Tags`                | Tecnologías: `plate` en listas compactas, `block` de hielo que flota         |
+| `Fact`                       | Una cifra con su explicación                                                 |
+| `BrowserFrame`, `PhoneFrame` | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
+| `Media`                      | Los videos de un proyecto: ventana, celular o ambos, en el espacio que haya  |
+| `PlatformLabel`              | Web, móvil o ambas, con su ícono                                             |
+| `LanguageButton`             | La bandera de la barra, con su globo                                         |
+| `LocalText`, `ProjectText`   | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
+| `Pixels`                     | Un dibujo escrito por filas, donde cada letra es un píxel                    |
+| `CvButton`                   | Descarga el CV del idioma que se ve                                          |
+| `Icon`                       | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
 
-Lo que aparece al bajar solo necesita `data-aparece`. Las esquinas en escalones, la clase `recorte`.
+Lo que aparece al bajar solo necesita `data-appear`. Las esquinas en escalones, la clase `clip`.
 
 Todo texto contrasta al menos 4,5 a 1 con su fondo, o 3 a 1 si se ve de 24 px o más. Una prueba lo revisa en los 5 ambientes.
 
@@ -108,7 +108,7 @@ Sobre hielo blanco, el secundario pasa a `#c4dee2` con bisel `#5f93ad`, para no 
 
 ## Tamaños de pantalla
 
-La composición depende de la forma de la pantalla, no solo del ancho. `src/formas.ts` lo decide para el código y los estilos repiten las mismas condiciones.
+La composición depende de la forma de la pantalla, no solo del ancho. `src/shapes.ts` lo decide para el código y los estilos repiten las mismas condiciones.
 
 | Forma      | Cuándo                                         | Cómo se compone                                                                                          |
 | ---------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -119,7 +119,7 @@ La composición depende de la forma de la pantalla, no solo del ancho. `src/form
 - Hasta 800 px de ancho, y sin estar echada, valen la barra, las láminas y el cine de celular.
 - Un monitor con el zoom al 200 % se ve como una pantalla de la mitad: 1920 × 1080 pasa a ser echada.
 - Al girar el celular se sigue en la misma parte de la landing.
-- `tests/tamanos.spec.ts` recorre 16 tamaños en los dos idiomas y falla si un texto se corta, se encima o queda tapado.
+- `tests/sizes.spec.ts` recorre 16 tamaños en los dos idiomas y falla si un texto se corta, se encima o queda tapado.
 
 ## Movimiento
 
@@ -140,12 +140,12 @@ La composición depende de la forma de la pantalla, no solo del ancho. `src/form
 
 ## Accesibilidad
 
-- **Foco:** al cambiar de página o de sección pasa al título al que se llegó, salvo que el visitante ya esté haciendo otra cosa (`src/navegacion/foco.ts`).
+- **Foco:** al cambiar de página o de sección pasa al título al que se llegó, salvo que el visitante ya esté haciendo otra cosa (`src/navigation/focus.ts`).
 - **Primer Tab:** ofrece "Saltar al contenido".
 - **Videos:** se repiten solos, así que cada uno lleva un botón de pausa. Vale para todo el sitio. Con menos movimiento no arrancan.
-- **Sin WebGL:** cada escena es una imagen quieta hecha con el mismo motor, que solo se descarga en ese caso. Se rehacen con `npm run fijas` al cambiar el arte o agregar un proyecto.
+- **Sin WebGL:** cada escena es una imagen quieta hecha con el mismo motor, que solo se descarga en ese caso. Se rehacen con `npm run stills` al cambiar el arte o agregar un proyecto.
 - **Contraste:** 4,5 en textos y 3 en títulos, contra lo que tienen detrás. Lo que puede quedar sobre algo claro lleva una sombra de su fondo.
-- `tests/accesibilidad.spec.ts` pasa axe por todas las páginas y prueba lo anterior.
+- `tests/accessibility.spec.ts` pasa axe por todas las páginas y prueba lo anterior.
 
 ## Permitido y descartado
 
