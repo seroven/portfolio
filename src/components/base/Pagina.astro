@@ -4,13 +4,14 @@ import figtree from '../../fuentes/figtree.woff2?url';
 import jersey from '../../fuentes/jersey-10.woff2?url';
 import type { EnIdiomas } from '../../i18n/idiomas';
 import '../../styles/global.css';
+import Cabeza, { type Props as Cabeceras } from './Cabeza.astro';
 
-interface Props {
+interface Props extends Omit<Cabeceras, 'titulo'> {
   /** Un solo texto si no se traduce, como un nombre. */
   titulo: string | EnIdiomas;
 }
 
-const { titulo } = Astro.props;
+const { titulo, ...cabeceras } = Astro.props;
 const { es, en } =
   typeof titulo === 'string' ? { es: titulo, en: titulo } : titulo;
 ---
@@ -54,6 +55,7 @@ const { es, en } =
     ))}
     <ClientRouter />
     <title data-traducir="texto" data-es={es} data-en={en}>{es}</title>
+    <Cabeza titulo={es} {...cabeceras} />
   </head>
   <body>
     <slot />

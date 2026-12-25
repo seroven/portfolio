@@ -1,9 +1,11 @@
 ---
+import { AUTOR, DESCRIPCIONES } from '../../buscadores/fichas';
 import Cine from '../../components/cine/Cine.astro';
 import Sitio from '../../components/navegacion/Sitio.astro';
 import { textos } from '../../i18n/textos';
 import { obtenerProyectos } from '../../proyectos/proyectos';
 
+const titulo = textos('nav.proyectos');
 // Primero los principales, que llenan la primera página.
 const secundario = ({ tipo }: { tipo: string }) => Number(tipo !== 'principal');
 const proyectos = (await obtenerProyectos()).toSorted(
@@ -11,7 +13,11 @@ const proyectos = (await obtenerProyectos()).toSorted(
 );
 ---
 
-<Sitio titulo={textos('nav.proyectos')}>
+<Sitio
+  titulo={{ es: `${titulo.es} | ${AUTOR}`, en: `${titulo.en} | ${AUTOR}` }}
+  descripcion={DESCRIPCIONES.proyectos}
+  vista="proyectos"
+>
   <main id="contenido" data-ambiente="noche">
     <Cine {proyectos} />
   </main>

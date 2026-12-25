@@ -1,4 +1,5 @@
 ---
+import { AUTOR, DESCRIPCIONES, fichaPersona } from '../buscadores/fichas';
 import Inmersion from '../components/landing/Inmersion.astro';
 import Laminas from '../components/landing/Laminas.astro';
 import Perforacion from '../components/landing/Perforacion.astro';
@@ -10,7 +11,14 @@ const principales = (await obtenerProyectos()).filter(
 );
 ---
 
-<Sitio titulo="Sebastián Rodríguez">
+<Sitio
+  titulo={{
+    es: `${AUTOR}, desarrollador full-stack`,
+    en: `${AUTOR}, full-stack developer`,
+  }}
+  descripcion={DESCRIPCIONES.inicio}
+  ficha={fichaPersona()}
+>
   <main id="contenido">
     <Inmersion proyectos={`/#${principales[0]!.id}`} />
     <Laminas proyectos={principales} />

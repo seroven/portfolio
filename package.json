@@ -17,6 +17,7 @@
     "test": "npm run test:docs && playwright test",
     "proyectos": "node scripts/proyectos.ts",
     "fijas": "node scripts/fijas.ts",
+    "vistas": "node scripts/vistas.ts",
     "capturas": "playwright test escenas --update-snapshots",
     "test:docs": "node --test scripts/*.test.ts"
   },

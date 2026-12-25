@@ -13,9 +13,7 @@ test.beforeEach(async ({ page }) => {
   errores = [];
   page.on('pageerror', (error) => errores.push(error.message));
   page.on('console', (mensaje) => {
-    // El sitio todavía no tiene favicon.
-    const ajeno = mensaje.location().url.endsWith('favicon.ico');
-    if (mensaje.type() === 'error' && !ajeno) errores.push(mensaje.text());
+    if (mensaje.type() === 'error') errores.push(mensaje.text());
   });
   // Cada escena dibujada termina en una copia al lienzo de la página.
   await page.addInitScript(() => {
