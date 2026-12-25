@@ -13,6 +13,8 @@ export const en: Record<Clave, string> = {
   'experiencia.estudios': 'Education',
   'experiencia.frase':
     'Ice keeps time in layers. The deeper you go, the further back.',
+  'nav.saltar': 'Skip to content',
+  'video.pausar': 'Pause videos',
   'nav.arriba': 'Back to top',
   'nav.cerrar': 'Close',
   'nav.contacto': 'Contact',

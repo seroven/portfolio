@@ -1,4 +1,5 @@
 import type { NombreAmbiente } from '../ambientes/base';
+import { CAMBIO_PAUSA, videosEnPausa } from '../animaciones/pausa';
 import { buscar } from '../transiciones/vista';
 import { conectarMapa, ponerMapa, quitarMapa } from './mapa';
 
@@ -37,7 +38,7 @@ const observador = new IntersectionObserver((entradas) => {
     const video = target as HTMLVideoElement;
     // Con menos movimiento no arranca solo, pero se puede ver.
     video.controls = quieto;
-    if (!isIntersecting) video.pause();
+    if (!isIntersecting || videosEnPausa()) video.pause();
     else if (!quieto) video.play().catch(() => {});
   }
 });
@@ -100,5 +101,6 @@ export function iniciarFicha() {
   document.addEventListener('click', alTocar, { capture: true });
   document.addEventListener('astro:after-swap', conectar);
   document.addEventListener('astro:page-load', reproducir);
+  document.addEventListener(CAMBIO_PAUSA, reproducir);
   conectar();
 }

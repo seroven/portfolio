@@ -1,11 +1,14 @@
+import PANTALLAS from '../ambientes/fijas/cine.json';
+import { enColumna } from '../formas';
 import type { Sala } from './escena';
+import { CAMBIO_PAUSA, videosEnPausa } from '../animaciones/pausa';
 import { elegida, filas, marcar, todos, uno } from './lista';
 import { POR_PAGINA } from './paginas';
 
 const conCalma = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function reproducir() {
-  const quieto = conCalma() || document.hidden;
+  const quieto = conCalma() || videosEnPausa() || document.hidden;
   for (const video of todos('[data-cine] video') as HTMLVideoElement[]) {
     if (quieto || video.closest('[hidden]')) video.pause();
     else if (video.paused) video.play().catch(() => {});
@@ -126,6 +129,24 @@ export const adelantarCine = () =>
     () => {},
   );
 
+/** Sin WebGL, pone la imagen de la sala con su pantalla detrás de la nuestra. */
+function colocarFija() {
+  const cine = uno('[data-cine]');
+  const lienzo = cine?.querySelector('canvas');
+  const pantalla = cine && uno('[data-pantalla]', cine);
+  if (!lienzo || !pantalla || !('sin3d' in document.documentElement.dataset)) {
+    return;
+  }
+  const forma = innerWidth <= 800 && enColumna() ? 'alta' : 'ancha';
+  const { x, y, ancho } = PANTALLAS[forma];
+  const total = pantalla.offsetWidth / ancho;
+  Object.assign(lienzo.style, {
+    backgroundImage: `var(--fija-${forma})`,
+    backgroundSize: `${total}px auto`,
+    backgroundPosition: `${pantalla.offsetLeft - x * total}px ${pantalla.offsetTop - y * total}px`,
+  });
+}
+
 function montar() {
   const cine = uno('[data-cine]');
   const lienzo = cine?.querySelector('canvas');
@@ -160,6 +181,7 @@ function conectar() {
   reproducir();
   if (motor3D) {
     montar();
+    colocarFija();
     // Se dibuja antes de que el navegador tome la imagen de la página nueva.
     (sala as Sala | null)?.pintar();
     return;
@@ -168,6 +190,7 @@ function conectar() {
     (modulo) => {
       motor3D = modulo;
       montar();
+      colocarFija();
     },
     () => {
       // Sin el motor, la pantalla queda en su sitio sobre un fondo liso.
@@ -177,7 +200,9 @@ function conectar() {
 
 export function iniciarCine() {
   document.addEventListener('keydown', alTeclear);
+  addEventListener('resize', colocarFija);
   document.addEventListener('visibilitychange', reproducir);
+  document.addEventListener(CAMBIO_PAUSA, reproducir);
   document.addEventListener('astro:after-swap', conectar);
   // Mover un video de una página a otra puede pausarlo.
   document.addEventListener('astro:page-load', reproducir);

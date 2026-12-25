@@ -1,10 +1,12 @@
 ---
+import { fija } from '../../ambientes/fijas';
 import { enAmbos } from '../../proyectos/textos';
 import type { Proyecto } from '../../proyectos/proyectos';
 import Boton from '../base/Boton.astro';
 import Contenido from '../base/Contenido.astro';
 import Dato from '../base/Dato.astro';
 import Etiquetas from '../base/Etiquetas.astro';
+import Pausa from '../base/Pausa.astro';
 import Medios from '../base/Medios.astro';
 import Texto from '../base/Texto.astro';
 import Titulo from '../base/Titulo.astro';
@@ -37,7 +39,7 @@ const ambos = enAmbos(textos);
   {id}
   data-lamina={id}
   data-ambiente={ambiente}
-  style={`--letras: ${Math.max(3.4, nombre.length * 0.95)}`}
+  style={`--letras: ${Math.max(3.4, nombre.length * 0.95)}; ${fija(`lamina-${ambiente}`)}`}
 >
   <div class="fijo" data-fijo>
     <canvas aria-hidden="true"></canvas>
@@ -111,9 +113,12 @@ const ambos = enAmbos(textos);
           )}
         </div>
       </div>
-      <a class="medio" href={ficha} tabindex="-1" aria-hidden="true">
-        <Medios {id} {videos} />
-      </a>
+      <div class="medio">
+        <a href={ficha} tabindex="-1" aria-hidden="true">
+          <Medios {id} {videos} />
+        </a>
+        {videos.some(({ video }) => video) && <Pausa />}
+      </div>
     </div>
     <Borde />
     <div data-sombra></div>
@@ -169,6 +174,11 @@ const ambos = enAmbos(textos);
     text-decoration: none;
   }
 
+  /* El nombre puede quedar sobre una aurora o un témpano. */
+  article :global(.nombre) {
+    text-shadow: 0 0 6px var(--fondo);
+  }
+
   .textos {
     display: grid;
     gap: var(--espacio-4);
@@ -214,8 +224,13 @@ const ambos = enAmbos(textos);
     margin-top: 24px;
   }
 
-  .medio {
+  .medio > a {
     display: block;
+    height: 100%;
+  }
+
+  .medio {
+    position: relative;
     width: calc(var(--ancho) * 0.61);
     min-height: 50vw;
   }

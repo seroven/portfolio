@@ -12,7 +12,7 @@ const proyectos = (await obtenerProyectos()).toSorted(
 ---
 
 <Sitio titulo={textos('nav.proyectos')}>
-  <main data-ambiente="noche">
+  <main id="contenido" data-ambiente="noche">
     <Cine {proyectos} />
   </main>
 </Sitio>

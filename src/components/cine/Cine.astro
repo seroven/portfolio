@@ -1,5 +1,6 @@
 ---
 import { pantallaEnCss } from '../../ambientes/cine';
+import { fija } from '../../ambientes/fijas';
 import { esperaCine } from '../../ambientes/espera';
 import { POR_PAGINA } from '../../cine/paginas';
 import { atributo } from '../../i18n/idiomas';
@@ -7,6 +8,7 @@ import { textos } from '../../i18n/textos';
 import type { Proyecto } from '../../proyectos/proyectos';
 import Boton from '../base/Boton.astro';
 import Contenido from '../base/Contenido.astro';
+import Pausa from '../base/Pausa.astro';
 import Plataforma from '../base/Plataforma.astro';
 import Texto from '../base/Texto.astro';
 import Titulo from '../base/Titulo.astro';
@@ -27,6 +29,7 @@ const paginas = Math.ceil(proyectos.length / POR_PAGINA);
 const css = pantallaEnCss();
 const variables = [
   `--espera: ${esperaCine()}`,
+  fija('cine'),
   `--unidad: ${css.unidad}`,
   `--arriba: ${css.arriba}`,
   `--arriba-celular: ${css.arribaCelular}`,
@@ -64,6 +67,7 @@ const variables = [
         )}
       </a>
     ))}
+    {proyectos.some(({ videos }) => videos[0]!.video) && <Pausa />}
   </div>
 
   <div class="lado">

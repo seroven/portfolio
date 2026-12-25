@@ -10,6 +10,8 @@ export const es = {
   'experiencia.estudios': 'Estudios',
   'experiencia.frase':
     'El hielo guarda el tiempo por capas. Mientras más bajas, más atrás.',
+  'nav.saltar': 'Saltar al contenido',
+  'video.pausar': 'Pausar los videos',
   'nav.arriba': 'Volver arriba',
   'nav.cerrar': 'Cerrar',
   'nav.contacto': 'Contacto',

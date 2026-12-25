@@ -180,7 +180,9 @@ function ponerMenu(abierto: boolean) {
   menu.dataset.menu = abierto ? 'abierto' : 'cerrado';
   uno('[data-abrir-menu]')?.setAttribute('aria-expanded', String(abierto));
   // Lo de atrás no se puede enfocar ni leer: el foco se queda en barra y menú.
-  uno('main')?.toggleAttribute('inert', abierto);
+  for (const atras of document.querySelectorAll('main, [data-saltar]')) {
+    atras.toggleAttribute('inert', abierto);
+  }
   if (cambio.espera) return;
   uno('[data-barra]')?.removeAttribute('data-oculta');
   actualizar();

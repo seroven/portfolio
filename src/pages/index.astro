@@ -11,7 +11,7 @@ const principales = (await obtenerProyectos()).filter(
 ---
 
 <Sitio titulo="Sebastián Rodríguez">
-  <main>
+  <main id="contenido">
     <Inmersion proyectos={`/#${principales[0]!.id}`} />
     <Laminas proyectos={principales} />
     <Perforacion />

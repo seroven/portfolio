@@ -1,5 +1,6 @@
 ---
 import type { EnIdiomas } from '../../i18n/idiomas';
+import Texto from '../base/Texto.astro';
 import Pagina from '../base/Pagina.astro';
 import Barra from './Barra.astro';
 import Canto from './Canto.astro';
@@ -13,6 +14,9 @@ interface Props {
 ---
 
 <Pagina titulo={Astro.props.titulo}>
+  <a class="saltar" href="#contenido" data-saltar>
+    <Texto clave="nav.saltar" />
+  </a>
   {/* Es la misma en todas las páginas: el pingüino no vuelve a empezar. */}
   <div transition:persist="navegacion">
     <Barra />
@@ -25,9 +29,29 @@ interface Props {
   <Canto />
 </Pagina>
 
+<style>
+  .saltar {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: calc(var(--capa-barra) + 1);
+    padding: 12px 18px;
+    color: var(--papel);
+    background: var(--tinta);
+    font-weight: 600;
+  }
+
+  /* Solo lo ve quien llega a él con el teclado. */
+  .saltar:not(:focus) {
+    transform: translateY(-200%);
+  }
+</style>
+
 <script>
   import { recordarElegido } from '../../cine/lista';
   import { iniciarTransiciones } from '../../transiciones/transiciones';
+  import { iniciarPausa } from '../../animaciones/pausa';
+  import { iniciarFoco } from '../../navegacion/foco';
   import { iniciarNavegacion } from '../../navegacion/navegacion';
   import { iniciarPaginas } from '../../navegacion/paginas';
   import { iniciarPaseo } from '../../navegacion/paseo';
@@ -42,6 +66,8 @@ interface Props {
   iniciarNavegacion();
   iniciarPaginas();
   iniciarPaseo();
+  iniciarFoco();
+  iniciarPausa();
   recordarElegido();
   iniciarTransiciones();
 </script>

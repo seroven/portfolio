@@ -1,0 +1,66 @@
+---
+import { atributo } from '../../i18n/idiomas';
+import { textos } from '../../i18n/textos';
+import Icono from './Icono.astro';
+
+/** Detiene los videos de todo el sitio. Va en la esquina de una caja. */
+---
+
+<button
+  class="recorte recorte-chico"
+  type="button"
+  data-pausa
+  aria-pressed="false"
+  {...atributo('aria-label', textos('video.pausar'))}
+>
+  <span class="pausar">
+    <Icono nombre="pausa" />
+  </span>
+  <span class="seguir">
+    <Icono nombre="seguir" />
+  </span>
+</button>
+
+<style>
+  button {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    color: var(--papel);
+    background: var(--tinta);
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline-color: var(--papel);
+    outline-offset: -6px;
+  }
+
+  span {
+    display: grid;
+  }
+
+  button[aria-pressed='true'] .pausar,
+  button[aria-pressed='false'] .seguir {
+    display: none;
+  }
+
+  /* Con menos movimiento los videos no arrancan solos. */
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+</style>

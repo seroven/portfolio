@@ -2,6 +2,7 @@
 import type { Proyecto } from '../../proyectos/proyectos';
 import { enAmbos } from '../../proyectos/textos';
 import Medios from '../base/Medios.astro';
+import Pausa from '../base/Pausa.astro';
 import Texto from '../base/Texto.astro';
 
 /** El producto funcionando, en la primera pantalla. */
@@ -21,6 +22,7 @@ const soloCelular = videos.every(({ marco }) => marco === 'celular');
       {videos}
       descripciones={videos.map((_, i) => ambos((t) => t.videos[i] ?? null))}
     />
+    {videos.some(({ video }) => video) && <Pausa />}
   </div>
   {datosFicticios && (
     <figcaption class="recorte recorte-chico">
@@ -40,6 +42,7 @@ const soloCelular = videos.every(({ marco }) => marco === 'celular');
   }
 
   .medios {
+    position: relative;
     height: min(100svh - 334px, var(--ancho) * 0.37 + 34px);
     min-height: 300px;
   }

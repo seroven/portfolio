@@ -1,3 +1,4 @@
+import { CAMBIO_PAUSA, videosEnPausa } from '../animaciones/pausa';
 import { buscar, buscarTodos } from '../transiciones/vista';
 import type { NombreAmbiente } from '../ambientes/base';
 import type { Escena } from '../motor/nucleo/escena';
@@ -91,7 +92,8 @@ function seguirScroll() {
     }
   });
 
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto =
+    videosEnPausa() || matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (const { seccion } of laminas()) {
     if ('saltada' in seccion.dataset) continue;
     const { top } = seccion.getBoundingClientRect();
@@ -187,6 +189,7 @@ export function iniciarLaminas() {
   addEventListener('scroll', seguirScroll, { passive: true });
   addEventListener('resize', seguirScroll);
   document.addEventListener('visibilitychange', seguirScroll);
+  document.addEventListener(CAMBIO_PAUSA, seguirScroll);
   document.addEventListener('focusin', mostrarEnfocada);
   document.addEventListener('astro:after-swap', conectar);
   conectar();
