@@ -2,6 +2,13 @@
 
 Cada decisión con su motivo. Lo más reciente va primero.
 
+## 2026-12-25
+
+- **La arquitectura se describe igual en todos los proyectos:** seis categorías, con el despliegue como una más, y cada pieza del mapa pertenece a una. Antes las piezas eran una lista suelta y nada preguntaba por el despliegue. Está en [arquitectura.md](arquitectura.md).
+- **Lo que no tiene pieza no se fuerza en otra:** se propone una pieza o una categoría, y Sebastián la aprueba.
+- **El mapa admite hasta 7 islas.** Con 6, EPLA y EVA no tenían lugar para su despliegue. Reemplaza el máximo del prototipo.
+- **La grúa reúne cómo se publica y dónde corre.** Separarlo gastaría dos islas en lo mismo.
+
 ## 2026-12-24
 
 - **El correo de contacto se pone al compilar, no en el repositorio**, que es público. Va en `CORREO_CONTACTO`; sin él se ve la marca de pendiente y producción no compila.
@@ -62,7 +69,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Un texto "Por afinar" que supera su máximo solo avisa; uno "Definido" falla.** Los textos de referencia se van a rehacer, pero nada aprobado puede pasarse.
 - **La lista de pendientes la escribe el script** a partir de los estados, para que nunca los contradiga.
 - **En los permisos se anota solo si están concedidos.** Quién los dio se queda en Notion, porque el repositorio es público.
-- **Las cantidades por ficha:** de 2 a 3 decisiones, 3 funciones, de 3 a 6 islas y de 3 a 4 pasos. Es lo que ya usan los siete proyectos del prototipo.
+- **Las cantidades por ficha:** de 2 a 3 decisiones, 3 funciones, de 3 a 6 islas (después, hasta 7) y de 3 a 4 pasos. Es lo que ya usan los siete proyectos del prototipo.
 - **Se navega con `ClientRouter` de Astro, con una dirección real por página.** La prueba técnica de `/lab` funcionó: sin destellos, sin reiniciar la escena y con el video en marcha. No hace falta la alternativa de una sola aplicación con History API.
 - **Un solo renderizador WebGL, fuera del documento.** Cada página trae lienzos 2D y el motor copia la imagen en ellos, como en el prototipo. Cambiar de página no toca el contexto WebGL. El motor dibuja en `astro:after-swap`, antes de que se vea la página nueva; sin eso hay destello.
 - **Las transiciones entre páginas son propias, no las del navegador.** Las del navegador congelan las dos páginas en una foto: el agua se detiene y la cámara del cine no puede acercarse. Aquí la página que se va sigue viva en una caja aparte hasta el final, como en el prototipo, y funciona igual en navegadores sin esa función. El video usa `transition:persist`: es el mismo elemento y no se corta; lo que vuela es una copia cuadro a cuadro.

@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { AMBIENTES } from '../ambientes/base';
-import { PIEZAS } from '../ambientes/mapa/piezas';
+import { NOMBRES_PIEZAS } from './arquitectura';
 import type { Idioma } from '../i18n/idiomas';
 import { DATOS } from './datos';
 import { esquemaDatos, type Datos, type Textos } from './esquema';
@@ -73,7 +73,7 @@ async function leer(): Promise<Proyecto[]> {
     errores.push(
       ...revisarProyectos(carpetas, {
         ambientes: Object.keys(AMBIENTES),
-        piezas: Object.keys(PIEZAS),
+        piezas: NOMBRES_PIEZAS,
       }),
     );
   }

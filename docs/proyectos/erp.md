@@ -108,10 +108,19 @@
 
 ## 5. Mapa del sistema
 
-### Islas (de 3 a 6)
+### Capas
+
+- **capa-interfaz** (Por afinar): Inicio común y aplicaciones web en TypeScript
+- **capa-logica** (Por afinar): Reglas y contexto que sigue el agente
+- **capa-datos** (Falta):
+- **capa-ia** (Por afinar): Agente de código en Cursor
+- **capa-externos** (Falta):
+- **capa-despliegue** (Por afinar): GitHub Actions publica solo la aplicación que cambió
+
+### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): reg
-- **isla-1-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): reglas
+- **isla-1-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): reglas
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): Reglas y contexto
   - en (Falta):
@@ -123,7 +132,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): ag
-- **isla-2-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): ia
+- **isla-2-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): ia
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): Agente de código
   - en (Falta):
@@ -135,7 +144,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): ci
-- **isla-3-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): grua
+- **isla-3-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): grua
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): CI/CD
   - en (Falta):
@@ -147,7 +156,7 @@
   - en (Falta):
 
 - **isla-4-id** (Por afinar): ini
-- **isla-4-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): faro
+- **isla-4-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): faro
 - **isla-4-nombre** (máx. 20)
   - es (Por afinar): Inicio del ERP
   - en (Falta):
@@ -159,7 +168,7 @@
   - en (Falta):
 
 - **isla-5-id** (Por afinar): fon
-- **isla-5-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): web
+- **isla-5-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
 - **isla-5-nombre** (máx. 20)
   - es (Por afinar): Solicitud de fondos
   - en (Falta):
@@ -171,7 +180,7 @@
   - en (Falta):
 
 - **isla-6-id** (Por afinar): pre
-- **isla-6-tipo** (Por afinar; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc): web
+- **isla-6-pieza** (Por afinar; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua): web
 - **isla-6-nombre** (máx. 20)
   - es (Por afinar): Préstamos
   - en (Falta):
@@ -252,15 +261,17 @@
 
 ## 8. Pendientes
 
+- **Falta, Mapa del sistema:** `capa-datos`, `capa-externos`
 - **Falta, Medios:** `video-1-pantalla`, `video-1-accion`, `video-1-archivo`, `video-1-alternativo`, `captura-1-accion`, `captura-1-archivo`, `captura-1-alternativo`, `captura-2-accion`, `captura-2-archivo`, `captura-2-alternativo`, `captura-3-accion`, `captura-3-archivo`, `captura-3-alternativo`
 - **Por afinar, Resumen:** `situacion`, `rol`, `tecnologias`
 - **Por afinar, Textos de la ficha:** `frase`, `problema`, `resultado`, `decision-1-titulo`, `decision-1-texto`, `decision-2-titulo`, `decision-2-texto`, `decision-3-titulo`, `decision-3-texto`, `funcion-1-titulo`, `funcion-1-texto`, `funcion-2-titulo`, `funcion-2-texto`, `funcion-3-titulo`, `funcion-3-texto`
 - **Por afinar, Números:** `numero-1-cifra`, `numero-1-texto`, `numero-1-fuente`, `numero-2-cifra`, `numero-2-texto`, `numero-2-fuente`
-- **Por afinar, Mapa del sistema:** `isla-1-id`, `isla-1-tipo`, `isla-1-nombre`, `isla-1-tecnologia`, `isla-1-funcion`, `isla-2-id`, `isla-2-tipo`, `isla-2-nombre`, `isla-2-tecnologia`, `isla-2-funcion`, `isla-3-id`, `isla-3-tipo`, `isla-3-nombre`, `isla-3-tecnologia`, `isla-3-funcion`, `isla-4-id`, `isla-4-tipo`, `isla-4-nombre`, `isla-4-tecnologia`, `isla-4-funcion`, `isla-5-id`, `isla-5-tipo`, `isla-5-nombre`, `isla-5-tecnologia`, `isla-5-funcion`, `isla-6-id`, `isla-6-tipo`, `isla-6-nombre`, `isla-6-tecnologia`, `isla-6-funcion`, `paso-1-texto`, `paso-1-ruta`, `paso-2-texto`, `paso-2-ruta`, `paso-3-texto`, `paso-3-ruta`, `paso-4-texto`, `paso-4-ruta`
+- **Por afinar, Mapa del sistema:** `capa-interfaz`, `capa-logica`, `capa-ia`, `capa-despliegue`, `isla-1-id`, `isla-1-pieza`, `isla-1-nombre`, `isla-1-tecnologia`, `isla-1-funcion`, `isla-2-id`, `isla-2-pieza`, `isla-2-nombre`, `isla-2-tecnologia`, `isla-2-funcion`, `isla-3-id`, `isla-3-pieza`, `isla-3-nombre`, `isla-3-tecnologia`, `isla-3-funcion`, `isla-4-id`, `isla-4-pieza`, `isla-4-nombre`, `isla-4-tecnologia`, `isla-4-funcion`, `isla-5-id`, `isla-5-pieza`, `isla-5-nombre`, `isla-5-tecnologia`, `isla-5-funcion`, `isla-6-id`, `isla-6-pieza`, `isla-6-nombre`, `isla-6-tecnologia`, `isla-6-funcion`, `paso-1-texto`, `paso-1-ruta`, `paso-2-texto`, `paso-2-ruta`, `paso-3-texto`, `paso-3-ruta`, `paso-4-texto`, `paso-4-ruta`
 - **Por afinar, Medios:** `captura-1-pantalla`, `captura-2-pantalla`, `captura-3-pantalla`
 - **Falta traducir:** 42 textos
 
 ## 9. Historial del documento
 
+- 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa
 - 2026-12-24: el prototipo une además `ci` con `ini` y `pre` sin que nadie camine por ahí; el template todavía no tiene dónde guardarlo
 - 2026-12-24: se crea el documento con lo decidido y con los textos del prototipo como referencia

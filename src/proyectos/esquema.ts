@@ -130,8 +130,8 @@ export const esquemaDatos = z.strictObject({
           enCelular: lugar,
         }),
       )
-      .min(3, 'deben ser de 3 a 6')
-      .max(6, 'deben ser de 3 a 6'),
+      .min(3, 'deben ser de 3 a 7')
+      .max(7, 'deben ser de 3 a 7'),
     pasos: z.array(rutas).min(3, 'deben ser 3 o 4').max(4, 'deben ser 3 o 4'),
     uniones: rutas.optional(),
   }),

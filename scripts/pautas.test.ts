@@ -68,7 +68,7 @@ const respuesta = leer(pautas)
   .campos.filter(({ seccion }) => /^[35]\./.test(seccion))
   .map(
     ({ clave }) =>
-      `- **${clave.replace('-n', '-1')}**: Corto\nfuente: src/a.ts`,
+      `- **${clave.replace('-n', '-1')}**: ${clave === 'isla-n-pieza' ? 'web' : 'Corto'}\nfuente: src/a.ts`,
   )
   .join('\n');
 
@@ -120,4 +120,16 @@ test('lo que el agente no encontró queda como aviso', () => {
   );
   assert.deepEqual(errores, []);
   assert.match(avisos.join(), /frase/);
+});
+
+test('una parte sin pieza avisa que hay que ampliar el catálogo', () => {
+  const { errores, avisos } = revisarRespuesta(
+    respuesta.replace(
+      '**isla-1-pieza**: web',
+      '**isla-1-pieza**: ninguna: cola de mensajes',
+    ),
+    pautas,
+  );
+  assert.deepEqual(errores, []);
+  assert.match(avisos.join(), /cola de mensajes.*catálogo/);
 });

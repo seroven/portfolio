@@ -119,6 +119,9 @@ test('tocar una isla muestra qué hace y cierra la anterior', async ({
   await expect(app.locator('.funcion')).toBeHidden();
   await app.getByRole('button', { name: 'App móvil' }).click();
   await expect(app.locator('.funcion')).toBeVisible();
+  await expect(app.locator('.categoria')).toHaveText('Interfaz', {
+    useInnerText: true,
+  });
 
   // También sirve el teclado.
   await bot.getByRole('button').press('Enter');

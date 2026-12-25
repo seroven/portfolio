@@ -98,6 +98,7 @@ Llevarlo a la web todavía no está listo: falta el modelo de contenido.
 - [Decisiones](docs/decisiones.md): lo decidido y lo descartado
 - [Diseño](docs/diseno.md): colores, tipografías, botones y movimiento
 - [Motor 3D](docs/motor.md): cómo está hecho el paisaje y cómo sumar un ambiente
+- [Arquitectura de un proyecto](docs/arquitectura.md): las partes de un sistema y cómo se dibujan
 - [Estructura de la ficha](docs/estructura-proyecto.md): para qué sirve cada sección
 
 ## Ramas

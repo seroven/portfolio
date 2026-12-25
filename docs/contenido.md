@@ -24,6 +24,8 @@ Sale sola para los proyectos de tipo principal, en su `orden`. Usa la frase, el 
 
 ## El mapa de "Por dentro"
 
+Qué pieza lleva cada isla, y cómo sumar una, está en [arquitectura.md](arquitectura.md).
+
 Las islas, las rutas y su lugar van en `datos.ts`; los textos, en el documento. Una isla sin tecnología dice "Por confirmar", y con alguna así no se puede publicar: la compilación de producción se hace con `DESPLIEGUE=produccion` y falla diciendo cuáles son.
 
 ## Experiencia y contacto

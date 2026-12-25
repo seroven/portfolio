@@ -2,7 +2,7 @@
 
 Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.md](historial.md).
 
-**Actualizado:** 2026-12-24
+**Actualizado:** 2026-12-25
 
 ## Dónde estamos
 
@@ -51,6 +51,8 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `medios/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
+- Las capas de arquitectura de los 7 proyectos salen de lo que ya decía el mapa: falta comprobarlas en su código. El despliegue falta en EPLA, EVA, Vocalis y Profy; Taskia lo tiene, pero sin isla.
+- El mapa del ERP cuenta cómo se desarrolla con agentes y no el sistema funcionando. Falta decidir si se queda así.
 - El mapa del ERP une dos islas sin que nadie camine entre ellas. Están en su `datos.ts` (`uniones`), pero no en su documento; falta decidir si el template las guarda.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 

@@ -2,6 +2,10 @@
 
 Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más reciente va primero.
 
+## 2026-12-25
+
+- **Arquitectura normalizada.** Cada proyecto responde por seis categorías, incluido el despliegue; cada pieza del mapa pertenece a una y se lee al tocar la isla. La skill propone una pieza nueva si ninguna sirve. Toca `docs/arquitectura.md`, la plantilla, las pautas, `src/proyectos/arquitectura.ts`, `PorDentro.astro` y la skill.
+
 ## 2026-12-24
 
 - **Rendimiento.** La tarjeta gráfica se enciende fuera de la página, los mundos se arman por partes y cada escena lleva su propio ritmo. En los equipos que no sostienen 30 cuadros baja la resolución. Toca `src/motor/despertar.ts`, `src/motor/nucleo/ritmo.ts`, `src/motor/motor.ts` y `src/motor/nucleo`.

@@ -38,7 +38,14 @@ Escribe solo en español; la traducción se hace después. Usa frases simples, s
 - **numero-n-cifra**: solo si se puede comprobar.
 - **numero-n-texto** (máx. 50): qué mide la cifra.
 - **numero-n-fuente**: de dónde sale.
-- **isla-n-id**: nombre corto de cada pieza del sistema. De 3 a 6 piezas.
+- **capa-interfaz**: lo que alguien ve y usa, con su tecnología. En las seis capas, si no existe: "No tiene: motivo".
+- **capa-logica**: lo que aplica las reglas, como la API o las tareas programadas.
+- **capa-datos**: dónde se guarda la información: bases, archivos, caché.
+- **capa-ia**: modelos y agentes, y para qué se usan.
+- **capa-externos**: servicios de terceros de los que depende.
+- **capa-despliegue**: cómo se publica y dónde corre cada parte. Solo el servicio, sin direcciones ni nombres internos.
+- **isla-n-id**: nombre corto de cada pieza del sistema. De 3 a 7: las que hacen falta para entenderlo, no todas.
+- **isla-n-pieza**: qué es: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua. Si ninguna la representa, no la fuerces: escribe "ninguna:" y explica qué es.
 - **isla-n-nombre** (máx. 20): cómo se llama la pieza.
 - **isla-n-tecnologia** (máx. 28): con qué está hecha.
 - **isla-n-funcion** (máx. 70): qué hace.

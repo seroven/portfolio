@@ -46,6 +46,12 @@ export const en: Record<Clave, string> = {
   'ficha.dentro.frase':
     'Every piece of the system, with its technology and what it does. Below, the path the information follows.',
   'ficha.ficticios': 'Demo with fictional data',
+  'ficha.categoria.interfaz': 'Interface',
+  'ficha.categoria.logica': 'Logic',
+  'ficha.categoria.datos': 'Data',
+  'ficha.categoria.ia': 'AI',
+  'ficha.categoria.externos': 'External service',
+  'ficha.categoria.despliegue': 'Deployment',
   'ficha.piezas': 'System pieces',
   'ficha.pasos': 'Path of the information',
   'ficha.plataforma': 'Platform',

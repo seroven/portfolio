@@ -2,6 +2,10 @@
  * Lee y revisa los documentos de proyecto. Todo lo que exige sale de
  * docs/plantillas/proyecto.md: aquí no se repite ningún campo ni máximo.
  */
+import {
+  categoriaDe,
+  NOMBRES_CATEGORIAS,
+} from '../src/proyectos/arquitectura.ts';
 
 export const ESTADOS = ['Definido', 'Por afinar', 'Falta'] as const;
 export type Estado = (typeof ESTADOS)[number];
@@ -240,6 +244,36 @@ function revisarRutas(doc: Documento, plantilla: Documento, r: Resultado) {
   }
 }
 
+/**
+ * Cada parte de la arquitectura se responde, y lo que existe se ve en el mapa
+ * o se avisa: así nada queda fuera sin que alguien lo decida.
+ */
+function revisarCapas(doc: Documento, r: Resultado) {
+  const conIsla = new Set(
+    doc.campos
+      .filter((c) => /^isla-\d+-pieza$/.test(c.clave))
+      .map((c) => categoriaDe(c.valores.get('')?.texto ?? '')),
+  );
+  for (const categoria of NOMBRES_CATEGORIAS) {
+    const texto = valorDe(doc, `capa-${categoria}`);
+    if (!texto) continue;
+    const ausente = /^no tiene/i.test(texto);
+    if (ausente && !/^No tiene: \S/.test(texto)) {
+      r.errores.push(`capa-${categoria}: usa "No tiene: motivo".`);
+    }
+    if (ausente && conIsla.has(categoria)) {
+      r.errores.push(
+        `capa-${categoria}: dice que no tiene, pero hay una isla de esa categoría.`,
+      );
+    }
+    if (!ausente && !conIsla.has(categoria)) {
+      r.avisos.push(
+        `capa-${categoria}: existe y no tiene isla. Ver docs/arquitectura.md.`,
+      );
+    }
+  }
+}
+
 function revisarTotal(texto: string, doc: Documento, r: Resultado) {
   const tope = Number(
     texto
@@ -364,6 +398,7 @@ export function revisar(
   }
 
   revisarRutas(doc, plantilla, r);
+  revisarCapas(doc, r);
   revisarTotal(textoPlantilla, doc, r);
 
   const actual = valorDe(doc, 'id');

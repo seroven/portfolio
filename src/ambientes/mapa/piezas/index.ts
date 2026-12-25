@@ -1,3 +1,5 @@
+import type { Taller } from '../../../motor/elementos/taller';
+import type { NombrePieza } from '../../../proyectos/arquitectura';
 import { ponerReloj } from './reloj';
 import { ponerCorreo } from './correo';
 import { ponerAntena } from './antena';
@@ -17,8 +19,8 @@ import { ponerLetra } from './letra';
 import { ponerForm } from './form';
 import { ponerDoc } from './doc';
 
-/** Lo que puede haber en una isla del mapa. */
-export const PIEZAS = {
+/** El dibujo de cada pieza del catálogo: si falta uno, no compila. */
+export const PIEZAS: Record<NombrePieza, (taller: Taller) => void> = {
   reloj: ponerReloj,
   correo: ponerCorreo,
   antena: ponerAntena,
@@ -38,4 +40,4 @@ export const PIEZAS = {
   form: ponerForm,
   doc: ponerDoc,
 };
-export type NombrePieza = keyof typeof PIEZAS;
+export type { NombrePieza };

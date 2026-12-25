@@ -141,7 +141,7 @@ export function compararDatos(texto: string, datos: Datos): string[] {
     })),
     islas: lista('isla-n-id', (n) => [
       valor(`isla-${n}-id`),
-      valor(`isla-${n}-tipo`),
+      valor(`isla-${n}-pieza`),
     ]),
     pasos: lista('paso-n-ruta', (n) =>
       valor(`paso-${n}-ruta`)

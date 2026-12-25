@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { NOMBRES_PIEZAS } from '../src/proyectos/arquitectura.ts';
 import { leer, maximo } from './documento.ts';
 
 type Documento = ReturnType<typeof leer>;
@@ -124,6 +125,14 @@ export function revisarRespuesta(respuesta: string, pautas: string) {
     if (!texto || SIN_DATO.test(texto)) {
       avisos.push(`${clave}: el agente no lo encontró.`);
       return;
+    }
+    if (
+      /^isla-\d+-pieza$/.test(clave) &&
+      !(NOMBRES_PIEZAS as string[]).includes(texto)
+    ) {
+      avisos.push(
+        `${clave}: "${texto}" no está en el catálogo. Ver docs/arquitectura.md, "Si ninguna pieza sirve".`,
+      );
     }
     const tope = maximo(pedido);
     const largo = [...texto].length;

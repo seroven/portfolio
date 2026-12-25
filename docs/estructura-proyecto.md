@@ -12,7 +12,7 @@ Aquí se explica para qué sirve cada sección. Los campos y sus máximos se def
 6. **El problema.** Explica por qué hizo falta y a quién le dolía.
 7. **Lo que decidí.** Muestra criterio: qué se eligió y por qué. No es una lista de tecnologías.
 8. **Cómo se usa.** Enseña 3 funciones, con una captura cada una.
-9. **Por dentro.** Explica el sistema con islas (piezas), rutas y pasos. Aquí van las tecnologías.
+9. **Por dentro.** Explica el sistema con islas (piezas), rutas y pasos. Aquí van las tecnologías. Cómo se elige cada isla está en [`arquitectura.md`](arquitectura.md).
 10. **El resultado.** Cuenta en qué quedó, quién lo usa o qué se aprendió. El título es igual en todos los proyectos.
 11. **Siguiente proyecto.** Invita a seguir. Después del último vuelve al primero.
 

@@ -123,12 +123,32 @@ Reglas
 
 ## 5. Mapa del sistema
 
-### Islas (de 3 a 6)
+### Capas
+
+<!--
+Todo lo que tiene el sistema, comprobado en el código y con su tecnología. Si una parte no existe: "No tiene: motivo".
+Después se elige qué va como isla. Las categorías y las piezas se explican en docs/arquitectura.md.
+-->
+
+- **capa-interfaz** (Falta):
+  <!-- Lo que alguien ve y usa. Ejemplo: app móvil en Flutter -->
+- **capa-logica** (Falta):
+  <!-- Lo que aplica las reglas: API, tareas programadas. Ejemplo: API en FastAPI y una tarea que corre cada hora -->
+- **capa-datos** (Falta):
+  <!-- Donde se guarda la información. Ejemplo: PostgreSQL, y las fotos en Cloudinary -->
+- **capa-ia** (Falta):
+  <!-- Modelos y agentes, y para qué. Ejemplo: No tiene: la marea se calcula con una fórmula -->
+- **capa-externos** (Falta):
+  <!-- Lo que no es nuestro y se usa. Ejemplo: API de mareas y correo -->
+- **capa-despliegue** (Falta):
+  <!-- Cómo se publica y dónde corre. Ejemplo: GitHub Actions publica la API en Render -->
+
+### Islas (de 3 a 7)
 
 - **isla-n-id** (Falta):
   <!-- Corto y único, para nombrarla en las rutas. Ejemplo: app -->
-- **isla-n-tipo** (Falta; opciones: web, movil, api, db, ia, chat, correo, reloj, fotos, grua, reglas, faro, antena, musica, letra, micro, form, doc):
-  <!-- El dibujo que lleva encima. Si ninguno sirve, proponer uno nuevo a Sebastián. Ejemplo: movil -->
+- **isla-n-pieza** (Falta; opciones: web, movil, form, micro, faro, api, reloj, reglas, db, fotos, doc, ia, chat, correo, antena, musica, letra, grua):
+  <!-- El dibujo que lleva encima; de él sale su categoría. Si ninguno sirve, se propone uno nuevo: docs/arquitectura.md. Ejemplo: movil -->
 - **isla-n-nombre** (máx. 20)
   - es (Falta):
   - en (Falta):

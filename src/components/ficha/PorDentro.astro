@@ -1,5 +1,6 @@
 ---
 import { mapaEnCss } from '../../ambientes/mapa/mapa';
+import { categoriaDe } from '../../proyectos/arquitectura';
 import type { Proyecto } from '../../proyectos/proyectos';
 import { enAmbos } from '../../proyectos/textos';
 import { atributo } from '../../i18n/idiomas';
@@ -43,7 +44,7 @@ const css = mapaEnCss(mapa);
         <canvas aria-hidden="true"></canvas>
       </div>
       <ul role="list" {...atributo('aria-label', interfaz('ficha.piezas'))}>
-        {mapa.islas.map(({ id }, i) => {
+        {mapa.islas.map(({ id, pieza }, i) => {
           const tecnologia = ambos((t) => t.islas[id]!.tecnologia);
           return (
             <li data-isla={id} style={css.islas[i]}>
@@ -64,12 +65,17 @@ const css = mapaEnCss(mapa);
                     <Texto clave="ficha.confirmar" />
                   )}
                 </p>
-                <p class="funcion" id={`funcion-${id}`}>
-                  <Contenido
-                    textos={ambos((t) => t.islas[id]!.funcion)}
-                    campo={`isla-${i + 1}-funcion`}
-                  />
-                </p>
+                <div class="funcion" id={`funcion-${id}`}>
+                  <p class="categoria">
+                    <Texto clave={`ficha.categoria.${categoriaDe(pieza)!}`} />
+                  </p>
+                  <p>
+                    <Contenido
+                      textos={ambos((t) => t.islas[id]!.funcion)}
+                      campo={`isla-${i + 1}-funcion`}
+                    />
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
@@ -178,6 +184,10 @@ const css = mapaEnCss(mapa);
 
   .falta {
     color: var(--miel);
+  }
+
+  .categoria {
+    font-weight: 700;
   }
 
   ol {

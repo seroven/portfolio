@@ -44,6 +44,12 @@ export const es = {
   'ficha.dentro.frase':
     'Cada pieza del sistema, con su tecnología y lo que hace. Abajo, el camino que sigue la información.',
   'ficha.ficticios': 'Demostración con datos ficticios',
+  'ficha.categoria.interfaz': 'Interfaz',
+  'ficha.categoria.logica': 'Lógica',
+  'ficha.categoria.datos': 'Datos',
+  'ficha.categoria.ia': 'IA',
+  'ficha.categoria.externos': 'Servicio externo',
+  'ficha.categoria.despliegue': 'Despliegue',
   'ficha.piezas': 'Piezas del sistema',
   'ficha.pasos': 'Camino de la información',
   'ficha.plataforma': 'Plataforma',
