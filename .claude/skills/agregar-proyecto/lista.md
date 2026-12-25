@@ -12,6 +12,7 @@
 ## En el navegador, en computadora y celular
 
 - [ ] Ficha: la aplicación se ve en la primera pantalla y la escena no la tapa.
+- [ ] Ficha: cada video y cada captura se ve con su título, y se llega a todos en el celular.
 - [ ] Mapa: los carteles no se pisan y cada paso ilumina lo que dice.
 - [ ] Cine: el proyecto está en su lugar y su acompañamiento aparece al elegirlo.
 - [ ] "Siguiente proyecto" llega a él y sigue desde él.

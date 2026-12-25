@@ -61,6 +61,7 @@ Están en `src/components/base`. Las páginas del sitio usan `SiteShell`, en `sr
 | `Fact`                       | Una cifra con su explicación                                                 |
 | `BrowserFrame`, `PhoneFrame` | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
 | `Media`                      | Los videos de un proyecto: ventana, celular o ambos, en el espacio que haya  |
+| `Pager`                      | "1 de 3", el nombre y dos botones para pasar capturas o videos               |
 | `PlatformLabel`              | Web, móvil o ambas, con su ícono                                             |
 | `LanguageButton`             | La bandera de la barra, con su globo                                         |
 | `LocalText`, `ProjectText`   | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |

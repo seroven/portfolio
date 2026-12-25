@@ -20,7 +20,7 @@ Del documento de cada proyecto salen la lámina de la landing, el cine y la fich
 
 ## La lámina de la landing
 
-Sale sola para los proyectos de tipo principal, en su `order`. Usa la frase, el rol, las tecnologías, la primera decisión, las primeras cifras y los videos.
+Sale sola para los proyectos de tipo principal, en su `order`. Usa la frase, el rol, las tecnologías, la primera decisión, las primeras cifras y el primer video de cada aparato.
 
 ## El mapa de "Por dentro"
 
@@ -51,7 +51,7 @@ Con Claude Code, la skill `agregar-proyecto` lleva todo el proceso, y también c
 1. Crear su documento desde la [plantilla](plantillas/proyecto.md).
 2. Copiar un `data.ts` parecido y ajustarlo.
 3. Ejecutar `npm run projects -- --update`.
-4. Poner sus archivos en `media/`. La portada de un video es una imagen con su mismo nombre, en `.webp`.
+4. Poner sus archivos en `media/`, sin tope de videos ni de capturas. La portada de un video es una imagen con su mismo nombre, en `.webp`. El primer video de cada aparato es el que sale en la landing y en el cine. Los que todavía no tienen archivo no se muestran.
 5. Si tiene [escena](motor.md#agregar-la-escena-de-un-proyecto), sumarla.
 
 El nombre de la carpeta es el id y va en la dirección.

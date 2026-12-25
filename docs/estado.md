@@ -48,7 +48,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 9). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
 - EPLA (272 palabras) y ERP (253) superan las 250 de la ficha. Se corrige al rehacer sus textos.
-- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
+- Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media` y `/lab/sheet/names`, con varios.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - Las capas de arquitectura de los 7 proyectos salen de lo que ya decía el mapa: falta comprobarlas en su código. El despliegue falta en EPLA, EVA, Vocalis y Profy; Taskia lo tiene, pero sin isla.
