@@ -259,7 +259,9 @@ export class SystemMap implements Actor {
       route.slice(1).forEach((id, i) => this.join(route[i], id));
     }
 
-    this.carriers = [0, 1].map(() => {
+    // Uno por ruta: si faltara alguno, su camino quedaría apagado.
+    const most = Math.max(...steps.map((routes) => routes.length));
+    this.carriers = Array.from({ length: most }, () => {
       const p = createPenguin({ beanie: true });
       p.group.scale.setScalar(0.92);
       p.group.visible = false;
