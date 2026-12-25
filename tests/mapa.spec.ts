@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { IDS } from './apoyo/proyectos';
 
 test.use({ locale: 'es-PE' });
 
-const PROYECTOS = ['epla', 'erp', 'eva', 'seima', 'taskia', 'vocalis', 'profy'];
 const isla = (page: Page, id: string) => page.locator(`[data-isla="${id}"]`);
 const pasos = (page: Page) => page.locator('[data-paso]');
 const activas = (page: Page) =>
@@ -39,7 +39,7 @@ test('los carteles no se tapan ni se salen, en ningún ancho', async ({
   page,
 }) => {
   test.slow();
-  for (const id of PROYECTOS) {
+  for (const id of IDS) {
     await abrirMapa(page, id);
     for (const idioma of ['es', 'en']) {
       await page.evaluate((i) => {

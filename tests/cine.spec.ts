@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { IDS } from './apoyo/proyectos';
 
 test.use({ locale: 'es-PE' });
 
-const ORDEN = ['epla', 'erp', 'eva', 'seima', 'taskia', 'vocalis', 'profy'];
+const ORDEN = IDS;
 const enCelular = (page: Page) => page.viewportSize()!.width <= 800;
 const fila = (page: Page, id: string) => page.locator(`[data-fila="${id}"]`);
 const elegido = (page: Page) =>

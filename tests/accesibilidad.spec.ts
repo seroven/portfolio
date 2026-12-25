@@ -1,24 +1,10 @@
 import { existsSync } from 'node:fs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { IDS, RUTAS } from './apoyo/proyectos';
 
 test.use({ locale: 'es-PE' });
 
-const PROYECTOS = [
-  'epla',
-  'erp',
-  'eva',
-  'seima',
-  'taskia',
-  'vocalis',
-  'profy',
-] as const;
-const RUTAS = [
-  '/',
-  '/projects',
-  ...PROYECTOS.map((id) => `/projects/${id}`),
-  '/no-existe',
-];
 const conFoco = (page: Page) =>
   page.evaluate(() => {
     const e = document.activeElement;
@@ -213,7 +199,7 @@ test('con WebGL no se descarga ninguna imagen fija', async ({ page }) => {
 });
 
 test('ningún proyecto se queda sin imagen fija', () => {
-  for (const id of PROYECTOS) {
+  for (const id of IDS) {
     for (const forma of ['ancha', 'alta']) {
       const archivo = `src/ambientes/fijas/orilla-${id}-${forma}.webp`;
       expect(existsSync(archivo), `Falta ${archivo}: npm run fijas`).toBe(true);

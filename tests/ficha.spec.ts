@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { IDS, PROYECTOS } from './apoyo/proyectos';
 
 test.use({ locale: 'es-PE' });
 
-const ORDEN = ['epla', 'erp', 'eva', 'seima', 'taskia', 'vocalis', 'profy'];
+const ORDEN = IDS;
 const SECCIONES = [
   'El problema',
   'Lo que decidí',
@@ -12,7 +13,7 @@ const SECCIONES = [
 ];
 const visor = (page: Page) => page.locator('[data-visor]');
 
-for (const id of ORDEN) {
+for (const { id, datos } of PROYECTOS) {
   test(`${id} tiene la estructura fija y abre por enlace directo`, async ({
     page,
   }) => {
@@ -33,7 +34,7 @@ for (const id of ORDEN) {
     await expect(page.locator('[data-ficha] article')).toHaveCount(3);
     await expect(
       page.getByText('Demostración con datos ficticios'),
-    ).toHaveCount(['epla', 'erp', 'eva'].includes(id) ? 1 : 0);
+    ).toHaveCount(datos.datosFicticios ? 1 : 0);
 
     // La aplicación se ve entera en la primera pantalla.
     await expect(page.locator('figure .escena')).toBeInViewport({ ratio: 0.9 });
@@ -50,7 +51,7 @@ test('"Siguiente proyecto" recorre todos y vuelve al primero', async ({
   page,
 }) => {
   await page.goto('/projects/epla');
-  for (const id of [...ORDEN.slice(1), 'epla']) {
+  for (const id of [...ORDEN.slice(1), ORDEN[0]!]) {
     await page
       .getByRole('navigation', { name: 'Siguiente proyecto' })
       .getByRole('link', { name: /^Ver proyecto/ })
