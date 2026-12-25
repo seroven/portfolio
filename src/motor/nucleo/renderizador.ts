@@ -231,8 +231,11 @@ export class Renderizador {
     const gl = this.gl.getContext() as WebGL2RenderingContext;
     const senal = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     if (!senal) return;
-    gl.flush();
     do {
+      // WebKit descarta un envío vacío, y con la página quieta el aviso tardaría
+      // unos 8 segundos. Borrar un lienzo que aún no se usa le da algo que enviar.
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.flush();
       await new Promise((seguir) => setTimeout(seguir, 16));
     } while (
       !gl.isContextLost() &&
