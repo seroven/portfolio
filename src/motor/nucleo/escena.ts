@@ -1,5 +1,6 @@
 import { type DefinicionMundo, Mundo } from './mundo';
 import type { Mirada, Renderizador } from './renderizador';
+import { Ritmo } from './ritmo';
 import { MARGEN, Vista } from './vista';
 
 export interface OpcionesEscena {
@@ -16,6 +17,7 @@ export interface OpcionesEscena {
 export class Escena {
   readonly seccion: HTMLElement;
   readonly vista: Vista;
+  readonly ritmo = new Ritmo();
   pausada = false;
   private readonly definir: OpcionesEscena['definir'];
   private readonly alDibujar: OpcionesEscena['alDibujar'];
@@ -60,6 +62,7 @@ export class Escena {
     if (!clientWidth || !clientHeight) return;
     const { mundo } = this;
     const margen = mundo?.def.camaraMovil ? MARGEN : 0;
+    this.vista.ahorro = this.renderizador.ahorro;
     this.vista.medir(clientWidth, clientHeight, margen);
     if (mundo && this.medidas(mundo.def) !== this.creadoPara) {
       this.soltarMundo();

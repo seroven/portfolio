@@ -11,6 +11,9 @@ export const ANCHO_CELULAR = 800;
 /** Píxeles extra para que una cámara móvil se desplace sin saltos. */
 export const MARGEN = 2;
 
+/** Cuánto crece el píxel grande en un equipo que no llega a 30 cuadros. */
+const PIXEL_DE_AHORRO = 1.5;
+
 /** Color, normales y profundidad de cada píxel, para el acabado. */
 export const crearCapas = (ancho: number, alto: number) =>
   new WebGLRenderTarget(ancho, alto, {
@@ -27,6 +30,8 @@ export class Vista {
   /** Tamaño de un píxel grande, en píxeles de página. */
   pixel = 1;
   celular = false;
+  /** Menos resolución, para equipos que no dan más. */
+  ahorro = false;
   /** Pantalla baja y ancha: ver `formas.ts`. */
   echada = false;
   /** El texto va debajo de lo que se dibuja. */
@@ -61,7 +66,11 @@ export class Vista {
     const css =
       this.celular || this.echada ? 1.25 : Math.max(2, anchoPagina / 640);
     // El píxel grande ocupa un número entero de píxeles de la pantalla.
-    this.pixel = Math.max(1, Math.round(css * densidad)) / densidad;
+    this.pixel =
+      Math.max(
+        1,
+        Math.round(css * densidad * (this.ahorro ? PIXEL_DE_AHORRO : 1)),
+      ) / densidad;
     const ancho = Math.ceil(anchoPagina / this.pixel) + margen;
     const alto = Math.ceil(altoPagina / this.pixel) + margen;
     this.lienzo.style.width = `${ancho * this.pixel}px`;

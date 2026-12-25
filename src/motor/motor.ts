@@ -1,15 +1,12 @@
 import { SE_FUE } from '../transiciones/saliente';
 import { SALIENTE } from '../transiciones/vista';
-import { limitar, acercar, mezclar } from './nucleo/matematicas';
+import { acercar, mezclar } from './nucleo/matematicas';
 import { Escena, type OpcionesEscena } from './nucleo/escena';
 import { puntero } from './nucleo/puntero';
 import { Renderizador } from './nucleo/renderizador';
 
 /** Más de esto entre dos cuadros es un tirón: no se recupera de golpe. */
 const DT_MAXIMO = 0.06;
-/** Un cuadro que tarda más que esto, en ms, no llega a 60 por segundo. */
-const CUADRO_LENTO = 21;
-const LENTOS_SEGUIDOS = 40;
 /** Al cargar siempre hay tirones: no cuentan. */
 const CALENTAMIENTO = 4000;
 
@@ -28,8 +25,6 @@ export class Motor {
   private readonly medidor = new ResizeObserver(() => this.medir());
   private cuadro = 0;
   private anterior = 0;
-  private lentos = 0;
-  private saltar = false;
   private cuadros = 0;
 
   constructor() {
@@ -112,7 +107,8 @@ export class Motor {
   estado() {
     return {
       cuadros: this.cuadros,
-      aMediaVelocidad: this.lentos > LENTOS_SEGUIDOS,
+      aMediaVelocidad: this.visibles().some(({ ritmo }) => ritmo.parejo),
+      ahorro: this.renderizador.ahorro,
       ...this.renderizador.medir(),
     };
   }
@@ -160,25 +156,33 @@ export class Motor {
       for (const escena of this.visibles()) escena.dibujar();
       return;
     }
-    // Si el equipo no llega a 60, van 30 parejos en vez de ir a saltos.
-    if (this.lentos > LENTOS_SEGUIDOS && (this.saltar = !this.saltar)) return;
-
     const pasaron = this.anterior ? ahora - this.anterior : 0;
+    const visibles = this.visibles();
+    if (visibles.some(({ ritmo }) => ritmo.espera(pasaron))) return;
     this.anterior = ahora;
-    if (this.lentos <= LENTOS_SEGUIDOS && ahora > CALENTAMIENTO) {
-      const cambio = pasaron > CUADRO_LENTO ? 1 : -0.5;
-      this.lentos = limitar(this.lentos + cambio, 0, LENTOS_SEGUIDOS + 1);
-    }
+    if (pasaron && ahora > CALENTAMIENTO) this.cuidarRitmo(visibles, pasaron);
 
     const dt = Math.min(DT_MAXIMO, pasaron / 1000);
     puntero.x = mezclar(puntero.x, puntero.meta, acercar(dt, 3));
     this.renderizador.nevada.actualizar(dt);
-    for (const escena of this.visibles()) {
+    for (const escena of visibles) {
       if (dt) escena.actualizar(dt);
       escena.dibujar();
     }
     this.cuadros++;
   };
+
+  private cuidarRitmo(visibles: Escena[], pasaron: number) {
+    // Si una frena a las demás, el tiempo entre cuadros solo habla de ella.
+    const parejo = visibles.some(({ ritmo }) => ritmo.parejo);
+    for (const { ritmo } of visibles) {
+      if (ritmo.parejo === parejo) ritmo.anotar(pasaron);
+    }
+    if (this.renderizador.ahorro) return;
+    if (!visibles.some(({ ritmo }) => ritmo.corto)) return;
+    this.renderizador.ahorro = true;
+    this.medir();
+  }
 
   /**
    * De abajo hacia arriba, hasta la primera que cubre toda la pantalla. En un

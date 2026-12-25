@@ -231,3 +231,37 @@ test('se adapta al pasar de computadora a celular', async ({
       .toBeLessThan(16);
   }
 });
+
+for (const { ms, ahorra } of [
+  { ms: 16.7, ahorra: false },
+  { ms: 25, ahorra: false },
+  { ms: 60, ahorra: true },
+]) {
+  test(`con cuadros de ${ms} ms ${ahorra ? 'baja' : 'no baja'} la resolución`, async ({
+    page,
+  }) => {
+    // El motor cree que cada cuadro tarda eso, tarde lo que tarde de verdad.
+    await page.addInitScript((paso) => {
+      const pedir = window.requestAnimationFrame.bind(window);
+      let reloj = 5000;
+      let ultimo = 0;
+      window.requestAnimationFrame = (tarea) =>
+        pedir((real) => {
+          if (real !== ultimo) reloj += paso;
+          ultimo = real;
+          tarea(reloj);
+        });
+    }, ms);
+    await abrir(page, 'scene=shore&project=epla&ambient=dia');
+    const ancho = () =>
+      page
+        .locator('[data-lab] canvas')
+        .evaluate((lienzo: HTMLCanvasElement) => lienzo.width);
+    const alEmpezar = await ancho();
+    await expect
+      .poll(() => page.evaluate(() => window.lab!.medir().cuadros))
+      .toBeGreaterThan(200);
+    if (ahorra) expect(await ancho()).toBeLessThan(alEmpezar);
+    else expect(await ancho()).toBe(alEmpezar);
+  });
+}

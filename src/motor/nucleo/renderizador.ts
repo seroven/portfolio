@@ -94,6 +94,9 @@ export class Renderizador {
   listo = false;
   /** Ya se cargó el molde de nubes, o se sabe que no va a llegar. */
   nubesListas = false;
+  /** Las sombras se dibujan un cuadro sí y uno no. */
+  ahorro = false;
+  private conSombras = true;
   private readonly gl: WebGLRenderer;
   private readonly escena = new Scene();
   private readonly mar: Mesh;
@@ -259,7 +262,8 @@ export class Renderizador {
     const { ancho, alto } = vista;
     const { def } = mundo;
     this.asegurarTamano(ancho, alto);
-    if (this.actual !== mundo) {
+    const cambia = this.actual !== mundo;
+    if (cambia) {
       this.actual?.grupo.removeFromParent();
       this.escena.add(mundo.grupo);
       this.actual = mundo;
@@ -270,10 +274,13 @@ export class Renderizador {
     this.colocarCamaras(vista, mundo, mirada);
 
     const { gl, escena, datosAcabado } = this;
-    escena.overrideMaterial = this.materialSombra;
-    gl.setRenderTarget(this.sombras);
-    gl.render(escena, this.camaraLuz);
-    escena.overrideMaterial = null;
+    this.conSombras = !this.ahorro || cambia || !this.conSombras;
+    if (this.conSombras) {
+      escena.overrideMaterial = this.materialSombra;
+      gl.setRenderTarget(this.sombras);
+      gl.render(escena, this.camaraLuz);
+      escena.overrideMaterial = null;
+    }
 
     const capas = vista.obtenerCapas();
     gl.setRenderTarget(capas);
