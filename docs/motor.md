@@ -30,6 +30,9 @@ const escena = motor?.agregar({ seccion, lienzo, definir });
 - `escena.crear()` adelanta ese trabajo. `escena.pausada` la detiene.
 - `motor.quitar(escena)` libera su memoria.
 - `motor.pintar()` dibuja en el momento; hace falta en `astro:after-swap`.
+- Durante un cambio de página hay dos. Las escenas de la que se va, dentro de `[data-saliente]`, se siguen dibujando y se sueltan al terminar. Por eso el código de una página busca sus elementos con `buscar` y `buscarTodos` de `src/transiciones/vista.ts`, que la ignoran.
+- Al esperar a la tarjeta gráfica, cada consulta va con un `clear` mínimo. Sin él, en WebKit y con la página quieta, el 3D tardaba 8 segundos en aparecer.
+- `Cine.acercamiento` y `Portada.irDirecto()` mueven la cámara en las transiciones.
 - La portada y la perforación se recorren cambiando `meta`.
 - `cine.pantalla` dice dónde va el video y `mapaEnCss()` dónde van los carteles del mapa.
 

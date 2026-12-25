@@ -109,9 +109,19 @@ Sobre hielo blanco, el secundario pasa a `#c4dee2` con bisel `#5f93ad`, para no 
 
 ## Movimiento
 
-- La entrada con nubes dura 2,5 segundos y solo ocurre al abrir la landing.
+- La entrada con nubes dura 2,5 segundos y solo ocurre al abrir la landing. El nombre y la barra aparecen cuando van al 62 %.
 - Las transiciones entre vistas duran cerca de 1 segundo y se pueden interrumpir.
 - Lo que comparten dos vistas viaja de una a otra. Lo que no comparten entra desde abajo con borde de hielo.
+
+| De → a                                       | Qué pasa                                                      | Segundos    |
+| -------------------------------------------- | ------------------------------------------------------------- | ----------- |
+| Lámina ↔ su ficha, o el cine en ese proyecto | Vuelan la ventana y el nombre; lo demás se funde              | 0,95 / 0,85 |
+| Otra parte de la landing → cine o ficha      | Sube con borde de hielo y sombra                              | 0,85        |
+| Cine o ficha → una sección, por un enlace    | Baja, y los textos de la landing aparecen al llegar           | 0,8         |
+| Cine ↔ ficha                                 | La cámara se acerca a la pantalla, o se aleja                 | 0,95 / 0,85 |
+| Ficha → otra ficha                           | Sube empujando a la anterior; su nombre pasa a encabezado     | 1           |
+| Dentro de la landing                         | La cámara va directa, sin pasar por las secciones de en medio | 1 a 1,75    |
+
 - Si el visitante pidió menos movimiento, el cambio es inmediato.
 
 ## Permitido y descartado

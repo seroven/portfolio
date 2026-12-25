@@ -6,11 +6,11 @@ Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.
 
 ## Dónde estamos
 
-Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La [ficha](estructura-proyecto.md) también, con el [mapa](contenido.md#el-mapa-de-por-dentro) de "Por dentro". La experiencia y el [contacto](contenido.md#experiencia-y-contacto) cierran la landing.
+Fase 2, páginas y navegación. La base está lista: el repositorio compila y tiene pruebas, documentación, templates y documentos de los 7 proyectos, elección de idioma al cargar, navegación sin recargar y el [motor 3D](motor.md) con todas las escenas. Los [componentes](diseno.md#componentes) se ven en `/lab/components` y las escenas en `/lab/engine`. Los 7 proyectos ya están en su [formato de contenido](contenido.md), con lo pendiente marcado, y se ven en `/lab/content`. La [barra](diseno.md#barra) ya está en el sitio. La landing ya tiene su portada, sus habilidades y las láminas de proyectos. El [cine](contenido.md#el-cine) ya está en `/projects`. La [ficha](estructura-proyecto.md) también, con el [mapa](contenido.md#el-mapa-de-por-dentro) de "Por dentro". La experiencia y el [contacto](contenido.md#experiencia-y-contacto) cierran la landing. Las [transiciones](diseno.md#movimiento) ya unen todas las páginas.
 
 ## Qué sigue
 
-1. Navegación: transiciones según el contexto
+1. Diseño para todos los tamaños (responsive)
 2. Lo que falta de Idiomas, junto con los textos de cada proyecto
 
 ## Proyectos
@@ -35,15 +35,15 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
 - Medir el motor en un Android real. Solo se midió en una computadora con tarjeta gráfica potente, y no dice nada de un celular.
-- Crear una escena tarda entre 60 y 210 ms en esa computadora, así que en un celular se puede notar al navegar. En "Navegación" hay que adelantarla con `escena.crear()` o conservarla entre páginas.
+- Crear una escena tarda entre 60 y 210 ms en esa computadora. Ocurre antes de que empiece la transición, no a mitad; falta ver cuánto se nota en un celular.
+- Una vez, en el WebKit de las pruebas, la escena de `/lab/projects/seima` no apareció en 15 segundos. No se repitió en 32 intentos ni pasó en las páginas del sitio; queda sin explicar.
+- El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, poner `DESPLIEGUE=produccion` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 9). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
 - EPLA (272 palabras) y ERP (253) superan las 250 de la ficha. Se corrige al rehacer sus textos.
 - Las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `medios/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
-- Quedan para "Navegación" los viajes guiados de la cámara, el acercamiento a la pantalla del cine y los textos que acompañan las paradas de la portada y la perforación.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
-- El borde de hielo entre la landing y la ficha no se probó: se hace en "Navegación: transiciones según el contexto".
 - El mapa del ERP une dos islas sin que nadie camine entre ellas. Están en su `datos.ts` (`uniones`), pero no en su documento; falta decidir si el template las guarda.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 

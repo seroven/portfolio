@@ -21,8 +21,10 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Las tecnologías principales son un campo aparte** (`tecnologias`, hasta 4). Las del mapa describen cada pieza y no sirven como lista corta.
 - **Si dos cifras son largas, la lámina muestra solo la primera.** Juntas no entran en la columna. La ficha las lleva todas.
 - **Los marcos vacíos reemplazan a las pantallas de ejemplo del prototipo** hasta que existan los videos. Inventar pantallas sería mostrar algo que no es el producto.
-- **Solo la lámina que se abre lleva nombre de transición.** Si lo llevaran todas, las tapadas saldrían por encima durante el viaje.
-- **El nombre y la barra no esperan a la entrada de nubes.** En el prototipo aparecían al abrirse; ahora salen al instante y las nubes se abren detrás. La primera visita tarda segundos en preparar el 3D y un reclutador no debe esperar para saber de quién es la página.
+- **Atrás, dentro de la landing, vuelve a la posición exacta** con un recorrido de cámara. El prototipo iba al inicio de la sección.
+- **Los estilos de una página ya visitada no se quitan.** Al volver se cargaban después de recuperar la posición, y la página se movía.
+- **En un equipo muy lento, una transición dura como máximo 2,5 veces lo normal** y salta al final. El prototipo la alargaba sin límite.
+- **El nombre y la barra salen cuando se abren las nubes**, como en el prototipo. Por un tiempo salieron al instante, y Sebastián pidió volver a lo aprobado. Un clic, una tecla o un desplazamiento los muestra enseguida, y si el 3D no llega salen solos a los 9 segundos.
 - **La entrada sale una vez por sesión y solo al abrir la landing.** Quien llega por una ficha, a una sección o pidió menos movimiento no la ve. Cualquier clic, tecla o desplazamiento la acorta.
 - **`#projects` es la última parada de la inmersión**, donde se lee "Proyectos", y cada lámina tiene el id de su proyecto.
 - **Las secciones de la landing son `#skills`, `#projects`, `#experience` y `#contact`.** "Proyectos", en la barra, lleva al cine (`/projects`), como en el prototipo.
@@ -53,7 +55,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Las cantidades por ficha:** de 2 a 3 decisiones, 3 funciones, de 3 a 6 islas y de 3 a 4 pasos. Es lo que ya usan los siete proyectos del prototipo.
 - **Se navega con `ClientRouter` de Astro, con una dirección real por página.** La prueba técnica de `/lab` funcionó: sin destellos, sin reiniciar la escena y con el video en marcha. No hace falta la alternativa de una sola aplicación con History API.
 - **Un solo renderizador WebGL, fuera del documento.** Cada página trae lienzos 2D y el motor copia la imagen en ellos, como en el prototipo. Cambiar de página no toca el contexto WebGL. El motor dibuja en `astro:after-swap`, antes de que se vea la página nueva; sin eso hay destello.
-- **Lo que viaja entre páginas usa `view-transition-name` por proyecto** (`ventana-epla`, `nombre-epla`), y el video, `transition:persist`. Así el video es el mismo elemento y no se corta.
+- **Las transiciones entre páginas son propias, no las del navegador.** Las del navegador congelan las dos páginas en una foto: el agua se detiene y la cámara del cine no puede acercarse. Aquí la página que se va sigue viva en una caja aparte hasta el final, como en el prototipo, y funciona igual en navegadores sin esa función. El video usa `transition:persist`: es el mismo elemento y no se corta; lo que vuela es una copia cuadro a cuadro.
 - **El idioma se copia en `astro:before-swap`.** Astro reemplaza los atributos de `<html>` al navegar y, sin esto, la página volvería a español.
 - **Las direcciones se escriben siempre en inglés**, como `/projects/epla`, aunque Notion las ponga en español. El público principal es del extranjero.
 - **El idioma no cambia la ruta.** Cada página tiene una sola dirección y no existe `/en`. La primera visita usa el idioma del navegador (español si está en español, inglés en cualquier otro caso); después manda lo que elija el visitante, guardado en `localStorage` con la clave `idioma`. Reemplaza la idea anterior de rutas separadas. A cambio, buscadores y vistas previas usan solo el español.
