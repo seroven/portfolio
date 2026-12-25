@@ -52,23 +52,23 @@ Los tamaños son fluidos. Por ejemplo, el nombre en la portada va de 54 a 128 px
 
 Están en `src/components/base`. Las páginas del sitio usan `SiteShell`, en `src/components/navigation`, que trae la barra, el menú y "Volver arriba". Toman los colores del ambiente en que se ponen: basta con `data-environment` en la sección.
 
-| Componente                   | Para qué                                                                     |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| `Heading`                    | Títulos. El nivel y el tamaño se eligen por separado                         |
-| `Button`                     | Acciones. Es un enlace si lleva `href`                                       |
-| `Link`                       | Enlaces de texto; `loose` agranda la zona que se toca                        |
-| `Tag`, `Tags`                | Tecnologías: `plate` en listas compactas, `block` de hielo que flota         |
-| `Fact`                       | Una cifra con su explicación                                                 |
-| `BrowserFrame`, `PhoneFrame` | Marcos para capturas y videos. El cuadriculado se ve mientras carga          |
-| `Media`                      | Los videos de un proyecto, uno tras otro: ventana, celular o ambos           |
-| `SampleNote`                 | "Demostración con datos ficticios", en la lámina, el cine y la ficha         |
-| `Pager`                      | "1 de 3", el nombre y dos botones para pasar capturas o videos               |
-| `PlatformLabel`              | Web, móvil o ambas, con su ícono                                             |
-| `LanguageButton`             | La bandera de la barra, con su globo                                         |
-| `LocalText`, `ProjectText`   | Un texto en los dos idiomas: de la interfaz o de un proyecto                 |
-| `Pixels`                     | Un dibujo escrito por filas, donde cada letra es un píxel                    |
-| `CvButton`                   | Descarga el CV del idioma que se ve                                          |
-| `Icon`                       | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen |
+| Componente                   | Para qué                                                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Heading`                    | Títulos. El nivel y el tamaño se eligen por separado                                                                          |
+| `Button`                     | Acciones. Es un enlace si lleva `href`                                                                                        |
+| `Link`                       | Enlaces de texto; `loose` agranda la zona que se toca                                                                         |
+| `Tag`, `Tags`                | Tecnologías: `plate` en listas compactas, `block` de hielo que flota                                                          |
+| `Fact`                       | Una cifra con su explicación                                                                                                  |
+| `BrowserFrame`, `PhoneFrame` | Marcos para capturas y videos. El cuadriculado se ve mientras carga                                                           |
+| `Media`                      | Los videos de un proyecto, uno tras otro: ventana, celular o ambos                                                            |
+| `SampleNote`                 | "Demostración con datos ficticios", en la lámina, el cine y la ficha. En la lámina `Media` le deja sitio debajo de la ventana |
+| `Pager`                      | "1 de 3", el nombre y dos botones para pasar capturas o videos                                                                |
+| `PlatformLabel`              | Web, móvil o ambas, con su ícono                                                                                              |
+| `LanguageButton`             | La bandera de la barra, con su globo                                                                                          |
+| `LocalText`, `ProjectText`   | Un texto en los dos idiomas: de la interfaz o de un proyecto                                                                  |
+| `Pixels`                     | Un dibujo escrito por filas, donde cada letra es un píxel                                                                     |
+| `CvButton`                   | Descarga el CV del idioma que se ve                                                                                           |
+| `Icon`                       | Los íconos en píxeles. Las flechas van aquí: las tipografías no las incluyen                                                  |
 
 Lo que aparece al bajar solo necesita `data-appear`. Las esquinas en escalones, la clase `clip`.
 

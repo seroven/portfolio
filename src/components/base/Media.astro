@@ -9,7 +9,8 @@ import BrowserFrame from './BrowserFrame.astro';
  * Los videos de un proyecto en sus marcos: una ventana, un celular o ambos.
  * Ocupa lo que quepa en la caja donde se pone, que debe tener alto propio. El
  * espacio es el mismo con o sin video. Si un aparato tiene varios se ve uno por
- * vez, y pasan solos: ver `clips.ts`. Lo que se ponga dentro va sobre la ventana.
+ * vez, y pasan solos: ver `clips.ts`. Lo que se ponga dentro va debajo de la
+ * ventana, que le deja sitio.
  */
 interface Props {
   id: string;
@@ -24,11 +25,12 @@ const describe = (i: number) => {
   return es ? attribute('aria-label', { es, en: en ?? es }) : {};
 };
 const DEVICE_FRAMES = { browser: BrowserFrame, phone: PhoneFrame };
+const hasNote = Astro.slots.has('default');
 const devices = clipsByDevice(videos);
 const shape = devices.length > 1 ? 'both' : devices[0]!.device;
 ---
 
-<div class="box">
+<div class:list={['box', { 'with-note': hasNote }]}>
   <div class:list={['scene', shape]}>
     {devices.map(({ device, clips }) => {
       const DeviceFrame = DEVICE_FRAMES[device];
@@ -59,20 +61,58 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
         </DeviceFrame>
       );
     })}
-    <slot />
+    {hasNote && (
+      <div class="note">
+        <slot />
+      </div>
+    )}
   </div>
 </div>
 
 <style>
   .box {
     display: grid;
-    place-items: center;
+    grid-template-rows: 1fr auto minmax(var(--reserve, 0px), 1fr);
+    justify-items: center;
     height: 100%;
     container-type: size;
   }
 
+  /* La ventana sigue al centro, y solo sube o se achica si la nota no cabe. */
+  .with-note {
+    --reserve: var(--note-room, 30px);
+  }
+
   .scene {
+    --room: calc(100cqh - var(--reserve, 0px));
+
     position: relative;
+    grid-row: 2;
+  }
+
+  .note {
+    position: absolute;
+    top: calc(100% + 10px);
+    /* Mide unos 250 px: si la ventana es más angosta, no se sale del lado. */
+    left: min(0px, (100cqw + 100%) / 2 - 250px);
+    width: max-content;
+  }
+
+  /* En los celulares más chicos la ventana es más alta que el conjunto. */
+  .with-note > .both {
+    width: min(100cqw, var(--room) * 1.6, (var(--room) - 34px) * 1.6 / 0.84);
+  }
+
+  /* Debajo de la ventana, no del conjunto. En `margin`, el % es del ancho. */
+  .both > .note {
+    top: 0;
+    margin-top: calc(var(--window-width, 84%) / 1.6 + 34px + 10px);
+  }
+
+  /* Es más ancha que un celular solo. */
+  .phone > .note {
+    left: 50%;
+    translate: -50%;
   }
 
   .clips,
@@ -82,15 +122,15 @@ const shape = devices.length > 1 ? 'both' : devices[0]!.device;
 
   /* 34 px es la barra de la ventana y 18, el borde del celular. */
   .browser {
-    width: min(100cqw, (100cqh - 34px) * 1.6);
+    width: min(100cqw, (var(--room) - 34px) * 1.6);
   }
 
   .phone {
-    width: min(100cqw, (100cqh - 18px) * 9 / 19);
+    width: min(100cqw, (var(--room) - 18px) * 9 / 19);
   }
 
   .both {
-    width: min(100cqw, 100cqh * 1.6);
+    width: min(100cqw, var(--room) * 1.6);
     aspect-ratio: 16 / 10;
   }
 

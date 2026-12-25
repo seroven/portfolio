@@ -109,6 +109,48 @@ test('la nota de datos ficticios sale donde corresponde', async ({ page }) => {
   await expect(page.locator(`${note}:visible`)).toHaveCount(0);
 });
 
+for (const [width, height] of [
+  [1366, 768],
+  [1920, 960],
+  [412, 839],
+  [360, 640],
+  [320, 568],
+  [844, 390],
+] as const) {
+  test(`la nota va debajo de la ventana a ${width} × ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/lab/panels/5');
+    for (const id of ['epla', 'erp', 'eva']) {
+      await goToPage(page, id, 0.3);
+      // La ventana entra girada: se mide cuando llega a su sitio.
+      const places = () =>
+        panel(page, id)
+          .locator('.middle')
+          .evaluate((e) => {
+            const [note, frame] = ['[data-sample]', '.device-browser'].map(
+              (selector) => e.querySelector(selector)!.getBoundingClientRect(),
+            );
+            return {
+              gap: Math.round(note!.top - frame!.bottom),
+              // Si la ventana es más angosta que ella, se corre para no salirse.
+              aligned:
+                Math.abs(note!.left - frame!.left) < 1.5 ||
+                frame!.width < note!.width,
+              fits:
+                note!.bottom <= innerHeight &&
+                note!.left >= 0 &&
+                note!.right <= innerWidth,
+            };
+          });
+      await expect
+        .poll(places, { message: id })
+        .toEqual({ gap: 10, aligned: true, fits: true });
+    }
+  });
+}
+
 test('solo se reproduce el video de la lámina que se ve', async ({ page }) => {
   await page.goto('/lab/panels/5');
   const running = () =>
