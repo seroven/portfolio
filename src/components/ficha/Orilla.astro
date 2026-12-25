@@ -1,5 +1,6 @@
 ---
 import type { NombreAmbiente } from '../../ambientes/base';
+import { fija } from '../../ambientes/fijas';
 import { esperaOrilla } from '../../ambientes/espera';
 
 /** El paisaje de la ficha, detrás de la aplicación: ver `src/ficha`. */
@@ -15,7 +16,7 @@ const { id, ambiente } = Astro.props;
   class="orilla"
   data-orilla={id}
   data-ambiente={ambiente}
-  style={`--espera: ${esperaOrilla(ambiente)}`}
+  style={`--espera: ${esperaOrilla(ambiente)}; ${fija(`orilla-${id}`)}`}
 >
   <canvas aria-hidden="true"></canvas>
 </div>

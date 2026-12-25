@@ -1,4 +1,5 @@
 ---
+import { fija } from '../../ambientes/fijas';
 import { esperaPortada } from '../../ambientes/espera';
 import { HABILIDADES } from '../../content/habilidades';
 import { FONDO, PARADA } from '../../landing/paradas';
@@ -19,7 +20,7 @@ interface Props {
 
 <section
   data-inmersion
-  style={`--espera: ${esperaPortada()}; --parada: ${PARADA * 100}svh`}
+  style={`--espera: ${esperaPortada()}; ${fija('portada')}; --parada: ${PARADA * 100}svh`}
 >
   <script is:inline>
     // La entrada de nubes sale una vez por sesión y solo al abrir la landing.
@@ -150,6 +151,11 @@ interface Props {
       animation: none;
     }
 
+    /* Al pasar por la línea del agua, el título queda en parte sobre la nieve. */
+    .fijo > :global([data-nivel]:not(:nth-of-type(1)) .titulo-nivel) {
+      text-shadow: 0 0 6px var(--mar);
+    }
+
     .fijo[data-hondo] {
       background: var(--mar);
     }
@@ -230,5 +236,10 @@ interface Props {
     .puente {
       padding-bottom: 0;
     }
+  }
+
+  /* Sin 3D no hay cámara que baje: la portada se apaga detrás de los textos. */
+  :global(:root[data-sin3d]) .fijo[data-hondo] canvas {
+    opacity: 0.16;
   }
 </style>

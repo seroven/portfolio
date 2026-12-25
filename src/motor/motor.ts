@@ -208,6 +208,16 @@ export class Motor {
 
 let motor: Motor | null | undefined;
 
+/** Los estilos ponen en su lugar una imagen de cada escena. */
+function marcarSin3D() {
+  const marcar = ({ dataset }: HTMLElement) => void (dataset.sin3d = '');
+  marcar(document.documentElement);
+  // Al navegar, la página nueva trae sus propios atributos.
+  document.addEventListener('astro:before-swap', ({ newDocument }) =>
+    marcar(newDocument.documentElement),
+  );
+}
+
 /**
  * El motor del sitio, uno solo. Devuelve `null` si el navegador no tiene
  * WebGL: la página debe entenderse igual sin las escenas.
@@ -219,6 +229,7 @@ export function obtenerMotor() {
     } catch (error) {
       console.warn('Sin WebGL, las escenas no se dibujan.', error);
       motor = null;
+      marcarSin3D();
     }
   }
   return motor;

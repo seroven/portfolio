@@ -46,7 +46,7 @@ export const esperaPortada = () =>
 
 export const esperaPerforacion = () =>
   franjas(
-    [color('noche', 'cielo', 0), 62],
+    [color('noche', 'mar', 0), 62],
     [color('noche', 'hielo', 1), 73],
     [color('noche', 'hielo', 0), 100],
   );

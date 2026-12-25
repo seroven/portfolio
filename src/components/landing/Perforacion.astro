@@ -1,4 +1,5 @@
 ---
+import { fija } from '../../ambientes/fijas';
 import { esperaPerforacion } from '../../ambientes/espera';
 import { ETAPAS, TRAMO } from '../../landing/paradas';
 import Borde from './Borde.astro';
@@ -16,7 +17,7 @@ const recorrido = ETAPAS * TRAMO * 100;
   id="experience"
   data-ambiente="noche"
   data-perforacion
-  style={`--espera: ${esperaPerforacion()}; --recorrido: ${recorrido}svh`}
+  style={`--espera: ${esperaPerforacion()}; ${fija('perforacion')}; --recorrido: ${recorrido}svh`}
 >
   <div class="fijo" data-fijo>
     <canvas aria-hidden="true"></canvas>
@@ -108,5 +109,16 @@ const recorrido = ETAPAS * TRAMO * 100;
       opacity: 0.8;
       pointer-events: none;
     }
+  }
+
+  /* Sin 3D, la misma imagen queda detrás de todos los textos. */
+  :global(:root[data-sin3d]) .fijo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--hondo) 45%, transparent 85%);
+    opacity: 0.75;
+    pointer-events: none;
   }
 </style>

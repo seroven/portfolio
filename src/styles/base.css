@@ -97,6 +97,19 @@ canvas {
   image-rendering: pixelated;
 }
 
+/* Sin WebGL, cada escena es una imagen quieta: ver `ambientes/fijas.ts`. */
+:root[data-sin3d] canvas {
+  width: 100%;
+  height: 100%;
+  background: var(--fija-ancha) center / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  :root[data-sin3d] canvas {
+    background-image: var(--fija-alta);
+  }
+}
+
 :focus-visible {
   outline: var(--foco-grosor) solid var(--foco);
   outline-offset: 3px;
