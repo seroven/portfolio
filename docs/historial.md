@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **`/lab` ya no se publica.** Cloudflare lo deja fuera; en local sigue, porque las pruebas lo usan. Toca `public/.assetsignore`.
 - **Configuración para publicar en Cloudflare.** Sube la carpeta `dist` como sitio estático, con las páginas sin barra final y nuestra página 404. Toca `wrangler.jsonc`.
 - **Seroven aprobado.** Toca `docs/estado.md`.
 - **Seroven completo, salvo el despliegue.** Escena propia de día (pingüinos y un robotito arman en maqueta el iceberg de la portada), 4 videos y 8 capturas grabados en este mismo sitio. Toca `docs/proyectos/seroven.md`, `src/content/projects/seroven`, `src/environments/seroven`, sus imágenes fijas y `tests/sheet.spec.ts`.

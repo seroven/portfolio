@@ -48,7 +48,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Los marcos con videos de prueba se ven en `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full`; con varios, en `/lab/sheet/media`.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa.
 - A Seroven le falta la capa de despliegue, hasta que se publique.
-- Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
+- `/lab` no se publica: lo deja fuera `public/.assetsignore`. Falta decidir si se borra cuando las páginas reales tengan estas pruebas.
 
 ## Bloqueado
 
