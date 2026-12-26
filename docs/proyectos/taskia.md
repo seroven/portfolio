@@ -37,8 +37,8 @@
   - es (Definido): Un niño con una duda no siempre tiene a quién preguntar, y muchas familias no pueden pagar un profesor particular. Una IA común le daría la tarea ya resuelta.
   - en (Definido): A kid with a question does not always have someone to ask, and many families cannot afford a private tutor. A regular AI would just hand over the solved homework.
 - **resultado** (máx. 180)
-  - es (Definido): Quise que la IA dibujara los ejercicios en una pizarra. Las imágenes salían inconsistentes, así que la quité: con niños, prefiero menos funciones y menos errores.
-  - en (Definido): I wanted the AI to draw exercises on a whiteboard. The images were inconsistent, so I removed it: with kids, I prefer fewer features and fewer mistakes.
+  - es (Definido): Mi hermano fue el usuario piloto. Conversaba los temas con Taskia, repetía los desafíos hasta sacar la mejor nota y sus calificaciones mejoraron.
+  - en (Definido): My brother was the pilot user. He talked topics through with Taskia, retried challenges until he got the top score, and his grades improved.
 
 ### Lo que decidí (de 2 a 3)
 
@@ -494,6 +494,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-25: el resultado cuenta la experiencia del usuario piloto, sin su nombre ni su edad, en lugar de la historia de la pizarra
 - 2026-12-25: textos en los dos idiomas, mapa, 8 videos y 14 capturas, comprobados en su código. Se quitan las dos cifras: el costo por mensaje sería mayor y los intentos de la pizarra eran aproximados. Sin enlace: está en pruebas. Medios hechos con su código en una base temporal, un explorador inventado y respuestas del tutor de ejemplo
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa

@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **El resultado de Taskia cuenta al usuario piloto.** Reemplaza la historia de la pizarra, sin datos que lo identifiquen. Toca `docs/proyectos/taskia.md` y `src/content/projects/taskia`.
 - **Taskia completa.** Textos en los dos idiomas, 5 funciones, 8 videos, 14 capturas y un mapa de 6 islas, comprobados en su código. Se quitan las dos cifras y el enlace. Los medios salen de su aplicación real con una base temporal, un explorador inventado y respuestas del tutor de ejemplo. La prueba de las fichas sin medios pasa a Vocalis. Toca `docs/proyectos/taskia.md`, `src/content/projects/taskia` y las pruebas.
 - **Las nubes vuelven a salir al recargar la portada.** Solo si estaba arriba del todo; al navegar siguen sin repetirse. Toca `src/landing/entrance.ts`, `Dive`, `SiteShell` y `tests/landing.spec.ts`.
 - **Los controles de los videos son iguales en todas las fichas.** Se quitan los botones con el nombre de cada video, que solo salían en EVA, y en grande la barra ya no cambia de ancho con cada nombre. Toca `Playlist`, `VideoViewer`, `src/sheet/playlist.ts`, `/lab/sheet` y `tests/sheet.spec.ts`.

@@ -5,7 +5,7 @@ provenance: "Personal"
 role: "Idea, diseño y desarrollo"
 phrase: "Tutor de estudio con IA para niños: guía con pistas, por chat o por voz."
 problem: "Un niño con una duda no siempre tiene a quién preguntar, y muchas familias no pueden pagar un profesor particular. Una IA común le daría la tarea ya resuelta."
-outcome: "Quise que la IA dibujara los ejercicios en una pizarra. Las imágenes salían inconsistentes, así que la quité: con niños, prefiero menos funciones y menos errores."
+outcome: "Mi hermano fue el usuario piloto. Conversaba los temas con Taskia, repetía los desafíos hasta sacar la mejor nota y sus calificaciones mejoraron."
 decisions:
   - title: "Pistas, no respuestas"
     text: "El tutor pregunta y guía paso a paso. Si resuelve el ejercicio por dentro, no se lo dice al niño."
