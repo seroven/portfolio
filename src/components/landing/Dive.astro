@@ -23,11 +23,14 @@ interface Props {
   style={`--wait: ${coverWait()}; ${stillImage('cover')}; --stop: ${STOP * 100}svh`}
 >
   <script is:inline>
-    // La entrada de nubes sale una vez por sesión y solo al abrir la landing.
+    // La entrada de nubes sale al abrir la landing y al recargarla arriba del
+    // todo. Lo anota `entrance.ts`.
     (() => {
       let view = true;
       try {
-        view = !!sessionStorage.getItem('entrance');
+        const saved = sessionStorage.getItem('entrance');
+        const [load] = performance.getEntriesByType('navigation');
+        view = !!saved && !(saved === 'top' && load?.type === 'reload');
       } catch {
         // Almacenamiento bloqueado: mejor ninguna entrada que una repetida.
       }

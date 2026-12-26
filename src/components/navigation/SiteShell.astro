@@ -47,6 +47,7 @@ type Props = ComponentProps<typeof PageShell>;
 
 <script>
   import { rememberChosen } from '../../cinema/list';
+  import { initEntrance } from '../../landing/entrance';
   import { initTransitions } from '../../transitions/transitions';
   import { initPause } from '../../motion/pause';
   import { initFocus } from '../../navigation/focus';
@@ -54,13 +55,7 @@ type Props = ComponentProps<typeof PageShell>;
   import { initPages } from '../../navigation/pages';
   import { initStroll } from '../../navigation/stroll';
 
-  // La entrada de nubes es para quien abre la landing: quien ya entró al sitio,
-  // por la página que sea, no la ve después.
-  try {
-    sessionStorage.setItem('entrance', 'view');
-  } catch {
-    // Almacenamiento bloqueado: tampoco se muestra.
-  }
+  initEntrance();
   initNavigation();
   initPages();
   initStroll();

@@ -125,7 +125,7 @@ La composición depende de la forma de la pantalla, no solo del ancho. `src/shap
 
 ## Movimiento
 
-- La entrada con nubes dura 2,5 segundos y solo ocurre al abrir la landing. El nombre y la barra aparecen cuando van al 62 %.
+- La entrada con nubes dura 2,5 segundos y solo ocurre al abrir la landing o al recargarla arriba del todo. El nombre y la barra aparecen cuando van al 62 %.
 - Las transiciones entre vistas duran cerca de 1 segundo y se pueden interrumpir.
 - Lo que comparten dos vistas viaja de una a otra. Lo que no comparten entra desde abajo con borde de hielo.
 

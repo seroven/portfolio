@@ -133,12 +133,46 @@ test.describe('entrada de nubes', () => {
     }),
   );
 
-  test('sale una vez por sesión', async ({ page }) => {
+  test('sale al abrir y al recargar arriba del todo', async ({ page }) => {
     await page.goto('/');
-    await expect.poll(() => colors(page)).toBeGreaterThan(2);
     expect(await withEntrance(page)).toBe('sí');
     await page.reload();
+    expect(await withEntrance(page)).toBe('sí');
     await expect.poll(() => colors(page)).toBeGreaterThan(2);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({
+      timeout: 10_000,
+    });
+  });
+
+  test('no sale al recargar más abajo', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Shift');
+    await page.evaluate(() => scrollTo(0, innerHeight * 2));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    await page.reload();
+    expect(await withEntrance(page)).toBeNull();
+  });
+
+  test('tras recargar, no se repite al navegar ni al volver de otro sitio', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.reload();
+    await page.keyboard.press('Shift');
+    // En celular está dentro del menú: el clic se lanza desde la página.
+    await page
+      .locator('[data-bar] a[href="/projects"]')
+      .first()
+      .evaluate((link: HTMLAnchorElement) => link.click());
+    await expect(page).toHaveURL(/\/projects$/);
+    await page.evaluate(() => sessionStorage.removeItem('test-entrance'));
+    await page.locator('[data-home]').click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('[data-dive]')).toBeAttached();
+    expect(await withEntrance(page)).toBeNull();
+    // Escribir la dirección otra vez no es recargar.
+    await page.goto('about:blank');
+    await page.goto('/');
     expect(await withEntrance(page)).toBeNull();
   });
 

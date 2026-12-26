@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Las nubes vuelven a salir al recargar la portada.** Solo si estaba arriba del todo; al navegar siguen sin repetirse. Toca `src/landing/entrance.ts`, `Dive`, `SiteShell` y `tests/landing.spec.ts`.
 - **Los controles de los videos son iguales en todas las fichas.** Se quitan los botones con el nombre de cada video, que solo salían en EVA, y en grande la barra ya no cambia de ancho con cada nombre. Toca `Playlist`, `VideoViewer`, `src/sheet/playlist.ts`, `/lab/sheet` y `tests/sheet.spec.ts`.
 - **FBS aprobado.** Toca `docs/estado.md`.
 - **FBS suma auditoría, permisos e integraciones.** Tres videos nuevos muestran el resultado de seguir la auditoría en una rama de prueba y de ejecutar las guardas reales con datos inventados. Quedan 5 funciones, 8 videos y 17 capturas. Toca `docs/proyectos/fbs.md` y `src/content/projects/fbs`.

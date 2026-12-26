@@ -45,7 +45,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **Los estilos de una página ya visitada no se quitan.** Al volver se cargaban después de recuperar la posición, y la página se movía.
 - **En un equipo muy lento, una transición dura como máximo 2,5 veces lo normal** y salta al final. El prototipo la alargaba sin límite.
 - **El nombre y la barra salen cuando se abren las nubes**, como en el prototipo. Por un tiempo salieron al instante, y Sebastián pidió volver a lo aprobado. Un clic, una tecla o un desplazamiento los muestra enseguida, y si el 3D no llega salen solos a los 9 segundos.
-- **La entrada sale una vez por sesión y solo al abrir la landing.** Quien llega por una ficha, a una sección o pidió menos movimiento no la ve. Cualquier clic, tecla o desplazamiento la acorta.
+- **La entrada sale al abrir la landing, y otra vez si se recarga estando arriba del todo.** Lo segundo lo pidió Sebastián: quien recarga ahí empieza de nuevo. Al navegar por el sitio no se repite. Quien llega por una ficha, a una sección o pidió menos movimiento no la ve. Cualquier clic, tecla o desplazamiento la acorta.
 - **`#projects` es la última parada de la inmersión**, donde se lee "Proyectos", y cada lámina tiene el id de su proyecto.
 - **Las secciones de la landing son `#skills`, `#projects`, `#experience` y `#contact`.** "Proyectos", en la barra, lleva al cine (`/projects`), como en el prototipo.
 - **La barra se conserva al navegar** en vez de crearse en cada página, para que el pingüino no vuelva a empezar.
@@ -108,7 +108,7 @@ Decisiones tomadas:
 - **Todo el arte se genera por código.** Da identidad propia y evita licencias y recursos de terceros. Las tipografías son la excepción.
 - **El fondo acompaña y no compite con el contenido.** Un reclutador debe encontrar rápido lo que busca.
 - **En la ficha, lo primero que se ve es el proyecto.** Una animación por delante retrasa lo importante.
-- **Las nubes aparecen solo en la entrada inicial**, durante 2,5 segundos. Repetidas al navegar resultaban pesadas.
+- **Las nubes aparecen solo en la entrada**, durante 2,5 segundos. Repetidas al navegar resultaban pesadas.
 - **Hay hasta 5 proyectos principales**, en la landing y el cine. Los secundarios van solo en el cine. Así la landing no se alarga.
 - **El sitio es estático.** No necesita servidor ni base de datos, y agregar un proyecto es editar archivos.
 
