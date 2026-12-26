@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SKILLS } from '../src/content/skills';
+import { resize } from './support/window';
 
 test.use({ locale: 'es-PE' });
 
@@ -89,7 +90,7 @@ test('ningún nivel se sale de la pantalla', async ({ page }) => {
     [1280, 720],
     [1920, 1080],
   ] as const) {
-    await page.setViewportSize({ width, height });
+    await resize(page, width, height);
     for (const language of ['es', 'en']) {
       await page.evaluate((l) => (document.documentElement.lang = l), language);
       for (let i = 0; i < SKILLS.length; i++) {

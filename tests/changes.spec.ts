@@ -537,6 +537,13 @@ test('de la lámina a la ficha se sigue en el mismo video', async ({
   await expect(
     page.locator('figure [data-playlist] [data-current]'),
   ).toHaveText('2');
+  // Desde el principio: si termina durante el regreso, pasa al siguiente.
+  await page
+    .locator('body > main [data-sheet] [data-clips] > :not([hidden]) video')
+    .first()
+    .evaluate((v: HTMLVideoElement) => {
+      v.currentTime = 0;
+    });
   await page.goBack();
   await expect(page).toHaveURL(/\/(#eva)?$/);
   await clean(page);

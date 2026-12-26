@@ -4,6 +4,7 @@ import { data as fbs } from '../src/content/projects/fbs/data';
 import { data as eva } from '../src/content/projects/eva/data';
 import { data as seima } from '../src/content/projects/seima/data';
 import { data as taskia } from '../src/content/projects/taskia/data';
+import { resize } from './support/window';
 
 test.use({ locale: 'es-PE' });
 
@@ -120,7 +121,7 @@ for (const [width, height] of [
   test(`la nota va debajo de la ventana a ${width} × ${height}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width, height });
+    await resize(page, width, height);
     await page.goto('/lab/panels/5');
     for (const id of ['epla', 'fbs', 'eva']) {
       await goToPage(page, id, 0.3);
@@ -241,7 +242,7 @@ test('nada se sale ni se encima en ningún tamaño', async ({ page }) => {
     [1280, 720],
     [1920, 1080],
   ] as const) {
-    await page.setViewportSize({ width, height });
+    await resize(page, width, height);
     for (const [id] of MAIN_PROJECTS) {
       await goToPage(page, id);
       await expect(panel(page, id)).toHaveAttribute('data-here');

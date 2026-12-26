@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **Tres pruebas ya no dependen de la velocidad de la máquina.** Esperan a que la página se entere del cambio de tamaño, escuchan los pasos cortos y reinician el video antes de volver. Toca `tests/support/window.ts`, `landing`, `panels` y `changes`.
 - **CV al día, con el enlace a seroven.dev.** En los dos idiomas. Toca `src/cv`.
 - **GitHub revisa cada subida a `staging`.** Código, documentos, compilación de producción y pruebas en 12 máquinas a la vez. Las que cuentan cuadros llevan `@gpu` y solo corren en una computadora con tarjeta gráfica. Toca `.github/workflows/ci.yml` y `playwright.config.ts`.
 - **En celulares de 351 a 400 píxeles, el botón "Cerrar" del menú ya no pierde su margen**, y en uno chico echado las habilidades en inglés entran completas. Lo encontró la primera pasada en Linux, donde el texto mide un poco más. Toca `NavBar`, `Level` y `variables.css`.
