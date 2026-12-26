@@ -1,0 +1,84 @@
+name: Revisiones
+
+on:
+  push:
+    branches: [staging]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una subida nueva reemplaza a la que se estaba revisando.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Correo de ejemplo: el real solo está en Cloudflare.
+  CONTACT_EMAIL: hola@example.com
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    name: Código y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run test:docs
+      - name: Compilar como en producción
+        run: npm run build
+        env:
+          DEPLOYMENT: production
+          SITE_URL: https://seroven.dev
+      - name: Compilar para las pruebas
+        run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  browser:
+    name: ${{ matrix.project }} ${{ matrix.shard }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, phone]
+        shard: [1/4, 2/4, 3/4, 4/4]
+        include:
+          - { project: firefox, shard: 1/2 }
+          - { project: firefox, shard: 2/2 }
+          - { project: iphone, shard: 1/2 }
+          - { project: iphone, shard: 2/2 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - name: Instalar el navegador
+        run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+      - name: Pruebas
+        run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --reporter=list

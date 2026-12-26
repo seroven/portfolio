@@ -27,9 +27,12 @@ export default defineConfig({
       use: { ...devices['iPhone 15'] },
     },
   ],
-  // Se prueba el sitio compilado, igual que en producción.
+  // Se prueba el sitio compilado, igual que en producción. En GitHub ya llega
+  // compilado de un paso anterior.
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4321',
+    command: process.env.CI
+      ? 'npm run preview -- --port 4321'
+      : 'npm run build && npm run preview -- --port 4321',
     url,
     env: { CONTACT_EMAIL: 'hola@example.com' },
     reuseExistingServer: false,
