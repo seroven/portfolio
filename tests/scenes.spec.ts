@@ -45,6 +45,17 @@ const centerMap = (page: Page) =>
     map.style.translate = `0 ${y - top}px`;
   });
 
+/**
+ * La orilla se apoya en el borde de abajo de la cabecera, que crece con el texto
+ * y con los controles de los videos. Aquí mide siempre lo mismo.
+ */
+const fixShore = (page: Page) =>
+  page.locator('[data-shore]').evaluate((e) => {
+    const header = e.parentElement!;
+    header.style.cssText =
+      'box-sizing: border-box; min-height: 0; height: 86vh; overflow: hidden';
+  });
+
 /** Espera a que el lienzo tenga un dibujo: vacío es de un solo color. */
 const isDrawn = (page: Page, zone: string) =>
   expect
@@ -108,7 +119,10 @@ test('cinema', async ({ page }) => {
 for (const id of IDS) {
   test(`orilla y mapa de ${id}`, async ({ page }) => {
     await page.goto(`/projects/${id}`);
+    await fixShore(page);
     await compare(page, '[data-shore]', `shore-${id}`);
+    // El mapa se mide en la página tal como es.
+    await page.reload();
     await centerMap(page);
     await compare(page, '[data-map]', `map-${id}`);
   });
