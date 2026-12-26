@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { finishVideo, holdVideos } from './support/videos';
 
 test.use({ locale: 'es-PE' });
 
@@ -509,6 +510,7 @@ test('de la lámina a la ficha se sigue en el mismo video', async ({
   browserName,
 }) => {
   test.skip(browserName === 'webkit', 'Hace falta un iPhone real.');
+  await holdVideos(page);
   const panel = page.locator('body > main [data-panel="eva"]');
   const playing = (root: string) => () =>
     page
@@ -524,11 +526,7 @@ test('de la lámina a la ficha se sigue en el mismo video', async ({
   await expect.poll(onPanel).toEqual([0]);
   await expect(panel.getByRole('button')).toHaveCount(0);
   // Al terminar uno sigue el próximo, sin controles.
-  await panel
-    .locator('[data-clips] > :not([hidden]) video')
-    .evaluate((v: HTMLVideoElement) => {
-      v.currentTime = v.duration - 0.05;
-    });
+  await finishVideo(panel.locator('[data-clips] > :not([hidden]) video'));
   await expect.poll(onPanel).toEqual([1]);
   await panel.locator('.actions a').first().click();
   await expect(page).toHaveURL('/projects/eva');
@@ -537,13 +535,6 @@ test('de la lámina a la ficha se sigue en el mismo video', async ({
   await expect(
     page.locator('figure [data-playlist] [data-current]'),
   ).toHaveText('2');
-  // Desde el principio: si termina durante el regreso, pasa al siguiente.
-  await page
-    .locator('body > main [data-sheet] [data-clips] > :not([hidden]) video')
-    .first()
-    .evaluate((v: HTMLVideoElement) => {
-      v.currentTime = 0;
-    });
   await page.goBack();
   await expect(page).toHaveURL(/\/(#eva)?$/);
   await clean(page);

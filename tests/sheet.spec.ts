@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { IDS, PROJECTS } from './support/projects';
+import { finishVideo, holdVideos } from './support/videos';
 
 test.use({ locale: 'es-PE' });
 
@@ -177,26 +178,9 @@ const playing = (page: Page, device: string) =>
           !(clip as HTMLElement).hidden && !clip.querySelector('video')!.paused,
       ),
     );
-/** Desde el principio: en una máquina lenta podía terminar y pasar solo. */
-const restart = (page: Page, device: string) =>
-  page
-    .locator(`[data-clips="${device}"] > :not([hidden]) video`)
-    .evaluate((video: HTMLVideoElement) => {
-      video.currentTime = 0;
-    });
 /** Lleva al final el video que se ve. */
 const finish = (page: Page, device: string) =>
-  page
-    .locator(`[data-clips="${device}"] > :not([hidden]) video`)
-    .evaluate(async (video: HTMLVideoElement) => {
-      // Hasta que carga, no se sabe cuánto dura.
-      if (!video.readyState) {
-        await new Promise((ready) =>
-          video.addEventListener('loadedmetadata', ready, { once: true }),
-        );
-      }
-      video.currentTime = video.duration - 0.05;
-    });
+  finishVideo(page.locator(`[data-clips="${device}"] > :not([hidden]) video`));
 
 test('los videos pasan solos y del último se vuelve al primero', async ({
   page,
@@ -269,6 +253,7 @@ for (const route of ['/projects/epla', '/projects/eva']) {
   test(`${route}: el video se ve en grande, con sus controles`, async ({
     page,
   }) => {
+    await holdVideos(page);
     await page.goto(route);
     const large = videoViewer(page);
     const film = page.locator('figure [data-film]').first();
@@ -280,8 +265,6 @@ for (const route of ['/projects/epla', '/projects/eva']) {
     // Es el mismo video, y sigue donde iba.
     await expect(large.locator('[data-clips] video').first()).toBeAttached();
     await expect.poll(() => timeOf(page)).toBeGreaterThan(before);
-    // El primero de EVA dura 9 segundos y llegar aquí puede tomar 7.
-    await restart(page, 'browser');
     await expect.poll(() => playing(page, 'browser')).toBe(0);
     await expect
       .poll(
@@ -291,7 +274,6 @@ for (const route of ['/projects/epla', '/projects/eva']) {
 
     // Los controles no lo cierran, y los de la página siguen el mismo video.
     const current = page.locator('[data-playlist="browser"] [data-current]');
-    await restart(page, 'browser');
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => playing(page, 'browser')).toBe(1);
     await expect(current).toHaveText(['2', '2']);
