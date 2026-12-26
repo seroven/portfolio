@@ -3,34 +3,34 @@
 Un archivo, `src/environments/<id>/scene.ts`, y una línea en `src/environments/scenes.ts`. Cumple `ProjectScene`, de `src/environments/types.ts`, que explica cada parte.
 
 ```ts
-import { caja, cilindro, malla } from '../../motor/nucleo/formas';
-import { con, liso } from '../../motor/nucleo/materiales';
-import type { EscenaProyecto } from '../tipos';
+import { box, cylinder, mesh } from '../../engine/core/shapes';
+import { lit } from '../../engine/core/materials';
+import type { ProjectScene } from '../types';
 
-export const faro: EscenaProyecto = {
+export const faro: ProjectScene = {
   /** Qué pasa en la orilla, en una frase. */
-  orilla({ poner, agrupar, animar, pinguino }) {
+  shore({ put, group, animate, penguin }) {
     // forma, material, x, y, z, giro
-    poner(caja(4, 2, 2.5), con('hielo'), 0, 1, -1.5);
+    put(box(4, 2, 2.5), lit('ice'), 0, 1, -1.5);
 
-    const boya = agrupar(3, 0, 1.4);
-    boya.add(malla(cilindro(0.5, 0.6), con('naranja'), [0, 0.3, 0]));
-    animar((t) => (boya.position.y = Math.sin(t * 2) * 0.1));
+    const buoy = group(3, 0, 1.4);
+    buoy.add(mesh(cylinder(0.5, 0.6), lit('orange'), [0, 0.3, 0]));
+    animate((t) => (buoy.position.y = Math.sin(t * 2) * 0.1));
 
     // x, y, z, tamaño, acción, hacia dónde mira
-    pinguino(2.2, 0, 0.6, 0.95, 'trabajar', -2.3);
+    penguin(2.2, 0, 0.6, 0.95, 'work', -2.3);
   },
 
   /** Lo que se repite a lo largo del hielo. */
-  rastro({ poner, puntos, z }) {
-    puntos.forEach((x) => poner(caja(1, 0.05, 0.4), con('blanco'), x, 0.04, z));
+  trail({ put, points, z }) {
+    points.forEach((x) => put(box(1, 0.05, 0.4), lit('white'), x, 0.04, z));
   },
 
   /** Lo que acompaña al público del cine, a cada lado. */
-  cine({ agrupar, animar, borde }) {
-    const boya = agrupar(-borde, 0, 3.2);
-    boya.add(malla(cilindro(0.5, 0.6), con('naranja'), [0, 0.3, 0]));
-    animar((t) => (boya.rotation.z = Math.sin(t) * 0.1));
+  cinema({ group, animate, edge }) {
+    const buoy = group(-edge, 0, 3.2);
+    buoy.add(mesh(cylinder(0.5, 0.6), lit('orange'), [0, 0.3, 0]));
+    animate((t) => (buoy.rotation.z = Math.sin(t) * 0.1));
   },
 };
 ```
