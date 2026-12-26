@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/profy.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Personal"
-role: "Idea, design and development"
 phrase: "Quotes built on the phone and delivered as a polished PDF."
 problem: "My father used to show his quotes in a notes app. He needed a simple way to build them and something presentable for his clients."
 outcome: "My father uses it today. He builds his quotes on his phone and delivers them as PDFs. He no longer has to show them in a notes app."

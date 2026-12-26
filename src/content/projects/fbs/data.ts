@@ -8,6 +8,7 @@ export const data: ProjectData = {
   platform: 'web',
   technologies: ['React', 'Express', 'TypeScript', 'GitHub Actions'],
   status: 'production',
+  role: 'architect',
   sampleData: true,
   links: [],
   videos: [

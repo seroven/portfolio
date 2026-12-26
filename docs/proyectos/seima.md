@@ -12,9 +12,7 @@
 - **procedencia**
   - es (Definido): Negocio familiar
   - en (Definido): Family business
-- **rol**
-  - es (Definido): De punta a punta
-  - en (Definido): End to end
+- **rol** (Definido; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack): arquitecto y desarrollador fullstack
 - **tecnologias** (Definido; de 1 a 4, separadas por comas): Astro, Flutter, Express, PostgreSQL
 
 ### Enlaces (de 0 a 3)

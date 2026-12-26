@@ -42,7 +42,6 @@ const text = (field?: keyof typeof MAX_LENGTHS) =>
 /** `es.md` y `en.md`: lo que cambia con el idioma. */
 export const textsSchema = z.strictObject({
   provenance: text(),
-  role: text(),
   phrase: text('frase'),
   problem: text('problema'),
   outcome: text('resultado'),
@@ -105,6 +104,8 @@ export const dataSchema = z.strictObject({
   platform: z.enum(['web', 'mobile', 'both']),
   /** Las principales. Son nombres propios: no se traducen. */
   technologies: z.array(z.string().min(1)).max(4, 'son 4 como máximo'),
+  /** Cargo de Sebastián. Cuándo va cada uno está en la plantilla. */
+  role: z.enum(['fullstack', 'architect', 'founder']).nullable(),
   status: z.enum(['production', 'beta', 'development', 'retired']).nullable(),
   /** Muestra la nota "Demostración con datos ficticios". */
   sampleData: z.boolean(),

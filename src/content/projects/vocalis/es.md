@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/vocalis.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Personal"
-role: "Idea, diseño y desarrollo"
 phrase: "Editor que sincroniza la letra con la canción, sílaba por sílaba, para practicar canto."
 problem:
 outcome:

@@ -22,6 +22,7 @@ interface Props {
     | 'id'
     | 'name'
     | 'environment'
+    | 'role'
     | 'technologies'
     | 'texts'
     | 'videos'
@@ -32,7 +33,7 @@ interface Props {
 }
 
 const { project, isLast = false } = Astro.props;
-const { id, name, environment, technologies, texts, videos, sampleData } =
+const { id, name, environment, role, technologies, texts, videos, sampleData } =
   project;
 const hasSample = sampleData && videos.some(({ video }) => video);
 const sheet = `/projects/${id}`;
@@ -68,7 +69,11 @@ const both = inBoth(texts);
               <strong>
                 <LocalText key="panel.role" />:
               </strong>{' '}
-              <ProjectText texts={both((t) => t.role)} field="rol" />
+              {role ? (
+                <LocalText key={`role.${role}`} />
+              ) : (
+                <ProjectText texts={{ es: null, en: null }} field="rol" />
+              )}
             </p>
             {technologies.length ? (
               <Tags names={technologies} />

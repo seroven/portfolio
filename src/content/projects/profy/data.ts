@@ -7,7 +7,8 @@ export const data: ProjectData = {
   environment: 'sunset',
   platform: 'mobile',
   technologies: ['Flutter', 'Riverpod', 'SQLite'],
-  status: 'beta',
+  status: 'production',
+  role: 'fullstack',
   sampleData: true,
   links: [],
   videos: [

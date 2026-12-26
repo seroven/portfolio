@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/fbs.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "Architecture and CI/CD"
 phrase: "Flesan Business Suite: 18 apps and a team of almost 10 people in a single codebase."
 problem: "Each complex project took months. And with many people in one repository, a change could touch another app, and GitHub flagged conflicts that did not exist."
 outcome: "The team ships in weeks, and each app moves at its own pace on the same base."

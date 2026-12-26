@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/seima.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Negocio familiar"
-role: "De punta a punta"
 phrase: "Web y app para un negocio de servicios generales, el de mi papá."
 problem: "El negocio necesitaba mostrar sus obras, pero las fotos nunca me llegaban. Una web que dependiera de mí se iba a quedar vieja."
 outcome: "Mi papá subió solo su primera obra y dice que es tan fácil como publicar en Facebook."

@@ -60,7 +60,6 @@ export function writeTexts(text: string, id: string, language: Language) {
     '---',
     NOTICE(id),
     field('provenance', 'procedencia'),
-    field('role', 'rol'),
     field('phrase', 'frase'),
     field('problem', 'problema'),
     field('outcome', 'resultado'),
@@ -123,6 +122,9 @@ const OPTIONS: Record<string, string> = {
   'en beta': 'beta',
   'en desarrollo': 'development',
   retirado: 'retired',
+  'desarrollador fullstack': 'fullstack',
+  'arquitecto y desarrollador fullstack': 'architect',
+  'fundador y desarrollador fullstack': 'founder',
   repositorio: 'repository',
   navegador: 'browser',
   celular: 'phone',
@@ -145,6 +147,7 @@ export function compareData(text: string, data: ProjectData): string[] {
       .map((t) => t.trim())
       .filter(Boolean),
     status: option('situacion') || null,
+    role: option('rol') || null,
     sampleData: value('datos-ficticios') === 'sí',
     // Un enlace sin dirección todavía no se puede publicar.
     links: list('enlace-n-url', (n) => ({

@@ -8,6 +8,7 @@ export const data: ProjectData = {
   platform: 'web',
   technologies: ['React', 'Express', 'Gemini', 'Supabase'],
   status: 'beta',
+  role: 'founder',
   sampleData: true,
   links: [],
   videos: [

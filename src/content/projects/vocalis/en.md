@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/vocalis.md.
 # Se escribe con: npm run projects -- --update
 provenance:
-role:
 phrase:
 problem:
 outcome:

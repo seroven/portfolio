@@ -12,9 +12,7 @@
 - **procedencia**
   - es (Definido): Grupo Flesan
   - en (Definido): Grupo Flesan
-- **rol**
-  - es (Definido): Desarrollo completo
-  - en (Definido): End-to-end development
+- **rol** (Definido; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack): arquitecto y desarrollador fullstack
 - **tecnologias** (Definido; de 1 a 4, separadas por comas): Flutter, Vue, Django, MySQL
 
 ### Enlaces (de 0 a 3)

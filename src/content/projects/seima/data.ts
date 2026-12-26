@@ -8,6 +8,7 @@ export const data: ProjectData = {
   platform: 'both',
   technologies: ['Astro', 'Flutter', 'Express', 'PostgreSQL'],
   status: 'production',
+  role: 'architect',
   sampleData: false,
   links: [{ kind: 'web', url: 'https://seima.com.pe' }],
   videos: [

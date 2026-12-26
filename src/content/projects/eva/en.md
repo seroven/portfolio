@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/eva.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "Lead developer"
 phrase: "Help desk that measures how long each area takes to resolve."
 problem: "The previous tool was expensive, slow and hard to adapt. Every area had to bend to it."
 outcome: "EVA replaced that tool and keeps its history. Each area sees whether it meets its deadlines."

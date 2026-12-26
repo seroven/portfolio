@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/fbs.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "Arquitectura y CI/CD"
 phrase: "Flesan Business Suite: 18 aplicaciones y un equipo de casi 10 personas en un solo código."
 problem: "Cada proyecto complejo tardaba meses. Y al trabajar muchos a la vez en un mismo repositorio, un cambio podía tocar otra aplicación y GitHub marcaba conflictos que no existían."
 outcome: "El equipo entrega en semanas, y cada aplicación avanza a su ritmo sobre la misma base."

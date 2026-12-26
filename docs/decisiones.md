@@ -2,6 +2,10 @@
 
 Cada decisión con su motivo. Lo más reciente va primero.
 
+## 2026-12-26
+
+- **El rol es una lista cerrada de tres cargos, como el estado.** Lo pidió Sebastián: con texto libre, cada ficha lo decía distinto. Son Desarrollador Fullstack, Arquitecto y Desarrollador Fullstack, y Fundador y Desarrollador Fullstack. Cuándo va cada rol y cada estado está en la plantilla.
+
 ## 2026-12-25
 
 - **La ficha de FBS muestra cómo trabaja el equipo, no sus pantallas.** Lo valioso es que muchas aplicaciones avancen a la vez sin pisarse. Su mapa es la excepción: sigue un cambio desde que se programa hasta que se publica. Reemplaza lo decidido antes para el ERP, que era mostrar el sistema en uso.

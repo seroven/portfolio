@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/profy.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Personal"
-role: "Idea, diseño y desarrollo"
 phrase: "Proformas armadas en el celular y entregadas en un PDF presentable."
 problem: "Mi padre mostraba sus cotizaciones en el bloc de notas. Necesitaba una forma sencilla de armarlas y algo presentable para sus clientes."
 outcome: "Mi padre la usa actualmente: arma sus proformas en el celular y las entrega en PDF. Ya no tiene que mostrarlas en el bloc de notas."

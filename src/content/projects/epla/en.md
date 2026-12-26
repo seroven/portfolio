@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/epla.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "End-to-end development"
 phrase: "Flags hazards on building sites and tracks them until fixed."
 problem: "Health and Safety logged hazards in Excel and an older system full of errors."
 outcome: "EPLA replaced both and keeps the history. Every report shows risk, deadline and people in charge."

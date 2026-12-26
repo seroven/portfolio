@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/taskia.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Personal"
-role: "Idea, diseño y desarrollo"
 phrase: "Tutor de estudio con IA para niños: guía con pistas, por chat o por voz."
 problem: "Un niño con una duda no siempre tiene a quién preguntar, y muchas familias no pueden pagar un profesor particular. Una IA común le daría la tarea ya resuelta."
 outcome: "Mi hermano fue el usuario piloto. Conversaba los temas con Taskia, repetía los desafíos hasta sacar la mejor nota y sus calificaciones mejoraron."

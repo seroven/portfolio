@@ -35,17 +35,13 @@ Reglas
 - **plataforma** (Falta; opciones: web, móvil, web y móvil):
   <!-- Ejemplo: web y móvil -->
 - **situacion** (Falta; opciones: en producción, en beta, en desarrollo, retirado):
-  <!-- Estado real del producto hoy. Ejemplo: en beta -->
+  <!-- En producción: alguien la usa de verdad, aunque sea una persona. En beta: funciona, pero sigue en pruebas. En desarrollo: todavía no se puede usar completa. Retirado: ya no se usa. Ejemplo: en beta -->
 - **procedencia**
   - es (Falta):
   - en (Falta):
   <!-- De dónde salió. Ejemplo: Personal / Personal -->
-- **rol**
-  - es (Falta):
-  - en (Falta):
-
-  <!-- Qué hizo Sebastián, sin exagerar. Ejemplo: Diseño y desarrollo / Design and development -->
-
+- **rol** (Falta; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack):
+  <!-- Desarrollador fullstack: un producto propio que construyó entero. Arquitecto: además definió la arquitectura, para una empresa o un cliente. Fundador: un producto propio pensado para lanzarse al público. Ejemplo: desarrollador fullstack -->
 - **tecnologias** (Falta; de 1 a 4, separadas por comas):
   <!-- Las principales, para la lámina de la landing. Solo nombres propios, que no se traducen. Ejemplo: Flutter, PostgreSQL -->
 

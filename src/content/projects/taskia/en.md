@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/taskia.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Personal"
-role: "Idea, design and development"
 phrase: "An AI study tutor for kids: it guides with hints, by chat or by voice."
 problem: "A kid with a question does not always have someone to ask, and many families cannot afford a private tutor. A regular AI would just hand over the solved homework."
 outcome: "My brother was the pilot user. He talked topics through with Taskia, retried challenges until he got the top score, and his grades improved."

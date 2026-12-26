@@ -8,6 +8,7 @@ export const data: ProjectData = {
   platform: 'web',
   technologies: [],
   status: null,
+  role: 'fullstack',
   sampleData: false,
   links: [],
   videos: [{ device: 'browser', file: null }],

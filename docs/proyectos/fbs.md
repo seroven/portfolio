@@ -12,9 +12,7 @@
 - **procedencia**
   - es (Definido): Grupo Flesan
   - en (Definido): Grupo Flesan
-- **rol**
-  - es (Definido): Arquitectura y CI/CD
-  - en (Definido): Architecture and CI/CD
+- **rol** (Definido; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack): arquitecto y desarrollador fullstack
 - **tecnologias** (Definido; de 1 a 4, separadas por comas): React, Express, TypeScript, GitHub Actions
 
 ### Enlaces (de 0 a 3)

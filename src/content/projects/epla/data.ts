@@ -8,6 +8,7 @@ export const data: ProjectData = {
   platform: 'both',
   technologies: ['Flutter', 'Vue', 'Django', 'MySQL'],
   status: 'production',
+  role: 'architect',
   sampleData: true,
   links: [],
   videos: [

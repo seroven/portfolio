@@ -12,9 +12,7 @@
 - **procedencia**
   - es (Definido): Personal
   - en (Definido): Personal
-- **rol**
-  - es (Definido): Idea, diseño y desarrollo
-  - en (Definido): Idea, design and development
+- **rol** (Definido; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack): fundador y desarrollador fullstack
 - **tecnologias** (Definido; de 1 a 4, separadas por comas): React, Express, Gemini, Supabase
 
 ### Enlaces (de 0 a 3)

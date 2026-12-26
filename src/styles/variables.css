@@ -102,6 +102,7 @@
   --text-brand-phone: min(20px, 4.55vw);
   --text-menu: 38px;
   --text-block: 25px;
+  --text-fact: var(--text-block);
   --text-block-small: 21px;
   --text-step-number: 40px;
   --text-label: 14px;
@@ -167,6 +168,7 @@
     --text-panel: 16.5px;
     --text-featured: 21px;
     --text-block: 20px;
+    --text-fact: min(20px, 5.3vw);
     --text-block-small: 18px;
   }
 }

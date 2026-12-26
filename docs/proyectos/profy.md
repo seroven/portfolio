@@ -8,13 +8,11 @@
 - **orden** (Definido; número): 7
 - **ambiente** (Definido; opciones: día, hielo blanco, ventisca, atardecer, noche): atardecer
 - **plataforma** (Definido; opciones: web, móvil, web y móvil): móvil
-- **situacion** (Definido; opciones: en producción, en beta, en desarrollo, retirado): en beta
+- **situacion** (Definido; opciones: en producción, en beta, en desarrollo, retirado): en producción
 - **procedencia**
   - es (Definido): Personal
   - en (Definido): Personal
-- **rol**
-  - es (Definido): Idea, diseño y desarrollo
-  - en (Definido): Idea, design and development
+- **rol** (Definido; opciones: desarrollador fullstack, arquitecto y desarrollador fullstack, fundador y desarrollador fullstack): desarrollador fullstack
 - **tecnologias** (Definido; de 1 a 4, separadas por comas): Flutter, Riverpod, SQLite
 
 ### Enlaces (de 0 a 3)

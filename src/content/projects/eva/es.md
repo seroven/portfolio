@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/eva.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "Desarrollador principal"
 phrase: "Mesa de ayuda que mide cuánto tarda cada área en resolver."
 problem: "La herramienta anterior era costosa, lenta y casi no se podía adaptar. Cada área tenía que acomodarse a ella."
 outcome: "EVA reemplazó esa herramienta y conserva su historial. Cada área ve si cumple sus plazos."

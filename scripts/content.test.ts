@@ -39,7 +39,6 @@ const sample: ProjectData = {
 const pair = { title: 'a', text: 'b' };
 const texts: ProjectTexts = {
   provenance: 'Personal',
-  role: null,
   phrase: 'Una frase',
   problem: null,
   outcome: null,
@@ -103,6 +102,10 @@ test('los datos comunes también se revisan', () => {
   assert.match(
     messages({ ...epla, links }, dataSchema as never).join(),
     /https/,
+  );
+  assert.match(
+    messages({ ...epla, role: 'otro' }, dataSchema as never).join(),
+    /^role: /,
   );
 });
 

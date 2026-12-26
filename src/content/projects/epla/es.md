@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/epla.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Grupo Flesan"
-role: "Desarrollo completo"
 phrase: "Avisa de riesgos en obra y los sigue hasta resolverlos."
 problem: "Seguridad y Salud registraba los riesgos entre Excel y un sistema con demasiados errores."
 outcome: "EPLA reemplazó a ambos y conserva el historial. Cada reporte muestra riesgo, plazo y responsables."

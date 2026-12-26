@@ -2,7 +2,6 @@
 # No editar: sale de docs/proyectos/seima.md.
 # Se escribe con: npm run projects -- --update
 provenance: "Family business"
-role: "End to end"
 phrase: "Site and app for a building and finishing business: my dad's."
 problem: "The business needed to show its work, but the photos never reached me. A site that relied on me would go stale."
 outcome: "My dad uploaded his first job on his own and says it is as easy as posting on Facebook."
