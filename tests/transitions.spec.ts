@@ -377,70 +377,74 @@ test.describe('language', () => {
 test.describe('solo Chromium', () => {
   test.skip(({ browserName }) => browserName !== 'chromium');
 
-  test('no hay destellos en ningún cuadro', async ({ page, context }) => {
-    // Un fondo magenta delata cualquier instante en que la escena no cubra.
-    await page.addInitScript(() => {
-      // También el de espera, que si no taparía el hueco.
-      const put = () => {
-        for (const e of document.querySelectorAll<HTMLElement>(
-          'html, .backdrop',
-        )) {
-          e.style.setProperty('background', '#ff00ff', 'important');
+  test(
+    'no hay destellos en ningún cuadro',
+    { tag: '@gpu' },
+    async ({ page, context }) => {
+      // Un fondo magenta delata cualquier instante en que la escena no cubra.
+      await page.addInitScript(() => {
+        // También el de espera, que si no taparía el hueco.
+        const put = () => {
+          for (const e of document.querySelectorAll<HTMLElement>(
+            'html, .backdrop',
+          )) {
+            e.style.setProperty('background', '#ff00ff', 'important');
+          }
+        };
+        document.addEventListener('DOMContentLoaded', put);
+        document.addEventListener('astro:after-swap', put);
+      });
+      await page.goto('/lab/projects');
+      await sceneReady(page);
+      await running(page);
+      // La primera vez la escena entra con un fundido, que deja ver el fondo.
+      await expect
+        .poll(() =>
+          page
+            .locator('canvas[data-scene]')
+            .evaluate((canvas) => canvas.getAnimations().length),
+        )
+        .toBe(0);
+
+      const cdp = await context.newCDPSession(page);
+      const frames: string[] = [];
+      cdp.on('Page.screencastFrame', ({ data, sessionId }) => {
+        frames.push(data);
+        void cdp.send('Page.screencastFrameAck', { sessionId });
+      });
+      await cdp.send('Page.startScreencast', { format: 'png', maxWidth: 640 });
+      await page.getByRole('link', { name: 'Ver EPLA' }).click();
+      await expect(page).toHaveURL('/lab/projects/epla');
+      await page.waitForTimeout(900);
+      await page.goBack();
+      await expect(page).toHaveURL('/lab/projects');
+      await page.waitForTimeout(900);
+      await cdp.send('Page.stopScreencast');
+
+      const worst = await page.evaluate(async (list) => {
+        let maximum = 0;
+        for (const png of list) {
+          const image = await createImageBitmap(
+            await (await fetch(`data:image/png;base64,${png}`)).blob(),
+          );
+          const canvas = new OffscreenCanvas(image.width, image.height);
+          const ctx = canvas.getContext('2d')!;
+          ctx.drawImage(image, 0, 0);
+          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          let bad = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const green = data[i + 1]!;
+            if (data[i]! - green > 60 && data[i + 2]! - green > 60) bad++;
+          }
+          maximum = Math.max(maximum, bad / (data.length / 4));
         }
-      };
-      document.addEventListener('DOMContentLoaded', put);
-      document.addEventListener('astro:after-swap', put);
-    });
-    await page.goto('/lab/projects');
-    await sceneReady(page);
-    await running(page);
-    // La primera vez la escena entra con un fundido, que deja ver el fondo.
-    await expect
-      .poll(() =>
-        page
-          .locator('canvas[data-scene]')
-          .evaluate((canvas) => canvas.getAnimations().length),
-      )
-      .toBe(0);
+        return maximum;
+      }, frames);
 
-    const cdp = await context.newCDPSession(page);
-    const frames: string[] = [];
-    cdp.on('Page.screencastFrame', ({ data, sessionId }) => {
-      frames.push(data);
-      void cdp.send('Page.screencastFrameAck', { sessionId });
-    });
-    await cdp.send('Page.startScreencast', { format: 'png', maxWidth: 640 });
-    await page.getByRole('link', { name: 'Ver EPLA' }).click();
-    await expect(page).toHaveURL('/lab/projects/epla');
-    await page.waitForTimeout(900);
-    await page.goBack();
-    await expect(page).toHaveURL('/lab/projects');
-    await page.waitForTimeout(900);
-    await cdp.send('Page.stopScreencast');
-
-    const worst = await page.evaluate(async (list) => {
-      let maximum = 0;
-      for (const png of list) {
-        const image = await createImageBitmap(
-          await (await fetch(`data:image/png;base64,${png}`)).blob(),
-        );
-        const canvas = new OffscreenCanvas(image.width, image.height);
-        const ctx = canvas.getContext('2d')!;
-        ctx.drawImage(image, 0, 0);
-        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        let bad = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          const green = data[i + 1]!;
-          if (data[i]! - green > 60 && data[i + 2]! - green > 60) bad++;
-        }
-        maximum = Math.max(maximum, bad / (data.length / 4));
-      }
-      return maximum;
-    }, frames);
-
-    expect(frames.length).toBeGreaterThan(15);
-    expect(worst).toBeLessThan(0.001);
-  });
+      expect(frames.length).toBeGreaterThan(15);
+      expect(worst).toBeLessThan(0.001);
+    },
+  );
 
   test('20 navegaciones no acumulan memoria', async ({
     page,

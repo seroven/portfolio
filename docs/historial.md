@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **GitHub revisa cada subida a `staging`.** Código, documentos, compilación de producción y pruebas en 12 máquinas a la vez. Las que cuentan cuadros llevan `@gpu` y solo corren en una computadora con tarjeta gráfica. Toca `.github/workflows/ci.yml` y `playwright.config.ts`.
+- **En celulares de 351 a 400 píxeles, el botón "Cerrar" del menú ya no pierde su margen**, y en uno chico echado las habilidades en inglés entran completas. Lo encontró la primera pasada en Linux, donde el texto mide un poco más. Toca `NavBar`, `Level` y `variables.css`.
 - **Solo la rama `production` sale en buscadores.** Cloudflare da las mismas variables a todas las ramas, así que `staging` también quedaba visible. Toca `src/deployment.ts`.
 - **El sitio está publicado en seroven.dev.** Seroven pasa a "En producción" y suma su enlace. Toca `docs/proyectos/seroven.md` y `src/content/projects/seroven`.
 - **El mapa de Seroven dice dónde se publica: Cloudflare.** Era la última tecnología "Por confirmar", así que ya se puede compilar con `DEPLOYMENT=production`. La prueba de ese texto pasa a `/lab/sheet/phone`. Toca `docs/proyectos/seroven.md`, `src/content/projects/seroven` y `tests/map.spec.ts`.

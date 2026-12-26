@@ -210,42 +210,47 @@ test('la siguiente ficha empuja a la anterior y su nombre pasa a encabezado', as
   expect(await seen(page)).toEqual(['encima new', 'ice', 'salientes 1']);
 });
 
-test('las dos páginas siguen vivas durante el cambio', async ({ page }) => {
-  await page.goto('/projects');
-  const signature = () =>
-    page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>(
-        '[data-outgoing] canvas, [data-cinema] canvas',
-      )!;
-      const { width, height } = canvas;
-      const { data } = canvas
-        .getContext('2d')!
-        .getImageData(0, 0, width, height);
-      let sum = 0;
-      for (let i = 0; i < data.length; i += 37) sum = (sum * 31 + data[i]!) | 0;
-      return sum;
+test(
+  'las dos páginas siguen vivas durante el cambio',
+  { tag: '@gpu' },
+  async ({ page }) => {
+    await page.goto('/projects');
+    const signature = () =>
+      page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>(
+          '[data-outgoing] canvas, [data-cinema] canvas',
+        )!;
+        const { width, height } = canvas;
+        const { data } = canvas
+          .getContext('2d')!
+          .getImageData(0, 0, width, height);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 37)
+          sum = (sum * 31 + data[i]!) | 0;
+        return sum;
+      });
+    await expect.poll(signature, { timeout: 15_000 }).not.toBe(0);
+    await page.waitForTimeout(800);
+    await tap(page, '[data-row="epla"]');
+    await page.locator('[data-outgoing]').waitFor({ state: 'attached' });
+    const frames = await page.evaluate(async () => {
+      const distinct = new Set<string>();
+      let box = document.querySelector('[data-outgoing]');
+      while (box) {
+        const { width, left } = box
+          .querySelector('[data-screen]')!
+          .getBoundingClientRect();
+        distinct.add(`${Math.round(width)} ${Math.round(left)}`);
+        await new Promise(requestAnimationFrame);
+        box = document.querySelector('[data-outgoing]');
+      }
+      return distinct.size;
     });
-  await expect.poll(signature, { timeout: 15_000 }).not.toBe(0);
-  await page.waitForTimeout(800);
-  await tap(page, '[data-row="epla"]');
-  await page.locator('[data-outgoing]').waitFor({ state: 'attached' });
-  const frames = await page.evaluate(async () => {
-    const distinct = new Set<string>();
-    let box = document.querySelector('[data-outgoing]');
-    while (box) {
-      const { width, left } = box
-        .querySelector('[data-screen]')!
-        .getBoundingClientRect();
-      distinct.add(`${Math.round(width)} ${Math.round(left)}`);
-      await new Promise(requestAnimationFrame);
-      box = document.querySelector('[data-outgoing]');
-    }
-    return distinct.size;
-  });
-  // La cámara movió la pantalla del cine que se iba.
-  expect(frames).toBeGreaterThan(4);
-  await clean(page);
-});
+    // La cámara movió la pantalla del cine que se iba.
+    expect(frames).toBeGreaterThan(4);
+    await clean(page);
+  },
+);
 
 for (const wait of [30, 120, 300, 600, 900]) {
   test(`arrepentirse a los ${wait} ms no deja restos`, async ({ page }) => {
@@ -560,67 +565,67 @@ test('el video llena su marco, venga de donde venga', async ({ page }) => {
   await fills();
 });
 
-test('no hay destellos en ningún cuadro', async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.skip(browserName !== 'chromium');
-  test.slow();
-  // Un fondo magenta delata cualquier hueco entre las dos páginas.
-  await page.addInitScript(() => {
-    const put = () =>
-      document.documentElement.style.setProperty(
-        'background',
-        '#ff00ff',
-        'important',
-      );
-    document.addEventListener('DOMContentLoaded', put);
-    document.addEventListener('astro:after-swap', put);
-  });
-  await page.goto('/');
-  await goToPanel(page, 'epla');
-  await page.waitForTimeout(6000);
-  const cdp = await context.newCDPSession(page);
-  const frames: string[] = [];
-  cdp.on('Page.screencastFrame', ({ data, sessionId }) => {
-    frames.push(data);
-    void cdp.send('Page.screencastFrameAck', { sessionId });
-  });
-  await cdp.send('Page.startScreencast', { format: 'png', maxWidth: 480 });
-  await tap(page, '#epla .actions a');
-  await expect(page).toHaveURL('/projects/epla');
-  await clean(page);
-  await tap(page, 'main header a[href="/projects"]');
-  await expect(page).toHaveURL('/projects');
-  await clean(page);
-  await page.goBack();
-  await expect(page).toHaveURL('/projects/epla');
-  await clean(page);
-  await page.goBack();
-  await expect(page).toHaveURL('/');
-  await clean(page);
-  await cdp.send('Page.stopScreencast');
+test(
+  'no hay destellos en ningún cuadro',
+  { tag: '@gpu' },
+  async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium');
+    test.slow();
+    // Un fondo magenta delata cualquier hueco entre las dos páginas.
+    await page.addInitScript(() => {
+      const put = () =>
+        document.documentElement.style.setProperty(
+          'background',
+          '#ff00ff',
+          'important',
+        );
+      document.addEventListener('DOMContentLoaded', put);
+      document.addEventListener('astro:after-swap', put);
+    });
+    await page.goto('/');
+    await goToPanel(page, 'epla');
+    await page.waitForTimeout(6000);
+    const cdp = await context.newCDPSession(page);
+    const frames: string[] = [];
+    cdp.on('Page.screencastFrame', ({ data, sessionId }) => {
+      frames.push(data);
+      void cdp.send('Page.screencastFrameAck', { sessionId });
+    });
+    await cdp.send('Page.startScreencast', { format: 'png', maxWidth: 480 });
+    await tap(page, '#epla .actions a');
+    await expect(page).toHaveURL('/projects/epla');
+    await clean(page);
+    await tap(page, 'main header a[href="/projects"]');
+    await expect(page).toHaveURL('/projects');
+    await clean(page);
+    await page.goBack();
+    await expect(page).toHaveURL('/projects/epla');
+    await clean(page);
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+    await clean(page);
+    await cdp.send('Page.stopScreencast');
 
-  const worst = await page.evaluate(async (list) => {
-    let maximum = 0;
-    for (const png of list) {
-      const image = await createImageBitmap(
-        await (await fetch(`data:image/png;base64,${png}`)).blob(),
-      );
-      const canvas = new OffscreenCanvas(image.width, image.height);
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(image, 0, 0);
-      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      let bad = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        const green = data[i + 1]!;
-        if (data[i]! - green > 60 && data[i + 2]! - green > 60) bad++;
+    const worst = await page.evaluate(async (list) => {
+      let maximum = 0;
+      for (const png of list) {
+        const image = await createImageBitmap(
+          await (await fetch(`data:image/png;base64,${png}`)).blob(),
+        );
+        const canvas = new OffscreenCanvas(image.width, image.height);
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(image, 0, 0);
+        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let bad = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const green = data[i + 1]!;
+          if (data[i]! - green > 60 && data[i + 2]! - green > 60) bad++;
+        }
+        maximum = Math.max(maximum, bad / (data.length / 4));
       }
-      maximum = Math.max(maximum, bad / (data.length / 4));
-    }
-    return maximum;
-  }, frames);
-  expect(frames.length).toBeGreaterThan(15);
-  expect(worst).toBeLessThan(0.001);
-});
+      return maximum;
+    }, frames);
+    expect(frames.length).toBeGreaterThan(15);
+    expect(worst).toBeLessThan(0.001);
+  },
+);

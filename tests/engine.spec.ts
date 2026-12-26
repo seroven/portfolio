@@ -237,32 +237,34 @@ for (const { ms, saves } of [
   { ms: 25, saves: false },
   { ms: 60, saves: true },
 ]) {
-  test(`con cuadros de ${ms} ms ${saves ? 'drops' : 'no baja'} la resolución`, async ({
-    page,
-  }) => {
-    // El motor cree que cada cuadro tarda eso, tarde lo que tarde de verdad.
-    await page.addInitScript((step) => {
-      const ask = window.requestAnimationFrame.bind(window);
-      let clock = 5000;
-      let last = 0;
-      window.requestAnimationFrame = (task) =>
-        ask((real) => {
-          if (real !== last) clock += step;
-          last = real;
-          task(clock);
-        });
-    }, ms);
-    await expand(page, 'scene=shore&project=epla&ambient=day');
-    const width = () =>
-      page
-        .locator('[data-lab] canvas')
-        .evaluate((canvas: HTMLCanvasElement) => canvas.width);
-    const onStart = await width();
-    await expect
-      .poll(() => page.evaluate(() => window.lab!.measure().frames))
-      // Bastan 82 cuadros lentos para bajarla.
-      .toBeGreaterThan(120);
-    if (saves) expect(await width()).toBeLessThan(onStart);
-    else expect(await width()).toBe(onStart);
-  });
+  test(
+    `con cuadros de ${ms} ms ${saves ? 'drops' : 'no baja'} la resolución`,
+    { tag: '@gpu' },
+    async ({ page }) => {
+      // El motor cree que cada cuadro tarda eso, tarde lo que tarde de verdad.
+      await page.addInitScript((step) => {
+        const ask = window.requestAnimationFrame.bind(window);
+        let clock = 5000;
+        let last = 0;
+        window.requestAnimationFrame = (task) =>
+          ask((real) => {
+            if (real !== last) clock += step;
+            last = real;
+            task(clock);
+          });
+      }, ms);
+      await expand(page, 'scene=shore&project=epla&ambient=day');
+      const width = () =>
+        page
+          .locator('[data-lab] canvas')
+          .evaluate((canvas: HTMLCanvasElement) => canvas.width);
+      const onStart = await width();
+      await expect
+        .poll(() => page.evaluate(() => window.lab!.measure().frames))
+        // Bastan 82 cuadros lentos para bajarla.
+        .toBeGreaterThan(120);
+      if (saves) expect(await width()).toBeLessThan(onStart);
+      else expect(await width()).toBe(onStart);
+    },
+  );
 }

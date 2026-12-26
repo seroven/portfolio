@@ -12,6 +12,10 @@ export default defineConfig({
   fullyParallel: true,
   snapshotPathTemplate: 'tests/snapshots/{projectName}/{arg}{ext}',
   forbidOnly: !!process.env.CI,
+  // GitHub no tiene tarjeta gráfica: ahí no se puede contar cuadros. Las que
+  // lo hacen llevan `@gpu` y corren en una computadora de verdad.
+  grepInvert: process.env.CI ? /@gpu/ : undefined,
+  retries: process.env.CI ? 1 : 0,
   use: { baseURL: url },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
@@ -19,7 +23,11 @@ export default defineConfig({
     {
       name: 'firefox',
       testMatch: /(changes|transitions|language-change|navigation)\.spec\.ts/,
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        // En Linux, sin tarjeta gráfica, Firefox apaga el 3D si no se le pide.
+        launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
+      },
     },
     {
       name: 'iphone',
