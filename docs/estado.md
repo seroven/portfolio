@@ -10,9 +10,8 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Aprobar la escena de Seroven, que es este mismo sitio
-2. Lo que falta de Idiomas, junto con los textos de cada proyecto
-3. Preparar el despliegue
+1. Lo que falta de Idiomas, junto con los textos de cada proyecto
+2. Preparar el despliegue
 
 ## Proyectos
 
@@ -25,7 +24,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 | 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
 | 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida       |
 | 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas |
-| 6     | [Seroven](proyectos/seroven.md) | Textos, mapa, medios y escena                         | Aprobar la escena; despliegue, cuando se publique          |
+| 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Aprobado. Su despliegue, cuando se publique                |
 | 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace                  |
 
 ## Pendiente de otras tareas

@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **Seroven aprobado.** Toca `docs/estado.md`.
 - **Seroven completo, salvo el despliegue.** Escena propia de día (pingüinos y un robotito arman en maqueta el iceberg de la portada), 4 videos y 8 capturas grabados en este mismo sitio. Toca `docs/proyectos/seroven.md`, `src/content/projects/seroven`, `src/environments/seroven`, sus imágenes fijas y `tests/sheet.spec.ts`.
 - **Con menos movimiento, la escena de cada ficha ya no queda tapada por el video.** La cámara decide su lugar al dibujar y ahí solo se dibujaba un cuadro, así que salía en el centro. Pasaba en las 7 fichas, en sus imágenes fijas y en las de compartir, que se rehicieron. Toca `src/engine/engine.ts` y `src/engine/core/scene.ts`.
 - **Las capturas del mapa ya no dependen del texto que tengan encima.** En celular salían corridas un píxel al cambiar un texto. Toca `tests/scenes.spec.ts` y las capturas.
