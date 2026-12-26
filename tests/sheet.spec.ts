@@ -462,7 +462,7 @@ test('las capturas también se deslizan', async ({ page }) => {
 });
 
 test('las fichas sin varios medios no llevan controles', async ({ page }) => {
-  for (const route of ['/projects/taskia', '/lab/sheet/full']) {
+  for (const route of ['/projects/vocalis', '/lab/sheet/full']) {
     await page.goto(route);
     await expect(page.locator('[data-playlist], [data-gallery]')).toHaveCount(
       0,

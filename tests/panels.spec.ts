@@ -99,7 +99,7 @@ test('la nota de datos ficticios sale donde corresponde', async ({ page }) => {
     ['fbs', 1],
     ['eva', 1],
     ['seima', 0],
-    ['taskia', 0],
+    ['taskia', 1],
   ] as const) {
     await expect(panel(page, id).locator(note), id).toHaveCount(amount);
   }

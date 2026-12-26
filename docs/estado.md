@@ -10,9 +10,10 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Completar Taskia, Vocalis y Profy
-2. Lo que falta de Idiomas, junto con los textos de cada proyecto
-3. Preparar el despliegue
+1. Visto bueno de Taskia
+2. Completar Vocalis y Profy
+3. Lo que falta de Idiomas, junto con los textos de cada proyecto
+4. Preparar el despliegue
 
 ## Proyectos
 
@@ -24,7 +25,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 | 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
 | 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
 | 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida        |
-| 5     | [Taskia](proyectos/taskia.md)   | Ambientación, textos, cifras y mapa                   | Fuente de las cifras y si lleva enlace                      |
+| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | El visto bueno. No lleva cifras ni enlace: está en pruebas  |
 | 6     | [Vocalis](proyectos/vocalis.md) | Escena, decisiones y mapa                             | Situación, problema, resultado, enlace y confirmar ambiente |
 | 7     | [Profy](proyectos/profy.md)     | Escena, decisiones, funciones y mapa                  | Lo mismo que Vocalis, y sus tecnologías                     |
 
@@ -47,10 +48,10 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 6). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
-- Salvo EPLA, FBS, EVA y SEIMA, las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media`, con varios.
+- Vocalis y Profy tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media`, con varios.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
-- Las capas de arquitectura de los 7 proyectos salen de lo que ya decía el mapa: falta comprobarlas en su código. El despliegue falta en Vocalis y Profy; Taskia lo tiene, pero sin isla.
+- Las capas de arquitectura de Vocalis y Profy salen de lo que ya decía el mapa: falta comprobarlas en su código, y les falta el despliegue.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 
 ## Bloqueado

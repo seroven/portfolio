@@ -1,64 +1,104 @@
 ---
 # No editar: sale de docs/proyectos/taskia.md.
 # Se escribe con: npm run projects -- --update
-provenance:
-role:
-phrase:
-problem:
-outcome:
+provenance: "Personal"
+role: "Idea, design and development"
+phrase: "An AI study tutor for kids: it guides with hints, by chat or by voice."
+problem: "A kid with a question does not always have someone to ask, and many families cannot afford a private tutor. A regular AI would just hand over the solved homework."
+outcome: "I wanted the AI to draw exercises on a whiteboard. The images were inconsistent, so I removed it: with kids, I prefer fewer features and fewer mistakes."
 decisions:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
+  - title: "Hints, not answers"
+    text: "The tutor asks and guides step by step. If it solves the exercise internally, it does not tell the kid."
+  - title: "The AI cannot pass a task alone"
+    text: "The server requires at least 6 replies from the kid before closing a task, plus one for each mistake."
+  - title: "Short memory"
+    text: "Each message carries a summary, not the whole chat: it uses fewer tokens and keeps the thread."
 features:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
-stats:
-  - figure:
-    text:
-  - figure:
-    text:
+  - title: "Study with hints"
+    text: "Kids type, talk or send a photo of their notebook, and Taskia replies with questions."
+  - title: "Learn a topic"
+    text: "Each world is a solar system: courses are planets and topics are their moons."
+  - title: "Challenges"
+    text: "The AI writes questions only from what the kid has studied, and grades at the end."
+  - title: "Study as a team"
+    text: "Each crew earns experience by studying, levels up and builds its ship."
+  - title: "Family support"
+    text: "An adult sees the progress and asks how it went, without reading the kid’s chat."
+stats: []
 islands:
   "web":
-    name:
-    technology:
-    feature:
+    name: "Study web app"
+    technology: "React"
+    feature: "Study, worlds, crew and the family panel."
   "api":
-    name:
-    technology:
-    feature:
+    name: "API"
+    technology: "Express · TypeScript"
+    feature: "Builds each AI request and decides when a task is closed."
   "ia":
-    name:
-    technology:
-    feature:
+    name: "Tutor"
+    technology: "Gemini"
+    feature: "Gives hints, writes challenges, transcribes and reads aloud."
   "fot":
-    name:
-    technology:
-    feature:
+    name: "Photos"
+    technology: "Cloudinary"
+    feature: "The notebook photos the kid sends."
   "db":
-    name:
-    technology:
-    feature:
+    name: "Database"
+    technology: "PostgreSQL · Supabase"
+    feature: "Progress, summaries and AI usage per user."
+  "res":
+    name: "Daily summary"
+    technology: "GitHub Actions"
+    feature: "Every night it sums up the kid’s day for the family."
 steps:
-  - null
-  - null
-  - null
-  - null
+  - "The kid types, talks or sends a photo."
+  - "The tutor gets the question and a short summary."
+  - "A hint comes back, not the solution."
+  - "At night, the day is summed up for the family."
 videos:
-  - title:
-    altText:
+  - title: "A day in Taskia"
+    altText: "From home, the kid opens today’s tasks and starts studying one on fractions."
+  - title: "Step-by-step hints"
+    altText: "The kid wants to add 1/2 and 1/4, and the tutor replies with questions until they work it out."
+  - title: "Study by talking"
+    altText: "The kid taps the circle and explains photosynthesis out loud; the tutor listens and asks for more."
+  - title: "Once they get it"
+    altText: "The kid explains how to add fractions in their own words, and the task is done, with experience earned."
+  - title: "A world of topics"
+    altText: "A world opens as a solar system; entering a planet shows its topics as moons."
+  - title: "A challenge"
+    altText: "The AI prepares five questions about the planets; the kid answers and sees the result."
+  - title: "The team’s ship"
+    altText: "The captain changes the hull, colors and aura of the crew’s ship."
+  - title: "How today went"
+    altText: "An adult asks how the kid did today and how to help, next to their progress."
 screenshots:
-  - title:
-    altText:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "Hints, not answers"
+    altText: "The tutor replies with questions while the kid adds two fractions."
+  - title: "A notebook photo"
+    altText: "The kid sends a photo of the exercise and the tutor points out where to look again."
+  - title: "By voice too"
+    altText: "The tutor listens while the kid explains a topic out loud."
+  - title: "Task done"
+    altText: "The task closes when the kid explains what they learned, and earns experience."
+  - title: "Today’s tasks"
+    altText: "The Camp gathers today’s tasks: some with the tutor’s help and some without."
+  - title: "Courses as planets"
+    altText: "A world with three courses orbiting its sun, each with its progress."
+  - title: "Topics as moons"
+    altText: "The moons of a course light up as the kid masters each topic."
+  - title: "Worlds of their own"
+    altText: "The worlds the kid created, with the progress of each."
+  - title: "One question"
+    altText: "A multiple-choice question about the planets, with the challenge progress."
+  - title: "The result"
+    altText: "At the end, each question shows the kid’s answer and the right one."
+  - title: "The ship and its crew"
+    altText: "A crew’s ship in the galaxy, with its level and its made-up members."
+  - title: "A ship of their own"
+    altText: "The ship editor, with the auras the crew has unlocked."
+  - title: "Weekly ranking"
+    altText: "This week’s crews, ranked by the experience they earned."
+  - title: "The family panel"
+    altText: "An adult chats about the kid’s day, next to their level and crew."
 ---
