@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Las capturas de la orilla ya no dependen del contenido.** La orilla se apoya en el borde de la cabecera, que crece con los controles de los videos; la prueba la mide siempre igual. Al arreglarlo salió que la captura del mapa de EPLA en celular seguía siendo la del prototipo, y se rehízo. Toca `tests/scenes.spec.ts` y las capturas.
+- **SEIMA completa.** Textos en los dos idiomas, 5 funciones, 7 videos (4 web y 3 de la app) y 12 capturas. El mapa suma los avisos al celular y cuenta también el camino de un pedido. Las obras son las que ya se ven en su web; los pedidos, inventados. La prueba de la tecnología sin dato pasa a Profy. Toca `docs/proyectos/seima.md`, `src/content/projects/seima` y `tests/map.spec.ts`.
 - **EPLA aprobada.** Queda confirmado que el bot de WhatsApp usa IA y que es un proyecto aparte: por eso Experiencia lo menciona y el mapa de EPLA no tiene isla de IA. Toca `docs/proyectos/epla.md` y `docs/estado.md`.
 - **El video en grande ya no saca una segunda barra de desplazamiento.** Los controles con flechas medían 5 px más de lo reservado. Toca `VideoViewer.astro` y `tests/sheet.spec.ts`.
 - **Los proyectos principales llegan a 5 funciones y 350 palabras.** Los secundarios siguen en 3 y 250. Se aplica primero en EPLA, que suma "Reportar sin señal" y "Reportes flash", 3 videos y 8 capturas; los de la app van más despacio. Toca la plantilla, los 7 documentos, `scripts/document.ts`, `src/projects`, `Features` y `/lab/sheet`.

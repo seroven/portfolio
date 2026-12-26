@@ -1,66 +1,102 @@
 ---
 # No editar: sale de docs/proyectos/seima.md.
 # Se escribe con: npm run projects -- --update
-provenance:
-role:
-phrase:
-problem:
-outcome:
+provenance: "Family business"
+role: "End to end"
+phrase: "Site and app for a building and finishing business: my dad's."
+problem: "The business needed to show its work, but the photos never reached me. A site that relied on me would go stale."
+outcome: "My dad uploaded his first job on his own and says it is as easy as posting on Facebook."
 decisions:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
+  - title: "Not depending on me"
+    text: "My dad publishes with his own app, on the phone that already has the photos."
+  - title: "A site that rebuilds itself"
+    text: "Pages are built ahead so they load fast, and every new job builds them again."
+  - title: "Questions he can edit"
+    text: "The services and questions in the quote form are changed in the app, with no code."
 features:
-  - title:
-    text:
-  - title:
-    text:
-  - title:
-    text:
+  - title: "Publish from the phone"
+    text: "The app guides each job through six steps and says what is missing before it goes live."
+  - title: "Before and after"
+    text: "Drag a line to compare the job, then follow its story stage by stage."
+  - title: "Catalog of jobs"
+    text: "Filter it by room, or get in by tapping a part of the house on the home page."
+  - title: "Guided quote"
+    text: "The questions change with the type of work, and the summary builds up alongside."
+  - title: "Answer every request"
+    text: "An alert reaches the phone with what the client needs, ready to message or call."
 stats: []
 islands:
   "app":
-    name:
-    technology:
-    feature:
-  "api":
-    name:
-    technology:
-    feature:
-  "db":
-    name:
-    technology:
-    feature:
+    name: "My dad's app"
+    technology: "Flutter · Android"
+    feature: "Publishes jobs and answers requests."
   "fot":
-    name:
-    technology:
-    feature:
+    name: "Photos"
+    technology: "Cloudinary"
+    feature: "Stores the photos and videos sent from the phone."
+  "api":
+    name: "API"
+    technology: "Express · TypeScript"
+    feature: "Checks and sorts everything that comes in."
+  "db":
+    name: "Database"
+    technology: "PostgreSQL"
+    feature: "Stores jobs, requests and questions."
   "ren":
-    name:
-    technology:
-    feature:
+    name: "Publishing"
+    technology: "Render"
+    feature: "Builds the site with every new job."
   "web":
-    name:
-    technology:
-    feature:
+    name: "Public site"
+    technology: "Astro · React · Cloudflare"
+    feature: "Shows the jobs and takes requests."
+  "avi":
+    name: "Alerts"
+    technology: "Firebase"
+    feature: "Goes off when a request comes in."
 steps:
-  - null
-  - null
-  - null
-  - null
+  - "My dad uploads the job and its photos."
+  - "The API saves it."
+  - "Once published, the site is built again."
+  - "A client asks for a quote and he gets an alert."
 videos:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "Home"
+    altText: "A house is built layer by layer and tapping the kitchen opens the filtered catalog."
+  - title: "Before and after"
+    altText: "A line is dragged across a building, showing its walls before and after painting."
+  - title: "Quote form"
+    altText: "A sample request moves step by step until it is sent."
+  - title: "Catalog"
+    altText: "The catalog is filtered by kitchens and one of them opens."
+  - title: "Publish a job"
+    altText: "In the app, a job goes through its last steps and is published."
+  - title: "Answer a request"
+    altText: "An alert reaches the phone, the sample request opens and is marked as contacted."
+  - title: "Jobs"
+    altText: "In the app, the jobs scroll by and the photos to compare are chosen in one."
 screenshots:
-  - title:
-    altText:
-  - title:
-    altText:
-  - title:
-    altText:
+  - title: "My jobs"
+    altText: "List of jobs on a phone, with their photo and status."
+  - title: "New job"
+    altText: "Form for a new job, with its name and the types of work as buttons."
+  - title: "Choose the comparison"
+    altText: "On a phone, one photo from before and one from after are chosen, with a preview."
+  - title: "Comparison"
+    altText: "A building split in two: light blue before the job and ochre after it."
+  - title: "Story by stages"
+    altText: "Photos of a job grouped into before, during and after."
+  - title: "House on the home page"
+    altText: "Home page with a cutaway house; each room leads to its jobs."
+  - title: "Catalog"
+    altText: "Catalog with the jobs and a filter for each room."
+  - title: "Page for companies"
+    altText: "Page for companies, with the floor plan of three apartments."
+  - title: "Questions about the work"
+    altText: "Questions about a kitchen with the summary alongside, using sample data."
+  - title: "Request sent"
+    altText: "Message confirming that a sample request was sent, next to its summary."
+  - title: "Requests"
+    altText: "Sample requests on a phone, each with its work, district and status."
+  - title: "Request details"
+    altText: "Sample request with buttons to message on WhatsApp or to call."
 ---

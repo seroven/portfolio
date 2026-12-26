@@ -18,15 +18,15 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los textos son de referencia y se rehacen, proyecto por proyecto, en la fase de contenido. El detalle de cada uno sale con `npm run projects -- <id>`.
 
-| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés              |
-| ----- | ------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
-| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
-| 2     | [ERP](proyectos/erp.md)         | Permiso, ambientación, textos, cifras y mapa          | Confirmar las tecnologías. **Es el que sigue**              |
-| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | El visto bueno de Sebastián                                 |
-| 4     | [SEIMA](proyectos/seima.md)     | Ambientación, enlace, textos y mapa                   | Tecnología de la app y confirmar el permiso                 |
-| 5     | [Taskia](proyectos/taskia.md)   | Ambientación, textos, cifras y mapa                   | Fuente de las cifras y si lleva enlace                      |
-| 6     | [Vocalis](proyectos/vocalis.md) | Escena, decisiones y mapa                             | Situación, problema, resultado, enlace y confirmar ambiente |
-| 7     | [Profy](proyectos/profy.md)     | Escena, decisiones, funciones y mapa                  | Lo mismo que Vocalis, y sus tecnologías                     |
+| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés                    |
+| ----- | ------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
+| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                                    |
+| 2     | [ERP](proyectos/erp.md)         | Permiso, ambientación, textos, cifras y mapa          | Confirmar las tecnologías. **Es el que sigue**                    |
+| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                                    |
+| 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | El visto bueno de Sebastián. No lleva cifras: ninguna está medida |
+| 5     | [Taskia](proyectos/taskia.md)   | Ambientación, textos, cifras y mapa                   | Fuente de las cifras y si lleva enlace                            |
+| 6     | [Vocalis](proyectos/vocalis.md) | Escena, decisiones y mapa                             | Situación, problema, resultado, enlace y confirmar ambiente       |
+| 7     | [Profy](proyectos/profy.md)     | Escena, decisiones, funciones y mapa                  | Lo mismo que Vocalis, y sus tecnologías                           |
 
 ## Pendiente de otras tareas
 
@@ -47,7 +47,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 6). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
-- Salvo EPLA y EVA, las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media` y `/lab/sheet/names`, con varios.
+- Salvo EPLA, EVA y SEIMA, las láminas tienen el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media` y `/lab/sheet/names`, con varios.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Vocalis y Profy.
 - Los ambientes de Vocalis (noche) y Profy (atardecer) son los del prototipo y falta confirmarlos.
 - Las capas de arquitectura de los 7 proyectos salen de lo que ya decía el mapa: falta comprobarlas en su código. El despliegue falta en Vocalis y Profy; Taskia lo tiene, pero sin isla.

@@ -8,59 +8,95 @@ problem: "El negocio necesitaba mostrar sus obras, pero las fotos nunca me llega
 outcome: "Mi papá subió solo su primera obra y dice que es tan fácil como publicar en Facebook."
 decisions:
   - title: "Que no dependa de mí"
-    text: "Mi papá tiene su propia app y publica cada obra sin ayuda."
-  - title: "Web rápida"
-    text: "Astro, con React solo donde hay interacción."
-  - title: "Publicación automática"
-    text: "Lo que sube en la app dispara el despliegue de la web."
+    text: "Mi papá publica con su propia app, desde el celular donde ya tiene las fotos."
+  - title: "Una web que se rehace sola"
+    text: "Las páginas salen ya armadas para cargar rápido, y cada obra nueva las vuelve a construir."
+  - title: "Preguntas que se editan"
+    text: "Los servicios y las preguntas del cotizador se cambian en la app, sin tocar código."
 features:
+  - title: "Publicar desde el celular"
+    text: "La app guía cada obra en seis pasos y avisa qué falta antes de publicarla."
+  - title: "Antes y después"
+    text: "Una línea que se arrastra compara la obra, y su historia se recorre por etapas."
   - title: "Catálogo de obras"
-    text: "Cada trabajo con sus fotos, para personas y para empresas."
-  - title: "Publicar una obra"
-    text: "Título, categoría y fotos. Nada más."
+    text: "Se filtra por ambiente, o se entra tocando una parte de la casa de la portada."
   - title: "Cotizador guiado"
-    text: "El cliente arma su pedido paso a paso en vez de llenar un formulario."
+    text: "Las preguntas cambian según el trabajo, y el resumen se arma al lado."
+  - title: "Atender cada pedido"
+    text: "Llega un aviso al celular con lo que pide el cliente, listo para escribirle o llamar."
 stats: []
 islands:
   "app":
     name: "App de mi papá"
-    technology:
-    feature: "Título, categoría y fotos de la obra. Nada más."
-  "api":
-    name: "API"
-    technology: "Express"
-    feature: "Recibe la obra y la reparte a cada lugar."
-  "db":
-    name: "Base de datos"
-    technology: "PostgreSQL"
-    feature: "Guarda los datos de cada obra."
+    technology: "Flutter · Android"
+    feature: "Publica obras y atiende pedidos."
   "fot":
     name: "Fotos"
     technology: "Cloudinary"
-    feature: "Guarda las imágenes y las entrega en el tamaño justo."
+    feature: "Guarda las fotos y los videos que salen del celular."
+  "api":
+    name: "API"
+    technology: "Express · TypeScript"
+    feature: "Revisa y ordena todo lo que llega."
+  "db":
+    name: "Base de datos"
+    technology: "PostgreSQL"
+    feature: "Guarda obras, pedidos y preguntas."
   "ren":
     name: "Publicación"
     technology: "Render"
-    feature: "Vuelve a construir la web cuando hay una obra nueva."
+    feature: "Construye la web con cada obra nueva."
   "web":
     name: "Web pública"
     technology: "Astro · React · Cloudflare"
-    feature: "Carga rápido porque sale ya construida."
+    feature: "Muestra las obras y recibe pedidos."
+  "avi":
+    name: "Avisos"
+    technology: "Firebase"
+    feature: "Suena cuando llega un pedido."
 steps:
-  - "Mi papá sube la obra desde su app."
-  - "La API guarda los datos y las fotos."
-  - "Le avisa a Render que hay algo nuevo."
-  - "La web se actualiza sola, sin mi ayuda."
+  - "Mi papá sube la obra y sus fotos."
+  - "La API la guarda."
+  - "Al publicarla, la web se vuelve a construir."
+  - "Un cliente cotiza y le llega un aviso."
 videos:
-  - title:
-    altText:
-  - title:
-    altText:
-screenshots:
-  - title: "Página de proyectos"
-    altText:
-  - title: "Nueva obra"
-    altText:
+  - title: "Portada"
+    altText: "Una casa se arma por capas y, al tocar la cocina, se abre el catálogo filtrado."
+  - title: "Antes y después"
+    altText: "Una línea se arrastra sobre un edificio y muestra su fachada antes y después de pintarla."
   - title: "Cotizador"
-    altText:
+    altText: "Un pedido de ejemplo avanza paso a paso hasta enviarse."
+  - title: "Catálogo"
+    altText: "El catálogo se filtra por cocinas y se abre una de ellas."
+  - title: "Publicar"
+    altText: "En la app, una obra completa sus últimos pasos y se publica."
+  - title: "Atender un pedido"
+    altText: "Llega un aviso al celular, se abre el pedido de ejemplo y se marca como contactado."
+  - title: "Obras"
+    altText: "En la app se recorren las obras y se elige qué fotos comparar en una."
+screenshots:
+  - title: "Mis obras"
+    altText: "Lista de obras en el celular, con su foto y su estado."
+  - title: "Nueva obra"
+    altText: "Formulario de una obra nueva, con su nombre y los tipos de trabajo como botones."
+  - title: "Elegir la comparación"
+    altText: "En el celular se elige una foto de antes y otra de después, con su vista previa."
+  - title: "Comparación"
+    altText: "Un edificio partido en dos: celeste antes de la obra y ocre después."
+  - title: "Historia por etapas"
+    altText: "Fotos de una obra agrupadas en antes, durante y después."
+  - title: "Casa de la portada"
+    altText: "Portada con una casa en corte; cada ambiente lleva a sus obras."
+  - title: "Catálogo"
+    altText: "Catálogo con las obras y un filtro para cada ambiente."
+  - title: "Página para empresas"
+    altText: "Página para empresas, con el plano de tres departamentos."
+  - title: "Preguntas del trabajo"
+    altText: "Preguntas sobre una cocina y su resumen al lado, con datos de ejemplo."
+  - title: "Pedido enviado"
+    altText: "Mensaje que confirma el envío de un pedido de ejemplo, junto a su resumen."
+  - title: "Pedidos"
+    altText: "Pedidos de ejemplo en el celular, cada uno con su trabajo, distrito y estado."
+  - title: "Detalle de un pedido"
+    altText: "Pedido de ejemplo con botones para escribir por WhatsApp o llamar."
 ---
