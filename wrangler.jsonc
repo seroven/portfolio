@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Debe ser igual al nombre del proyecto en Cloudflare.
+  "name": "seroven",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Lo que deja `npm run build`: solo archivos, sin código en el servidor.
+    "directory": "./dist",
+    // Las páginas van sin barra final, como en sus enlaces.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}
