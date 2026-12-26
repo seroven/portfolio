@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Debe ser igual al nombre del proyecto en Cloudflare.
-  "name": "seroven",
+  "name": "portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     // Lo que deja `npm run build`: solo archivos, sin código en el servidor.
