@@ -6,7 +6,7 @@ export const en: Record<TextKey, string> = {
   'cv.download': 'Download résumé',
   'contact.copied': 'Email copied',
   'contact.copy': 'Copy my email',
-  'contact.failed': 'Copy it from below',
+  'contact.failed': 'Could not copy it',
   'contact.phrase':
     'I’m based in Lima (UTC−5) and available for remote work. Write to me, there’s signal down here.',
   'contact.title': 'Shall we build something?',

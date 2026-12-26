@@ -34,7 +34,9 @@ Las islas, las rutas y su lugar van en `data.ts`; los textos, en el documento. U
 
 Los puestos y los estudios están en `src/content/experience.ts`; las redes, en `src/content/contact.ts`. Hay una capa de hielo dibujada por puesto: si se suma uno, hay que dibujar la suya y subir `STAGES` en `src/landing/stops.ts`.
 
-El correo no se escribe en el repositorio: se copia `.env.example` como `.env` y se pone ahí.
+El correo no se escribe en el repositorio: se copia `.env.example` como `.env` y se pone ahí. En la página solo se obtiene con el botón de copiar.
+
+El CV son dos archivos, `src/cv/es.pdf` y `src/cv/en.pdf`, y se descarga el del idioma que se está viendo. Para actualizarlo basta reemplazarlos.
 
 ## El cine
 

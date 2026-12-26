@@ -17,6 +17,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 - **En el mapa habla el pingüino.** El nombre de la isla va suelto sobre el agua y la descripción sale en un globo. Cambia el prototipo a pedido de Sebastián: el cartel era pesado y al abrirse saltaba. Se comparó con otras dos opciones, sin caja y placa fina.
 - **La isla se abre al pasar el mouse, y con un toque en pantallas táctiles.** El clic con mouse no hace nada. Con teclado se abre al enfocarla.
 - **Cada pingüino tiene tres nombres, y le toca uno por visita.** Se sortea por separado para cada tipo de isla. Cambiarlo cada vez que se abre parecería un error. Sin 3D no salen, porque no se ve al pingüino.
+- **El correo no se escribe en la página: solo se obtiene con el botón de copiar.** Lo pidió Sebastián. En el HTML va codificado, para que no lo recojan los robots más simples. Sin JavaScript quedan las redes y el CV.
 - **La arquitectura se describe igual en todos los proyectos:** seis categorías, con el despliegue como una más, y cada pieza del mapa pertenece a una. Antes las piezas eran una lista suelta y nada preguntaba por el despliegue. Está en [arquitectura.md](arquitectura.md).
 - **Lo que no tiene pieza no se fuerza en otra:** se propone una pieza o una categoría, y Sebastián la aprueba.
 - **El mapa admite hasta 7 islas.** Con 6, EPLA y EVA no tenían lugar para su despliegue. Reemplaza el máximo del prototipo.

@@ -3,12 +3,14 @@ import { EMAIL, NETWORKS } from '../../content/contact';
 import Button from '../base/Button.astro';
 import CvButton from '../base/CvButton.astro';
 import ProjectText from '../base/ProjectText.astro';
-import Link from '../base/Link.astro';
 import LocalText from '../base/LocalText.astro';
 import Heading from '../base/Heading.astro';
 import Stage from './Stage.astro';
 
 /** La sala de radio, al fondo de la perforación. */
+
+// El correo solo se da al copiarlo: en la página va codificado, no a la vista.
+const code = EMAIL && btoa(EMAIL);
 ---
 
 <Stage how="footer">
@@ -19,8 +21,8 @@ import Stage from './Stage.astro';
     <LocalText key="contact.phrase" />
   </p>
   <div class="actions">
-    {EMAIL && (
-      <Button data-copy-email>
+    {code ? (
+      <Button data-copy-email={code}>
         <span aria-live="polite">
           <span data-says="copy">
             <LocalText key="contact.copy" />
@@ -33,6 +35,8 @@ import Stage from './Stage.astro';
           </span>
         </span>
       </Button>
+    ) : (
+      <ProjectText texts={{ es: null, en: null }} field="CONTACT_EMAIL" />
     )}
     {NETWORKS.map(({ name, url }) => (
       <Button
@@ -46,15 +50,6 @@ import Stage from './Stage.astro';
       </Button>
     ))}
     <CvButton />
-  </div>
-  <div class="email">
-    {EMAIL ? (
-      <Link loose href={`mailto:${EMAIL}`} translate="no" data-email>
-        {EMAIL}
-      </Link>
-    ) : (
-      <ProjectText texts={{ es: null, en: null }} field="CONTACT_EMAIL" />
-    )}
   </div>
 </Stage>
 
@@ -79,12 +74,7 @@ import Stage from './Stage.astro';
     margin-top: 28px;
   }
 
-  .email {
-    margin-top: 20px;
-    font-size: var(--text-email);
-  }
-
-  /* Sin JavaScript no puede copiar: queda el enlace de abajo. */
+  /* Sin JavaScript no puede copiar: quedan las redes y el CV. */
   @media (scripting: none) {
     .actions :global([data-copy-email]) {
       display: none;
@@ -107,12 +97,6 @@ import Stage from './Stage.astro';
     .actions :global(.button) {
       padding-inline: 13px;
     }
-
-    /* Deja libre la esquina de "Volver arriba". */
-    .email {
-      max-width: calc(100% - 58px);
-      margin-top: var(--space-1);
-    }
   }
 
   @media (orientation: landscape) and (max-height: 560px) {
@@ -131,10 +115,6 @@ import Stage from './Stage.astro';
     .actions :global(.button) {
       padding-inline: 13px;
     }
-
-    .email {
-      margin-top: 6px;
-    }
   }
 
   @media (orientation: portrait) and (min-width: 801px) {
@@ -148,10 +128,6 @@ import Stage from './Stage.astro';
 
       gap: var(--space-2);
       margin-top: 30px;
-    }
-
-    .email {
-      margin-top: var(--space-3);
     }
   }
 </style>

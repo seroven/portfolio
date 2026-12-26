@@ -3,7 +3,7 @@ export const es = {
   'cv.download': 'Descargar CV',
   'contact.copied': 'Correo copiado',
   'contact.copy': 'Copiar mi correo',
-  'contact.failed': 'Cópialo desde aquí abajo',
+  'contact.failed': 'No se pudo copiar',
   'contact.phrase':
     'Estoy en Lima (UTC−5) y disponible para trabajo remoto. Escríbeme, aquí abajo hay señal.',
   'contact.title': '¿Construimos algo?',

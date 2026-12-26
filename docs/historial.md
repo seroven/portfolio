@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **El CV ya se descarga, en el idioma que se está viendo, y el correo solo se copia con su botón.** Se quita el correo escrito en Contacto; si el navegador no da acceso al portapapeles, se copia de otra forma. Toca `src/cv`, `Contact`, `src/landing/drill.ts` y las pruebas.
 - **Taskia aprobada.** Toca `docs/estado.md`.
 - **El resultado de Taskia cuenta al usuario piloto.** Reemplaza la historia de la pizarra, sin datos que lo identifiquen. Toca `docs/proyectos/taskia.md` y `src/content/projects/taskia`.
 - **Taskia completa.** Textos en los dos idiomas, 5 funciones, 8 videos, 14 capturas y un mapa de 6 islas, comprobados en su código. Se quitan las dos cifras y el enlace. Los medios salen de su aplicación real con una base temporal, un explorador inventado y respuestas del tutor de ejemplo. La prueba de las fichas sin medios pasa a Vocalis. Toca `docs/proyectos/taskia.md`, `src/content/projects/taskia` y las pruebas.

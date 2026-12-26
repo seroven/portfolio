@@ -82,7 +82,6 @@
   --title-contact: clamp(46px, 5.1vw, 92px);
   --text-date: 22px;
   --text-achievement: clamp(17px, 1.35vw, 20px);
-  --text-email: 18px;
   --achievements-gap: 14px;
   --text-level: clamp(19px, 1.65vw, 25px);
   --text-cover: clamp(17px, 1.4vw, 20px);
@@ -160,7 +159,6 @@
     --title-contact: clamp(40px, 12.2vw, 60px);
     --text-date: 19px;
     --text-achievement: 16px;
-    --text-email: clamp(12.5px, 3.85vw, 16px);
     --achievements-gap: 9px;
     --text-level: 18px;
     --text-cover: 16.5px;
@@ -194,7 +192,6 @@
     --text-achievement: 21px;
     --text-level: 27px;
     --text-lead: 24px;
-    --text-email: 21px;
   }
 }
 
@@ -210,7 +207,6 @@
     --title-contact: min(13svh, 46px);
     --text-date: 16px;
     --text-achievement: 14px;
-    --text-email: 15px;
     --achievements-gap: 4px;
     --text-level: 16px;
     --text-cover: 16px;

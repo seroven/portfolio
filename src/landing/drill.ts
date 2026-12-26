@@ -96,15 +96,25 @@ function showFocused({ target }: FocusEvent) {
 
 let clock: ReturnType<typeof setTimeout> | undefined;
 
+/** Para los navegadores que no dan acceso al portapapeles. */
+function copyByHand(text: string) {
+  const onCopy = (event: ClipboardEvent) => {
+    event.clipboardData?.setData('text/plain', text);
+    event.preventDefault();
+  };
+  document.addEventListener('copy', onCopy);
+  const isCopied = document.execCommand('copy');
+  document.removeEventListener('copy', onCopy);
+  return isCopied;
+}
+
 async function copyEmail(button: HTMLElement) {
-  const link = find('[data-email]')!;
+  const email = atob(button.dataset.copyEmail!);
   let state = 'copied';
   try {
-    await navigator.clipboard.writeText(link.textContent.trim());
+    await navigator.clipboard.writeText(email);
   } catch {
-    // Queda marcado: basta copiar.
-    state = 'failed';
-    getSelection()?.selectAllChildren(link);
+    if (!copyByHand(email)) state = 'failed';
   }
   const say = (which: string) => {
     for (const text of button.querySelectorAll<HTMLElement>('[data-says]')) {

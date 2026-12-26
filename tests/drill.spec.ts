@@ -100,30 +100,45 @@ test('el correo se copia y lo confirma', async ({ page, context }) => {
   });
 });
 
-test('si el navegador no deja copiar, el correo queda marcado', async ({
+test('sin acceso al portapapeles se copia de la otra forma', async ({
   page,
+  context,
 }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.addInitScript(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
   });
   await page.goto('/#contact');
   await expect.poll(() => opacityValue(page, CONTACT)).toBe(1);
   await copyTo(page).click();
-  await expect(copyTo(page)).toHaveText('Cópialo desde aquí abajo', {
+  await expect(copyTo(page)).toHaveText('Correo copiado', {
     useInnerText: true,
   });
-  expect(await page.evaluate(() => getSelection()?.toString().trim())).toBe(
-    EMAIL,
-  );
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
+});
+
+test('si no hay forma de copiar, lo dice', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
+    document.execCommand = () => false;
+  });
+  await page.goto('/#contact');
+  await expect.poll(() => opacityValue(page, CONTACT)).toBe(1);
+  await copyTo(page).click();
+  await expect(copyTo(page)).toHaveText('No se pudo copiar', {
+    useInnerText: true,
+  });
+});
+
+test('el correo no está escrito en la página', async ({ page }) => {
+  const answer = await page.goto('/');
+  expect(await answer!.text()).not.toContain(EMAIL);
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });
 
 test('los enlaces de contacto son correctos y seguros', async ({ page }) => {
   await page.goto('/#contact');
   const contact = stage(page, CONTACT);
-  await expect(contact.getByRole('link', { name: EMAIL })).toHaveAttribute(
-    'href',
-    `mailto:${EMAIL}`,
-  );
   for (const [name, url] of [
     ['LinkedIn', /^https:\/\/linkedin\.com\/in\//],
     ['GitHub', /^https:\/\/github\.com\/seroven$/],
@@ -178,7 +193,9 @@ test.describe('sin JavaScript', () => {
       previous = y + height - 1;
     }
     await expect(copyTo(page)).toBeHidden();
-    await expect(page.getByRole('link', { name: EMAIL })).toBeVisible();
+    await expect(
+      stage(page, CONTACT).getByRole('link', { name: 'LinkedIn' }),
+    ).toBeVisible();
   });
 });
 

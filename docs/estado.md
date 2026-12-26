@@ -31,9 +31,8 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 ## Pendiente de otras tareas
 
 - Los textos en inglés de la portada y las habilidades ya están, pero falta que alguien con buen nivel los revise.
-- Poner el correo en `CONTACT_EMAIL` para compilar: en local con un `.env` y, al preparar el despliegue, en su configuración.
-- El CV: poner `es.pdf` y `en.pdf` en `src/cv` y el botón aparece solo. Puede llevar el teléfono; faltan los archivos finales.
-- Para cerrar Idiomas faltan la traducción de los textos aprobados, el CV en inglés con su enlace, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
+- Al preparar el despliegue, poner el correo en `CONTACT_EMAIL` en su configuración. En local ya está, en `.env`.
+- Para cerrar Idiomas faltan la traducción de los textos aprobados, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
 - Con el dominio: probar la vista previa en LinkedIn y WhatsApp, y registrar el sitio en Google Search Console.
 - Recorrer el sitio con un lector de pantalla real (NVDA en Windows, TalkBack en Android). Solo se revisó con axe y con pruebas de teclado y foco.
