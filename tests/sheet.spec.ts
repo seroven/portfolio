@@ -280,6 +280,8 @@ for (const route of ['/projects/epla', '/projects/eva']) {
     // Es el mismo video, y sigue donde iba.
     await expect(large.locator('[data-clips] video').first()).toBeAttached();
     await expect.poll(() => timeOf(page)).toBeGreaterThan(before);
+    // El primero de EVA dura 9 segundos y llegar aquí puede tomar 7.
+    await restart(page, 'browser');
     await expect.poll(() => playing(page, 'browser')).toBe(0);
     await expect
       .poll(
