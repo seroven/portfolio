@@ -24,7 +24,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 | 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
 | 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida       |
 | 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas |
-| 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Aprobado. Su despliegue, cuando se publique                |
+| 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Aprobado. Estado y enlace web, cuando se publique          |
 | 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace                  |
 
 ## Pendiente de otras tareas
@@ -44,10 +44,10 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Una vez, en el WebKit de las pruebas, la escena de `/lab/projects/seima` no apareció en 15 segundos. No se repitió en 32 intentos ni pasó en las páginas del sitio; queda sin explicar.
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
-- Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 6). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
+- Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy no hay ninguna). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
 - Los marcos con videos de prueba se ven en `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full`; con varios, en `/lab/sheet/media`.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa.
-- A Seroven le falta la capa de despliegue, hasta que se publique.
+- Cuando el sitio esté publicado, Seroven pasa a "En producción" y suma su enlace web.
 - `/lab` no se publica: lo deja fuera `public/.assetsignore`. Falta decidir si se borra cuando las páginas reales tengan estas pruebas.
 
 ## Bloqueado

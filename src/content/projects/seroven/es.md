@@ -43,7 +43,7 @@ islands:
     feature: "Revisan tamaños, idiomas y accesibilidad."
   "des":
     name: "Despliegue"
-    technology:
+    technology: "Cloudflare"
     feature: "Publica lo que ya se aprobó."
   "web":
     name: "Sitio"

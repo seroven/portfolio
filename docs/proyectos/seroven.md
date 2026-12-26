@@ -116,7 +116,7 @@
 - **capa-datos** (Definido): Un documento en Markdown por proyecto, del que salen los textos del sitio. No hay base de datos
 - **capa-ia** (Definido): Claude Code programa y documenta; Sebastián decide y aprueba
 - **capa-externos** (Definido): No tiene: tipografías, escenas y videos salen del propio sitio
-- **capa-despliegue** (Falta):
+- **capa-despliegue** (Definido): Cloudflare publica los archivos estáticos desde la rama production
 
 ### Islas (de 3 a 7)
 
@@ -174,8 +174,8 @@
   - es (Definido): Despliegue
   - en (Definido): Deployment
 - **isla-5-tecnologia** (máx. 28)
-  - es (Falta):
-  - en (Falta):
+  - es (Definido): Cloudflare
+  - en (Definido): Cloudflare
 - **isla-5-funcion** (máx. 70)
   - es (Definido): Publica lo que ya se aprobó.
   - en (Definido): Publishes what has been approved.
@@ -372,7 +372,7 @@
 
 ## 8. Pendientes
 
-- **Falta, Mapa del sistema:** `capa-despliegue`, `isla-5-tecnologia`
+Nada pendiente.
 
 ## 9. Historial del documento
 

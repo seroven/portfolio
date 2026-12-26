@@ -79,6 +79,13 @@ const short = (t: ProjectTexts): ProjectTexts => ({
   ...t,
   features: t.features.slice(0, FEATURES.min),
   stats: [],
+  // La primera isla, sin tecnología: ahí se lee "Por confirmar".
+  islands: Object.fromEntries(
+    Object.entries(t.islands).map(([island, texts], i) => [
+      island,
+      i ? texts : { ...texts, technology: null },
+    ]),
+  ),
 });
 const image = (device: 'browser' | 'phone') =>
   device === 'phone' ? phone : desktop;

@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **El mapa de Seroven dice dónde se publica: Cloudflare.** Era la última tecnología "Por confirmar", así que ya se puede compilar con `DEPLOYMENT=production`. La prueba de ese texto pasa a `/lab/sheet/phone`. Toca `docs/proyectos/seroven.md`, `src/content/projects/seroven` y `tests/map.spec.ts`.
 - **`/lab` ya no se publica.** Cloudflare lo deja fuera; en local sigue, porque las pruebas lo usan. Toca `public/.assetsignore`.
 - **Configuración para publicar en Cloudflare.** Sube la carpeta `dist` como sitio estático, con las páginas sin barra final y nuestra página 404. Toca `wrangler.jsonc`.
 - **Seroven aprobado.** Toca `docs/estado.md`.
