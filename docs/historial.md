@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **FBS suma auditoría, permisos e integraciones.** Tres videos nuevos muestran el resultado de seguir la auditoría en una rama de prueba y de ejecutar las guardas reales con datos inventados. Quedan 5 funciones, 8 videos y 17 capturas. Toca `docs/proyectos/fbs.md` y `src/content/projects/fbs`.
 - **FBS completo.** El ERP pasa a llamarse FBS (Flesan Business Suite), también en su dirección: `/projects/fbs`. La ficha cuenta cómo trabaja el equipo: 5 funciones, 5 videos, 12 capturas y un mapa que sigue el recorrido de un cambio. Los videos usan los scripts reales en un repositorio de prueba y la interfaz con una API simulada, con personas inventadas. Se suma la pieza `gate` al mapa. Toca `docs/proyectos/fbs.md`, `src/content/projects/fbs`, `src/environments/map/pieces/gate.ts`, `src/content/experience.ts` y sus pruebas.
 - **SEIMA aprobada.** Toca `docs/proyectos/seima.md` y `docs/estado.md`.
 - **Las capturas de la orilla ya no dependen del contenido.** La orilla se apoya en el borde de la cabecera, que crece con los controles de los videos; la prueba la mide siempre igual. Al arreglarlo salió que la captura del mapa de EPLA en celular seguía siendo la del prototipo, y se rehízo. Toca `tests/scenes.spec.ts` y las capturas.
