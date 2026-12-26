@@ -86,7 +86,7 @@ export const es = {
   'panel.all': 'Ver todos',
   'panel.view': 'Ver proyecto',
   'bridge.phrase': 'Todo eso, puesto a trabajar.',
-  'cover.jobTitle': 'Desarrollador full-stack: web, móvil e IA.',
+  'cover.jobTitle': 'Desarrollador Fullstack: web, móvil e IA.',
 };
 
 export type TextKey = keyof typeof es;

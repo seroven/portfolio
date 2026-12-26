@@ -88,5 +88,5 @@ export const en: Record<TextKey, string> = {
   'panel.all': 'See all',
   'panel.view': 'See project',
   'bridge.phrase': 'All of that, put to work.',
-  'cover.jobTitle': 'Full-stack developer: web, mobile and AI.',
+  'cover.jobTitle': 'Full-Stack Developer: web, mobile and AI.',
 };

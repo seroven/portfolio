@@ -60,7 +60,7 @@ async function make(route: string, file: string) {
       name.textContent = text;
       const line = document.createElement('i');
       line.textContent = cover
-        ? 'Desarrollador full-stack'
+        ? 'Desarrollador Fullstack'
         : 'Sebastián Rodríguez';
       view.append(name, line);
       document.body.append(view);

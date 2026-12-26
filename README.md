@@ -1,6 +1,6 @@
 # Portafolio Seroven
 
-Portafolio web de Sebastián Rodríguez, desarrollador full-stack. Es un paisaje polar en pixel art, generado por código, donde los proyectos son lo principal.
+Portafolio web de Sebastián Rodríguez, desarrollador fullstack. Es un paisaje polar en pixel art, generado por código, donde los proyectos son lo principal.
 
 **Qué tendrá:** una landing con portada, habilidades, proyectos destacados, experiencia y contacto; un cine con todos los proyectos; y una ficha por proyecto con el problema, las decisiones, el funcionamiento y el resultado. En español e inglés, para computadora y celular.
 

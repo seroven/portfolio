@@ -9,7 +9,7 @@ import { whole } from './addresses';
 export const AUTHOR = 'Sebastián Rodríguez';
 
 export const DESCRIPTIONS = {
-  home: `Portafolio de ${AUTHOR}, desarrollador full-stack en Lima. Sistemas web, apps móviles e IA que convierten procesos lentos en herramientas de todos los días.`,
+  home: `Portafolio de ${AUTHOR}, desarrollador fullstack en Lima. Sistemas web, apps móviles e IA que convierten procesos lentos en herramientas de todos los días.`,
   projects: `Los proyectos de ${AUTHOR}: qué problema resuelve cada uno, qué decidió y cómo funciona por dentro.`,
   project: `Un proyecto de ${AUTHOR}: el problema, las decisiones, cómo se usa y cómo funciona por dentro.`,
 };
@@ -18,7 +18,7 @@ const PERSON = {
   '@type': 'Person',
   name: AUTHOR,
   url: whole('/'),
-  jobTitle: 'Desarrollador full-stack',
+  jobTitle: 'Desarrollador Fullstack',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Lima',

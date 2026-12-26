@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const ES = 'Desarrollador full-stack: web, móvil e IA.';
-const EN = 'Full-stack developer: web, mobile and AI.';
+const ES = 'Desarrollador Fullstack: web, móvil e IA.';
+const EN = 'Full-Stack Developer: web, mobile and AI.';
 
 const cases = [
   { browser: 'es-PE', stored: null, wait: 'es' },

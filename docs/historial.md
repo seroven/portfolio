@@ -4,6 +4,9 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **"Fullstack" se escribe igual en todo el español, y "Full-Stack" en inglés.** Toca la portada, su imagen para compartir, los datos para buscadores y el README.
+- **"Volver arriba" ya no tapa el botón del CV en Contacto.** Decidía si estorbaba antes de que llegaran los textos; ahora vuelve a mirar mientras se mueven. Toca `src/landing/drill.ts` y `src/navigation/navigation.ts`.
+- **Los botones de la portada ya no se cortan en celulares angostos.** Pasaba desde que se agregó el del CV, sobre todo en inglés. Una prueba nueva mide todos los botones de la landing en los dos idiomas.
 - **Los roles pasan a una lista cerrada y Profy queda "En producción".** El rol sale de `data.ts` y se traduce en `src/i18n`. Toca los siete proyectos, la plantilla, `src/projects/schema.ts`, `scripts/content.ts`, la lámina y la ficha, donde el cargo ya no se corta en pantallas angostas.
 - **Profy aprobada.** Toca `docs/estado.md`.
 - **Profy completa.** Es una app móvil, no web: textos en los dos idiomas, 3 funciones, 4 videos, 10 capturas y un mapa de 5 islas, comprobados en su código. Los medios salen de su aplicación en un emulador, con empresa, clientes y montos inventados. La prueba de "Por confirmar" pasa a Vocalis. Toca `docs/proyectos/profy.md`, `src/content/projects/profy` y las pruebas.
