@@ -18,6 +18,7 @@ import { putMic } from './mic';
 import { putLyrics } from './lyrics';
 import { putForm } from './form';
 import { putDoc } from './doc';
+import { putGate } from './gate';
 
 /** El dibujo de cada pieza del catálogo: si falta uno, no compila. */
 export const PIECES: Record<PieceName, (workshop: Workshop) => void> = {
@@ -39,5 +40,6 @@ export const PIECES: Record<PieceName, (workshop: Workshop) => void> = {
   lyrics: putLyrics,
   form: putForm,
   doc: putDoc,
+  gate: putGate,
 };
 export type { PieceName };

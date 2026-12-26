@@ -147,7 +147,7 @@ Después se elige qué va como isla. Las categorías y las piezas se explican en
 
 - **isla-n-id** (Falta):
   <!-- Corto y único, para nombrarla en las rutas. Ejemplo: app -->
-- **isla-n-pieza** (Falta; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane):
+- **isla-n-pieza** (Falta; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate):
   <!-- El dibujo que lleva encima; de él sale su categoría. Si ninguno sirve, se propone uno nuevo: docs/arquitectura.md. Ejemplo: movil -->
 - **isla-n-nombre** (máx. 20)
   - es (Falta):

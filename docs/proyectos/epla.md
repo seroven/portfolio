@@ -142,7 +142,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Definido): app
-- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mobile
+- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): mobile
 - **isla-1-nombre** (máx. 20)
   - es (Definido): App móvil
   - en (Definido): Mobile app
@@ -154,7 +154,7 @@
   - en (Definido): Reports from the site, even offline.
 
 - **isla-2-id** (Definido): bot
-- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): chat
+- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): chat
 - **isla-2-nombre** (máx. 20)
   - es (Definido): Bot de WhatsApp
   - en (Definido): WhatsApp bot
@@ -166,7 +166,7 @@
   - en (Definido): Collects reports by chat and sends them.
 
 - **isla-3-id** (Definido): web
-- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
+- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): web
 - **isla-3-nombre** (máx. 20)
   - es (Definido): Panel web
   - en (Definido): Web panel
@@ -178,7 +178,7 @@
   - en (Definido): Reports and metrics.
 
 - **isla-4-id** (Definido): api
-- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
+- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): api
 - **isla-4-nombre** (máx. 20)
   - es (Definido): API de EPLA
   - en (Definido): EPLA API
@@ -190,7 +190,7 @@
   - en (Definido): Gathers and sorts the reports.
 
 - **isla-5-id** (Definido): db
-- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
+- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): db
 - **isla-5-nombre** (máx. 20)
   - es (Definido): Base de datos
   - en (Definido): Database
@@ -202,7 +202,7 @@
   - en (Definido): Stores reports and history.
 
 - **isla-6-id** (Definido): cor
-- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): email
+- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): email
 - **isla-6-nombre** (máx. 20)
   - es (Definido): Avisos
   - en (Definido): Alerts

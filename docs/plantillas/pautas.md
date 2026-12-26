@@ -37,7 +37,7 @@ Las piezas del mapa son un catálogo cerrado. Se eligen por lo que son, no por s
 - Datos: `db` base de datos, `photos` almacén de archivos, `doc` documento que el sistema produce.
 - IA: `ai` modelo o agente.
 - Externos: `chat` canal de mensajes, `email` correos y avisos, `antenna` otro sistema conectado, `music` catálogo de música, `lyrics` servicio de letras.
-- Despliegue: `crane` cómo se publica y dónde corre.
+- Despliegue: `crane` cómo se publica y dónde corre; `gate` un control que aprueba o bloquea un cambio.
 
 - **frase** (máx. 90): qué es, en una frase.
 - **problema** (máx. 220): por qué hizo falta y a quién le dolía.
@@ -56,7 +56,7 @@ Las piezas del mapa son un catálogo cerrado. Se eligen por lo que son, no por s
 - **capa-externos**: servicios de terceros de los que depende.
 - **capa-despliegue**: cómo se publica y dónde corre cada parte. Solo el servicio, sin direcciones ni nombres internos.
 - **isla-n-id**: nombre corto de cada pieza del sistema. De 3 a 7: las que hacen falta para entenderlo, no todas.
-- **isla-n-pieza**: qué es: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane. Si ninguna la representa, no la fuerces: escribe "ninguna:" y explica qué es.
+- **isla-n-pieza**: qué es: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate. Si ninguna la representa, no la fuerces: escribe "ninguna:" y explica qué es.
 - **isla-n-nombre** (máx. 20): cómo se llama la pieza.
 - **isla-n-tecnologia** (máx. 28): con qué está hecha.
 - **isla-n-funcion** (máx. 70): qué hace.

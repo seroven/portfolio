@@ -121,7 +121,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Definido): app
-- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mobile
+- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): mobile
 - **isla-1-nombre** (máx. 20)
   - es (Definido): App de mi papá
   - en (Definido): My dad's app
@@ -133,7 +133,7 @@
   - en (Definido): Publishes jobs and answers requests.
 
 - **isla-2-id** (Definido): fot
-- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): photos
+- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): photos
 - **isla-2-nombre** (máx. 20)
   - es (Definido): Fotos
   - en (Definido): Photos
@@ -145,7 +145,7 @@
   - en (Definido): Stores the photos and videos sent from the phone.
 
 - **isla-3-id** (Definido): api
-- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
+- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): api
 - **isla-3-nombre** (máx. 20)
   - es (Definido): API
   - en (Definido): API
@@ -157,7 +157,7 @@
   - en (Definido): Checks and sorts everything that comes in.
 
 - **isla-4-id** (Definido): db
-- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
+- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): db
 - **isla-4-nombre** (máx. 20)
   - es (Definido): Base de datos
   - en (Definido): Database
@@ -169,7 +169,7 @@
   - en (Definido): Stores jobs, requests and questions.
 
 - **isla-5-id** (Definido): ren
-- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): crane
+- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): crane
 - **isla-5-nombre** (máx. 20)
   - es (Definido): Publicación
   - en (Definido): Publishing
@@ -181,7 +181,7 @@
   - en (Definido): Builds the site with every new job.
 
 - **isla-6-id** (Definido): web
-- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
+- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): web
 - **isla-6-nombre** (máx. 20)
   - es (Definido): Web pública
   - en (Definido): Public site
@@ -193,7 +193,7 @@
   - en (Definido): Shows the jobs and takes requests.
 
 - **isla-7-id** (Definido): avi
-- **isla-7-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): email
+- **isla-7-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): email
 - **isla-7-nombre** (máx. 20)
   - es (Definido): Avisos
   - en (Definido): Alerts

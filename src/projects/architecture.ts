@@ -8,7 +8,7 @@ export const CATEGORIES = {
   data: ['db', 'photos', 'doc'],
   ai: ['ai'],
   external: ['chat', 'email', 'antenna', 'music', 'lyrics'],
-  deployment: ['crane'],
+  deployment: ['crane', 'gate'],
 } as const;
 
 export type Category = keyof typeof CATEGORIES;

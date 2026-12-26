@@ -99,4 +99,9 @@ export const PENGUINS: Record<PieceName, [Localized, Localized, Localized]> = {
     n('Paz Aproducción', 'Bill D. Pass'),
     n('Dock Ernesto', 'Doc Kerr'),
   ],
+  gate: [
+    n('Bárbara Rera', 'Barry Cade'),
+    n('Elba Loquea', 'Stan D. Back'),
+    n('Alto Ahí', 'Paz Permitt'),
+  ],
 };

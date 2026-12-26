@@ -120,7 +120,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Definido): web
-- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
+- **isla-1-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): web
 - **isla-1-nombre** (máx. 20)
   - es (Definido): Portal
   - en (Definido): Portal
@@ -132,7 +132,7 @@
   - en (Definido): Create and handle tickets, and see reports.
 
 - **isla-2-id** (Definido): ext
-- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): antenna
+- **isla-2-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): antenna
 - **isla-2-nombre** (máx. 20)
   - es (Definido): Otros sistemas
   - en (Definido): Other systems
@@ -144,7 +144,7 @@
   - en (Definido): Create and track tickets without the portal.
 
 - **isla-3-id** (Definido): api
-- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): api
+- **isla-3-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): api
 - **isla-3-nombre** (máx. 20)
   - es (Definido): API de EVA
   - en (Definido): EVA API
@@ -156,7 +156,7 @@
   - en (Definido): Applies the rules and calculates deadlines.
 
 - **isla-4-id** (Definido): per
-- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): clock
+- **isla-4-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): clock
 - **isla-4-nombre** (máx. 20)
   - es (Definido): Reglas periódicas
   - en (Definido): Scheduled rules
@@ -168,7 +168,7 @@
   - en (Definido): Regularly look for delayed tickets.
 
 - **isla-5-id** (Definido): cor
-- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): email
+- **isla-5-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): email
 - **isla-5-nombre** (máx. 20)
   - es (Definido): Avisos
   - en (Definido): Alerts
@@ -180,7 +180,7 @@
   - en (Definido): Lets people know when a ticket changes.
 
 - **isla-6-id** (Definido): db
-- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): db
+- **isla-6-pieza** (Definido; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): db
 - **isla-6-nombre** (máx. 20)
   - es (Definido): Base de datos
   - en (Definido): Database

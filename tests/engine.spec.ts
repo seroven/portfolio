@@ -119,7 +119,7 @@ const journeys: [string, string[], number][] = [
   ['shore', ['project', 'ambient'], 35],
   ['cinema', ['project'], 7],
   ['map', ['project'], 7],
-  ['element', ['element'], 29],
+  ['element', ['element'], 30],
 ];
 for (const [scene, fields, howMany] of journeys) {
   test(`dibuja todas las combinaciones: ${scene}`, async ({ page }) => {
@@ -214,7 +214,7 @@ test('se adapta al pasar de computadora a celular', async ({
   isMobile,
 }) => {
   test.skip(isMobile, 'Solo una ventana de computadora cambia de ancho.');
-  await expand(page, 'scene=map&project=erp');
+  await expand(page, 'scene=map&project=fbs');
   const canvas = page.locator('[data-lab] canvas');
   for (const width of [390, 1280, 700]) {
     await page.setViewportSize({ width: width, height: 800 });

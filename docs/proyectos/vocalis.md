@@ -100,7 +100,7 @@
 ### Islas (de 3 a 7)
 
 - **isla-1-id** (Por afinar): spo
-- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): music
+- **isla-1-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): music
 - **isla-1-nombre** (máx. 20)
   - es (Por afinar): Música
   - en (Falta):
@@ -112,7 +112,7 @@
   - en (Falta):
 
 - **isla-2-id** (Por afinar): let
-- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): lyrics
+- **isla-2-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): lyrics
 - **isla-2-nombre** (máx. 20)
   - es (Por afinar): Letras
   - en (Falta):
@@ -124,7 +124,7 @@
   - en (Falta):
 
 - **isla-3-id** (Por afinar): ed
-- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): web
+- **isla-3-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): web
 - **isla-3-nombre** (máx. 20)
   - es (Por afinar): Editor
   - en (Falta):
@@ -136,7 +136,7 @@
   - en (Falta):
 
 - **isla-4-id** (Por afinar): pra
-- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane): mic
+- **isla-4-pieza** (Por afinar; opciones: web, mobile, form, mic, lighthouse, api, clock, rules, db, photos, doc, ai, chat, email, antenna, music, lyrics, crane, gate): mic
 - **isla-4-nombre** (máx. 20)
   - es (Por afinar): Práctica
   - en (Falta):

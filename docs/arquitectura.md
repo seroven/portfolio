@@ -4,6 +4,8 @@ Cómo se describe un sistema en su documento y cómo se dibuja en el mapa de "Po
 
 El mapa muestra **el sistema funcionando**: por dónde entra la información, qué la procesa, dónde queda y cómo llega a quien la usa.
 
+Hay una excepción: si lo valioso es cómo se construye, como en FBS, el mapa sigue el recorrido de un cambio, desde que se programa hasta que se publica.
+
 ## De la capa a la isla
 
 1. **Capas.** El documento responde por las seis categorías, con su tecnología. Si una no existe, dice "No tiene: motivo". Lo que no se sabe queda en "Falta".
@@ -32,6 +34,7 @@ El mapa muestra **el sistema funcionando**: por dónde entra la información, qu
 | `music`      | externos   | Un catálogo de música o sonido                                     | Parlante                      |
 | `lyrics`     | externos   | Un servicio que entrega textos para seguir en pantalla             | Pantalla con letra            |
 | `crane`      | despliegue | Cómo se publica y dónde corre: CI/CD, contenedores, alojamiento    | Grúa que sube y baja la carga |
+| `gate`       | despliegue | Un control que aprueba o bloquea un cambio antes de unirlo         | Barrera con su caseta         |
 
 ## Si ninguna pieza sirve
 
