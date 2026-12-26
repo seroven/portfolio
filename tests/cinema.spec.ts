@@ -42,10 +42,10 @@ test('están todos los proyectos, en orden, como enlaces', async ({ page }) => {
 test('se recorre con el teclado', async ({ page }) => {
   await page.goto('/projects');
   await page.keyboard.press('ArrowRight');
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
   await expect(currentPage(page)).toHaveText('2');
   await page.keyboard.press('ArrowRight');
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
   await page.keyboard.press('ArrowLeft');
   await sample(page, 'epla');
 
@@ -59,9 +59,9 @@ test('se recorre con el teclado', async ({ page }) => {
   await page.keyboard.press('ArrowDown');
   await sample(page, 'epla');
   for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/projects/vocalis');
+  await expect(page).toHaveURL('/projects/seroven');
 });
 
 test('se elige con el mouse o con el dedo, y se entra', async ({ page }) => {
@@ -83,7 +83,7 @@ for (const from of ['.film:visible', '.details a:visible']) {
   test(`al volver de la ficha sigue elegido (${from})`, async ({ page }) => {
     await page.goto('/projects');
     await turnPage(page, 'Más proyectos').click();
-    await row(page, 'vocalis').focus();
+    await row(page, 'seroven').focus();
     await page.keyboard.press('ArrowDown');
     await sample(page, 'profy');
     await page.locator(from).click();
@@ -101,12 +101,12 @@ for (const from of ['.film:visible', '.details a:visible']) {
 test('llegar por un enlace desde una ficha también la recuerda', async ({
   page,
 }) => {
-  await page.goto('/projects/vocalis');
+  await page.goto('/projects/seroven');
   await page.evaluate(() =>
     document.querySelector<HTMLElement>('nav a[href="/projects"]')!.click(),
   );
   await expect(page).toHaveURL('/projects');
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
 });
 
 test('deslizar la lista cambia de página', async ({ page }) => {
@@ -130,7 +130,7 @@ test('deslizar la lista cambia de página', async ({ page }) => {
       [dx, dy] as const,
     );
   await slide(-90);
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
   await slide(90);
   await sample(page, 'epla');
   // Un arrastre hacia arriba no es un cambio de página.
@@ -188,7 +188,7 @@ test('solo se reproduce el video elegido', async ({ page }) => {
       );
   await expect.poll(running).toEqual(['epla']);
   await page.keyboard.press('ArrowRight');
-  await expect.poll(running).toEqual(['vocalis']);
+  await expect.poll(running).toEqual(['seroven']);
 });
 
 test('la pantalla ya está en su sitio antes de la escena', async ({ page }) => {
@@ -222,7 +222,7 @@ test('con menos movimiento la sala cambia igual', async ({ page }) => {
   await expect.poll(async () => (await photo()).length).toBeGreaterThan(9000);
   const before = await photo();
   await page.keyboard.press('ArrowRight');
-  await sample(page, 'vocalis');
+  await sample(page, 'seroven');
   await expect.poll(async () => (await photo()) === before).toBe(false);
 });
 

@@ -4,6 +4,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-26
 
+- **Este portafolio entra como proyecto, con el nombre Seroven, y sale Vocalis.** Lo decidió Sebastián: Vocalis fue de un fin de semana y ya no lo usa, y este se puede comprobar entero. Cuenta también cómo se hizo: el prototipo, las reglas, la skill y el trabajo con IA, que se dice de frente. Reemplaza la idea de no incluirlo.
 - **El rol es una lista cerrada de tres cargos, como el estado.** Lo pidió Sebastián: con texto libre, cada ficha lo decía distinto. Son Desarrollador Fullstack, Arquitecto y Desarrollador Fullstack, y Fundador y Desarrollador Fullstack. Cuándo va cada rol y cada estado está en la plantilla.
 
 ## 2026-12-25

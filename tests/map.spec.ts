@@ -180,8 +180,8 @@ test('dos islas iguales no tienen el mismo pingüino', async ({ page }) => {
 });
 
 test('la tecnología sin dato dice "Por confirmar"', async ({ page }) => {
-  await openMap(page, 'vocalis');
-  await expect(island(page, 'ed').locator('.technology')).toHaveText(
+  await openMap(page, 'seroven');
+  await expect(island(page, 'des').locator('.technology')).toHaveText(
     'Por confirmar',
     { useInnerText: true },
   );

@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **Seroven reemplaza a Vocalis.** Entra con textos y mapa en borrador, sin escena propia ni medios todavía. Toca `docs/proyectos/seroven.md`, `src/content/projects/seroven`, `src/environments/scenes.ts` y las pruebas.
 - **"Fullstack" se escribe igual en todo el español, y "Full-Stack" en inglés.** Toca la portada, su imagen para compartir, los datos para buscadores y el README.
 - **"Volver arriba" ya no tapa el botón del CV en Contacto.** Decidía si estorbaba antes de que llegaran los textos; ahora vuelve a mirar mientras se mueven. Toca `src/landing/drill.ts` y `src/navigation/navigation.ts`.
 - **Los botones de la portada ya no se cortan en celulares angostos.** Pasaba desde que se agregó el del CV, sobre todo en inglés. Una prueba nueva mide todos los botones de la landing en los dos idiomas.

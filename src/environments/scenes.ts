@@ -4,7 +4,6 @@ import { eva } from './eva/scene';
 import { profy } from './profy/scene';
 import { seima } from './seima/scene';
 import { taskia } from './taskia/scene';
-import { vocalis } from './vocalis/scene';
 import type { ProjectScene } from './types';
 
 /** Para sumar una escena: su carpeta y una línea aquí. */
@@ -14,7 +13,6 @@ export const SCENES: Record<string, ProjectScene> = {
   eva,
   seima,
   taskia,
-  vocalis,
   profy,
 };
 

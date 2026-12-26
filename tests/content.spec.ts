@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const NAMES = ['EPLA', 'FBS', 'EVA', 'SEIMA', 'Taskia', 'Vocalis', 'Profy'];
+const NAMES = ['EPLA', 'FBS', 'EVA', 'SEIMA', 'Taskia', 'Seroven', 'Profy'];
 
 test('el listado y las fichas salen del contenido', async ({ page }) => {
   await page.goto('/lab/content');
@@ -16,8 +16,9 @@ test('el listado y las fichas salen del contenido', async ({ page }) => {
 });
 
 test('lo opcional se oculta y lo pendiente se ve', async ({ page }) => {
-  await page.goto('/lab/content/vocalis');
+  await page.goto('/lab/content/profy');
   await expect(page.locator('[data-section="stats"]')).toHaveCount(0);
+  await page.goto('/lab/content/seroven');
   await expect(page.locator('mark:visible').first()).toContainText(
     /Pendiente|Pending/,
   );
