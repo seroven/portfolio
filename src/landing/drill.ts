@@ -4,7 +4,7 @@ import { find, findAll } from '../transitions/view';
 import type { Drill } from '../environments/drill/drill';
 import { whenIdle } from '../engine/idle';
 import type { SceneView } from '../engine/core/scene';
-import { STAGES, STRETCH } from './stops';
+import { STAGES, STAGES_MOVED, STRETCH } from './stops';
 import { clamp, show } from './texts';
 
 let goal = 0;
@@ -12,6 +12,9 @@ let drill: Drill | null = null;
 let scene: SceneView | null = null;
 /** La escena ya se dibujó: la cámara manda sobre los textos. */
 let alive = false;
+
+/** Dónde estaban los textos la última vez que se avisó. */
+let notified = -1;
 
 /** Cada texto baja con su capa de hielo. */
 function placeStages(progress: number) {
@@ -21,6 +24,11 @@ function placeStages(progress: number) {
     const arrives = clamp(1.55 - Math.abs(distance) * 3.4);
     show(stage, arrives, distance * travelled);
   });
+  // Llegan después del scroll: "Volver arriba" debe mirar otra vez si estorba.
+  const place = Math.round(progress * 1000);
+  if (place === notified) return;
+  notified = place;
+  document.dispatchEvent(new Event(STAGES_MOVED));
 }
 
 function followScroll() {

@@ -1,3 +1,4 @@
+import { STAGES_MOVED } from '../landing/stops';
 import { finishMovement } from '../transitions/move';
 import { travel } from '../transitions/journey';
 import { GONE } from '../transitions/outgoing';
@@ -246,6 +247,7 @@ export function initNavigation() {
   addEventListener('resize', ask);
   // Lo que entra con movimiento puede acabar debajo de "Volver arriba".
   document.addEventListener('transitionend', ask);
+  document.addEventListener(STAGES_MOVED, ask);
   // Si el visitante toma el control, deja de ser un viaje.
   for (const ev of ['wheel', 'touchmove', 'scrollend']) {
     addEventListener(ev, () => travelling && !withCamera && finishTrip(), {

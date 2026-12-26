@@ -8,3 +8,6 @@ export const STRETCH = 0.9;
 export const STAGES = 4;
 /** Atributo de la sección mientras se espera la entrada de nubes. */
 export const ENTRANCE = 'entrance';
+
+/** Los textos de la perforación se movieron, quizá sin que haya scroll. */
+export const STAGES_MOVED = 'stages-moved';
