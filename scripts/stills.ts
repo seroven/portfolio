@@ -81,7 +81,7 @@ for (const shape of Object.keys(SHAPES) as ScreenShape[]) {
         ({ id, dataset }) => [id, dataset.environment!] as const,
       ),
     );
-  await save(start, 'portada', shape);
+  await save(start, 'cover', shape);
   await start.close();
 
   const environments = new Map(
@@ -89,10 +89,10 @@ for (const shape of Object.keys(SHAPES) as ScreenShape[]) {
   );
   const sections = [
     ...[...environments].map(([environment, id]) => [
-      `lamina-${environment}`,
+      `panel-${environment}`,
       id,
     ]),
-    ['perforacion', 'experience'],
+    ['drill', 'experience'],
   ] as [string, string][];
   await Promise.all(
     sections.map(async ([name, id]) => {
@@ -118,7 +118,7 @@ for (const shape of Object.keys(SHAPES) as ScreenShape[]) {
     .evaluateAll((rows) =>
       (rows as HTMLElement[]).map((row) => row.dataset.row!),
     );
-  await save(cinema, 'cine', shape);
+  await save(cinema, 'cinema', shape);
   screens[shape] = await cinema.locator('[data-screen]').evaluate((e) => {
     const { left, top, width } = e.getBoundingClientRect();
     const part = (n: number) => Number((n / innerWidth).toFixed(4));
@@ -128,11 +128,14 @@ for (const shape of Object.keys(SHAPES) as ScreenShape[]) {
   await Promise.all(
     projects.map(async (id) => {
       const page = await expand(shape, `/projects/${id}`);
-      await save(page, `orilla-${id}`, shape);
+      await save(page, `shore-${id}`, shape);
       await page.close();
     }),
   );
 }
-await writeFile(`${FOLDER}/cine.json`, `${JSON.stringify(screens, null, 2)}\n`);
+await writeFile(
+  `${FOLDER}/cinema.json`,
+  `${JSON.stringify(screens, null, 2)}\n`,
+);
 await browser.close();
 console.log((await readdir(FOLDER)).length, 'imágenes');
