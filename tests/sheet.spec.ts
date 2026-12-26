@@ -181,7 +181,13 @@ const playing = (page: Page, device: string) =>
 const finish = (page: Page, device: string) =>
   page
     .locator(`[data-clips="${device}"] > :not([hidden]) video`)
-    .evaluate((video: HTMLVideoElement) => {
+    .evaluate(async (video: HTMLVideoElement) => {
+      // Hasta que carga, no se sabe cuánto dura.
+      if (!video.readyState) {
+        await new Promise((ready) =>
+          video.addEventListener('loadedmetadata', ready, { once: true }),
+        );
+      }
       video.currentTime = video.duration - 0.05;
     });
 

@@ -79,6 +79,8 @@ const short = (t: ProjectTexts): ProjectTexts => ({
   ...t,
   features: t.features.slice(0, FEATURES.min),
   stats: [],
+  // Sin problema: ahí se lee "Pendiente".
+  problem: null,
   // La primera isla, sin tecnología: ahí se lee "Por confirmar".
   islands: Object.fromEntries(
     Object.entries(t.islands).map(([island, texts], i) => [
