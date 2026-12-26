@@ -177,6 +177,13 @@ const playing = (page: Page, device: string) =>
           !(clip as HTMLElement).hidden && !clip.querySelector('video')!.paused,
       ),
     );
+/** Desde el principio: en una máquina lenta podía terminar y pasar solo. */
+const restart = (page: Page, device: string) =>
+  page
+    .locator(`[data-clips="${device}"] > :not([hidden]) video`)
+    .evaluate((video: HTMLVideoElement) => {
+      video.currentTime = 0;
+    });
 /** Lleva al final el video que se ve. */
 const finish = (page: Page, device: string) =>
   page
@@ -282,6 +289,7 @@ for (const route of ['/projects/epla', '/projects/eva']) {
 
     // Los controles no lo cierran, y los de la página siguen el mismo video.
     const current = page.locator('[data-playlist="browser"] [data-current]');
+    await restart(page, 'browser');
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => playing(page, 'browser')).toBe(1);
     await expect(current).toHaveText(['2', '2']);
