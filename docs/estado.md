@@ -10,7 +10,7 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Completar Seroven, que es este mismo sitio
+1. Aprobar la escena de Seroven, que es este mismo sitio
 2. Lo que falta de Idiomas, junto con los textos de cada proyecto
 3. Preparar el despliegue
 
@@ -18,15 +18,15 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los textos son de referencia y se rehacen, proyecto por proyecto, en la fase de contenido. El detalle de cada uno sale con `npm run projects -- <id>`.
 
-| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés               |
-| ----- | ------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ |
-| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                               |
-| 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                               |
-| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                               |
-| 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida         |
-| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas   |
-| 6     | [Seroven](proyectos/seroven.md) | Borrador de textos y mapa                             | Aprobar textos y ambientación, videos, capturas y despliegue |
-| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace                    |
+| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés             |
+| ----- | ------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------- |
+| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
+| 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
+| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
+| 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida       |
+| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas |
+| 6     | [Seroven](proyectos/seroven.md) | Textos, mapa, medios y escena                         | Aprobar la escena; despliegue, cuando se publique          |
+| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace                  |
 
 ## Pendiente de otras tareas
 
@@ -46,9 +46,8 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
 - Al preparar el despliegue, poner `DEPLOYMENT=production` en la compilación de producción: así falla con tecnologías "Por confirmar" (hoy hay 6). Falta decidir si también debe fallar con otros textos pendientes: hoy compila y los muestra marcados.
-- Seroven tiene el marco vacío hasta que haya videos: basta ponerlos en `media/`. Las capturas de la ficha, igual. En `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full` se ven con videos de prueba, y en `/lab/sheet/media`, con varios.
-- Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa. Faltan las de Seroven.
-- La ambientación de Seroven falta elegirla: mientras tanto se ve solo el ambiente.
+- Los marcos con videos de prueba se ven en `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full`; con varios, en `/lab/sheet/media`.
+- Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa.
 - A Seroven le falta la capa de despliegue, hasta que se publique.
 - Antes de producción, borrar `/lab` y `public/lab` cuando las páginas reales tengan estas pruebas, y decidir si `/lab/engine` se conserva solo en desarrollo. No debe llegar a producción.
 

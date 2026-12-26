@@ -3,6 +3,7 @@ import { fbs } from './fbs/scene';
 import { eva } from './eva/scene';
 import { profy } from './profy/scene';
 import { seima } from './seima/scene';
+import { seroven } from './seroven/scene';
 import { taskia } from './taskia/scene';
 import type { ProjectScene } from './types';
 
@@ -13,6 +14,7 @@ export const SCENES: Record<string, ProjectScene> = {
   eva,
   seima,
   taskia,
+  seroven,
   profy,
 };
 
