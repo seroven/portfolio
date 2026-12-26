@@ -1,5 +1,5 @@
 import { epla } from './epla/scene';
-import { erp } from './erp/scene';
+import { fbs } from './fbs/scene';
 import { eva } from './eva/scene';
 import { profy } from './profy/scene';
 import { seima } from './seima/scene';
@@ -10,7 +10,7 @@ import type { ProjectScene } from './types';
 /** Para sumar una escena: su carpeta y una línea aquí. */
 export const SCENES: Record<string, ProjectScene> = {
   epla,
-  erp,
+  fbs,
   eva,
   seima,
   taskia,

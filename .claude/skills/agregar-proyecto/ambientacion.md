@@ -7,7 +7,7 @@ El ambiente base pone la paleta, el terreno, el clima y la luz. Los objetos, los
 | N.º | Ambiente     | Nombre en el código | Lo usa en la landing |
 | --- | ------------ | ------------------- | -------------------- |
 | 1   | Día          | `day`               | EPLA                 |
-| 2   | Hielo blanco | `ice`               | ERP                  |
+| 2   | Hielo blanco | `ice`               | FBS                  |
 | 3   | Ventisca     | `blizzard`          | EVA                  |
 | 4   | Atardecer    | `sunset`            | SEIMA                |
 | 5   | Noche        | `night`             | Taskia               |

@@ -5,6 +5,6 @@ export interface LabProject {
 
 export const projects: LabProject[] = [
   { id: 'epla', name: 'EPLA' },
-  { id: 'erp', name: 'ERP' },
+  { id: 'fbs', name: 'FBS' },
   { id: 'seima', name: 'SEIMA' },
 ];

@@ -7,8 +7,8 @@ import {
   type ProjectTexts,
 } from '../../../projects/schema';
 import { getProjects, type Project } from '../../../projects/projects';
-import phone from '../../../../docs/capturas/ficha-erp-celular.webp';
-import desktop from '../../../../docs/capturas/ficha-erp-computadora.webp';
+import phone from '../../../../docs/capturas/ficha-fbs-celular.webp';
+import desktop from '../../../../docs/capturas/ficha-fbs-computadora.webp';
 
 /**
  * La ficha en sus casos extremos: `full`, con 5 funciones, textos del largo
@@ -86,10 +86,10 @@ const image = (device: 'browser' | 'phone') =>
 const MANY = {
   videos: [
     video('browser', 'epla'),
-    video('browser', 'erp'),
+    video('browser', 'fbs'),
     video('browser', 'seima'),
-    video('browser', 'erp'),
-    video('phone', 'erp'),
+    video('browser', 'fbs'),
+    video('phone', 'fbs'),
     video('phone', 'epla'),
   ],
   // La primera función mezcla ventana y celular; la última tiene una sola.
@@ -136,7 +136,7 @@ const project: Project = {
       ],
   videos: forPhone
     ? [video('phone', 'epla')]
-    : [video('browser', 'epla'), video('phone', 'erp')],
+    : [video('browser', 'epla'), video('phone', 'fbs')],
   screenshots: ONE_EACH.slice(0, forPhone ? FEATURES.min : undefined).map(
     ([feature, device]) => ({
       feature,

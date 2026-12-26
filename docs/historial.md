@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **FBS completo.** El ERP pasa a llamarse FBS (Flesan Business Suite), también en su dirección: `/projects/fbs`. La ficha cuenta cómo trabaja el equipo: 5 funciones, 5 videos, 12 capturas y un mapa que sigue el recorrido de un cambio. Los videos usan los scripts reales en un repositorio de prueba y la interfaz con una API simulada, con personas inventadas. Se suma la pieza `gate` al mapa. Toca `docs/proyectos/fbs.md`, `src/content/projects/fbs`, `src/environments/map/pieces/gate.ts`, `src/content/experience.ts` y sus pruebas.
 - **SEIMA aprobada.** Toca `docs/proyectos/seima.md` y `docs/estado.md`.
 - **Las capturas de la orilla ya no dependen del contenido.** La orilla se apoya en el borde de la cabecera, que crece con los controles de los videos; la prueba la mide siempre igual. Al arreglarlo salió que la captura del mapa de EPLA en celular seguía siendo la del prototipo, y se rehízo. Toca `tests/scenes.spec.ts` y las capturas.
 - **SEIMA completa.** Textos en los dos idiomas, 5 funciones, 7 videos (4 web y 3 de la app) y 12 capturas. El mapa suma los avisos al celular y cuenta también el camino de un pedido. Las obras son las que ya se ven en su web; los pedidos, inventados. La prueba de la tecnología sin dato pasa a Profy. Toca `docs/proyectos/seima.md`, `src/content/projects/seima` y `tests/map.spec.ts`.

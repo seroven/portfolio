@@ -193,7 +193,7 @@ test('la siguiente ficha empuja a la anterior y su nombre pasa a encabezado', as
     scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
   );
   await tap(page, '[data-next]');
-  await expect(h1(page)).toHaveText('ERP');
+  await expect(h1(page)).toHaveText('FBS');
   expect(await page.evaluate(() => scrollY)).toBe(0);
   await clean(page);
   expect(await seen(page)).toEqual([
@@ -277,7 +277,7 @@ test('clics seguidos en distintos enlaces terminan en el último', async ({
   await tap(page, '[data-row="epla"]');
   await expect(h1(page)).toHaveText('EPLA');
   await tap(page, '[data-next]');
-  await expect(h1(page)).toHaveText('ERP');
+  await expect(h1(page)).toHaveText('FBS');
   await tap(page, '[data-next]');
   await expect(h1(page)).toHaveText('EVA');
   await tap(page, '[data-bar] nav a[href$="#skills"]');

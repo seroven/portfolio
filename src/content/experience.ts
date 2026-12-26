@@ -35,7 +35,7 @@ export const EXPERIENCE: Job[] = [
         },
       },
       {
-        title: { es: 'ERP con IA', en: 'ERP with AI' },
+        title: { es: 'FBS con IA', en: 'FBS with AI' },
         text: {
           es: 'proyectos de 3 o 4 meses, ahora en 3 o 4 semanas, con un harness para agentes de código.',
           en: 'projects that took 3 or 4 months now take 3 or 4 weeks, with a harness for coding agents.',
@@ -44,8 +44,8 @@ export const EXPERIENCE: Job[] = [
       {
         title: { es: 'CI/CD', en: 'CI/CD' },
         text: {
-          es: 'cada aplicación del ERP se publica sin afectar a las demás.',
-          en: 'each ERP app ships without affecting the others.',
+          es: 'cada aplicación de FBS puede publicarse sin arrastrar a las demás.',
+          en: 'each FBS app can ship without dragging the others along.',
         },
       },
       {

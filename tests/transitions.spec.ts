@@ -144,7 +144,7 @@ test('el video sigue en marcha del cine a la ficha y al volver', async ({
 }) => {
   test.skip(browserName === 'webkit', 'Hace falta un iPhone real.');
   await page.goto('/lab/projects');
-  await page.getByRole('button', { name: 'ERP' }).click();
+  await page.getByRole('button', { name: 'FBS' }).click();
   await running(page);
   await visibleVideo(page).evaluate((v: HTMLVideoElement) => {
     v.dataset.mark = 'original';
@@ -154,15 +154,15 @@ test('el video sigue en marcha del cine a la ficha y al volver', async ({
     }
   });
 
-  await page.getByRole('link', { name: 'Ver ERP' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ERP');
+  await page.getByRole('link', { name: 'Ver FBS' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('FBS');
   await expect(visibleVideo(page)).toHaveAttribute('data-mark', 'original');
   await running(page);
 
   await page.goBack();
   await expect(page).toHaveURL('/lab/projects');
   // El cine conserva el proyecto que se estaba viendo.
-  await expect(page.getByRole('button', { name: 'ERP' })).toHaveAttribute(
+  await expect(page.getByRole('button', { name: 'FBS' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -269,7 +269,7 @@ for (const wait of [50, 110, 150, 200, 240]) {
         }
       });
       document
-        .querySelector<HTMLElement>('main a[href="/lab/projects/erp"]')!
+        .querySelector<HTMLElement>('main a[href="/lab/projects/fbs"]')!
         .click();
       await new Promise((ready) => setTimeout(ready, ms));
       history.back();
@@ -453,7 +453,7 @@ test.describe('solo Chromium', () => {
     await cdp.send('Performance.enable');
     const lap = async (times: number) => {
       for (let i = 0; i < times; i++) {
-        const id = ['epla', 'erp', 'seima'][i % 3]!;
+        const id = ['epla', 'fbs', 'seima'][i % 3]!;
         // Clic directo: esperar a que todo quede quieto solo alarga la prueba.
         const onClick = (selector: string) =>
           page.evaluate(

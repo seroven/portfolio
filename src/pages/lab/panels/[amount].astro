@@ -11,7 +11,7 @@ export function getStaticPaths() {
   }));
 }
 
-const SAMPLE = ['epla', 'erp', 'seima'];
+const SAMPLE = ['epla', 'fbs', 'seima'];
 const projects = (await getProjects())
   .slice(0, Astro.props.amount)
   .map((project) => ({

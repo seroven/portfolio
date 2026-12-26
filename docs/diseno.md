@@ -23,7 +23,7 @@ Cada ambiente define el fondo y el texto de la lámina, el fondo de la ficha y e
 | Ambiente         | Proyecto | Lámina    | Texto     | Ficha     | Borde     |
 | ---------------- | -------- | --------- | --------- | --------- | --------- |
 | Día              | EPLA     | `#102740` | `#fffdf4` | `#102740` | `#8fbfce` |
-| Hielo blanco     | ERP      | `#e9f1ec` | `#0f1c2e` | `#e9f1ec` | `#8fbfce` |
+| Hielo blanco     | FBS      | `#e9f1ec` | `#0f1c2e` | `#e9f1ec` | `#8fbfce` |
 | Ventisca         | EVA      | `#363b5a` | `#f7f5f2` | `#2b2f4a` | `#9a9fba` |
 | Atardecer        | SEIMA    | `#5a2a33` | `#fff3dc` | `#4a2432` | `#f0bd92` |
 | Noche con aurora | Taskia   | `#081227` | `#fffdf4` | `#0a1626` | `#3a6b94` |

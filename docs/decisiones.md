@@ -4,6 +4,8 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-25
 
+- **La ficha de FBS muestra cómo trabaja el equipo, no sus pantallas.** Lo valioso es que muchas aplicaciones avancen a la vez sin pisarse. Su mapa es la excepción: sigue un cambio desde que se programa hasta que se publica. Reemplaza lo decidido antes para el ERP, que era mostrar el sistema en uso.
+- **El mapa suma la pieza `gate`,** una barrera que aprueba o bloquea. Ninguna pieza representaba un control, y sirve para otros proyectos.
 - **El video en grande siempre lleva los mismos controles, de un solo aparato.** Lo pidió Sebastián: aunque la ficha tenga dos listas, en grande se ve una, como en EVA. Se cierra con una ✕ y no con la palabra, porque un video puede llamarse "Cerrar".
 - **Las cifras de EPLA son de su momento de mayor uso.** La fuente de cada una está en su documento. La app se presenta como "para Android e iOS", sin decir "publicada", hasta que esté en las tiendas.
 - **Videos y capturas no tienen tope por proyecto**. Las plataformas son extensas y una sola imagen no las cuenta. Qué se muestra se elige al llenar cada proyecto. Cada video dura 15 segundos como mucho.

@@ -1,6 +1,6 @@
 ---
 name: agregar-proyecto
-description: Agrega un proyecto al portafolio de principio a fin, o completa uno que ya existe (EPLA, ERP, EVA, SEIMA, Taskia, Vocalis, Profy). Úsala cuando Sebastián quiera sumar, llenar, corregir o terminar un proyecto, preparar las pautas para el agente que tiene su código, o cambiar cuál es principal.
+description: Agrega un proyecto al portafolio de principio a fin, o completa uno que ya existe (EPLA, FBS, EVA, SEIMA, Taskia, Vocalis, Profy). Úsala cuando Sebastián quiera sumar, llenar, corregir o terminar un proyecto, preparar las pautas para el agente que tiene su código, o cambiar cuál es principal.
 ---
 
 # Agregar un proyecto

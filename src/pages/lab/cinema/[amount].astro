@@ -11,7 +11,7 @@ export function getStaticPaths() {
   }));
 }
 
-const SAMPLE = ['epla', 'erp', 'seima'];
+const SAMPLE = ['epla', 'fbs', 'seima'];
 const realProjects = await getProjects();
 const projects = Array.from({ length: Astro.props.amount }, (_, i) => {
   const project = realProjects[i % realProjects.length]!;

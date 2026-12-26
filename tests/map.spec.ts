@@ -168,8 +168,8 @@ test('con el teclado el globo se abre al llegar a la isla', async ({
 });
 
 test('dos islas iguales no tienen el mismo pingüino', async ({ page }) => {
-  await openMap(page, 'erp');
-  const names = ['fon', 'pre'].map((id) =>
+  await openMap(page, 'fbs');
+  const names = ['una', 'otra'].map((id) =>
     island(page, id)
       .locator('[data-penguin]:not([hidden]) [lang="es"]')
       .textContent(),
@@ -189,14 +189,14 @@ test('la tecnología sin dato dice "Por confirmar"', async ({ page }) => {
 
 test('al pasar a la ficha siguiente, el mapa es el suyo', async ({ page }) => {
   await openMap(page, 'epla');
-  await page.getByRole('link', { name: /^Ver proyecto erp/i }).click();
-  await page.waitForURL('**/projects/erp');
+  await page.getByRole('link', { name: /^Ver proyecto fbs/i }).click();
+  await page.waitForURL('**/projects/fbs');
   await expect(page.locator('[data-outgoing]')).toHaveCount(0);
-  await expect(page.locator('[data-with-map] [data-map="erp"]')).toBeAttached();
+  await expect(page.locator('[data-with-map] [data-map="fbs"]')).toBeAttached();
   await page.locator('[data-map]').scrollIntoViewIfNeeded();
   await isDrawn(page);
-  await steps(page).nth(2).click();
-  expect(await activeIslands(page)).toEqual(['ci', 'fon']);
+  await steps(page).nth(3).click();
+  expect(await activeIslands(page)).toEqual(['con', 'ini', 'qa']);
 });
 
 test('con menos movimiento el paso se ve ya recorrido, y se elige', async ({

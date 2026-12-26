@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { data as epla } from '../src/content/projects/epla/data';
-import { data as erp } from '../src/content/projects/erp/data';
+import { data as fbs } from '../src/content/projects/fbs/data';
 import { data as eva } from '../src/content/projects/eva/data';
 import { data as seima } from '../src/content/projects/seima/data';
 import { data as taskia } from '../src/content/projects/taskia/data';
 
 test.use({ locale: 'es-PE' });
 
-const MAIN_PROJECTS = Object.entries({ epla, erp, eva, seima, taskia });
+const MAIN_PROJECTS = Object.entries({ epla, fbs, eva, seima, taskia });
 const panel = (page: Page, id: string) => page.locator(`[data-panel="${id}"]`);
 
 /** Pone la lámina en su sitio, o la pasa tantos altos de pantalla. */
@@ -96,7 +96,7 @@ test('la nota de datos ficticios sale donde corresponde', async ({ page }) => {
   await page.goto('/lab/panels/5');
   for (const [id, amount] of [
     ['epla', 1],
-    ['erp', 1],
+    ['fbs', 1],
     ['eva', 1],
     ['seima', 0],
     ['taskia', 0],
@@ -122,7 +122,7 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/lab/panels/5');
-    for (const id of ['epla', 'erp', 'eva']) {
+    for (const id of ['epla', 'fbs', 'eva']) {
       await goToPage(page, id, 0.3);
       // La ventana entra girada: se mide cuando llega a su sitio.
       const places = () =>
@@ -163,7 +163,7 @@ test('solo se reproduce el video de la lámina que se ve', async ({ page }) => {
             .map((v) => v.closest<HTMLElement>('[data-panel]')!.dataset.panel),
         ),
       ]);
-  for (const id of ['epla', 'eva', 'taskia', 'erp']) {
+  for (const id of ['epla', 'eva', 'taskia', 'fbs']) {
     await goToPage(page, id, 0.4);
     await expect.poll(running).toEqual([id]);
   }

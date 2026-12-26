@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const NAMES = ['EPLA', 'ERP', 'EVA', 'SEIMA', 'Taskia', 'Vocalis', 'Profy'];
+const NAMES = ['EPLA', 'FBS', 'EVA', 'SEIMA', 'Taskia', 'Vocalis', 'Profy'];
 
 test('el listado y las fichas salen del contenido', async ({ page }) => {
   await page.goto('/lab/content');

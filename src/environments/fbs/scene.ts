@@ -4,7 +4,7 @@ import { lit, flat } from '../../engine/core/materials';
 import { lerp, scramble, ease } from '../../engine/core/math';
 import type { ProjectScene } from '../types';
 
-export const erp: ProjectScene = {
+export const fbs: ProjectScene = {
   /** Módulos que encajan en una misma base; uno siempre está saliendo. */
   shore({ put, group, animate, penguin }) {
     put(box(8.4, 0.3, 5), lit('black'), 0, 0.15, -0.6);
