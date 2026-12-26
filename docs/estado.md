@@ -10,10 +10,9 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 ## Qué sigue
 
-1. Visto bueno de Taskia
-2. Completar Vocalis y Profy
-3. Lo que falta de Idiomas, junto con los textos de cada proyecto
-4. Preparar el despliegue
+1. Completar Vocalis y Profy
+2. Lo que falta de Idiomas, junto con los textos de cada proyecto
+3. Preparar el despliegue
 
 ## Proyectos
 
@@ -25,7 +24,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 | 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
 | 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                              |
 | 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida        |
-| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | El visto bueno. No lleva cifras ni enlace: está en pruebas  |
+| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas  |
 | 6     | [Vocalis](proyectos/vocalis.md) | Escena, decisiones y mapa                             | Situación, problema, resultado, enlace y confirmar ambiente |
 | 7     | [Profy](proyectos/profy.md)     | Escena, decisiones, funciones y mapa                  | Lo mismo que Vocalis, y sus tecnologías                     |
 

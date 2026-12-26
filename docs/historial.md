@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Taskia aprobada.** Toca `docs/estado.md`.
 - **El resultado de Taskia cuenta al usuario piloto.** Reemplaza la historia de la pizarra, sin datos que lo identifiquen. Toca `docs/proyectos/taskia.md` y `src/content/projects/taskia`.
 - **Taskia completa.** Textos en los dos idiomas, 5 funciones, 8 videos, 14 capturas y un mapa de 6 islas, comprobados en su código. Se quitan las dos cifras y el enlace. Los medios salen de su aplicación real con una base temporal, un explorador inventado y respuestas del tutor de ejemplo. La prueba de las fichas sin medios pasa a Vocalis. Toca `docs/proyectos/taskia.md`, `src/content/projects/taskia` y las pruebas.
 - **Las nubes vuelven a salir al recargar la portada.** Solo si estaba arriba del todo; al navegar siguen sin repetirse. Toca `src/landing/entrance.ts`, `Dive`, `SiteShell` y `tests/landing.spec.ts`.
