@@ -473,6 +473,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-25: aprobado por Sebastián. El resultado es lo que dijo el dueño al usar la app
 - 2026-12-25: textos, mapa, 7 videos y 12 capturas definitivos. Las obras son las publicadas; los pedidos y sus clientes, inventados. Sin cifras: no hay ninguna medida
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa
