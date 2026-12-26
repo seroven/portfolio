@@ -2,6 +2,10 @@
 
 Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más reciente va primero.
 
+## 2026-12-26
+
+- **Profy completa.** Es una app móvil, no web: textos en los dos idiomas, 3 funciones, 4 videos, 10 capturas y un mapa de 5 islas, comprobados en su código. Los medios salen de su aplicación en un emulador, con empresa, clientes y montos inventados. La prueba de "Por confirmar" pasa a Vocalis. Toca `docs/proyectos/profy.md`, `src/content/projects/profy` y las pruebas.
+
 ## 2026-12-25
 
 - **El CV ya se descarga, en el idioma que se está viendo, y el correo solo se copia con su botón.** Se quita el correo escrito en Contacto; si el navegador no da acceso al portapapeles, se copia de otra forma. Toca `src/cv`, `Contact`, `src/landing/drill.ts` y las pruebas.
