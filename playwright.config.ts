@@ -23,11 +23,7 @@ export default defineConfig({
     {
       name: 'firefox',
       testMatch: /(changes|transitions|language-change|navigation)\.spec\.ts/,
-      use: {
-        ...devices['Desktop Firefox'],
-        // En Linux, sin tarjeta gráfica, Firefox apaga el 3D si no se le pide.
-        launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
-      },
+      use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'iphone',

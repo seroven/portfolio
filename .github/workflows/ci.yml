@@ -80,5 +80,6 @@ jobs:
           path: dist
       - name: Instalar el navegador
         run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+      # Firefox en Linux solo dibuja 3D si hay una pantalla, aunque sea virtual.
       - name: Pruebas
-        run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --reporter=list
+        run: ${{ matrix.project == 'firefox' && 'xvfb-run -a' || '' }} npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --reporter=list ${{ matrix.project == 'firefox' && '--headed' || '' }}
