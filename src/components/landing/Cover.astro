@@ -120,16 +120,16 @@ interface Props {
 
     .actions {
       --height: 50px;
-      --text-button: var(--text-button-cover);
+      /* Los dos entran en una fila; si algún idioma no cabe, el segundo baja. */
+      --text-button: var(--text-button-pair);
 
-      flex-wrap: nowrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 16px;
     }
 
     .actions :global(.button) {
       gap: 7px;
-      padding-inline: 11px;
+      padding-inline: 9px;
     }
 
     /* El menú ya lo tiene, y tres botones no entran. */

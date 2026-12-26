@@ -87,6 +87,7 @@
   --text-cover: clamp(17px, 1.4vw, 20px);
   --text-job: 1.22em;
   --text-button-cover: var(--text-button);
+  --text-button-pair: var(--text-button);
   --text-panel: 19px;
   --text-featured: clamp(21px, 2vw, 31px);
   --text-lead: clamp(18px, 1.5vw, 22px);
@@ -165,6 +166,7 @@
     --text-cover: 16.5px;
     --text-job: min(1.08em, 4.7vw);
     --text-button-cover: min(20px, 5.2vw);
+    --text-button-pair: min(20px, 4.5vw);
     --text-panel: 16.5px;
     --text-featured: 21px;
     --text-block: 20px;
