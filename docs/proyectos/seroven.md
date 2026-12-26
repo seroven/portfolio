@@ -8,7 +8,7 @@
 - **orden** (Definido; número): 6
 - **ambiente** (Definido; opciones: día, hielo blanco, ventisca, atardecer, noche): día
 - **plataforma** (Definido; opciones: web, móvil, web y móvil): web
-- **situacion** (Definido; opciones: en producción, en beta, en desarrollo, retirado): en desarrollo
+- **situacion** (Definido; opciones: en producción, en beta, en desarrollo, retirado): en producción
 - **procedencia**
   - es (Definido): Personal
   - en (Definido): Personal
@@ -17,8 +17,11 @@
 
 ### Enlaces (de 0 a 3)
 
-- **enlace-1-tipo** (Definido; opciones: web, android, ios, repositorio): repositorio
-- **enlace-1-url** (Definido): https://github.com/seroven/portfolio
+- **enlace-1-tipo** (Definido; opciones: web, android, ios, repositorio): web
+- **enlace-1-url** (Definido): https://seroven.dev
+
+- **enlace-2-tipo** (Definido; opciones: web, android, ios, repositorio): repositorio
+- **enlace-2-url** (Definido): https://github.com/seroven/portfolio
 
 ## 2. Permisos y límites
 
@@ -376,5 +379,6 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-26: el sitio se publica en seroven.dev: pasa a "En producción" y suma su enlace
 - 2026-12-26: Sebastián aprueba los textos y los medios, y elige la escena de la maqueta entre tres: muestra a la vez el prototipo, su dirección y la IA. El ambiente pasa de noche a día, la luz de la portada, porque Taskia va al lado y ya usa la noche
 - 2026-12-26: se crea el documento, en el lugar de Vocalis, con lo que dijo Sebastián y lo comprobado en el repositorio

@@ -7,10 +7,13 @@ export const data: ProjectData = {
   environment: 'day',
   platform: 'web',
   technologies: ['Astro', 'TypeScript', 'Three.js', 'Playwright'],
-  status: 'development',
+  status: 'production',
   role: 'fullstack',
   sampleData: false,
-  links: [{ kind: 'repository', url: 'https://github.com/seroven/portfolio' }],
+  links: [
+    { kind: 'web', url: 'https://seroven.dev' },
+    { kind: 'repository', url: 'https://github.com/seroven/portfolio' },
+  ],
   videos: [
     { device: 'browser', file: 'cine.mp4' },
     { device: 'browser', file: 'landing.mp4' },
