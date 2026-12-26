@@ -1,3 +1,4 @@
+import { PRODUCTION } from '../deployment';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { ENVIRONMENTS } from '../environments/base';
@@ -79,7 +80,7 @@ async function read(): Promise<Project[]> {
     );
   }
   // Al preparar producción se pone esta variable: ver docs/contenido.md.
-  if (process.env.DEPLOYMENT === 'production') {
+  if (PRODUCTION) {
     errors.push(...unconfirmed(folders));
   }
   if (errors.length) {

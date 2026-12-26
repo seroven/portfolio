@@ -1,5 +1,6 @@
 ---
-import { whole, DOMAIN, AUDIENCE } from '../../seo/addresses';
+import { PRODUCTION } from '../../deployment';
+import { whole, DOMAIN } from '../../seo/addresses';
 import { AUTHOR } from '../../seo/sheets';
 
 /** Lo que ven los buscadores y quien recibe el enlace. */
@@ -28,7 +29,8 @@ const address = whole(Astro.url.pathname);
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#0f1c2e" />
-{(!AUDIENCE || !description) && <meta name="robots" content="noindex" />}
+{/* Solo producción sale en buscadores: las pruebas no compiten. */}
+{(!PRODUCTION || !description) && <meta name="robots" content="noindex" />}
 {description && (
   <Fragment>
     <meta name="description" content={description} />
