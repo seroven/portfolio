@@ -14,7 +14,6 @@ test.beforeEach(async ({ page, browserName }) => {
     const note = () => {
       const root = document.documentElement;
       if (root.dataset.onTop) seen.add(`encima ${root.dataset.onTop}`);
-      if (root.dataset.texts) seen.add(`textos ${root.dataset.texts}`);
       const leaving = document.querySelectorAll('[data-outgoing]').length;
       if (leaving) seen.add(`salientes ${leaving}`);
       if (document.querySelector('.traveling-film')) seen.add('película');
@@ -25,6 +24,14 @@ test.beforeEach(async ({ page, browserName }) => {
       requestAnimationFrame(note);
     };
     requestAnimationFrame(note);
+    // Este paso es corto: a pocos cuadros por segundo se perdería.
+    new MutationObserver(() => {
+      const { texts } = document.documentElement.dataset;
+      if (texts) seen.add(`textos ${texts}`);
+    }).observe(document, {
+      subtree: true,
+      attributeFilter: ['data-texts'],
+    });
   });
 });
 test.afterEach(() => expect(errors).toEqual([]));
