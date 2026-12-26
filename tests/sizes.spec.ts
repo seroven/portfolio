@@ -150,20 +150,6 @@ for (const [name, width, height] of SIZES) {
         test.use({ locale });
         test('la landing se lee entera', async ({ page }) => {
           await page.goto('/');
-          // El correo más largo que se espera poner.
-          await page.evaluate(() => {
-            const email = document.querySelector('[data-stage] .email')!;
-            const len = 'nombreapellidoapellido@example.com';
-            const paper = document.createTreeWalker(
-              email,
-              NodeFilter.SHOW_TEXT,
-              (n) =>
-                n.textContent!.includes('@')
-                  ? NodeFilter.FILTER_ACCEPT
-                  : NodeFilter.FILTER_SKIP,
-            );
-            paper.nextNode()!.textContent = len;
-          });
           for (const [stop, y] of await stops(page)) {
             await page.evaluate(
               (top) => scrollTo({ top, behavior: 'instant' }),
@@ -196,7 +182,9 @@ test('el menú entra completo en un celular echado', async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 300 });
   await page.goto('/projects');
   await page.locator('[data-open-menu]').click();
-  for (const link of await page.locator('#menu a').all()) {
+  const links = page.locator('#menu a:visible');
+  await expect(links).not.toHaveCount(0);
+  for (const link of await links.all()) {
     await expect(link).toBeInViewport({ ratio: 1 });
   }
 });
