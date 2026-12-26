@@ -379,7 +379,18 @@ const home = texts('nav.home');
     }
   }
 
+  /* Deja lugar a "Cerrar", más ancho que "Menú". */
+  @media (max-width: 400px) {
+    .brand {
+      font-size: var(--text-brand-narrow);
+    }
+  }
+
   @media (max-width: 350px) {
+    .brand {
+      font-size: var(--text-brand-tiny);
+    }
+
     .brand svg {
       display: none;
     }

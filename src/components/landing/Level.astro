@@ -143,6 +143,11 @@ const { title, phrase, technologies } = Astro.props.level;
   }
 
   @media (orientation: landscape) and (max-height: 330px) {
+    /* Así "Web & mobile" ocupa un renglón y los bloques entran. */
+    article {
+      --title-level: 12svh;
+    }
+
     article :global(.mine) {
       margin-bottom: 4px;
     }
