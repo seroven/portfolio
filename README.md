@@ -103,4 +103,4 @@ Llevarlo a la web todavía no está listo: falta el modelo de contenido.
 
 ## Ramas
 
-Se trabaja en `staging`. `production` solo recibe cambios ya probados desde `staging`.
+Se trabaja en `staging`. `production` solo recibe cambios ya probados desde `staging`: GitHub rechaza un commit que no tenga ahí todas sus revisiones en verde. Si cambia el nombre o la cantidad de revisiones en `.github/workflows/ci.yml`, hay que actualizar también la regla de la rama.

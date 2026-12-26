@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-26
 
+- **`production` solo acepta versiones con todas las revisiones en verde.** También queda protegida contra borrarla o reescribir su historial. Es una regla de GitHub sobre la rama.
 - **Las pruebas ya no dependen de la velocidad de la máquina.** Esperan a que la página se entere del cambio de tamaño, escuchan los pasos cortos y deciden cuándo termina cada video. Toca `tests/support`, `landing`, `panels`, `changes` y `sheet`.
 - **CV al día, con el enlace a seroven.dev.** En los dos idiomas. Toca `src/cv`.
 - **GitHub revisa cada subida a `staging`.** Código, documentos, compilación de producción y pruebas en 12 máquinas a la vez. Las que cuentan cuadros llevan `@gpu` y solo corren en una computadora con tarjeta gráfica. Toca `.github/workflows/ci.yml` y `playwright.config.ts`.

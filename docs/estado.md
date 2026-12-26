@@ -2,7 +2,7 @@
 
 Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.md](historial.md).
 
-**Actualizado:** 2026-12-25
+**Actualizado:** 2026-12-26
 
 ## Dónde estamos
 
@@ -11,7 +11,7 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 ## Qué sigue
 
 1. Lo que falta de Idiomas, junto con los textos de cada proyecto
-2. Preparar el despliegue
+2. Terminar el despliegue: caché, encabezados de seguridad y cómo volver a una versión anterior
 
 ## Proyectos
 
@@ -46,7 +46,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Falta decidir si la compilación de producción también debe fallar con textos pendientes: hoy solo falla con tecnologías "Por confirmar" (no hay ninguna) y muestra lo demás marcado.
 - Los marcos con videos de prueba se ven en `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full`; con varios, en `/lab/sheet/media`.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa.
-- El sitio está publicado en https://seroven.dev, en Cloudflare, desde la rama `production`. Las variables de `.env.example` van en la configuración de compilación. `www.seroven.dev` redirige.
+- El sitio está publicado en https://seroven.dev, en Cloudflare, desde la rama `production`. Las variables de `.env.example` van en la configuración de compilación. `www.seroven.dev` redirige. Para publicar, el commit tiene que estar en verde en `staging`.
 - `/lab` no se publica: lo deja fuera `public/.assetsignore`. Falta decidir si se borra cuando las páginas reales tengan estas pruebas.
 
 ## Bloqueado
