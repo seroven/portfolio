@@ -2,15 +2,13 @@
 import { attribute, type Language } from '../../i18n/languages';
 import { texts } from '../../i18n/texts';
 import type { Clip } from '../../projects/clips';
-import Button from '../base/Button.astro';
 import Icon from '../base/Icon.astro';
 import Pager from '../base/Pager.astro';
 import PauseButton from '../base/PauseButton.astro';
-import ProjectText from '../base/ProjectText.astro';
 
 /**
- * Los videos de un aparato, que pasan solos. Si caben en una fila y no hay
- * otra lista al lado, se ven sus nombres; si no, cuál es y dos botones.
+ * Los videos de un aparato, que pasan solos: cuál se ve y dos botones. Es igual
+ * en todos los proyectos, tengan los videos que tengan.
  */
 interface Props {
   device: 'browser' | 'phone';
@@ -20,49 +18,23 @@ interface Props {
   shared: boolean;
   /** La pausa es de todos: basta con una. */
   pause: boolean;
-  /** Tiene la pantalla entera: caben más letras. */
-  wide?: boolean;
 }
 
-const { device, clips, titleOf, shared, pause, wide = false } = Astro.props;
+const { device, clips, titleOf, shared, pause } = Astro.props;
 const titles = clips.map(({ index }) => ({
   texts: titleOf(index),
   field: `video-${index + 1}-titulo`,
 }));
-/** Más nombres, o más largos, pasarían a otra fila y empujarían la página. */
-const MAX_NAMES = 4;
-const MAX_LETTERS = wide ? 60 : 36;
-const fits = (['es', 'en'] as const).every(
-  (language) =>
-    titles.map(({ texts }) => texts[language] ?? '').join('').length <=
-    MAX_LETTERS,
-);
-const withNames = !shared && clips.length <= MAX_NAMES && fits;
 const label = device === 'browser' ? 'video.browser' : 'video.phone';
 ---
 
 <div
-  class:list={['playlist', { 'with-names': withNames }]}
+  class="playlist"
   data-playlist={device}
   role="group"
   {...attribute('aria-label', texts(label))}
 >
   {pause && <PauseButton />}
-  {withNames && (
-    <div class="names">
-      {titles.map((title, i) => (
-        <Button
-          kind="dark"
-          size="medium"
-          data-pick={i}
-          aria-pressed={i === 0 ? 'true' : 'false'}
-        >
-          <ProjectText {...title} />
-          <i class="bar"></i>
-        </Button>
-      ))}
-    </div>
-  )}
   <div class="compact clip clip-small">
     {shared && <Icon name={device === 'browser' ? 'web' : 'phone'} />}
     <Pager kind="dark" previous="video.previous" next="video.next" {titles} />
@@ -83,19 +55,6 @@ const label = device === 'browser' ? 'video.browser' : 'video.phone';
     flex: none;
   }
 
-  .names {
-    --height: var(--touch);
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .names :global(.button) {
-    position: relative;
-    padding-inline: 14px;
-  }
-
   /* La placa: detrás puede haber agua o nieve. */
   .compact {
     position: relative;
@@ -114,10 +73,6 @@ const label = device === 'browser' ? 'video.browser' : 'video.phone';
     flex: 1;
   }
 
-  .with-names .compact {
-    display: none;
-  }
-
   /* Cuánto va del video. La escribe `playlist.ts`. */
   .bar {
     position: absolute;
@@ -131,33 +86,6 @@ const label = device === 'browser' ? 'video.browser' : 'video.phone';
 
   .compact > .bar {
     background-color: var(--dark);
-  }
-
-  .names :global([aria-pressed='false']) .bar {
-    display: none;
-  }
-
-  /* Sobre la nieve, el botón claro del elegido se perdería. */
-  :global([data-environment='ice']) .names :global([aria-pressed='true']) {
-    --face: var(--main);
-    --face-hover: var(--main-hover);
-    --light: var(--main-light);
-    --shadow: var(--main-shadow);
-    --letters: var(--paper);
-  }
-
-  :global([data-environment='ice']) .names .bar {
-    background-image: linear-gradient(var(--honey) 0 0);
-  }
-
-  @media (max-width: 1100px) {
-    .names {
-      display: none;
-    }
-
-    .with-names .compact {
-      display: flex;
-    }
   }
 
   @media (scripting: none) {

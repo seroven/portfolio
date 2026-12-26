@@ -37,10 +37,8 @@ export function initPlaylists() {
     if (!list) return;
     const box = boxOfList(list);
     const step = stepOf(target);
-    const picked = target.closest<HTMLElement>('[data-pick]')?.dataset.pick;
     // `sheet.ts` lo pone a correr al verse.
     if (step) showClip(box, currentClip(box) + step);
-    else if (picked) showClip(box, Number(picked));
   });
   // En grande también con las flechas. Sobre el video las usa el navegador.
   document.addEventListener('keydown', (ev) => {
@@ -56,9 +54,6 @@ export function initPlaylists() {
     const current = currentClip(box);
     for (const list of listsOf(box)) {
       list.style.setProperty('--played', '0');
-      list.querySelectorAll('[data-pick]').forEach((button, i) => {
-        button.setAttribute('aria-pressed', String(i === current));
-      });
       markCurrent(list, current);
     }
   });

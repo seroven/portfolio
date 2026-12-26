@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-25
 
+- **Los controles de los videos son iguales en todas las fichas.** Se quitan los botones con el nombre de cada video, que solo salían en EVA, y en grande la barra ya no cambia de ancho con cada nombre. Toca `Playlist`, `VideoViewer`, `src/sheet/playlist.ts`, `/lab/sheet` y `tests/sheet.spec.ts`.
+- **FBS aprobado.** Toca `docs/estado.md`.
 - **FBS suma auditoría, permisos e integraciones.** Tres videos nuevos muestran el resultado de seguir la auditoría en una rama de prueba y de ejecutar las guardas reales con datos inventados. Quedan 5 funciones, 8 videos y 17 capturas. Toca `docs/proyectos/fbs.md` y `src/content/projects/fbs`.
 - **FBS completo.** El ERP pasa a llamarse FBS (Flesan Business Suite), también en su dirección: `/projects/fbs`. La ficha cuenta cómo trabaja el equipo: 5 funciones, 5 videos, 12 capturas y un mapa que sigue el recorrido de un cambio. Los videos usan los scripts reales en un repositorio de prueba y la interfaz con una API simulada, con personas inventadas. Se suma la pieza `gate` al mapa. Toca `docs/proyectos/fbs.md`, `src/content/projects/fbs`, `src/environments/map/pieces/gate.ts`, `src/content/experience.ts` y sus pruebas.
 - **SEIMA aprobada.** Toca `docs/proyectos/seima.md` y `docs/estado.md`.

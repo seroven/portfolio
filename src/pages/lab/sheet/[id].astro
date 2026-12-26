@@ -13,11 +13,10 @@ import desktop from '../../../../docs/capturas/ficha-fbs-computadora.webp';
 /**
  * La ficha en sus casos extremos: `full`, con 5 funciones, textos del largo
  * máximo, 3 enlaces, 3 cifras, videos y capturas; `phone`, solo de celular y sin cifras;
- * `media`, con varios videos por aparato y varias capturas por función;
- * `names`, con varios videos solo en el navegador.
+ * `media`, con varios videos por aparato y varias capturas por función.
  */
 export function getStaticPaths() {
-  return ['full', 'phone', 'media', 'names'].map((id) => ({ params: { id } }));
+  return ['full', 'phone', 'media'].map((id) => ({ params: { id } }));
 }
 
 const { id } = Astro.params;
@@ -108,10 +107,7 @@ const manyTexts: ProjectTexts = {
   ...full,
   features: full.features.slice(0, FEATURES.min),
   videos: MANY.videos.map((_, i) => ({
-    title:
-      i || id === 'names'
-        ? `Video ${i + 1}`
-        : len(MAX_LENGTHS['video-n-titulo']),
+    title: i ? `Video ${i + 1}` : len(MAX_LENGTHS['video-n-titulo']),
     altText: `Video de prueba ${i + 1}`,
   })),
   screenshots: MANY.screenshots.map((_, i) => ({
@@ -144,9 +140,8 @@ const project: Project = {
       image: image(device),
     }),
   ),
-  ...(['media', 'names'].includes(id) && {
+  ...(id === 'media' && {
     ...MANY,
-    videos: MANY.videos.slice(0, id === 'names' ? 5 : undefined),
     texts: { es: manyTexts, en: manyTexts },
   }),
 };

@@ -230,31 +230,20 @@ test('se elige un video, y en pausa no arranca', async ({ page }) => {
   expect(await playing(page, 'browser')).toBe(-1);
 });
 
-test('con ancho, pocos videos se eligen por su nombre', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto('/lab/sheet/names');
-  const third = page.getByRole('button', { name: 'Video 3' });
-  for (const [route, width] of [
-    ['/lab/sheet/names', 1101],
-    ['/projects/eva', 1101],
-    ['/projects/eva', 1366],
-  ] as const) {
-    await page.setViewportSize({ width, height: 768 });
-    await page.goto(route);
-    const names = page.locator('figure [data-pick]');
-    await expect(names.first()).toBeVisible();
-    // Todos en la misma fila.
-    const rows = await names.evaluateAll(
-      (l) => new Set(l.map((e) => (e as HTMLElement).offsetTop)).size,
-    );
-    expect(rows, `${route} a ${width}`).toBe(1);
+test('con pocos o muchos videos, los controles son los mismos', async ({
+  page,
+}) => {
+  const shapes: (string | undefined)[] = [];
+  for (const id of ['eva', 'fbs']) {
+    await page.goto(`/projects/${id}`);
+    const list = page.locator('figure [data-playlist="browser"]');
+    await expect(list.locator('[data-current]')).toHaveText('1');
+    // Pausa, anterior y siguiente.
+    await expect(list.getByRole('button')).toHaveCount(3);
+    const box = await list.boundingBox();
+    shapes.push(`${box?.width} ${box?.height}`);
   }
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto('/lab/sheet/names');
-  await expect(third).toHaveAttribute('aria-pressed', 'false');
-  await third.click();
-  await expect(third).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => playing(page, 'browser')).toBe(2);
+  expect(shapes[0]).toBe(shapes[1]);
 });
 
 const videoViewer = (page: Page) => page.locator('[data-video-viewer][open]');
@@ -290,9 +279,7 @@ for (const route of ['/projects/epla', '/projects/eva']) {
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => playing(page, 'browser')).toBe(1);
     await expect(current).toHaveText(['2', '2']);
-    const second = large.locator('[data-pick="2"]');
-    if (await second.isVisible()) await second.click();
-    else await large.getByRole('button', { name: 'Video siguiente' }).click();
+    await large.getByRole('button', { name: 'Video siguiente' }).click();
     await expect.poll(() => playing(page, 'browser')).toBe(2);
     await large.getByRole('button', { name: 'Pausar los videos' }).click();
     await expect.poll(() => playing(page, 'browser')).toBe(-1);
@@ -490,7 +477,6 @@ for (const currentPage of [
   '/lab/sheet/full',
   '/lab/sheet/phone',
   '/lab/sheet/media',
-  '/lab/sheet/names',
 ]) {
   test(`${currentPage} cabe en todos los tamaños`, async ({ page }) => {
     test.setTimeout(60_000);
