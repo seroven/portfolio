@@ -98,8 +98,8 @@ export class Engine {
   paint() {
     if (!this.renderer.ready) return this.prepareAhead();
     for (const scene of this.visibleScenes()) {
-      if (this.still.matches) scene.update(0);
-      scene.draw();
+      if (this.still.matches) scene.drawStill();
+      else scene.draw();
     }
     this.frames++;
   }

@@ -128,6 +128,11 @@ for (const shape of Object.keys(SHAPES) as ScreenShape[]) {
   await Promise.all(
     projects.map(async (id) => {
       const page = await expand(shape, `/projects/${id}`);
+      // La orilla va al pie de la cabecera, que puede medir más que la ventana.
+      await page.locator('[data-shore]').evaluate((shore) => {
+        shore.parentElement!.style.cssText =
+          'box-sizing: border-box; min-height: 0; max-height: 100vh; overflow: hidden';
+      });
       await save(page, `shore-${id}`, shape);
       await page.close();
     }),

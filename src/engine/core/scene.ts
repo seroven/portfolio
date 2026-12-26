@@ -100,6 +100,19 @@ export class SceneView {
     if (this.late) this.appear();
   }
 
+  /**
+   * Un cuadro con el tiempo detenido. La cámara dice al dibujar dónde va la
+   * escena de la ficha: si la movió, se repite, porque no habrá otro cuadro.
+   */
+  drawStill() {
+    this.update(0);
+    const anchor = this.world?.anchor;
+    this.draw();
+    if (this.world?.anchor === anchor) return;
+    this.update(0);
+    this.draw();
+  }
+
   /** Entra con suavidad sobre el fondo de espera, en vez de saltar. */
   private appear() {
     this.late = false;

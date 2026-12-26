@@ -32,17 +32,20 @@ const goToPage = (page: Page, id: string, pass = 0) =>
   );
 
 /**
- * Centra el mapa en un píxel entero de la pantalla. Si no, su lugar depende de cuánto texto
- * tenga encima, y la captura sale corrida al cambiar un texto.
+ * Centra el mapa y lo fija a la pantalla, en un píxel entero. Si siguiera en la
+ * página, su lugar dependería de cuánto texto tenga encima y la captura saldría
+ * corrida un píxel al cambiar un texto.
  */
 const centerMap = (page: Page) =>
   page.locator('[data-map]').evaluate((e) => {
     const map = e as HTMLElement;
     map.scrollIntoView({ block: 'center', behavior: 'instant' });
-    const { top, height } = map.getBoundingClientRect();
+    const { left, width, height } = map.getBoundingClientRect();
     const middle = ((innerHeight - height) / 2) * devicePixelRatio;
-    const y = Math.round(middle) / devicePixelRatio;
-    map.style.translate = `0 ${y - top}px`;
+    const top = Math.round(middle) / devicePixelRatio;
+    // El hueco se queda: sin él, la página se correría.
+    map.parentElement!.style.minHeight = `${map.parentElement!.offsetHeight}px`;
+    map.style.cssText += `; position: fixed; margin: 0; top: ${top}px; left: ${left}px; width: ${width}px; height: ${height}px`;
   });
 
 /**
