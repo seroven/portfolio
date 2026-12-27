@@ -79,6 +79,7 @@ npx playwright install chromium firefox webkit
 | `docs/pautas`          | Lo que se pide al agente de cada código              |
 | `docs/plantillas`      | Templates del documento de proyecto y de las pautas  |
 | `scripts`              | Revisión de los documentos                           |
+| `server`               | Entrega de los videos en Cloudflare                  |
 | `tests`                | Pruebas de Playwright                                |
 
 ## Cómo agregar un proyecto
@@ -100,6 +101,12 @@ Llevarlo a la web todavía no está listo: falta el modelo de contenido.
 - [Motor 3D](docs/motor.md): cómo está hecho el paisaje y cómo sumar un ambiente
 - [Arquitectura de un proyecto](docs/arquitectura.md): las partes de un sistema y cómo se dibujan
 - [Estructura de la ficha](docs/estructura-proyecto.md): para qué sirve cada sección
+
+## Volver a una versión anterior
+
+1. En Cloudflare, abrir el proyecto `portfolio`, pestaña **Deployments**.
+2. En la última versión que funcionaba, menú de tres puntos y **Rollback**. El sitio cambia en segundos.
+3. Corregir en `staging` y publicar como siempre. La siguiente subida a `production` reemplaza a la versión recuperada, así que no conviene subir nada antes de corregir.
 
 ## Ramas
 
