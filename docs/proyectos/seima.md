@@ -20,6 +20,9 @@
 - **enlace-1-tipo** (Definido; opciones: web, android, ios, repositorio): web
 - **enlace-1-url** (Definido): https://seima.com.pe
 
+- **enlace-2-tipo** (Definido; opciones: web, android, ios, repositorio): repositorio
+- **enlace-2-url** (Definido): https://github.com/seroven/seima_web/tree/production
+
 ## 2. Permisos y límites
 
 - **permiso** (Definido; opciones: no hace falta, concedido, pendiente): no hace falta
@@ -471,6 +474,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-27: suma el enlace a su código
 - 2026-12-25: aprobado por Sebastián. El resultado es lo que dijo el dueño al usar la app
 - 2026-12-25: textos, mapa, 7 videos y 12 capturas definitivos. Las obras son las publicadas; los pedidos y sus clientes, inventados. Sin cifras: no hay ninguna medida
 - 2026-12-25: videos y capturas sin tope, cada uno con su título

@@ -17,6 +17,9 @@
 
 ### Enlaces (de 0 a 3)
 
+- **enlace-1-tipo** (Definido; opciones: web, android, ios, repositorio): repositorio
+- **enlace-1-url** (Definido): https://github.com/seroven/profy/tree/staging
+
 ## 2. Permisos y límites
 
 - **permiso** (Definido; opciones: no hace falta, concedido, pendiente): no hace falta
@@ -369,6 +372,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-27: suma el enlace a su código
 - 2026-12-26: textos en los dos idiomas, mapa, 4 videos y 10 capturas, comprobados en su código. Pasa de web a móvil: es una app de Flutter que guarda todo en el teléfono. Sin cifras ni enlace. Medios hechos con su aplicación en un emulador, con empresa, clientes y montos inventados. No se cuentan los comprobantes, que siguen en desarrollo
 - 2026-12-25: videos y capturas sin tope, cada uno con su título
 - 2026-12-25: se suman las capas de la arquitectura, con lo que ya decía el mapa

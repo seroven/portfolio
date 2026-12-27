@@ -2,7 +2,7 @@
 
 Este documento se reemplaza, no se acumula. Lo que ya pasó está en [historial.md](historial.md).
 
-**Actualizado:** 2026-12-26
+**Actualizado:** 2026-12-27
 
 ## Dónde estamos
 
@@ -25,7 +25,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 | 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida       |
 | 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas |
 | 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
-| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace                  |
+| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras                            |
 
 ## Pendiente de otras tareas
 

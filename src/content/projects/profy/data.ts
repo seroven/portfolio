@@ -10,7 +10,12 @@ export const data: ProjectData = {
   status: 'production',
   role: 'fullstack',
   sampleData: true,
-  links: [],
+  links: [
+    {
+      kind: 'repository',
+      url: 'https://github.com/seroven/profy/tree/staging',
+    },
+  ],
   videos: [
     { device: 'phone', file: 'armar.mp4' },
     { device: 'phone', file: 'pdf.mp4' },

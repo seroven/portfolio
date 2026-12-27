@@ -10,7 +10,13 @@ export const data: ProjectData = {
   status: 'production',
   role: 'architect',
   sampleData: false,
-  links: [{ kind: 'web', url: 'https://seima.com.pe' }],
+  links: [
+    { kind: 'web', url: 'https://seima.com.pe' },
+    {
+      kind: 'repository',
+      url: 'https://github.com/seroven/seima_web/tree/production',
+    },
+  ],
   videos: [
     { device: 'browser', file: 'portada.mp4' },
     { device: 'browser', file: 'antes-despues.mp4' },

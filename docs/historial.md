@@ -2,6 +2,10 @@
 
 Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más reciente va primero.
 
+## 2026-12-27
+
+- **Las fichas de Profy y SEIMA llevan a su código.** El enlace va a la rama que tiene el proyecto completo, porque su `main` está atrasada. Toca sus documentos y `src/content/projects`.
+
 ## 2026-12-26
 
 - **`production` solo acepta versiones con todas las revisiones en verde.** También queda protegida contra borrarla o reescribir su historial. Es una regla de GitHub sobre la rama.

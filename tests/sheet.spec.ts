@@ -66,12 +66,15 @@ test('"Siguiente proyecto" recorre todos y vuelve al primero', async ({
 
 test('los enlaces externos solo aparecen si existen', async ({ page }) => {
   const external = page.locator('[data-sheet] a[target="_blank"]');
-  await page.goto('/projects/seima');
-  await expect(external).toHaveCount(1);
-  await expect(external).toHaveAttribute('rel', 'noopener');
-  await page.goto('/projects/epla');
-  await expect(external).toHaveCount(0);
-  await expect(page.locator('.links')).toHaveCount(0);
+  for (const { id, data } of PROJECTS) {
+    await page.goto(`/projects/${id}`);
+    await expect(external).toHaveCount(data.links.length);
+    for (const [i, { url }] of data.links.entries()) {
+      await expect(external.nth(i)).toHaveAttribute('href', url);
+      await expect(external.nth(i)).toHaveAttribute('rel', 'noopener');
+    }
+    await expect(page.locator('.links')).toHaveCount(data.links.length ? 1 : 0);
+  }
   await page.goto('/lab/sheet/full');
   await expect(external).toHaveCount(3);
 });
