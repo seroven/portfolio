@@ -21,7 +21,7 @@
     "stills": "node scripts/stills.ts",
     "previews": "node scripts/previews.ts",
     "snapshots": "playwright test scenes --update-snapshots",
-    "test:docs": "node --test scripts/*.test.ts"
+    "test:docs": "node --test scripts/*.test.ts server/*.test.ts"
   },
   "dependencies": {
     "astro": "^7.5.3",

@@ -21,3 +21,4 @@ Thumbs.db
 
 # Lo que devuelve otro agente: puede traer datos que no se publican
 respuestas/
+.wrangler/

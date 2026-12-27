@@ -119,7 +119,7 @@
 - **capa-datos** (Definido): Un documento en Markdown por proyecto, del que salen los textos del sitio. No hay base de datos
 - **capa-ia** (Definido): Claude Code programa y documenta; Sebastián decide y aprueba
 - **capa-externos** (Definido): No tiene: tipografías, escenas y videos salen del propio sitio
-- **capa-despliegue** (Definido): Cloudflare publica los archivos estáticos desde la rama production
+- **capa-despliegue** (Definido): Cloudflare publica los archivos estáticos desde la rama production. Un código pequeño ahí entrega los videos por trozos
 
 ### Islas (de 3 a 7)
 

@@ -3,9 +3,13 @@
   // Debe ser igual al nombre del proyecto en Cloudflare.
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
+  // Solo entrega los videos por trozos, que Safari exige. Ver `server/`.
+  "main": "./server/index.ts",
   "assets": {
-    // Lo que deja `npm run build`: solo archivos, sin código en el servidor.
+    // Lo que deja `npm run build`.
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/_astro/*.mp4"],
     // Las páginas van sin barra final, como en sus enlaces.
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
