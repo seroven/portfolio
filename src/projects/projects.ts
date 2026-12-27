@@ -9,7 +9,7 @@ import { dataSchema, type ProjectData, type ProjectTexts } from './schema';
 import {
   posterOf,
   checkProjects,
-  unconfirmed,
+  unfinished,
   untranslated,
   type Folder,
 } from './review';
@@ -81,7 +81,7 @@ async function read(): Promise<Project[]> {
   }
   // Al preparar producción se pone esta variable: ver docs/contenido.md.
   if (PRODUCTION) {
-    errors.push(...unconfirmed(folders));
+    errors.push(...unfinished(folders));
   }
   if (errors.length) {
     throw new Error(

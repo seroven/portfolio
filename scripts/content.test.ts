@@ -11,7 +11,7 @@ import {
 } from '../src/projects/schema.ts';
 import {
   checkProjects,
-  unconfirmed,
+  unfinished,
   untranslated,
   type Folder,
 } from '../src/projects/review.ts';
@@ -204,16 +204,21 @@ test('cuenta lo que está en español y no en inglés', () => {
   assert.equal(untranslated(texts, { ...texts, decisions: [pair] }), 2);
 });
 
-test('dice qué islas no tienen tecnología', () => {
-  const [first, ...rest] = Object.entries(texts.islands);
-  const es = {
-    ...texts,
-    islands: Object.fromEntries([
-      first!,
-      ...rest.map(([id, island]) => [id, { ...island, technology: 'x' }]),
-    ]),
-  };
-  assert.deepEqual(unconfirmed([{ id: 'epla', es, media: [] }]), [
-    `epla: la isla "${first![0]}" no tiene tecnología`,
-  ]);
+test('dice qué falta para publicar', () => {
+  const full = { phrase: 'a', steps: ['b'] } as unknown as ProjectTexts;
+  const half = { phrase: null, steps: ['b', null] } as unknown as ProjectTexts;
+  assert.deepEqual(
+    unfinished([{ id: 'epla', es: full, en: full, media: [], data: epla }]),
+    [],
+  );
+  assert.deepEqual(
+    unfinished([
+      { id: 'epla', es: full, en: half, media: [], data: sample },
+    ]).slice(0, 3),
+    [
+      'epla: falta en.phrase',
+      'epla: falta en.steps.1',
+      'epla: falta data.videos.0.file',
+    ],
+  );
 });

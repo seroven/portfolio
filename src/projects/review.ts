@@ -154,14 +154,6 @@ export function checkProjects(folders: Folder[], available: Available) {
   return errors;
 }
 
-/** Las piezas que todavía dicen "Por confirmar". Con alguna no se publica. */
-export const unconfirmed = (folders: Folder[]) =>
-  folders.flatMap(({ id, es }) =>
-    Object.entries(es?.islands ?? {})
-      .filter(([, { technology }]) => !technology)
-      .map(([island]) => `${id}: la isla "${island}" no tiene tecnología`),
-  );
-
 const empty = (value: unknown) => value === null || value === undefined;
 
 /** Cuántos textos están en español y todavía no en inglés. */
@@ -175,3 +167,20 @@ export function untranslated(es: unknown, en: unknown): number {
     0,
   );
 }
+
+/** Los campos vacíos, con su lugar: `steps.2`. */
+function emptyFields(value: unknown, place: string[] = []): string[] {
+  if (empty(value)) return [place.join('.')];
+  if (typeof value !== 'object') return [];
+  return Object.entries(value!).flatMap(([key, inner]) =>
+    emptyFields(inner, [...place, key]),
+  );
+}
+
+/** Lo que en el sitio sale marcado como pendiente. Con algo así no se publica. */
+export const unfinished = (folders: Folder[]) =>
+  folders.flatMap(({ id, data, es, en }) =>
+    Object.entries({ es, en, data }).flatMap(([part, value]) =>
+      emptyFields(value).map((field) => `${id}: falta ${part}.${field}`),
+    ),
+  );

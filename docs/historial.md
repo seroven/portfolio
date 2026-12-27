@@ -4,6 +4,8 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-27
 
+- **Producción ya no se publica con ningún campo pendiente.** Antes solo se frenaba con tecnologías "Por confirmar". Toca `src/projects/review.ts` y `projects.ts`.
+- **Se ensayó volver a una versión anterior** desde el panel de Cloudflare, de ida y de vuelta. El sitio volvió completo, sin compilar nada.
 - **`staging` ya tiene su sitio de prueba.** Cloudflare lo compilaba, pero no lo publicaba: faltaba el bloque `previews`. Toca `wrangler.jsonc`.
 - **Los videos se entregan por trozos, como exige Safari.** Cloudflare mandaba siempre el archivo entero, así que en iPhone podían no verse. En las pruebas no se notaba, porque el servidor local sí los corta. Toca `server` y `wrangler.jsonc`.
 - **La segunda visita ya no vuelve a consultar cada archivo.** Los que llevan huella en el nombre se guardan un año; las páginas se consultan siempre. Toca `scripts/headers.ts` y `astro.config.ts`.

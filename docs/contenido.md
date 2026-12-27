@@ -28,7 +28,9 @@ Qué pieza lleva cada isla, y cómo sumar una, está en [arquitectura.md](arquit
 
 El pingüino de cada isla cuenta qué hace su pieza. Sus nombres están en `src/content/penguins.ts`, tres por pieza, y en cada visita le toca uno.
 
-Las islas, las rutas y su lugar van en `data.ts`; los textos, en el documento. Una isla sin tecnología dice "Por confirmar", y con alguna así no se puede publicar: la compilación de producción se hace con `DEPLOYMENT=production` y falla diciendo cuáles son.
+Las islas, las rutas y su lugar van en `data.ts`; los textos, en el documento. Una isla sin tecnología dice "Por confirmar".
+
+Con cualquier texto, traducción, video o captura pendiente no se puede publicar: la compilación de producción se hace con `DEPLOYMENT=production` y falla diciendo qué falta. En `staging` se ve marcado.
 
 ## Experiencia y contacto
 

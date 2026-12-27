@@ -11,7 +11,8 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 ## Qué sigue
 
 1. Lo que falta de Idiomas, junto con los textos de cada proyecto
-2. Terminar el despliegue: caché, encabezados de seguridad y cómo volver a una versión anterior
+2. Medir la carga del 3D en vivo y probar en el Galaxy S24 Ultra
+3. Lanzamiento
 
 ## Proyectos
 
@@ -32,7 +33,7 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Los textos en inglés de la portada y las habilidades ya están, pero falta que alguien con buen nivel los revise.
 - Para cerrar Idiomas faltan la traducción de los textos aprobados, la revisión de alguien con buen inglés y comprobar que los textos largos no rompan las páginas reales.
 - Probar `/lab` en un Android real y, si se consigue, en un iPhone. El WebKit de Playwright en Windows no reproduce video, así que esa parte no está comprobada en Safari.
-- Con el dominio: probar la vista previa en LinkedIn y WhatsApp, y registrar el sitio en Google Search Console.
+- Con el dominio: probar la vista previa en LinkedIn y WhatsApp.
 - Recorrer el sitio con un lector de pantalla real (NVDA en Windows, TalkBack en Android). Solo se revisó con axe y con pruebas de teclado y foco.
 - Ver en un Android real el celular echado y el giro: se comprobó con tamaños simulados, sin las barras del navegador de verdad.
 - Medir la fluidez en equipos reales. El Galaxy S24 Ultra sirve como equipo bueno; faltan un celular de gama media, un iPhone y una laptop de oficina. En una computadora potente va a 180 cuadros, y con el procesador frenado 4 veces, entre 52 y 180 según la escena. Sin tarjeta gráfica, entre 27 y 45 en tamaño de escritorio.
@@ -43,10 +44,9 @@ Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los 
 - Una vez, en el WebKit de las pruebas, la escena de `/lab/projects/seima` no apareció en 15 segundos. No se repitió en 32 intentos ni pasó en las páginas del sitio; queda sin explicar.
 - El gesto de volver de Safari trae su propia animación y ahí la nuestra no sale. No se pudo probar sin un iPhone.
 - En la primera visita la escena tarda en aparecer: cerca de 1,5 segundos en Chrome y 3,5 en Firefox, en Windows. La página se puede usar mientras tanto. Falta medirlo en un Android real.
-- Falta decidir si la compilación de producción también debe fallar con textos pendientes: hoy solo falla con tecnologías "Por confirmar" (no hay ninguna) y muestra lo demás marcado.
 - Los marcos con videos de prueba se ven en `/lab/panels/5`, `/lab/cinema/7` y `/lab/sheet/full`; con varios, en `/lab/sheet/media`.
 - Confirmar las tecnologías principales de cada proyecto, tomadas del prototipo y del mapa.
-- El sitio está publicado en https://seroven.dev, en Cloudflare, desde la rama `production`. Las variables de `.env.example` van en la configuración de compilación. `www.seroven.dev` redirige. Para publicar, el commit tiene que estar en verde en `staging`.
+- El sitio está publicado en https://seroven.dev, en Cloudflare, desde la rama `production`. Las variables de `.env.example` van en la configuración de compilación. `www.seroven.dev` redirige. `staging` tiene su propio sitio de prueba, que no sale en buscadores: el enlace está en Cloudflare, en el botón **Visit** de esa vista previa. Para publicar, el commit tiene que estar en verde en `staging`.
 - `/lab` no se publica: lo deja fuera `public/.assetsignore`. Falta decidir si se borra cuando las páginas reales tengan estas pruebas.
 
 ## Bloqueado
