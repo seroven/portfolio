@@ -4,6 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-27
 
+- **`staging` ya tiene su sitio de prueba.** Cloudflare lo compilaba, pero no lo publicaba: faltaba el bloque `previews`. Toca `wrangler.jsonc`.
 - **Los videos se entregan por trozos, como exige Safari.** Cloudflare mandaba siempre el archivo entero, así que en iPhone podían no verse. En las pruebas no se notaba, porque el servidor local sí los corta. Toca `server` y `wrangler.jsonc`.
 - **La segunda visita ya no vuelve a consultar cada archivo.** Los que llevan huella en el nombre se guardan un año; las páginas se consultan siempre. Toca `scripts/headers.ts` y `astro.config.ts`.
 - **Encabezados de seguridad.** Solo corre código del sitio y el contador de visitas de Cloudflare, y nadie puede mostrarlo dentro de otra página. La vista previa los lleva también, así que todas las pruebas corren con ellos. Toca `scripts/headers.ts` y `tests/security.spec.ts`.
