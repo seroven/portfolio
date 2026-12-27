@@ -20,7 +20,7 @@ for (const route of ['/', '/projects', '/404', `/projects/${IDS[0]}`]) {
   test(`la seguridad no bloquea nada en ${route}`, async ({ page }) => {
     const response = await page.goto(route);
     const { 'content-security-policy': policy } = response!.headers();
-    expect(policy).toContain("script-src 'self' 'sha256-");
+    expect(policy).toMatch(/script-src 'self' [^;]*'sha256-/);
     if (route !== '/404') {
       await expect(page.locator('canvas:visible').first()).toBeVisible();
     }

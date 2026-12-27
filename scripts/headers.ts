@@ -18,11 +18,14 @@ export function inlineHashes(pages: string[]) {
   return [...hashes].sort();
 }
 
+/** El contador de visitas, que Cloudflare agrega a las páginas al servirlas. */
+const COUNTER = 'https://static.cloudflareinsights.com/beacon.min.js/';
+
 /** Lo que acompaña a todas las páginas. Solo corre código del propio sitio. */
 export const securityHeaders = (hashes: string[]) => ({
   'Content-Security-Policy': [
     "default-src 'self'",
-    `script-src 'self' ${hashes.join(' ')}`.trim(),
+    ['script-src', "'self'", COUNTER, ...hashes].join(' '),
     // Los lugares y colores de cada escena van en atributos `style`.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
