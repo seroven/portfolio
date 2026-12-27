@@ -17,15 +17,15 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 
 Lo que ya se decidió está en "Definido" y no se vuelve a preguntar. Todos los textos son de referencia y se rehacen, proyecto por proyecto, en la fase de contenido. El detalle de cada uno sale con `npm run projects -- <id>`.
 
-| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés             |
-| ----- | ------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------- |
-| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
-| 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
-| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
-| 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida       |
-| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras ni enlace: está en pruebas |
-| 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                             |
-| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras                            |
+| Orden | Proyecto                        | Qué tiene                                             | Qué falta, además de videos, capturas e inglés       |
+| ----- | ------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| 1     | [EPLA](proyectos/epla.md)       | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                       |
+| 2     | [FBS](proyectos/fbs.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                       |
+| 3     | [EVA](proyectos/eva.md)         | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                       |
+| 4     | [SEIMA](proyectos/seima.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: ninguna está medida |
+| 5     | [Taskia](proyectos/taskia.md)   | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras: está en pruebas     |
+| 6     | [Seroven](proyectos/seroven.md) | Todo: textos, cifras, mapa, videos, capturas e inglés | Nada: aprobado                                       |
+| 7     | [Profy](proyectos/profy.md)     | Todo: textos, mapa, videos, capturas e inglés         | Nada: aprobado. No lleva cifras                      |
 
 ## Pendiente de otras tareas
 

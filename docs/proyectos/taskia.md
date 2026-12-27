@@ -17,6 +17,9 @@
 
 ### Enlaces (de 0 a 3)
 
+- **enlace-1-tipo** (Definido; opciones: web, android, ios, repositorio): repositorio
+- **enlace-1-url** (Definido): https://github.com/seroven/taskia
+
 ## 2. Permisos y límites
 
 - **permiso** (Definido; opciones: no hace falta, concedido, pendiente): no hace falta
@@ -492,6 +495,7 @@ Nada pendiente.
 
 ## 9. Historial del documento
 
+- 2026-12-27: suma el enlace a su código
 - 2026-12-25: el resultado cuenta la experiencia del usuario piloto, sin su nombre ni su edad, en lugar de la historia de la pizarra
 - 2026-12-25: textos en los dos idiomas, mapa, 8 videos y 14 capturas, comprobados en su código. Se quitan las dos cifras: el costo por mensaje sería mayor y los intentos de la pizarra eran aproximados. Sin enlace: está en pruebas. Medios hechos con su código en una base temporal, un explorador inventado y respuestas del tutor de ejemplo
 - 2026-12-25: videos y capturas sin tope, cada uno con su título

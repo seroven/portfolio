@@ -4,7 +4,7 @@ Cambios del portafolio por fecha: qué cambió, por qué y qué tocó. Lo más r
 
 ## 2026-12-27
 
-- **Las fichas de Profy y SEIMA llevan a su código.** El enlace va a la rama que tiene el proyecto completo, porque su `main` está atrasada. Toca sus documentos y `src/content/projects`.
+- **Las fichas de Profy, SEIMA y Taskia llevan a su código.** En las dos primeras, el enlace va a la rama que tiene el proyecto completo, porque su `main` está atrasada. Toca sus documentos y `src/content/projects`.
 
 ## 2026-12-26
 

@@ -10,7 +10,7 @@ export const data: ProjectData = {
   status: 'beta',
   role: 'founder',
   sampleData: true,
-  links: [],
+  links: [{ kind: 'repository', url: 'https://github.com/seroven/taskia' }],
   videos: [
     { device: 'browser', file: 'inicio.mp4' },
     { device: 'browser', file: 'tutor.mp4' },
