@@ -4,7 +4,7 @@ Cada decisión con su motivo. Lo más reciente va primero.
 
 ## 2026-12-27
 
-- **Producción falla con cualquier campo pendiente, no solo con tecnologías.** Lo pide el plan, y con los siete proyectos completos ya no estorba. Reemplaza lo decidido el 25.
+- **Producción falla con cualquier campo pendiente, no solo con tecnologías.** Lo pide el plan, y con los siete proyectos completos ya no estorba. Reemplaza lo decidido el 24.
 - **Un código pequeño en Cloudflare entrega los videos.** Es la única parte que no es un archivo estático, y solo recibe los `.mp4`: Safari pide los videos por trozos y Cloudflare no lo hace solo. El plan gratuito admite 100 000 pedidos al día; si se pasaran, fallarían los videos y no las páginas.
 - **La lista de scripts permitidos se calcula al compilar.** Escrita a mano se rompería con cada cambio. Los estilos en línea sí se permiten, porque cada escena pone ahí sus lugares y colores.
 
