@@ -11,8 +11,9 @@ Fase 2, páginas y navegación. La base está lista: el repositorio compila y ti
 ## Qué sigue
 
 1. Lo que falta de Idiomas, junto con los textos de cada proyecto
-2. Medir la carga del 3D en vivo y probar en el Galaxy S24 Ultra
+2. Probar en el Galaxy S24 Ultra
 3. Lanzamiento
+4. Después, medir la carga del 3D en vivo
 
 ## Proyectos
 
